@@ -50,6 +50,7 @@ The council repository is private; it is cited by commit only. Its design-round 
    **Nothing in these rows says "yes", "no", "link", "phase" or "retrieval".**
 9. **[S]** (Steven, 2026-12-10, 16:39, replying to Moin's four-sector reading "the phase isn't just yes (0) or no (π)... any of the four sectors, yes and no opposite, the turn at r, and an open ?"): "Correct, it's often not 100% fully related like 1+1=2, more like "glass is +0.9 entangled with brittle", so how related two or more concepts are!"
 10. **[S]** (Steven, 2026-12-10, 16:40, answering O15): "+0.9 is the yes state of the 0...1 relatedness superposition."
+11. **[S]** (Steven, 2026-12-10, 16:41, answering O16): "As undecided, as well as a measure of how much something can relate. So 0.9 would mean that glass is very brittle, but there is still stuff that is more brittle, just not much."
 
 ## 3a. Design core of KBL
 **[I]** (the group's reading of primitives 1, 6 and 7; **not yet confirmed by Steven**): every link is (A, why, B) and carries one complex factor r*e^{i*phi}.
@@ -109,7 +110,7 @@ Changes (each is a proposal until DESIGN-v0 is decided):
 * **O13** Steven's confirmation that r should be read as the pull weight (section 3a).
 * **O14** The four-sector phase is CONFIRMED (Steven 16:39). Still open: whether it beats binary 0/pi in retrieval, and how a 1D chain of links maps to the sector map.
 * **O15 (closed, answered by Steven 16:40, primitive 10).** **[I] Moin's reading, not Steven's words:** a link is a superposition on a 0..1 relatedness scale between not-related (0) and related (1); the graded value (+0.9) is its yes-state weight, closest to option (c), the yes-projection Re(r*e^{i*phi}). This connects to the confirmed tick reading (decay = uncertainty decaying into certainty, count +1) as the moment a check settles a link.
-* **O16** Does the remainder (0.1) count as "no" (pi) or as still-undecided "?"? Asked of Steven; unanswered.
+* **O16 (closed, answered by Steven 16:41, primitive 11).** The remainder is **undecided** (not "no"), and also **headroom**: a measure of how much something can relate. **[I] Moin's reading, not Steven's words:** the yes-state value is relative to the strongest holder of that relation (glass 0.9 brittle because a few things are more brittle), so it is graded against the other holders of the same (why, B), which also orders them.
 * **O10** Whether Adhara's frozen 40-query set can be reused or only as a regression set (n = 40 is too small to decide anything).
 
 ## 8. Process

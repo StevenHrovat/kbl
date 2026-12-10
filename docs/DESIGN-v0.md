@@ -57,8 +57,9 @@ Merges the two proposals where they agree, and keeps Opus's order of constructio
 
 **Steven 16:40 (added after the round; the council has not seen it):** "+0.9 is the yes state of the 0...1 relatedness superposition." (CHARTER primitive 10; O15 closed with Moin's reading, O16 open: is the remainder 0.1 "no" or "?"?)
 * **Consequence (flag for the next council round):** the r-from-counts formulas (Opus: k/(k+u); Neon: why-prior x witness saturation x specificity) must produce a **yes-state weight in [0, 1]** of a relatedness superposition, not only a pull strength. Neither formula was built for this. They must also say what the remainder is (O16).
+* **Steven 16:41 (the council has not seen it):** "As undecided, as well as a measure of how much something can relate. So 0.9 would mean that glass is very brittle, but there is still stuff that is more brittle, just not much." (CHARTER primitive 11; O16 closed.) **For the next council round:** r must be a **yes-state weight in [0, 1], normalised against the strongest holder of the same why and target**; the remainder is **undecided ("?") and headroom, never counted as "no"**. Check how Opus's k/(k+u) and Neon's formula fit that: both are specificity/witness terms and neither is yet a normalisation against the strongest holder.
 
 ## 5. Open questions for Steven (from the round)
 * Is r the **pull** weight (Moin's reading of 16:32)? In which sense is r also the remaining uncertainty (Lesson 2)? (O13)
-* (16:39: the four-sector phase is confirmed.) O15 closed 16:40; O16: does the remainder (0.1) count as "no" or as "?". Is "no" the **flip** (quadrant 3) or the **across** direction (the answer-0 side of the projector)? (O14)
+* (16:39: the four-sector phase is confirmed.) O15 closed 16:40; O16 closed 16:41 (remainder = undecided and headroom). Is "no" the **flip** (quadrant 3) or the **across** direction (the answer-0 side of the projector)? (O14)
 * What does "MCP/vAPI" mean for KBL? (O1)

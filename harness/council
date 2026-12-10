@@ -1,0 +1,460 @@
+#!/usr/bin/env python3
+"""council: a thin harness for the council's fronts (standard library only).
+
+One consistent loop around the one-shot workers: brief assembly (fixed order, hashed parts),
+worker calls (full transcript, stamped, exit code), one lock registry, one step-log format,
+and a Pace table rebuilt from the logs. See harness/DESIGN.md and harness/README.md.
+"""
+import argparse, datetime, difflib, fcntl, hashlib, json, os, re, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("COUNCIL_ROOT") or "/workspace/council"   # the council repo; the harness itself lives in kbl
+SESSIONS = os.environ.get("COUNCIL_SESSIONS") or os.path.join(ROOT, "opengoat", "sessions")
+LOCK_DIR = os.environ.get("COUNCIL_LOCK_DIR") or "/workspace/og-neon"
+LOCK_MAX_AGE = 3 * 3600          # a lock younger than 3 hours means "running" (existing semantics)
+FRONTS = {k: v for k, v in json.load(open(os.path.join(HERE, "fronts.json"))).items() if not k.startswith("_")}
+MARK = "<!--h-->"                # marks Pace rows this tool owns
+
+
+# ---------- small helpers ----------
+def now():
+    return datetime.datetime.now().astimezone()
+
+def hms(dt, ms=False):
+    return dt.strftime("%H:%M:%S") + (".%03d" % (dt.microsecond // 1000) if ms else "")
+
+def tzname(dt=None):
+    return (dt or now()).strftime("%Z")
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+_SECRET_NAME = re.compile(r"(TOKEN|SECRET|PASSWORD|PASSWD|API_?KEY|PRIVATE|OAUTH|CREDENTIAL|BEARER|COOKIE)", re.I)
+_SECRET_PAT = [re.compile(p) for p in (
+    r"gh[pousr]_[A-Za-z0-9]{20,}", r"github_pat_[A-Za-z0-9_]{20,}", r"sk-[A-Za-z0-9_\-]{20,}",
+    r"AIza[0-9A-Za-z_\-]{30,}", r"xox[abprs]-[A-Za-z0-9\-]{10,}", r"(?i)bearer\s+[A-Za-z0-9._\-]{20,}")]
+
+def scrub(text):
+    """Redact env secret values (by variable name) and common token shapes. Values are never printed.
+    Placeholders keep one redaction from being rewritten by the next (e.g. a variable that lists secret names)."""
+    vals = sorted({(k, v) for k, v in os.environ.items() if v and len(v) >= 8 and _SECRET_NAME.search(k)}, key=lambda kv: -len(kv[1]))
+    marks = []
+    for k, v in vals:
+        if v in text:
+            marks.append("[REDACTED:%s]" % k)
+            text = text.replace(v, "\x00%d\x00" % (len(marks) - 1))
+    for p in _SECRET_PAT:
+        text = p.sub("[REDACTED:token-shape]", text)
+    return re.sub(r"\x00(\d+)\x00", lambda m: marks[int(m.group(1))], text)
+
+def die(msg, code=2):
+    print("council: " + msg, file=sys.stderr)
+    sys.exit(code)
+
+def append_event(session, typ, **kw):
+    """events.jsonl: one JSON object per line, each with id and parent (the previous id), after Pi's session tree idea."""
+    p = os.path.join(session, "events.jsonl")
+    n, last = 0, None
+    if os.path.exists(p):
+        for line in open(p):
+            if line.strip():
+                n += 1
+                last = json.loads(line)["id"]
+    rec = {"id": n + 1, "parent": last, "type": typ}
+    rec.update(kw)
+    with open(p, "a") as f:
+        f.write(scrub(json.dumps(rec, ensure_ascii=False)) + "\n")
+
+def append_step(session, start, end, label, rc, note=""):
+    p = os.path.join(session, "steps.md")
+    if not os.path.exists(p):
+        die("no steps.md in %s (run `council session new <front>` first)" % session)
+    cell = lambda s: scrub(str(s)).replace("|", "/").replace("\n", " ")
+    row = "| %s | %s | %s | %s | %s |\n" % (hms(start, True), hms(end, True), cell(label),
+                                           "-" if rc is None else rc, cell(note))
+    with open(p, "a") as f:
+        f.write(row)
+
+
+# ---------- brief ----------
+def cmd_brief(a):
+    if a.front not in FRONTS:
+        die("unknown front %r (known: %s)" % (a.front, ", ".join(FRONTS)))
+    parts = [("LESSONS.md (full text)", os.path.join(ROOT, "LESSONS.md"))]
+    for pk in FRONTS[a.front]["packs"]:
+        parts.append((pk["label"], os.path.join(ROOT, pk["path"])))
+    for rl in FRONTS[a.front].get("rules", []):
+        parts.append((rl["label"], os.path.join(HERE, rl["path"])))
+    parts.append(("TASK", a.task_file))
+    parts.append(("REQUIRED FRAME-FIRST INSTRUCTION", os.path.join(HERE, "frame-first.md")))
+    out, rows = [], []
+    for i, (label, path) in enumerate(parts, 1):
+        if not os.path.exists(path):
+            die("missing part %d (%s): %s" % (i, label, path))
+        b = open(path, "rb").read()
+        shown = path
+        for base, pre in ((HERE, "kbl harness/"), (ROOT, "")):
+            if path.startswith(base + os.sep):
+                shown = pre + os.path.relpath(path, base); break
+        rows.append({"n": i, "label": label, "path": shown,
+                     "bytes": len(b), "sha256": sha(b)})
+        if i == len(parts):  # the frame-first file carries its own heading
+            out.append(b.decode("utf-8", "replace").rstrip("\n") + "\n")
+        else:
+            out.append("=== PART %d/%d: %s | %d bytes | sha256 %s ===\n%s\n" %
+                       (i, len(parts), label, len(b), sha(b)[:12], b.decode("utf-8", "replace").rstrip("\n")))
+    text = "\n".join(out).encode()
+    if a.out:
+        dest = a.out
+    elif a.session:
+        dest = os.path.join(a.session, "briefs", "%s-%s.md" % (a.front, os.path.splitext(os.path.basename(a.task_file))[0]))
+    else:
+        dest = a.task_file + ".brief.md"
+    os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
+    open(dest, "wb").write(text)
+    meta = {"front": a.front, "built": now().isoformat(timespec="seconds"), "parts": rows,
+            "brief_sha256": sha(text), "brief_bytes": len(text)}
+    json.dump(meta, open(dest + ".parts.json", "w"), indent=1)
+    print("front %s, %d parts, in this order:" % (a.front, len(parts)))
+    for r in rows:
+        print("  %d  %-40s %7d B  sha256 %s  %s" % (r["n"], r["label"][:40], r["bytes"], r["sha256"][:12], r["path"]))
+    print("BRIEF %s  %d bytes  sha256 %s" % (dest, len(text), meta["brief_sha256"][:12]))
+    if a.session:
+        append_event(a.session, "brief", front=a.front, path=dest, sha256=meta["brief_sha256"], parts=[(r["label"], r["sha256"][:12]) for r in rows])
+
+
+# ---------- ask ----------
+NEON_SCRIPT = ('cd /workspace/council && source dbus.env && export PATH=/workspace/og-neon/bin:$HOME/.local/bin:$PATH '
+               '&& cd /workspace/og-neon && timeout "$COUNCIL_TIMEOUT" agy -p "$(cat "$COUNCIL_BRIEF")" --model gemini-4-neon '
+               '--output-format text --settings /workspace/og-neon/neon-settings.json --add-dir /workspace/og-neon')
+OPUS_SCRIPT = ('cd /tmp && timeout "$COUNCIL_TIMEOUT" bash -lc \'claude -p --model claude-opus-5-5 "$(cat "$COUNCIL_BRIEF")"\'')
+WORKERS = {"neon": (NEON_SCRIPT, 2400, "gemini-4-neon"), "opus": (OPUS_SCRIPT, 300, "claude-opus-5-5")}  # timeouts as in neon.sh / rdgo.sh
+
+def cmd_ask(a):
+    script, default_to, model = WORKERS[a.worker]
+    brief = os.path.abspath(a.brief_file)
+    if not os.path.exists(brief):
+        die("no such brief: " + brief)
+    bb = open(brief, "rb").read()
+    to = a.timeout or default_to
+    fake = os.environ.get("COUNCIL_FAKE_WORKER")
+    shown = ("FAKE (test only): " + fake) if fake else script
+    if a.dry_run:
+        print("DRY RUN, nothing executed.\nworker %s model %s timeout %ds\nbrief %s  %d bytes sha256 %s\ncommand:\n  %s" %
+              (a.worker, model, to, brief, len(bb), sha(bb)[:12], shown))
+        return
+    env = dict(os.environ, COUNCIL_BRIEF=brief, COUNCIL_TIMEOUT=str(to))
+    start = now()
+    try:
+        r = subprocess.run(["bash", "-c", fake or script], env=env, stdin=subprocess.DEVNULL,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=to + 30)
+        rc, out = r.returncode, r.stdout.decode("utf-8", "replace")
+    except subprocess.TimeoutExpired as e:
+        rc, out = 124, (e.stdout or b"").decode("utf-8", "replace")
+    end = now()
+    note = "timeout" if rc == 124 else ""
+    if a.out:
+        dest = a.out
+    elif a.session:
+        dest = os.path.join(a.session, "transcripts", "%s-%s.md" % (a.worker, start.strftime("%H%M%S")))
+    else:
+        dest = brief + ".%s.transcript.md" % a.worker
+    os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
+    head = ("# transcript: %s (%s)\n- brief: %s | %d bytes | sha256 %s\n- start: %s\n- end: %s (%.1fs)\n- exit code: %s %s\n"
+            "- command: %s\n- env is never logged; secret values and token shapes are redacted from the output below\n\n---\n") % (
+        a.worker, model, brief, len(bb), sha(bb)[:12], start.isoformat(timespec="milliseconds"), end.isoformat(timespec="milliseconds"),
+        (end - start).total_seconds(), rc, note, scrub(shown).replace("\n", " "))
+    open(dest, "w").write(head + scrub(out) + "\nEXIT %s\n" % rc)
+    print("ask %s: exit %s, %.1fs, %d chars, transcript %s" % (a.worker, rc, (end - start).total_seconds(), len(out), dest))
+    if a.session:
+        append_step(a.session, start, end, "ask %s (brief %s)" % (a.worker, sha(bb)[:12]), rc, note or os.path.basename(dest))
+        append_event(a.session, "ask", worker=a.worker, model=model, brief_sha256=sha(bb), start=start.isoformat(), end=end.isoformat(), rc=rc, transcript=dest)
+    if a.show:
+        print(scrub(out))
+    sys.exit(0 if rc == 0 else 1)
+
+
+# ---------- step ----------
+def cmd_step(a):
+    cmd = a.cmd[1:] if a.cmd and a.cmd[0] == "--" else a.cmd
+    if not cmd:
+        die("usage: council step <session-dir> <label> -- <command...>")
+    start = now()
+    r = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    end = now()
+    sys.stdout.write(scrub(r.stdout.decode("utf-8", "replace")))
+    append_step(a.session, start, end, a.label, r.returncode, a.note or "")
+    append_event(a.session, "step", label=a.label, start=start.isoformat(), end=end.isoformat(), rc=r.returncode)
+    sys.exit(r.returncode)
+
+
+# ---------- session ----------
+def cmd_session(a):
+    if a.front not in FRONTS:
+        die("unknown front %r" % a.front)
+    t = now()
+    sid = t.strftime("%Y-%m-%d-%H%M")
+    d = os.path.join(SESSIONS, a.front, sid)
+    if os.path.exists(d):
+        die("session folder exists: " + d)
+    for sub in ("", "briefs", "transcripts"):
+        os.makedirs(os.path.join(d, sub))
+    open(os.path.join(d, "steps.md"), "w").write(
+        "# %s session %s (Front %s; wall clock, box-local, %s)\n\n"
+        "Stamp format: `HH:MM:SS.mmm` 24h box-local time, one row per step: start, end, step, rc (exit code, `-` if none), note.\n"
+        "Rows are appended by `council step` and `council ask`; do not rewrite them.\n\n"
+        "| start | end | step | rc | note |\n|---|---|---|---|---|\n" % (a.front, sid, FRONTS[a.front]["letter"], tzname(t)))
+    append_event(d, "session_start", front=a.front, started=t.isoformat(timespec="seconds"))
+    print(d)
+
+
+# ---------- lock ----------
+def lock_file(front):
+    return os.path.join(LOCK_DIR, FRONTS[front]["lock"])
+
+def lock_info(front):
+    p = lock_file(front)
+    if not os.path.exists(p):
+        return {"front": front, "state": "free", "tasks": []}
+    age = time.time() - os.path.getmtime(p)
+    lines = open(p).read().splitlines()
+    tasks = [m.group(1) for l in lines for m in [re.match(r"^tasks?:?\s+([0-9a-f]{12})\b", l)] if m]
+    return {"front": front, "state": "running" if age < LOCK_MAX_AGE else "stale", "age": age,
+            "mtime": datetime.datetime.fromtimestamp(os.path.getmtime(p)).astimezone(), "first": lines[0] if lines else "", "tasks": tasks}
+
+def fmt_info(i):
+    if i["state"] == "free":
+        return "%-5s free" % i["front"]
+    return "%-5s %-8s age %dm, since %s %s | %s | tasks: %s" % (i["front"], i["state"], i["age"] // 60, hms(i["mtime"]), tzname(i["mtime"]),
+                                                              i["first"][:70], " ".join(i["tasks"]) or "-")
+
+class Guard:
+    def __enter__(self):
+        os.makedirs(LOCK_DIR, exist_ok=True)
+        self.f = open(os.path.join(LOCK_DIR, ".council-registry.guard"), "a")
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+    def __exit__(self, *x):
+        fcntl.flock(self.f, fcntl.LOCK_UN); self.f.close()
+
+def tid(s):
+    s = s.strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{12,64}", s):
+        die("task id must be hex, at least 12 chars: %r" % s)
+    return s[:12]
+
+def cmd_lock(a):
+    fronts = list(FRONTS) if a.front == "all" else [a.front]
+    if a.front != "all" and a.front not in FRONTS:
+        die("unknown front %r" % a.front)
+    if a.action == "status":
+        for f in fronts:
+            print(fmt_info(lock_info(f)))
+        sys.exit(3 if any(lock_info(f)["state"] == "running" for f in fronts) else 0)
+    if a.front == "all":
+        die("take/free/claim/release need one front")
+    f, p = a.front, lock_file(a.front)
+    with Guard():
+        info = lock_info(f)
+        if a.action == "take":
+            if info["state"] == "running":
+                print("BUSY " + fmt_info(info)); sys.exit(3)
+            if info["state"] == "stale":
+                print("stale lock (age %dm >= 180m) replaced" % (info["age"] // 60)); os.unlink(p)
+            ids = [tid(x) for x in a.ids]
+            for x in ids:
+                for g in FRONTS:
+                    if g != f and x in lock_info(g)["tasks"] and lock_info(g)["state"] == "running":
+                        print("COLLISION task %s held by running front %s" % (x, g)); sys.exit(4)
+            fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+            with os.fdopen(fd, "w") as fh:
+                fh.write("routine run %s front %s\n" % (now().isoformat(timespec="seconds"), FRONTS[f]["letter"]))
+                for x in ids:
+                    fh.write("task %s\n" % x)
+            print("took " + f)
+        elif a.action == "free":
+            if info["state"] == "free":
+                print("already free")
+            else:
+                os.unlink(p); print("freed " + f)
+        elif a.action in ("claim", "release"):
+            if info["state"] != "running":
+                die("front %s holds no running lock; `lock %s take` first" % (f, f), 3)
+            for x in [tid(i) for i in a.ids]:
+                if a.action == "claim":
+                    for g in FRONTS:
+                        gi = lock_info(g)
+                        if g != f and gi["state"] == "running" and x in gi["tasks"]:
+                            print("COLLISION task %s held by running front %s" % (x, g)); sys.exit(4)
+                    if x not in info["tasks"]:
+                        st = os.stat(p)
+                        with open(p, "a") as fh:
+                            fh.write("task %s\n" % x)
+                        os.utime(p, (st.st_atime, st.st_mtime))   # a claim must not renew the lock's age
+                        info["tasks"].append(x)
+                    print("claimed %s for %s" % (x, f))
+                else:
+                    lines = [l for l in open(p).read().splitlines() if not re.match(r"^tasks?:?\s+%s\b" % x, l)]
+                    st = os.stat(p)
+                    open(p, "w").write("\n".join(lines) + "\n"); os.utime(p, (st.st_atime, st.st_mtime)); print("released %s from %s" % (x, f))
+
+
+# ---------- pace ----------
+TIME = re.compile(r"(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?")
+
+def tsec(s):
+    m = TIME.search(s or "")
+    if not m:
+        return None
+    t = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3) or 0)
+    return t + float("0." + m.group(4)) if m.group(4) else t
+
+def cells(line):
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+def table_rows(path):
+    """Rows of any step table whose header names start/end/step (columns found by name). Legacy formats included."""
+    rows, idx = [], None
+    for line in open(path, errors="replace"):
+        if not line.lstrip().startswith("|"):
+            idx = None          # a table ends at the first non-table line
+            continue
+        c = cells(line)
+        low = [x.lower() for x in c]
+        if "start" in low and "end" in low and ("step" in low):
+            idx = {n: low.index(n) for n in ("start", "end", "step")}
+            for n in ("rc", "note", "result"):
+                if n in low:
+                    idx[n] = low.index(n)
+            continue
+        if idx is None or set("".join(c)) <= set("-: "):
+            continue
+        g = lambda n: c[idx[n]] if n in idx and idx[n] < len(c) else ""
+        note = g("note") or g("result")
+        rc = g("rc")
+        if not rc:
+            m = re.search(r"\brc\s*=?\s*(\d+)", note)
+            rc = m.group(1) if m else None
+        rows.append({"start": tsec(g("start")), "end": tsec(g("end")), "label": g("step"), "rc": int(rc) if rc and rc.isdigit() else None, "note": note})
+    return rows
+
+LOGLINE = re.compile(r"^- (?P<label>.+?): start (?P<s>[\d:.]+) end (?P<e>[\d:.]+)(?: rc=(?P<rc>\d+))?")
+
+def log_rows(path):
+    rows = []
+    for line in open(path, errors="replace"):
+        m = LOGLINE.match(line)
+        if m:
+            rows.append({"start": tsec(m["s"]), "end": tsec(m["e"]), "label": m["label"], "rc": int(m["rc"]) if m["rc"] else None, "note": ""})
+    return rows
+
+def session_rows(d):
+    for name, fn in (("steps.md", table_rows), ("log.md", log_rows), ("README.md", table_rows)):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            r = [x for x in fn(p) if x["start"] is not None]
+            if r:
+                return name, r
+    return None, []
+
+def summarize(rows):
+    day, prev, fixed = 0, None, []
+    for r in rows:                      # unwrap midnight crossings within one session
+        s = r["start"] + day
+        if prev is not None and s < prev - 12 * 3600:
+            day += 86400; s += 86400
+        e = (r["end"] + day) if r["end"] is not None else s
+        if e < s:
+            e += 86400
+        prev = s
+        fixed.append((s, e, r))
+    s0, e1 = min(x[0] for x in fixed), max(x[1] for x in fixed)
+    lab = lambda r: r["label"].lower()
+    takes = [r for _, _, r in fixed if re.search(r"og take", lab(r))]
+    refused = [r for r in takes if (r["rc"] not in (None, 0)) or re.search(r"refus|race-cap|window", r["note"].lower())]
+    return {
+        "first": s0, "last": e1, "steps": len(fixed),
+        "takes": len(takes), "refused": len(refused),
+        "workers": sum(1 for _, _, r in fixed if re.search(r"\b(neon|opus)\b", lab(r))),
+        "submits": sum(1 for _, _, r in fixed if re.search(r"og submit", lab(r))),
+        "drops": sum(1 for _, _, r in fixed if re.search(r"og drop", lab(r))),
+    }
+
+def clock(sec):
+    sec = int(sec) % 86400
+    return "%02d:%02d:%02d" % (sec // 3600, sec // 60 % 60, sec % 60)
+
+def pace_row(key, src, s):
+    w = int(s["last"] - s["first"])
+    dur = "%dh%02dm" % (w // 3600, w // 60 % 60) if w >= 3600 else "%dm%02ds" % (w // 60, w % 60)
+    return "| %s | %s–%s CET (%s) | %d steps (take attempts %d, refused %d; worker calls %d) | submit steps %d, drops %d %s |" % (
+        key, clock(s["first"]), clock(s["last"]), dur, s["steps"], s["takes"], s["refused"], s["workers"], s["submits"], s["drops"], MARK)
+
+def cmd_pace(a):
+    state = a.state or os.path.join(ROOT, "STATE.md")
+    lines = open(state).read().split("\n")
+    try:
+        h = next(i for i, l in enumerate(lines) if l.startswith("## Pace"))
+    except StopIteration:
+        die("no '## Pace' heading in " + state)
+    first = next((i for i in range(h, len(lines)) if lines[i].startswith("|")), None)
+    if first is None:
+        die("no table under '## Pace'")
+    last = first
+    while last + 1 < len(lines) and lines[last + 1].startswith("|"):
+        last += 1
+    new, notes = list(lines), []
+    ins = last
+    found = sorted((sid, front) for front in FRONTS if os.path.isdir(os.path.join(SESSIONS, front))
+                   for sid in os.listdir(os.path.join(SESSIONS, front)))      # chronological, then front
+    for sid, front in found:
+        d = os.path.join(SESSIONS, front, sid)
+        if not os.path.isdir(d):
+            continue
+        src, rows = session_rows(d)
+        if not rows:
+            notes.append("%s/%s: no parseable step rows, skipped" % (front, sid)); continue
+        key = "%s/%s" % (front, sid)
+        row = pace_row(key, src, summarize(rows))
+        hit = next((i for i in range(first, ins + 1) if new[i].startswith("| " + key)), None)
+        if hit is None:
+            new.insert(ins + 1, row); ins += 1; notes.append("add    %s (from %s)" % (key, src))
+        elif MARK in new[hit]:
+            if new[hit] != row:
+                new[hit] = row; notes.append("update %s (from %s)" % (key, src))
+        elif a.adopt:
+            new[hit] = row; notes.append("adopt  %s (hand-written row replaced, from %s)" % (key, src))
+        else:
+            notes.append("keep   %s: hand-written row exists (use --adopt to replace)" % key)
+    for n in notes:
+        print(n)
+    diff = list(difflib.unified_diff(lines, new, "STATE.md", "STATE.md (pace)", lineterm="", n=0))
+    if not diff:
+        print("Pace table already current."); return
+    print("\n".join(diff))
+    if a.write:
+        open(state, "w").write("\n".join(new)); print("WROTE " + state)
+    else:
+        print("(dry: use --write to apply; only the Pace table lines change)")
+
+
+# ---------- main ----------
+def main():
+    p = argparse.ArgumentParser(prog="council", description=__doc__.split("\n")[0])
+    sp = p.add_subparsers(dest="cmd", required=True)
+    s = sp.add_parser("brief", help="assemble a hashed brief"); s.add_argument("front"); s.add_argument("task_file")
+    s.add_argument("--out"); s.add_argument("--session"); s.set_defaults(f=cmd_brief)
+    s = sp.add_parser("ask", help="run a worker one-shot, capture transcript"); s.add_argument("worker", choices=list(WORKERS)); s.add_argument("brief_file")
+    s.add_argument("--session"); s.add_argument("--out"); s.add_argument("--timeout", type=int); s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--show", action="store_true", help="also print the (scrubbed) output"); s.set_defaults(f=cmd_ask)
+    s = sp.add_parser("lock", help="lock registry"); s.add_argument("front"); s.add_argument("action", choices=["take", "free", "status", "claim", "release"])
+    s.add_argument("ids", nargs="*"); s.set_defaults(f=cmd_lock)
+    s = sp.add_parser("pace", help="rebuild Pace rows from session logs"); s.add_argument("--state"); s.add_argument("--write", action="store_true")
+    s.add_argument("--adopt", action="store_true"); s.set_defaults(f=cmd_pace)
+    s = sp.add_parser("session", help="session new <front>"); s.add_argument("sub", choices=["new"]); s.add_argument("front"); s.set_defaults(f=cmd_session)
+    s = sp.add_parser("step", help="run a command and stamp it into steps.md"); s.add_argument("session"); s.add_argument("label")
+    s.add_argument("--note"); s.add_argument("cmd", nargs=argparse.REMAINDER); s.set_defaults(f=cmd_step)
+    a = p.parse_args()
+    a.f(a)
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,63 @@
+#!/bin/bash
+# harness/dryrun.sh [--real]: exercise every subcommand in a scratch dir. Touches no og task, no real lock,
+# no real session folder, never runs og. With --real it also makes one tiny real call to each worker.
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd); C=$HERE/council
+T=$(mktemp -d); export COUNCIL_SESSIONS=$T/sessions COUNCIL_LOCK_DIR=$T/locks; mkdir -p $T/locks
+CR=${COUNCIL_ROOT:-/workspace/council}   # the council repo (LESSONS.md, packs, sessions, STATE.md)
+REAL=${COUNCIL_REAL_SESSIONS:-$CR/opengoat/sessions}
+echo "scratch dir: $T (sessions and locks live only there)"
+ok(){ if [ "$1" = "$2" ]; then echo "PASS $3"; else echo "FAIL $3 (got $1, wanted $2)"; FAILS=$((FAILS+1)); fi; }
+FAILS=0
+echo; echo "## 1. session new + brief (hashed parts)"
+S=$($C session new hunt); echo "session: $S"; echo "Find one piece that fits an ETM. Answer in two lines." > $T/task.md
+$C brief hunt $T/task.md --session $S
+echo; echo "## 1b. per-front worker rules are in the brief, after the packs and before the task"
+python3 - $HERE <<'PY' > $T/rules-check.txt
+import json, sys, os
+here = sys.argv[1]; fr = json.load(open(os.path.join(here, "fronts.json")))
+for f in ("pnp", "rd", "hunt"):
+    rules = fr[f].get("rules", [])
+    print("rules-listed", f, len(rules))
+    for r in rules:
+        print("rules-present", f, os.path.exists(os.path.join(here, r["path"])))
+PY
+cat $T/rules-check.txt
+for f in pnp rd hunt; do
+  $C brief $f $T/task.md --out $T/b-$f.md > $T/brief-$f.txt
+  n_rules=$(grep -cE "^=== PART [0-9]/5: (WORKER RULES|DMP BLOCK SOURCES)" $T/b-$f.md)
+  order=$(grep -oE "^=== PART [0-9]/5: [^|]*" $T/b-$f.md | sed 's/^=== PART [0-9]\/5: //' | cut -c1-14 | tr '\n' '>')
+  echo "$f order: $order"
+  ok "$n_rules" 1 "$f brief has its rules part"
+done
+grep -q "^=== PART 4/5: TASK" $T/b-pnp.md && echo "PASS task is part 4 of 5" || { echo "FAIL task position"; FAILS=$((FAILS+1)); }
+grep -q "^=== REQUIRED: WRITE THE DMP FRAME FIRST" $T/b-pnp.md && echo "PASS frame-first is last" || { echo "FAIL frame-first position"; FAILS=$((FAILS+1)); }
+echo "council root: ${COUNCIL_ROOT:-/workspace/council} ; harness dir: $HERE"
+
+echo; echo "## 2. ask --dry-run (exact commands, nothing executed)"
+$C ask neon $S/briefs/hunt-task.md --dry-run; $C ask opus $S/briefs/hunt-task.md --dry-run
+echo; echo "## 3. ask with a fake worker: exit code, timeout, secret scrubbing"
+CLAUDE_CODE_OAUTH_TOKEN=dryrun-fake-secret-value-123 COUNCIL_FAKE_WORKER='echo "hello $CLAUDE_CODE_OAUTH_TOKEN ghp_abcdefghijklmnopqrstuvwxyz0123456"; exit 3' $C ask opus $S/briefs/hunt-task.md --session $S; ok $? 1 "ask returns 1 on worker failure"
+COUNCIL_FAKE_WORKER='timeout "$COUNCIL_TIMEOUT" sleep 5' $C ask neon $S/briefs/hunt-task.md --session $S --timeout 1; ok $? 1 "timeout recorded"
+grep -q "dryrun-fake-secret\|ghp_abc" -r $S && { echo "FAIL secret leaked into session folder"; FAILS=$((FAILS+1)); } || echo "PASS no secret in any session file"
+$C step --note "stamped" $S "og submit (fake, stands in for a hand-in)" -- true; ok $? 0 "step passes exit code"
+echo; echo "## 4. step log written by the harness"; cat $S/steps.md
+echo; echo "## 5. lock registry on COPIES of the real lock files (real ones are not touched)"
+cp -p /workspace/og-neon/session-*.lock $T/locks/ 2>/dev/null
+$C lock all status
+$C lock pnp take >/dev/null; ok $? 3 "take refused while a young lock exists"
+$C lock rd free; $C lock rd take 40d1ef2a988b; $C lock hunt free; $C lock hunt take
+$C lock hunt claim 96571b6ccbf7; ok $? 0 "claim a task"
+$C lock rd claim 96571b6ccbf7 >/dev/null; ok $? 4 "same task claimed by another front: COLLISION"
+touch -d '4 hours ago' $T/locks/session-pnp.lock; $C lock pnp take; ok $? 0 "stale lock (>3h) is taken over"
+echo; echo "## 6. pace from the real logs, onto a COPY of STATE.md (the real STATE.md is not touched)"
+cp "$CR/STATE.md" $T/STATE.md
+COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md
+echo; echo "## 7. pace --write twice on the copy is idempotent"
+COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md --write >/dev/null; COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md | tail -1
+if [ "${1:-}" = "--real" ]; then
+  echo; echo "## 8. one tiny real call to each worker"
+  echo "Reply with exactly one line: the word OK. Do nothing else, use no tools." > $S/briefs/tiny.md
+  $C ask opus $S/briefs/tiny.md --session $S --show; $C ask neon $S/briefs/tiny.md --session $S --show --timeout 240
+fi
+echo; echo "failures: $FAILS"; exit $FAILS

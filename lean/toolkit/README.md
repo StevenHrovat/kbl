@@ -71,6 +71,24 @@ and write the standard-math word beside any DMP word the first time it appears. 
 
 ---
 
+## 2b. vETM bricks (time-bounded machines that chain), `vETM/VETM.lean`
+
+[S] Steven, 2026-12-10 21:25 (CET): "Yes, that's what I meant :) This is the vAPI and SU(5) typed vIIs with rotation".
+That sentence is a glossary reading only: nothing about SU(5) typing or rotation is formalized, and no definition is invented for it.
+The bricks are plain Lean over the hub's own `PEqualNP.CircuitLowerBounds.ComputableWithin` / `DecidableWithin` (bodies copied byte for byte so the file compiles against Mathlib alone).
+
+| brick | English |
+|---|---|
+| `computableWithin_comp` | machine for g in T1, machine for h in T2 => one machine for h∘g in K*(T1 a + T2 (g a) + len + 1): step counts add |
+| `decidableWithin_comp` | machine for g, then a decider for S => decider for {a : g a ∈ S} (hub task 9752f32939b0) |
+| `computableWithin_mono`, `decidableWithin_mono` | a larger step allowance never breaks a machine that fits |
+| `computableWithin_congr` | only the written bits matter: same output bits => same machine, same allowance |
+| `computableWithin_id` | doing nothing costs one step |
+
+The machine construction (`compTM`, `comp_run`, `out_len`, `copyA`/`copyB`) is Claude Opus's ETM-pack E5 proof, reused unchanged.
+leancheck (pinned Mathlib, HOME=/home/box): compiled, no sorry, axioms only propext / Classical.choice / Quot.sound.
+Not built yet (the next brick the fleet needs): a bounded loop / recursion combinator (run a step machine over a work stack until it is empty, with a budget of size times step cost). Row 8b3738ad7eeb needs exactly that.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

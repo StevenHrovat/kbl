@@ -601,6 +601,818 @@ theorem decidableWithin_comp {α β : Type} (ea : α → List Bool) (eb : β →
       (fun a => K * (T₁ a + T₂ (g a) + (ea a).length + 1)) :=
   hub_9752 ea eb g S T₁ T₂ h₁ h₂
 
+
+/-! ### vETM loop brick (O-ETM-4): repeat a time-bounded step until its first output bit says stop
+
+English: a machine that repeats a time-bounded step machine, feeding each output back in as the
+next input until the output's first bit is `true`, runs within the sum over the rounds of
+(step budget + twice the hand-over length + 3); with at most `R + 1` rounds each within `B`, that
+is `(R + 1) * B`. The work stack, if any, lives inside the state's code. -/
+
+attribute [local instance] FinTM2.kDecidableEq FinTM2.kFin FinTM2.ΛFin FinTM2.σFin
+
+section Loop
+
+variable (c : TM2ComputableAux Bool Bool)
+
+abbrev LK := c.tm.K ⊕ Unit
+
+@[reducible] def LΓ : LK c → Type
+  | .inl k => c.tm.Γ k
+  | .inr _ => Bool
+
+abbrev LΛ := c.tm.Λ ⊕ Option Bool
+abbrev Lσ := c.tm.σ × Option Bool
+
+/-- `c`'s statements on the loop machine; `halt` becomes "go to the stop check". -/
+def liftL : TM2.Stmt c.tm.Γ c.tm.Λ c.tm.σ → TM2.Stmt (LΓ c) (LΛ c) (Lσ c)
+  | .push k f q => .push (.inl k) (fun s => f s.1) (liftL q)
+  | .peek k f q => .peek (.inl k) (fun s o => (f s.1 o, s.2)) (liftL q)
+  | .pop k f q => .pop (.inl k) (fun s o => (f s.1 o, s.2)) (liftL q)
+  | .load f q => .load (fun s => (f s.1, s.2)) (liftL q)
+  | .branch p q₁ q₂ => .branch (fun s => p s.1) (liftL q₁) (liftL q₂)
+  | .goto f => .goto (fun s => .inl (f s.1))
+  | .halt => .goto (fun _ => .inr none)
+
+/-- stop check: peek the first output bit; `true` halts, anything else pours the output back. -/
+def checkL : TM2.Stmt (LΓ c) (LΛ c) (Lσ c) :=
+  .peek (.inl c.tm.k₁) (fun s o => (s.1, o.map c.outputAlphabet))
+    (.branch (fun s => s.2.getD false)
+      (.load (fun s => (s.1, none)) .halt)
+      (.load (fun s => (s.1, none)) (.goto fun _ => .inr (some false))))
+
+/-- pour the output stack onto the aux stack (reversing, decoding). -/
+def copyAL : TM2.Stmt (LΓ c) (LΛ c) (Lσ c) :=
+  .pop (.inl c.tm.k₁) (fun s o => (s.1, o.map c.outputAlphabet))
+    (.branch (fun s => s.2.isSome)
+      (.push (.inr ()) (fun s => s.2.getD false)
+        (.load (fun s => (s.1, none)) (.goto fun _ => .inr (some false))))
+      (.goto fun _ => .inr (some true)))
+
+/-- pour the aux stack onto the input stack (reversing again, encoding), then restart `c`. -/
+def copyBL : TM2.Stmt (LΓ c) (LΛ c) (Lσ c) :=
+  .pop (.inr ()) (fun s o => (s.1, o))
+    (.branch (fun s => s.2.isSome)
+      (.push (.inl c.tm.k₀) (fun s => c.inputAlphabet.symm (s.2.getD false))
+        (.load (fun s => (s.1, none)) (.goto fun _ => .inr (some true))))
+      (.goto fun _ => .inl c.tm.main))
+
+def progL : LΛ c → TM2.Stmt (LΓ c) (LΛ c) (Lσ c)
+  | .inl l => liftL c (c.tm.m l)
+  | .inr none => checkL c
+  | .inr (some false) => copyAL c
+  | .inr (some true) => copyBL c
+
+/-- The loop machine: run `c`; if the output's first bit is `true` halt, else feed it back. -/
+def loopTM : FinTM2 where
+  K := LK c
+  k₀ := .inl c.tm.k₀
+  k₁ := .inl c.tm.k₁
+  Γ := LΓ c
+  Λ := LΛ c
+  main := .inl c.tm.main
+  σ := Lσ c
+  initialState := (c.tm.initialState, none)
+  Γk₀Fin := c.tm.Γk₀Fin
+  m := progL c
+
+def mkL (S : ∀ k, List (c.tm.Γ k)) (x : List Bool) : ∀ k : LK c, List (LΓ c k)
+  | .inl k => S k
+  | .inr _ => x
+
+variable {c}
+
+theorem updL1 [DecidableEq (LK c)] (S : ∀ k, List (c.tm.Γ k)) (x : List Bool) (k : c.tm.K)
+    (v : List (c.tm.Γ k)) :
+    Function.update (mkL c S x) (.inl k) v = mkL c (Function.update S k v) x := by
+  funext j
+  rcases j with j | j
+  · by_cases h : j = k
+    · subst h
+      exact (Function.update_self _ _ _).trans (Function.update_self j v S).symm
+    · exact (Function.update_of_ne (fun e => h (Sum.inl_injective e)) _ _).trans
+        (Function.update_of_ne h _ _).symm
+  · exact Function.update_of_ne Sum.inr_ne_inl _ _
+
+theorem updL2 [DecidableEq (LK c)] (S : ∀ k, List (c.tm.Γ k)) (x : List Bool) (u : Unit)
+    (v : List Bool) : Function.update (mkL c S x) (.inr u) v = mkL c S v := by
+  funext j
+  rcases j with j | j
+  · exact Function.update_of_ne Sum.inl_ne_inr _ _
+  · cases j; cases u; exact Function.update_self _ _ _
+
+def liftCfgL (x : List Bool) (d : c.tm.Cfg) : (loopTM c).Cfg :=
+  ⟨match d.l with
+    | some l => some (.inl l)
+    | none => some (.inr none), (d.var, none), mkL c d.stk x⟩
+
+theorem stepAux_liftL (x : List Bool) (q : TM2.Stmt c.tm.Γ c.tm.Λ c.tm.σ) :
+    ∀ (v : c.tm.σ) (S : ∀ k, List (c.tm.Γ k)),
+      TM2.stepAux (liftL c q) (v, none) (mkL c S x) = liftCfgL x (TM2.stepAux q v S) := by
+  induction q with
+  | push k f q ih =>
+    intro v S
+    exact (congrArg (TM2.stepAux (liftL c q) (v, none)) (updL1 S x k _)).trans (ih _ _)
+  | peek k f q ih => intro v S; exact ih _ _
+  | pop k f q ih =>
+    intro v S
+    exact (congrArg (TM2.stepAux (liftL c q) (f v (S k).head?, none))
+      (updL1 S x k _)).trans (ih _ _)
+  | load f q ih => intro v S; simp only [liftL, TM2.stepAux]; exact ih _ _
+  | branch p q₁ q₂ ih₁ ih₂ =>
+    intro v S
+    simp only [liftL, TM2.stepAux]
+    cases p v
+    · exact ih₂ _ _
+    · exact ih₁ _ _
+  | goto f => intro v S; rfl
+  | halt => intro v S; rfl
+
+theorem simL (x : List Bool) (d d' : c.tm.Cfg) (h : c.tm.step d = some d') :
+    (loopTM c).step (liftCfgL x d) = some (liftCfgL x d') := by
+  obtain ⟨l, v, S⟩ := d
+  cases l with
+  | none => cases h
+  | some l =>
+    change some (TM2.stepAux (c.tm.m l) v S) = some d' at h
+    cases h
+    exact congrArg some (stepAux_liftL x _ v S)
+
+theorem phaseAL (i : c.tm.σ) (S : ∀ k, List (c.tm.Γ k)) (xs : List (c.tm.Γ c.tm.k₁)) :
+    ∀ acc : List Bool,
+    (flip bind (loopTM c).step)^[xs.length + 1]
+      (some ⟨some (.inr (some false)), (i, none), mkL c (Function.update S c.tm.k₁ xs) acc⟩) =
+      some ⟨some (.inr (some true)), (i, none),
+        mkL c (Function.update S c.tm.k₁ []) ((xs.map c.outputAlphabet).reverseAux acc)⟩ := by
+  induction xs with
+  | nil =>
+    intro acc
+    change some (TM2.stepAux (copyAL c) _ _) = _
+    simp [copyAL, TM2.stepAux, mkL, updL1] <;> rfl
+  | cons x xs ih =>
+    intro acc
+    rw [List.length_cons, Function.iterate_succ_apply]
+    have hs : flip bind (loopTM c).step (some ⟨some (.inr (some false)), (i, none),
+        mkL c (Function.update S c.tm.k₁ (x :: xs)) acc⟩) =
+        some ⟨some (.inr (some false)), (i, none),
+          mkL c (Function.update S c.tm.k₁ xs) (c.outputAlphabet x :: acc)⟩ := by
+      change some (TM2.stepAux (copyAL c) _ _) = _
+      simp [copyAL, TM2.stepAux, mkL, updL1, updL2] <;> rfl
+    rw [hs, ih]
+    rfl
+
+theorem phaseBL (i : c.tm.σ) (S : ∀ k, List (c.tm.Γ k)) (zs : List Bool) :
+    ∀ ys : List (c.tm.Γ c.tm.k₀),
+    (flip bind (loopTM c).step)^[zs.length + 1]
+      (some ⟨some (.inr (some true)), (i, none), mkL c (Function.update S c.tm.k₀ ys) zs⟩) =
+      some ⟨some (.inl c.tm.main), (i, none),
+        mkL c (Function.update S c.tm.k₀ ((zs.map c.inputAlphabet.symm).reverseAux ys)) []⟩ := by
+  induction zs with
+  | nil =>
+    intro ys
+    change some (TM2.stepAux (copyBL c) _ _) = _
+    simp [copyBL, TM2.stepAux, mkL, updL2] <;> rfl
+  | cons z zs ih =>
+    intro ys
+    rw [List.length_cons, Function.iterate_succ_apply]
+    have hs : flip bind (loopTM c).step (some ⟨some (.inr (some true)), (i, none),
+        mkL c (Function.update S c.tm.k₀ ys) (z :: zs)⟩) =
+        some ⟨some (.inr (some true)), (i, none),
+          mkL c (Function.update S c.tm.k₀ (c.inputAlphabet.symm z :: ys)) zs⟩ := by
+      change some (TM2.stepAux (copyBL c) _ _) = _
+      simp [copyBL, TM2.stepAux, mkL, updL1, updL2] <;> rfl
+    rw [hs, ih]
+    rfl
+
+theorem head_dec (B : List Bool) :
+    ((B.map c.outputAlphabet.symm).head?.map c.outputAlphabet) = B.head? := by
+  cases B <;> simp
+
+theorem checkL_step (i : c.tm.σ) (B : List Bool) :
+    (loopTM c).step ⟨some (.inr none), (i, none),
+      mkL c (Function.update (fun _ => []) c.tm.k₁ (B.map c.outputAlphabet.symm)) []⟩ =
+    some (if B.head?.getD false then
+      ⟨none, (i, none), mkL c (Function.update (fun _ => []) c.tm.k₁ (B.map c.outputAlphabet.symm)) []⟩
+    else ⟨some (.inr (some false)), (i, none),
+      mkL c (Function.update (fun _ => []) c.tm.k₁ (B.map c.outputAlphabet.symm)) []⟩) := by
+  change some (TM2.stepAux (checkL c) _ _) = _
+  have hp : (mkL c (Function.update (fun _ => []) c.tm.k₁ (B.map c.outputAlphabet.symm)) []
+      (.inl c.tm.k₁)).head?.map c.outputAlphabet = B.head? := by
+    simp only [mkL, Function.update_self]; exact head_dec B
+  simp only [checkL, TM2.stepAux, hp]
+  cases B.head?.getD false <;> rfl
+
+theorem initL (L : List (c.tm.Γ c.tm.k₀)) :
+    initList (loopTM c) L = liftCfgL [] (initList c.tm L) := by
+  show TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
+  congr 1
+  funext j
+  rcases j with j | j
+  · by_cases h : j = c.tm.k₀
+    · subst h; simp [initList, mkL, loopTM]; rfl
+    · simp [initList, mkL, loopTM, h]
+  · simp [initList, mkL, loopTM]
+
+theorem haltL (Y : List (c.tm.Γ c.tm.k₁)) :
+    liftCfgL [] (haltList c.tm Y) =
+      ⟨some (.inr none), (c.tm.initialState, none), mkL c (Function.update (fun _ => []) c.tm.k₁ Y) []⟩ := by
+  unfold liftCfgL; rw [haltList_stk]; rfl
+
+theorem haltL' (Y : List (c.tm.Γ c.tm.k₁)) :
+    (⟨none, (c.tm.initialState, none), mkL c (Function.update (fun _ => []) c.tm.k₁ Y) []⟩ :
+      (loopTM c).Cfg) = haltList (loopTM c) Y := by
+  show TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
+  congr 1
+  funext j
+  rcases j with j | j
+  · by_cases h : j = c.tm.k₁
+    · subst h; simp [haltList, mkL, loopTM]; rfl
+    · simp [haltList, mkL, loopTM, h]
+  · simp [haltList, mkL, loopTM]
+
+/-- one round that stops: run `c` (`n` steps), check (1 step), halt. -/
+theorem round_stop (L : List (c.tm.Γ c.tm.k₀)) (B : List Bool) (n : ℕ)
+    (e : (flip bind c.tm.step)^[n] (some (initList c.tm L)) =
+      some (haltList c.tm (B.map c.outputAlphabet.symm)))
+    (hb : B.head?.getD false = true) :
+    (flip bind (loopTM c).step)^[1 + n] (some (liftCfgL [] (initList c.tm L))) =
+      some (haltList (loopTM c) (B.map c.outputAlphabet.symm)) := by
+  have s1 := iter_sim _ _ _ (simL []) n _ _ e
+  rw [haltL] at s1
+  have s2 : (flip bind (loopTM c).step)^[1] (some (⟨some (.inr none), (c.tm.initialState, none),
+      mkL c (Function.update (fun _ => []) c.tm.k₁ (B.map c.outputAlphabet.symm)) []⟩ :
+        (loopTM c).Cfg)) = some (haltList (loopTM c) (B.map c.outputAlphabet.symm)) := by
+    rw [Function.iterate_one]
+    refine (checkL_step _ B).trans ?_
+    rw [hb]
+    exact congrArg some (haltL' _)
+  exact iter_trans _ s1 s2
+
+/-- one round that goes on: run `c` (`n` steps), check, pour back (`2 * |B| + 2` steps). -/
+theorem round_cont (L : List (c.tm.Γ c.tm.k₀)) (B : List Bool) (n : ℕ)
+    (e : (flip bind c.tm.step)^[n] (some (initList c.tm L)) =
+      some (haltList c.tm (B.map c.outputAlphabet.symm)))
+    (hb : B.head?.getD false = false) :
+    ∃ N, N ≤ n + 2 * B.length + 3 ∧
+      (flip bind (loopTM c).step)^[N] (some (liftCfgL [] (initList c.tm L))) =
+        some (liftCfgL [] (initList c.tm (B.map c.inputAlphabet.symm))) := by
+  have s1 := iter_sim _ _ _ (simL []) n _ _ e
+  rw [haltL] at s1
+  have s2 : (flip bind (loopTM c).step)^[1] (some (⟨some (.inr none), (c.tm.initialState, none),
+      mkL c (Function.update (fun _ => []) c.tm.k₁ (B.map c.outputAlphabet.symm)) []⟩ :
+        (loopTM c).Cfg)) = some ⟨some (.inr (some false)), (c.tm.initialState, none),
+      mkL c (Function.update (fun _ => []) c.tm.k₁ (B.map c.outputAlphabet.symm)) []⟩ := by
+    rw [Function.iterate_one]
+    refine (checkL_step _ B).trans ?_
+    rw [hb]
+    rfl
+  have s3 := phaseAL c.tm.initialState (fun _ => []) (B.map c.outputAlphabet.symm) []
+  have hB : ((B.map c.outputAlphabet.symm).map c.outputAlphabet).reverseAux [] = B.reverse := by
+    simp [List.reverseAux_eq, List.map_map, Function.comp_def]
+  rw [hB] at s3
+  have e1 : Function.update (fun j => ([] : List (c.tm.Γ j))) c.tm.k₁ [] =
+      Function.update (fun j => ([] : List (c.tm.Γ j))) c.tm.k₀ [] := by
+    funext j; simp [Function.update_apply]
+  rw [e1] at s3
+  have s4 := phaseBL c.tm.initialState (fun _ => []) B.reverse []
+  have hB2 : (B.reverse.map c.inputAlphabet.symm).reverseAux [] = B.map c.inputAlphabet.symm := by
+    simp [List.reverseAux_eq, List.map_reverse]
+  rw [hB2] at s4
+  have hS : liftCfgL [] (initList c.tm (B.map c.inputAlphabet.symm)) =
+      ⟨some (.inl c.tm.main), (c.tm.initialState, none),
+        mkL c (Function.update (fun _ => []) c.tm.k₀ (B.map c.inputAlphabet.symm)) []⟩ := by
+    unfold liftCfgL; rw [initList_stk]; rfl
+  refine ⟨_, ?_, hS ▸ iter_trans _ (iter_trans _ (iter_trans _ s1 s2) s3) s4⟩
+  simp only [List.length_map, List.length_reverse]
+  omega
+
+/-- the whole loop: `k + 1` rounds, the first `k` going on, the last stopping. -/
+theorem loop_runs {S' : Type} (e : S' → List Bool) (F : S' → S') (T : S' → ℕ)
+    (hc : ∀ s, Nonempty (TM2OutputsInTime c.tm ((e s).map c.inputAlphabet.invFun)
+      (some ((e (F s)).map c.outputAlphabet.invFun)) (T s))) :
+    ∀ (k : ℕ) (s : S'), (∀ i < k, (e (F^[i + 1] s)).head?.getD false = false) →
+      (e (F^[k + 1] s)).head?.getD false = true →
+      ∃ N, N ≤ ∑ i ∈ Finset.range (k + 1), (T (F^[i] s) + 2 * (e (F^[i + 1] s)).length + 3) ∧
+        (flip bind (loopTM c).step)^[N]
+          (some (liftCfgL [] (initList c.tm ((e s).map c.inputAlphabet.invFun)))) =
+          some (haltList (loopTM c) ((e (F^[k + 1] s)).map c.outputAlphabet.invFun)) := by
+  intro k
+  induction k with
+  | zero =>
+    intro s _ hstop
+    obtain ⟨⟨⟨n, en⟩, bn⟩⟩ := hc s
+    change n ≤ T s at bn
+    refine ⟨1 + n, ?_, round_stop _ (e (F s)) n en hstop⟩
+    simp only [zero_add, Finset.sum_range_one, Function.iterate_zero, id, Function.iterate_one]
+    omega
+  | succ k ih =>
+    intro s hgo hstop
+    obtain ⟨⟨⟨n, en⟩, bn⟩⟩ := hc s
+    change n ≤ T s at bn
+    obtain ⟨N₁, hN₁, r₁⟩ := round_cont _ (e (F s)) n en (hgo 0 (Nat.succ_pos k))
+    have hgo' : ∀ i < k, (e (F^[i + 1] (F s))).head?.getD false = false := by
+      intro i hi
+      rw [← Function.iterate_succ_apply]
+      exact hgo (i + 1) (by omega)
+    have hstop' : (e (F^[k + 1] (F s))).head?.getD false = true := by
+      rw [← Function.iterate_succ_apply]; exact hstop
+    obtain ⟨N₂, hN₂, r₂⟩ := ih (F s) hgo' hstop'
+    rw [← Function.iterate_succ_apply] at r₂
+    refine ⟨N₂ + N₁, ?_, iter_trans _ r₁ r₂⟩
+    rw [Finset.sum_range_succ']
+    have hsum : ∑ i ∈ Finset.range (k + 1), (T (F^[i] (F s)) + 2 * (e (F^[i + 1] (F s))).length + 3)
+        = ∑ i ∈ Finset.range (k + 1), (T (F^[i + 1] s) + 2 * (e (F^[i + 1 + 1] s)).length + 3) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [← Function.iterate_succ_apply, ← Function.iterate_succ_apply F (i + 1)]
+    rw [hsum] at hN₂
+    simp only [Function.iterate_zero, id, zero_add, Function.iterate_one]
+    omega
+
+end Loop
+
+/-- **vETM loop brick (bounded iterate).** If one machine performs a step `F` on coded states
+within `T` steps, then one machine repeats that step, feeding each output back in, until the
+first bit of the code says stop (`R s + 1` rounds), and it runs within the sum over the rounds
+of (step budget + twice the hand-over length + 3). The work stack, if any, lives in the state. -/
+theorem computableWithin_loop {S' : Type} (e : S' → List Bool) (F : S' → S') (T R : S' → ℕ)
+    (hF : ComputableWithin e e F T)
+    (hgo : ∀ s, ∀ i < R s, (e (F^[i + 1] s)).head?.getD false = false)
+    (hstop : ∀ s, (e (F^[R s + 1] s)).head?.getD false = true) :
+    ComputableWithin e e (fun s => F^[R s + 1] s)
+      (fun s => ∑ i ∈ Finset.range (R s + 1), (T (F^[i] s) + 2 * (e (F^[i + 1] s)).length + 3)) := by
+  obtain ⟨c, hc⟩ := hF
+  refine ⟨⟨loopTM c, c.inputAlphabet, c.outputAlphabet⟩, fun s => ?_⟩
+  obtain ⟨N, hN, hrun⟩ := loop_runs e F T hc (R s) s (hgo s) (hstop s)
+  refine ⟨⟨⟨N, ?_⟩, hN⟩⟩
+  exact (congrArg (fun x => (flip bind (loopTM c).step)^[N] (some x)) (initL _)).trans hrun
+
+/-- **vETM loop brick, uniform form.** A machine that repeats a time-bounded step at most
+`R s + 1` times, each round within `B s` (step budget plus hand-over), runs within
+`(R s + 1) * B s` steps: K rounds cost K times the round budget. -/
+theorem computableWithin_loop_le {S' : Type} (e : S' → List Bool) (F : S' → S') (T R B : S' → ℕ)
+    (hF : ComputableWithin e e F T)
+    (hgo : ∀ s, ∀ i < R s, (e (F^[i + 1] s)).head?.getD false = false)
+    (hstop : ∀ s, (e (F^[R s + 1] s)).head?.getD false = true)
+    (hB : ∀ s, ∀ i ≤ R s, T (F^[i] s) + 2 * (e (F^[i + 1] s)).length + 3 ≤ B s) :
+    ComputableWithin e e (fun s => F^[R s + 1] s) (fun s => (R s + 1) * B s) := by
+  refine computableWithin_mono e e _ _ _ (fun s => ?_) (computableWithin_loop e F T R hF hgo hstop)
+  have := Finset.sum_le_card_nsmul (Finset.range (R s + 1))
+    (fun i => T (F^[i] s) + 2 * (e (F^[i + 1] s)).length + 3) (B s)
+    (fun i hi => hB s i (by simpa [Nat.lt_succ_iff] using Finset.mem_range.mp hi))
+  simpa using this
+
+
+
+/-! ### vETM fan-out brick: one input, two deciders, one combined answer
+
+English: if one machine decides `f` within `T₁` steps and another decides `g` within `T₂`
+steps on the same input code, one machine computes `op (f a) (g a)` within
+`T₁ a + T₂ a + 3 * (ea a).length + 5` steps: it keeps a copy of the input, runs both, and
+combines the two answer bits. -/
+
+inductive Ph | split | restore | save | feed | combine
+  deriving DecidableEq
+
+instance : Fintype Ph :=
+  ⟨{.split, .restore, .save, .feed, .combine}, by intro x; cases x <;> simp⟩
+
+section Pair
+
+variable (c₁ c₂ : TM2ComputableAux Bool Bool) (op : Bool → Bool → Bool)
+
+abbrev PK := c₁.tm.K ⊕ (c₂.tm.K ⊕ Bool)
+
+@[reducible] def PΓ : PK c₁ c₂ → Type
+  | .inl k => c₁.tm.Γ k
+  | .inr (.inl k) => c₂.tm.Γ k
+  | .inr (.inr _) => Bool
+
+abbrev PΛ := c₁.tm.Λ ⊕ (c₂.tm.Λ ⊕ Ph)
+abbrev Pσ := c₁.tm.σ × c₂.tm.σ × Option Bool × Bool
+
+def liftP₁ : TM2.Stmt c₁.tm.Γ c₁.tm.Λ c₁.tm.σ → TM2.Stmt (PΓ c₁ c₂) (PΛ c₁ c₂) (Pσ c₁ c₂)
+  | .push k f q => .push (.inl k) (fun s => f s.1) (liftP₁ q)
+  | .peek k f q => .peek (.inl k) (fun s o => (f s.1 o, s.2)) (liftP₁ q)
+  | .pop k f q => .pop (.inl k) (fun s o => (f s.1 o, s.2)) (liftP₁ q)
+  | .load f q => .load (fun s => (f s.1, s.2)) (liftP₁ q)
+  | .branch p q₁ q₂ => .branch (fun s => p s.1) (liftP₁ q₁) (liftP₁ q₂)
+  | .goto f => .goto (fun s => .inl (f s.1))
+  | .halt => .goto (fun _ => .inr (.inr .save))
+
+def liftP₂ : TM2.Stmt c₂.tm.Γ c₂.tm.Λ c₂.tm.σ → TM2.Stmt (PΓ c₁ c₂) (PΛ c₁ c₂) (Pσ c₁ c₂)
+  | .push k f q => .push (.inr (.inl k)) (fun s => f s.2.1) (liftP₂ q)
+  | .peek k f q => .peek (.inr (.inl k)) (fun s o => (s.1, f s.2.1 o, s.2.2)) (liftP₂ q)
+  | .pop k f q => .pop (.inr (.inl k)) (fun s o => (s.1, f s.2.1 o, s.2.2)) (liftP₂ q)
+  | .load f q => .load (fun s => (s.1, f s.2.1, s.2.2)) (liftP₂ q)
+  | .branch p q₁ q₂ => .branch (fun s => p s.2.1) (liftP₂ q₁) (liftP₂ q₂)
+  | .goto f => .goto (fun s => .inr (.inl (f s.2.1)))
+  | .halt => .goto (fun _ => .inr (.inr .combine))
+
+/-- split: pop the input, push each bit onto both aux stacks. -/
+def splitS : TM2.Stmt (PΓ c₁ c₂) (PΛ c₁ c₂) (Pσ c₁ c₂) :=
+  .pop (.inl c₁.tm.k₀) (fun s o => (s.1, s.2.1, o.map c₁.inputAlphabet, s.2.2.2))
+    (.branch (fun s => s.2.2.1.isSome)
+      (.push (.inr (.inr false)) (fun s => s.2.2.1.getD false)
+        (.push (.inr (.inr true)) (fun s => s.2.2.1.getD false)
+          (.load (fun s => (s.1, s.2.1, none, s.2.2.2)) (.goto fun _ => .inr (.inr .split)))))
+      (.goto fun _ => .inr (.inr .restore)))
+
+/-- restore: pour aux stack `false` back onto the first machine's input, then start it. -/
+def restoreS : TM2.Stmt (PΓ c₁ c₂) (PΛ c₁ c₂) (Pσ c₁ c₂) :=
+  .pop (.inr (.inr false)) (fun s o => (s.1, s.2.1, o, s.2.2.2))
+    (.branch (fun s => s.2.2.1.isSome)
+      (.push (.inl c₁.tm.k₀) (fun s => c₁.inputAlphabet.symm (s.2.2.1.getD false))
+        (.load (fun s => (s.1, s.2.1, none, s.2.2.2)) (.goto fun _ => .inr (.inr .restore))))
+      (.goto fun _ => .inl c₁.tm.main))
+
+/-- save: pop the first answer bit into the state. -/
+def saveS : TM2.Stmt (PΓ c₁ c₂) (PΛ c₁ c₂) (Pσ c₁ c₂) :=
+  .pop (.inl c₁.tm.k₁) (fun s o => (s.1, s.2.1, none, (o.map c₁.outputAlphabet).getD false))
+    (.goto fun _ => .inr (.inr .feed))
+
+/-- feed: pour aux stack `true` onto the second machine's input, then start it. -/
+def feedS : TM2.Stmt (PΓ c₁ c₂) (PΛ c₁ c₂) (Pσ c₁ c₂) :=
+  .pop (.inr (.inr true)) (fun s o => (s.1, s.2.1, o, s.2.2.2))
+    (.branch (fun s => s.2.2.1.isSome)
+      (.push (.inr (.inl c₂.tm.k₀)) (fun s => c₂.inputAlphabet.symm (s.2.2.1.getD false))
+        (.load (fun s => (s.1, s.2.1, none, s.2.2.2)) (.goto fun _ => .inr (.inr .feed))))
+      (.goto fun _ => .inr (.inl c₂.tm.main)))
+
+/-- combine: replace the second answer bit `b'` by `op b b'`, reset the state, halt. -/
+def combineS : TM2.Stmt (PΓ c₁ c₂) (PΛ c₁ c₂) (Pσ c₁ c₂) :=
+  .pop (.inr (.inl c₂.tm.k₁)) (fun s o => (s.1, s.2.1, o.map c₂.outputAlphabet, s.2.2.2))
+    (.push (.inr (.inl c₂.tm.k₁)) (fun s => c₂.outputAlphabet.symm (op s.2.2.2 (s.2.2.1.getD false)))
+      (.load (fun s => (s.1, s.2.1, none, false)) .halt))
+
+def progP : PΛ c₁ c₂ → TM2.Stmt (PΓ c₁ c₂) (PΛ c₁ c₂) (Pσ c₁ c₂)
+  | .inl l => liftP₁ c₁ c₂ (c₁.tm.m l)
+  | .inr (.inl l) => liftP₂ c₁ c₂ (c₂.tm.m l)
+  | .inr (.inr .split) => splitS c₁ c₂
+  | .inr (.inr .restore) => restoreS c₁ c₂
+  | .inr (.inr .save) => saveS c₁ c₂
+  | .inr (.inr .feed) => feedS c₁ c₂
+  | .inr (.inr .combine) => combineS c₁ c₂ op
+
+/-- The fan-out machine: copy the input, run `c₁`, keep its bit, run `c₂`, combine with `op`. -/
+def pairTM : FinTM2 where
+  K := PK c₁ c₂
+  k₀ := .inl c₁.tm.k₀
+  k₁ := .inr (.inl c₂.tm.k₁)
+  Γ := PΓ c₁ c₂
+  Λ := PΛ c₁ c₂
+  main := .inr (.inr .split)
+  σ := Pσ c₁ c₂
+  initialState := (c₁.tm.initialState, c₂.tm.initialState, none, false)
+  Γk₀Fin := c₁.tm.Γk₀Fin
+  m := progP c₁ c₂ op
+
+def mkP (S₁ : ∀ k, List (c₁.tm.Γ k)) (S₂ : ∀ k, List (c₂.tm.Γ k)) (xF xT : List Bool) :
+    ∀ k : PK c₁ c₂, List (PΓ c₁ c₂ k)
+  | .inl k => S₁ k
+  | .inr (.inl k) => S₂ k
+  | .inr (.inr false) => xF
+  | .inr (.inr true) => xT
+
+variable {c₁ c₂ op}
+
+theorem updP1 [DecidableEq (PK c₁ c₂)] (S₁ : ∀ k, List (c₁.tm.Γ k)) (S₂ : ∀ k, List (c₂.tm.Γ k))
+    (xF xT : List Bool) (k : c₁.tm.K) (v : List (c₁.tm.Γ k)) :
+    Function.update (mkP c₁ c₂ S₁ S₂ xF xT) (.inl k) v = mkP c₁ c₂ (Function.update S₁ k v) S₂ xF xT := by
+  funext j
+  rcases j with j | j | j
+  · by_cases h : j = k
+    · subst h
+      exact (Function.update_self _ _ _).trans (Function.update_self j v S₁).symm
+    · exact (Function.update_of_ne (fun e => h (Sum.inl_injective e)) _ _).trans
+        (Function.update_of_ne h _ _).symm
+  · exact Function.update_of_ne Sum.inr_ne_inl _ _
+  · cases j <;> exact Function.update_of_ne Sum.inr_ne_inl _ _
+
+theorem updP2 [DecidableEq (PK c₁ c₂)] (S₁ : ∀ k, List (c₁.tm.Γ k)) (S₂ : ∀ k, List (c₂.tm.Γ k))
+    (xF xT : List Bool) (k : c₂.tm.K) (v : List (c₂.tm.Γ k)) :
+    Function.update (mkP c₁ c₂ S₁ S₂ xF xT) (.inr (.inl k)) v =
+      mkP c₁ c₂ S₁ (Function.update S₂ k v) xF xT := by
+  funext j
+  rcases j with j | j | j
+  · exact Function.update_of_ne Sum.inl_ne_inr _ _
+  · by_cases h : j = k
+    · subst h
+      exact (Function.update_self _ _ _).trans (Function.update_self j v S₂).symm
+    · exact (Function.update_of_ne (fun e => h (Sum.inl_injective (Sum.inr_injective e))) _ _).trans
+        (Function.update_of_ne h _ _).symm
+  · cases j <;> exact Function.update_of_ne (fun e => Sum.inr_ne_inl (Sum.inr_injective e)) _ _
+
+theorem updPF [DecidableEq (PK c₁ c₂)] (S₁ : ∀ k, List (c₁.tm.Γ k)) (S₂ : ∀ k, List (c₂.tm.Γ k))
+    (xF xT v : List Bool) :
+    Function.update (mkP c₁ c₂ S₁ S₂ xF xT) (.inr (.inr false)) v = mkP c₁ c₂ S₁ S₂ v xT := by
+  funext j
+  rcases j with j | j | j
+  · exact Function.update_of_ne Sum.inl_ne_inr _ _
+  · exact Function.update_of_ne (fun e => Sum.inl_ne_inr (Sum.inr_injective e)) _ _
+  · cases j
+    · exact Function.update_self _ _ _
+    · exact Function.update_of_ne (by simp) _ _
+
+theorem updPT [DecidableEq (PK c₁ c₂)] (S₁ : ∀ k, List (c₁.tm.Γ k)) (S₂ : ∀ k, List (c₂.tm.Γ k))
+    (xF xT v : List Bool) :
+    Function.update (mkP c₁ c₂ S₁ S₂ xF xT) (.inr (.inr true)) v = mkP c₁ c₂ S₁ S₂ xF v := by
+  funext j
+  rcases j with j | j | j
+  · exact Function.update_of_ne Sum.inl_ne_inr _ _
+  · exact Function.update_of_ne (fun e => Sum.inl_ne_inr (Sum.inr_injective e)) _ _
+  · cases j
+    · exact Function.update_of_ne (by simp) _ _
+    · exact Function.update_self _ _ _
+
+def liftCfgP₁ (r : c₂.tm.σ × Option Bool × Bool) (S₂ : ∀ k, List (c₂.tm.Γ k)) (xF xT : List Bool)
+    (d : c₁.tm.Cfg) : (pairTM c₁ c₂ op).Cfg :=
+  ⟨match d.l with
+    | some l => some (.inl l)
+    | none => some (.inr (.inr .save)), (d.var, r), mkP c₁ c₂ d.stk S₂ xF xT⟩
+
+theorem stepAux_liftP₁ (r : c₂.tm.σ × Option Bool × Bool) (S₂ : ∀ k, List (c₂.tm.Γ k))
+    (xF xT : List Bool) (q : TM2.Stmt c₁.tm.Γ c₁.tm.Λ c₁.tm.σ) :
+    ∀ (v : c₁.tm.σ) (S₁ : ∀ k, List (c₁.tm.Γ k)),
+      TM2.stepAux (liftP₁ c₁ c₂ q) (v, r) (mkP c₁ c₂ S₁ S₂ xF xT) =
+        liftCfgP₁ (op := op) r S₂ xF xT (TM2.stepAux q v S₁) := by
+  induction q with
+  | push k f q ih =>
+    intro v S₁
+    exact (congrArg (TM2.stepAux (liftP₁ c₁ c₂ q) (v, r)) (updP1 S₁ S₂ xF xT k _)).trans (ih _ _)
+  | peek k f q ih => intro v S₁; exact ih _ _
+  | pop k f q ih =>
+    intro v S₁
+    exact (congrArg (TM2.stepAux (liftP₁ c₁ c₂ q) (f v (S₁ k).head?, r))
+      (updP1 S₁ S₂ xF xT k _)).trans (ih _ _)
+  | load f q ih => intro v S₁; simp only [liftP₁, TM2.stepAux]; exact ih _ _
+  | branch p q₁ q₂ ih₁ ih₂ =>
+    intro v S₁
+    simp only [liftP₁, TM2.stepAux]
+    cases p v
+    · exact ih₂ _ _
+    · exact ih₁ _ _
+  | goto f => intro v S₁; rfl
+  | halt => intro v S₁; rfl
+
+theorem simP₁ (r : c₂.tm.σ × Option Bool × Bool) (S₂ : ∀ k, List (c₂.tm.Γ k)) (xF xT : List Bool)
+    (d d' : c₁.tm.Cfg) (h : c₁.tm.step d = some d') :
+    (pairTM c₁ c₂ op).step (liftCfgP₁ r S₂ xF xT d) = some (liftCfgP₁ r S₂ xF xT d') := by
+  obtain ⟨l, v, S⟩ := d
+  cases l with
+  | none => cases h
+  | some l =>
+    change some (TM2.stepAux (c₁.tm.m l) v S) = some d' at h
+    cases h
+    exact congrArg some (stepAux_liftP₁ r S₂ xF xT _ v S)
+
+def liftCfgP₂ (v₁ : c₁.tm.σ) (ob : Option Bool × Bool) (S₁ : ∀ k, List (c₁.tm.Γ k)) (xF xT : List Bool)
+    (d : c₂.tm.Cfg) : (pairTM c₁ c₂ op).Cfg :=
+  ⟨match d.l with
+    | some l => some (.inr (.inl l))
+    | none => some (.inr (.inr .combine)), (v₁, d.var, ob), mkP c₁ c₂ S₁ d.stk xF xT⟩
+
+theorem stepAux_liftP₂ (v₁ : c₁.tm.σ) (ob : Option Bool × Bool) (S₁ : ∀ k, List (c₁.tm.Γ k))
+    (xF xT : List Bool) (q : TM2.Stmt c₂.tm.Γ c₂.tm.Λ c₂.tm.σ) :
+    ∀ (v : c₂.tm.σ) (S₂ : ∀ k, List (c₂.tm.Γ k)),
+      TM2.stepAux (liftP₂ c₁ c₂ q) (v₁, v, ob) (mkP c₁ c₂ S₁ S₂ xF xT) =
+        liftCfgP₂ (op := op) v₁ ob S₁ xF xT (TM2.stepAux q v S₂) := by
+  induction q with
+  | push k f q ih =>
+    intro v S₂
+    exact (congrArg (TM2.stepAux (liftP₂ c₁ c₂ q) (v₁, v, ob)) (updP2 S₁ S₂ xF xT k _)).trans (ih _ _)
+  | peek k f q ih => intro v S₂; exact ih _ _
+  | pop k f q ih =>
+    intro v S₂
+    exact (congrArg (TM2.stepAux (liftP₂ c₁ c₂ q) (v₁, f v (S₂ k).head?, ob))
+      (updP2 S₁ S₂ xF xT k _)).trans (ih _ _)
+  | load f q ih => intro v S₂; simp only [liftP₂, TM2.stepAux]; exact ih _ _
+  | branch p q₁ q₂ ih₁ ih₂ =>
+    intro v S₂
+    simp only [liftP₂, TM2.stepAux]
+    cases p v
+    · exact ih₂ _ _
+    · exact ih₁ _ _
+  | goto f => intro v S₂; rfl
+  | halt => intro v S₂; rfl
+
+theorem simP₂ (v₁ : c₁.tm.σ) (ob : Option Bool × Bool) (S₁ : ∀ k, List (c₁.tm.Γ k)) (xF xT : List Bool)
+    (d d' : c₂.tm.Cfg) (h : c₂.tm.step d = some d') :
+    (pairTM c₁ c₂ op).step (liftCfgP₂ v₁ ob S₁ xF xT d) = some (liftCfgP₂ v₁ ob S₁ xF xT d') := by
+  obtain ⟨l, v, S⟩ := d
+  cases l with
+  | none => cases h
+  | some l =>
+    change some (TM2.stepAux (c₂.tm.m l) v S) = some d' at h
+    cases h
+    exact congrArg some (stepAux_liftP₂ v₁ ob S₁ xF xT _ v S)
+
+theorem phaseSplit (v : Pσ c₁ c₂) (hv : v.2.2.1 = none) (S₁ : ∀ k, List (c₁.tm.Γ k))
+    (S₂ : ∀ k, List (c₂.tm.Γ k)) (ys : List (c₁.tm.Γ c₁.tm.k₀)) : ∀ aF aT : List Bool,
+    (flip bind (pairTM c₁ c₂ op).step)^[ys.length + 1]
+      (some ⟨some (.inr (.inr .split)), v, mkP c₁ c₂ (Function.update S₁ c₁.tm.k₀ ys) S₂ aF aT⟩) =
+      some ⟨some (.inr (.inr .restore)), v, mkP c₁ c₂ (Function.update S₁ c₁.tm.k₀ []) S₂
+        ((ys.map c₁.inputAlphabet).reverseAux aF) ((ys.map c₁.inputAlphabet).reverseAux aT)⟩ := by
+  obtain ⟨v1, v2, o, b⟩ := v
+  cases hv
+  induction ys with
+  | nil =>
+    intro aF aT
+    change some (TM2.stepAux (splitS c₁ c₂) _ _) = _
+    simp [splitS, TM2.stepAux, mkP, updP1] <;> rfl
+  | cons x xs ih =>
+    intro aF aT
+    rw [List.length_cons, Function.iterate_succ_apply]
+    have hs : flip bind (pairTM c₁ c₂ op).step (some ⟨some (.inr (.inr .split)), (v1, v2, none, b),
+        mkP c₁ c₂ (Function.update S₁ c₁.tm.k₀ (x :: xs)) S₂ aF aT⟩) =
+        some ⟨some (.inr (.inr .split)), (v1, v2, none, b),
+          mkP c₁ c₂ (Function.update S₁ c₁.tm.k₀ xs) S₂ (c₁.inputAlphabet x :: aF)
+            (c₁.inputAlphabet x :: aT)⟩ := by
+      change some (TM2.stepAux (splitS c₁ c₂) _ _) = _
+      simp [splitS, TM2.stepAux, mkP, updP1, updPF, updPT] <;> rfl
+    rw [hs, ih]
+    rfl
+
+theorem phaseRestore (v : Pσ c₁ c₂) (hv : v.2.2.1 = none) (S₁ : ∀ k, List (c₁.tm.Γ k))
+    (S₂ : ∀ k, List (c₂.tm.Γ k)) (aT : List Bool) (zs : List Bool) :
+    ∀ ys : List (c₁.tm.Γ c₁.tm.k₀),
+    (flip bind (pairTM c₁ c₂ op).step)^[zs.length + 1]
+      (some ⟨some (.inr (.inr .restore)), v, mkP c₁ c₂ (Function.update S₁ c₁.tm.k₀ ys) S₂ zs aT⟩) =
+      some ⟨some (.inl c₁.tm.main), v,
+        mkP c₁ c₂ (Function.update S₁ c₁.tm.k₀ ((zs.map c₁.inputAlphabet.symm).reverseAux ys)) S₂ [] aT⟩ := by
+  obtain ⟨v1, v2, o, b⟩ := v
+  cases hv
+  induction zs with
+  | nil =>
+    intro ys
+    change some (TM2.stepAux (restoreS c₁ c₂) _ _) = _
+    simp [restoreS, TM2.stepAux, mkP, updPF] <;> rfl
+  | cons z zs ih =>
+    intro ys
+    rw [List.length_cons, Function.iterate_succ_apply]
+    have hs : flip bind (pairTM c₁ c₂ op).step (some ⟨some (.inr (.inr .restore)), (v1, v2, none, b),
+        mkP c₁ c₂ (Function.update S₁ c₁.tm.k₀ ys) S₂ (z :: zs) aT⟩) =
+        some ⟨some (.inr (.inr .restore)), (v1, v2, none, b),
+          mkP c₁ c₂ (Function.update S₁ c₁.tm.k₀ (c₁.inputAlphabet.symm z :: ys)) S₂ zs aT⟩ := by
+      change some (TM2.stepAux (restoreS c₁ c₂) _ _) = _
+      simp [restoreS, TM2.stepAux, mkP, updP1, updPF] <;> rfl
+    rw [hs, ih]
+    rfl
+
+theorem phaseFeed (v : Pσ c₁ c₂) (hv : v.2.2.1 = none) (S₁ : ∀ k, List (c₁.tm.Γ k))
+    (S₂ : ∀ k, List (c₂.tm.Γ k)) (aF : List Bool) (zs : List Bool) :
+    ∀ ys : List (c₂.tm.Γ c₂.tm.k₀),
+    (flip bind (pairTM c₁ c₂ op).step)^[zs.length + 1]
+      (some ⟨some (.inr (.inr .feed)), v, mkP c₁ c₂ S₁ (Function.update S₂ c₂.tm.k₀ ys) aF zs⟩) =
+      some ⟨some (.inr (.inl c₂.tm.main)), v,
+        mkP c₁ c₂ S₁ (Function.update S₂ c₂.tm.k₀ ((zs.map c₂.inputAlphabet.symm).reverseAux ys)) aF []⟩ := by
+  obtain ⟨v1, v2, o, b⟩ := v
+  cases hv
+  induction zs with
+  | nil =>
+    intro ys
+    change some (TM2.stepAux (feedS c₁ c₂) _ _) = _
+    simp [feedS, TM2.stepAux, mkP, updPT] <;> rfl
+  | cons z zs ih =>
+    intro ys
+    rw [List.length_cons, Function.iterate_succ_apply]
+    have hs : flip bind (pairTM c₁ c₂ op).step (some ⟨some (.inr (.inr .feed)), (v1, v2, none, b),
+        mkP c₁ c₂ S₁ (Function.update S₂ c₂.tm.k₀ ys) aF (z :: zs)⟩) =
+        some ⟨some (.inr (.inr .feed)), (v1, v2, none, b),
+          mkP c₁ c₂ S₁ (Function.update S₂ c₂.tm.k₀ (c₂.inputAlphabet.symm z :: ys)) aF zs⟩ := by
+      change some (TM2.stepAux (feedS c₁ c₂) _ _) = _
+      simp [feedS, TM2.stepAux, mkP, updP2, updPT] <;> rfl
+    rw [hs, ih]
+    rfl
+
+theorem stepSave (i₁ : c₁.tm.σ) (i₂ : c₂.tm.σ) (S₂ : ∀ k, List (c₂.tm.Γ k)) (xT : List Bool) (b : Bool) :
+    (flip bind (pairTM c₁ c₂ op).step)^[1]
+      (some ⟨some (.inr (.inr .save)), (i₁, i₂, none, false),
+        mkP c₁ c₂ (Function.update (fun _ => []) c₁.tm.k₁ [c₁.outputAlphabet.symm b]) S₂ [] xT⟩) =
+      some ⟨some (.inr (.inr .feed)), (i₁, i₂, none, b), mkP c₁ c₂ (fun _ => []) S₂ [] xT⟩ := by
+  rw [Function.iterate_one]
+  change some (TM2.stepAux (saveS c₁ c₂) _ _) = _
+  have e0 : Function.update (fun j => ([] : List (c₁.tm.Γ j))) c₁.tm.k₁ [] = fun _ => [] := by
+    funext j; simp [Function.update_apply]
+  simp [saveS, TM2.stepAux, mkP, updP1, e0] <;> rfl
+
+theorem stepCombine (b b' : Bool) :
+    (flip bind (pairTM c₁ c₂ op).step)^[1]
+      (some ⟨some (.inr (.inr .combine)), (c₁.tm.initialState, c₂.tm.initialState, none, b),
+        mkP c₁ c₂ (fun _ => []) (Function.update (fun _ => []) c₂.tm.k₁ [c₂.outputAlphabet.symm b']) [] []⟩) =
+      some (haltList (pairTM c₁ c₂ op) [c₂.outputAlphabet.symm (op b b')]) := by
+  rw [Function.iterate_one]
+  change some (TM2.stepAux (combineS c₁ c₂ op) _ _) = _
+  simp only [combineS, TM2.stepAux]
+  refine congrArg some ?_
+  show TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
+  congr 1
+  funext j
+  rcases j with j | j | j
+  · simp [haltList, mkP, pairTM, Function.update_apply]
+  · by_cases h : j = c₂.tm.k₁
+    · subst h; simp [haltList, mkP, pairTM]; rfl
+    · simp [haltList, mkP, pairTM, h, Function.update_apply]
+  · cases j <;> simp [haltList, mkP, pairTM, Function.update_apply]
+
+theorem pair_run (x : List Bool) (bf bg : Bool) (n₁ n₂ : ℕ)
+    (e₁ : (flip bind c₁.tm.step)^[n₁] (some (initList c₁.tm (x.map c₁.inputAlphabet.symm))) =
+      some (haltList c₁.tm [c₁.outputAlphabet.symm bf]))
+    (e₂ : (flip bind c₂.tm.step)^[n₂] (some (initList c₂.tm (x.map c₂.inputAlphabet.symm))) =
+      some (haltList c₂.tm [c₂.outputAlphabet.symm bg])) :
+    ∃ N, N ≤ n₁ + n₂ + 3 * x.length + 5 ∧
+      (flip bind (pairTM c₁ c₂ op).step)^[N]
+        (some (initList (pairTM c₁ c₂ op) (x.map c₁.inputAlphabet.symm))) =
+        some (haltList (pairTM c₁ c₂ op) [c₂.outputAlphabet.symm (op bf bg)]) := by
+  set i₁ := c₁.tm.initialState
+  set i₂ := c₂.tm.initialState
+  have hI : initList (pairTM c₁ c₂ op) (x.map c₁.inputAlphabet.symm) =
+      ⟨some (.inr (.inr .split)), (i₁, i₂, none, false),
+        mkP c₁ c₂ (Function.update (fun _ => []) c₁.tm.k₀ (x.map c₁.inputAlphabet.symm)) (fun _ => []) [] []⟩ := by
+    show TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
+    congr 1
+    funext j
+    rcases j with j | j | j
+    · by_cases h : j = c₁.tm.k₀
+      · subst h; simp [initList, mkP, pairTM]; rfl
+      · simp [initList, mkP, pairTM, h, Function.update_apply]
+    · simp [initList, mkP, pairTM]
+    · cases j <;> simp [initList, mkP, pairTM]
+  have s1 := phaseSplit (c₁ := c₁) (c₂ := c₂) (op := op) (i₁, i₂, none, false) rfl (fun _ => [])
+    (fun _ => []) (x.map c₁.inputAlphabet.symm) [] []
+  have hx : ((x.map c₁.inputAlphabet.symm).map c₁.inputAlphabet).reverseAux [] = x.reverse := by
+    simp [List.reverseAux_eq, List.map_map, Function.comp_def]
+  rw [hx] at s1
+  have s2 := phaseRestore (c₁ := c₁) (c₂ := c₂) (op := op) (i₁, i₂, none, false) rfl (fun _ => [])
+    (fun _ => []) x.reverse x.reverse []
+  have hx2 : (x.reverse.map c₁.inputAlphabet.symm).reverseAux [] = x.map c₁.inputAlphabet.symm := by
+    simp [List.reverseAux_eq, List.map_reverse]
+  rw [hx2] at s2
+  have e0 : Function.update (fun j => ([] : List (c₁.tm.Γ j))) c₁.tm.k₀ [] = fun _ => [] := by
+    funext j; simp [Function.update_apply]
+  rw [e0] at s1
+  rw [e0] at s2
+  have s3 := iter_sim _ _ _ (simP₁ (op := op) (i₂, none, false) (fun _ => []) [] x.reverse) n₁ _ _ e₁
+  have h3a : liftCfgP₁ (op := op) (i₂, none, false) (fun _ => []) [] x.reverse
+      (initList c₁.tm (x.map c₁.inputAlphabet.symm)) =
+      ⟨some (.inl c₁.tm.main), (i₁, i₂, none, false),
+        mkP c₁ c₂ (Function.update (fun _ => []) c₁.tm.k₀ (x.map c₁.inputAlphabet.symm)) (fun _ => []) [] x.reverse⟩ := by
+    unfold liftCfgP₁; rw [initList_stk]; rfl
+  have h3b : liftCfgP₁ (op := op) (i₂, none, false) (fun _ => []) [] x.reverse
+      (haltList c₁.tm [c₁.outputAlphabet.symm bf]) =
+      ⟨some (.inr (.inr .save)), (i₁, i₂, none, false),
+        mkP c₁ c₂ (Function.update (fun _ => []) c₁.tm.k₁ [c₁.outputAlphabet.symm bf]) (fun _ => []) [] x.reverse⟩ := by
+    unfold liftCfgP₁; rw [haltList_stk]; rfl
+  rw [h3a, h3b] at s3
+  have s4 := stepSave (op := op) i₁ i₂ (fun _ => []) x.reverse bf
+  have e0' : (fun j => ([] : List (c₂.tm.Γ j))) = Function.update (fun j => ([] : List (c₂.tm.Γ j))) c₂.tm.k₀ [] := by
+    funext j; simp [Function.update_apply]
+  have s5 := phaseFeed (c₁ := c₁) (c₂ := c₂) (op := op) (i₁, i₂, none, bf) rfl (fun _ => [])
+    (fun _ => []) [] x.reverse []
+  rw [← e0'] at s5
+  have hx3 : (x.reverse.map c₂.inputAlphabet.symm).reverseAux [] = x.map c₂.inputAlphabet.symm := by
+    simp [List.reverseAux_eq, List.map_reverse]
+  rw [hx3] at s5
+  have s6 := iter_sim _ _ _ (simP₂ (op := op) i₁ (none, bf) (fun _ => []) [] []) n₂ _ _ e₂
+  have h6a : liftCfgP₂ (op := op) i₁ (none, bf) (fun _ => []) [] []
+      (initList c₂.tm (x.map c₂.inputAlphabet.symm)) =
+      ⟨some (.inr (.inl c₂.tm.main)), (i₁, i₂, none, bf),
+        mkP c₁ c₂ (fun _ => []) (Function.update (fun _ => []) c₂.tm.k₀ (x.map c₂.inputAlphabet.symm)) [] []⟩ := by
+    unfold liftCfgP₂; rw [initList_stk]; rfl
+  have h6b : liftCfgP₂ (op := op) i₁ (none, bf) (fun _ => []) [] []
+      (haltList c₂.tm [c₂.outputAlphabet.symm bg]) =
+      ⟨some (.inr (.inr .combine)), (i₁, i₂, none, bf),
+        mkP c₁ c₂ (fun _ => []) (Function.update (fun _ => []) c₂.tm.k₁ [c₂.outputAlphabet.symm bg]) [] []⟩ := by
+    unfold liftCfgP₂; rw [haltList_stk]; rfl
+  rw [h6a, h6b] at s6
+  have s7 := stepCombine (c₁ := c₁) (c₂ := c₂) (op := op) bf bg
+  refine ⟨_, ?_, hI ▸ iter_trans _ (iter_trans _ (iter_trans _ (iter_trans _ (iter_trans _
+    (iter_trans _ s1 s2) s3) s4) s5) s6) s7⟩
+  simp only [List.length_map, List.length_reverse]
+  omega
+
+end Pair
+
+/-- **vETM fan-out brick.** If one machine decides `f` within `T₁` steps and another decides `g`
+within `T₂` steps on the same input code, one machine computes `op (f a) (g a)` within
+`T₁ a + T₂ a + 3 * (ea a).length + 5` steps: copy the input, run both, combine the two bits. -/
+theorem computableWithin_pair {α : Type} (ea : α → List Bool) (f g : α → Bool)
+    (op : Bool → Bool → Bool) (T₁ T₂ : α → ℕ)
+    (h₁ : ComputableWithin ea Computability.encodeBool f T₁)
+    (h₂ : ComputableWithin ea Computability.encodeBool g T₂) :
+    ComputableWithin ea Computability.encodeBool (fun a => op (f a) (g a))
+      (fun a => T₁ a + T₂ a + 3 * (ea a).length + 5) := by
+  obtain ⟨c₁, hc₁⟩ := h₁
+  obtain ⟨c₂, hc₂⟩ := h₂
+  refine ⟨⟨pairTM c₁ c₂ op, c₁.inputAlphabet, c₂.outputAlphabet⟩, fun a => ?_⟩
+  obtain ⟨⟨⟨n₁, e₁⟩, b₁⟩⟩ := hc₁ a
+  obtain ⟨⟨⟨n₂, e₂⟩, b₂⟩⟩ := hc₂ a
+  change n₁ ≤ T₁ a at b₁
+  change n₂ ≤ T₂ a at b₂
+  obtain ⟨N, hN, hrun⟩ := pair_run (op := op) (ea a) (f a) (g a) n₁ n₂ e₁ e₂
+  exact ⟨⟨⟨N, hrun⟩, by show N ≤ T₁ a + T₂ a + 3 * (ea a).length + 5; omega⟩⟩
+
+
 end VETM
 
 #print axioms VETM.computableWithin_comp
@@ -609,3 +1421,7 @@ end VETM
 #print axioms VETM.decidableWithin_mono
 #print axioms VETM.computableWithin_congr
 #print axioms VETM.computableWithin_id
+#print axioms VETM.computableWithin_loop
+#print axioms VETM.computableWithin_loop_le
+
+#print axioms VETM.computableWithin_pair

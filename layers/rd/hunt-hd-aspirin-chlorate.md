@@ -300,7 +300,7 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 
 ### L34. (COX-2 / PTGS2, elevated in / associated_with, human HD brain) — phase **yes**, r = 0.6 — **human post-mortem + mouse** — NEW session 2156
 
-- Species: **human** (post-mortem globus pallidus immunoblot; caudate IHC) and **mouse** (zQ175 striatum). Study: post-mortem + animal + PET-tracer methods paper (ACS Chem Neurosci 2024; PMC11117721).
+- Species: **human** (post-mortem globus pallidus immunoblot; caudate IHC) and **mouse** (zQ175 striatum). Study: post-mortem + animal + PET-tracer methods paper (ACS Cent Sci 2024 (journal corrected 22:40 per PubMed esummary); PMC11117721).
 - **[S]** PMID 38799654 (2024): abstract: "post-mortem samples from Huntington's disease (HD) patients and preclinical HD mouse models showed that COX-2 levels were elevated specifically in disease-affected brain regions, primarily from increased expression in microglia." Open full text (PMC11117721): "These data showed that COX-2 levels were significantly elevated in the HD tissue, relative to levels seen in extracts from the same region obtained from control age-matched individuals" (globus pallidus; n=12 HD vs controls, P=0.0473); "in the HD tissue, there was an increase in the proportion of microglia (delineated by RCA1 staining) that stained positive for COX-2".
 - **[I]** NEW human-sourced node on the aspirin/COX arm: COX-2 is up in HD-affected brain, mainly microglia. Completes a middle-node with L35 (aspirin inhibits COX/COX-2). **Does not** by itself say aspirin treats HD — L4 already reports COX-2-selective rofecoxib **null** in HD mice. Prior session noted COX-2∧HD literature as mouse/review-dominated; this paper supplies the human post-mortem measure.
 

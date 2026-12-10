@@ -15,4 +15,4 @@ Then: [docs/DESIGN-v0.md](docs/DESIGN-v0.md) (draft; the council's architecture 
 * Evaluations are pre-registered and committed before scoring; every method is run against controls (shuffled labels, phase off, scrambled phase, a plain baseline); negative results are reported as plainly as positive ones.
 * Nothing is invented: if a source does not say it, the charter lists it as an open step.
 
-Licence: not yet chosen (open step O9).
+Licence: Apache License 2.0 (see `LICENSE`), from the start and in perpetuity (Steven Hrovat, 2026-12-10).

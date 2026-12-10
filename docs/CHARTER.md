@@ -104,7 +104,7 @@ Changes (each is a proposal until DESIGN-v0 is decided):
 * **O6** The role of the tick (stopping rule, count) in retrieval; run 11 found no effect for commitment ticks.
 * **O7** Scope and boundary against Adhara (shared core or separate server; language: C# like Adhara, or other).
 * **O8** First eval: choose and pre-register (candidates are in DESIGN-v0.md).
-* **O9** Licence and contribution rules.
+* **O9** Licence: closed 2026-12-10, Apache 2.0 (Steven: "As with everything I put out, it will be Apache 2.0 from the start and in perpetuity!"). Contribution rules still open.
 * **O11** How the link weight r is set or learned (curated, structural, from E0 decoding, from usage), kept separate from the phase.
 * **O12** How the pull propagates and decays over neighbouring labels, and how flooding is prevented (a rule, not a wish).
 * **O13** Steven's confirmation that r should be read as the pull weight (section 3a).

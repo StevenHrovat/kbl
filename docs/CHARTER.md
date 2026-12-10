@@ -41,7 +41,22 @@ The council repository is private; it is cited by commit only. Its design-round 
 3. **[S]** "What is transported by GRH is the dimensionless integer content. As in any DMP system, nothing about the content can be said other than it's Existence/Count. This is why the en/decode needs to have a base E0 meaning embedding to map to." (gravity `ROTATION.md`, line 46.)
 4. **[S]** "Decay is equal to a step forward in causality, so the uncertainty of this moment decays into certainty and thus a tick happens." (same file, line 49). **[I]** Moin's reading, confirmed by Steven with "Sounds right": r stands in for the remaining uncertainty and each tick adds one to the count.
 5. **[S]** "Yes! We try to map every meaning, not is an important part of that." (limit `docs/vII-definition-v1.md` section 8, P6.) **[I]** "not" is a direct link to the label it excludes.
-6. **[S]** "Two parts should always be linked through a why, so the count has meaning so sky and blue through i.e. color" and "The phase should be yes/no to a relational why imo" (Steven, 2026-12-10, 16:04). **[I, not yet explicitly confirmed by Steven]** A link is a triple (A, why, B); phase 0 means yes, pi means no; "not" is a why-link answered no; the phase does not depend on the step type.
+6. **[S]** "Two parts should always be linked through a why, so the count has meaning so sky and blue through i.e. color" and "The phase should be yes/no to a relational why imo" (Steven, 2026-12-10, 16:04). **[S, confirmed 2026-12-10, relayed by Moin]** Steven confirmed the reading that each link is a triple (A, why, B) with phase 0 = yes and pi = no. **[I]** That "not" is a why-link answered no, and that the phase does not depend on the step type, remain Moin's reading.
+7. **[S]** The weight (Steven, 2026-12-10, 16:32): "The assembly of the arms and the phase seems correct, but the kinks themselves also need a "weight" that can pull in surrounding meaning to shape an answer that is more then the sum of it's question parts." *Note: "kinks" is autocorrect for "links".*
+
+8. **[S]** The sector map (Steven, 2026-12-10, 16:33): "Kinks as links is correct, but kinks actually does make some sense as well. The underlying 1D/2D construction would be a Truth/meaning sector map 🤔"
+   Grounding in Steven's D6 sources (quoted, not extended): gravity `docs/paper/D6/CLAIMS.md` (checkout d0593d0), **R.11a** (kind: Lean): "the right angle r, multiplication by i on integer points (a right angle of the same length, twice the flip, four times nothing, commuting with scaling); ... the sector map ., r, ., ? with r stepping quadrant to quadrant and the corner of the path 1, 2, 3 a right angle at the r cell; a number equal to its square is 0 or 1, a projector answering 1 on its line and 0 across it; every question has an answer (`Classical.em`) ...". Lean, StevenHrovat/im `arsenal/core/ArsenalCore/Possibility.lean`: `r_r`, `r_four`, `dot_r`, `norm_r`, `r_smul`, `right_angle_exists`, `r_quadrants`, `q3_is_q1_flipped`, `corner_at_r`, `answers_of_idem`, `proj_answers`, `every_question_has_an_answer`, `assignment_does_not_decide`. The file's docstring: "The sector map (`center`, `sector`): the centres of the four quadrants of the square of width `+-`, read 1 to 4 as `.`, `r`, `.`, `?`. One `r` goes from quadrant 1 to quadrant 2, a second one to quadrant 3 (`r_quadrants`); the path from 1 through 2 to 3 has its one corner at quadrant 2, the `r` cell, and the corner is a right angle (`corner_at_r`); quadrant 3 is quadrant 1 flipped (`q3_is_q1_flipped`)." and "`?` is not `!`: every question has an answer, `+` or `-`, but this holds for a question whose answer is `-` as much as for one whose answer is `+`, so assigning `+` and `-` settles nothing."
+   **R.11b** (the first author's reading plus classical parts): "a question is a point by its definiteness, its answer a line through it that gives it only +, never a vector; ... the sector map ., r, ., ? and "Is there a right angle?" as the universally answerable question ... Care: the question is the projector, its eigenvalues the answers; "only the + side carries meaning" is a reading (R.9a), since the answer-0 side holds states too; quadrant 3 is two r from quadrant 1, the right angle the corner at quadrant 2".
+   **Nothing in these rows says "yes", "no", "link", "phase" or "retrieval", and Steven has not said how the sector map relates to KBL.**
+
+## 3a. Design core of KBL
+**[I]** (the group's reading of primitives 1, 6 and 7; **not yet confirmed by Steven**): every link is (A, why, B) and carries one complex factor r*e^{i*phi}.
+* phi = the **answer to the relational why**: 0 = yes, pi = no.
+* r = a **weight** with which the link pulls the surrounding meaning (neighbouring labels) into the answer, so that the answer can be **more than the sum of the query's own parts**. Until now (Adhara, run 11) r was only a per-hop decay constant fixed by link type, and the answer was assembled from the labels the query names. That is the gap this reading names.
+* Transport and decay still hold together at every step: the phase is carried without loss, the modulus shrinks as the pull spreads.
+**[I, UNCONFIRMED] The sector-map reading (Moin's; to be tested, not assumed):** a link is a kink, a quarter-turn r = i of the meaning path. The four sectors would give the phase: quadrant 1 = yes (phase 0); quadrant 2 = the corner where the path turns (the r cell, phase pi/2); quadrant 3 = no (phase pi, quadrant 1 flipped, two r away); quadrant 4 = `?`, open/unknown (phase 3pi/2). A 1D chain of links would be the path, and the 2D construction the plane in which it turns at the kinks. Whether this beats the binary phase is open step O14; the council's view is in DESIGN-v0.md.
+
+Questions this opens (open steps O11 to O13): how r is set or learned; how the pull propagates and decays; how flooding is prevented; and a falsifiable first eval showing that the weighted pull adds something beyond the query labels, with controls (r flat, r shuffled, pull off). LIMIT run 11 is the baseline to keep in mind **[R]**: the why-route arm gained +0.068 R@1 over the core-hit arm N0 (95% [+0.050, +0.087]); the no-link as a sign +0.020; decay +0.031; ticks inert; the gain only where WordNet links the renaming, a tie where it does not.
 
 ## 4. What "vAPI" means in Steven's sources
 Searched: StevenHrovat/dmp (discussion #26), StevenHrovat/gravity (D6 paper, CLAIMS.md, READINGS.md), the LIMIT work, adhara docs. The word **does not appear in adhara**. Where it appears:
@@ -79,7 +94,7 @@ Changes (each is a proposal until DESIGN-v0 is decided):
 
 ## 7. Open steps (named)
 * **O1** What "MCP/vAPI" means for KBL (Steven). Until then: MCP tools, some possibly vAPI cards.
-* **O2** Steven's explicit confirmation of the why-link reading (triple, phase 0/pi, "not" as a why answered no).
+* **O2** Steven's confirmation of the rest of the why-link reading: "not" as a why-link answered no, and phase independent of step type. (Triple with phase 0 = yes, pi = no: confirmed, relayed by Moin.)
 * **O3** E0 design: how labels and aliases are built, versioned and pinned.
 * **O4** Source of explicit "no" relations in the knowledge (curation, extraction from text, ...).
 * **O5** Body-text negation: how content reaches the walk without breaking "count first, decode later".
@@ -87,6 +102,10 @@ Changes (each is a proposal until DESIGN-v0 is decided):
 * **O7** Scope and boundary against Adhara (shared core or separate server; language: C# like Adhara, or other).
 * **O8** First eval: choose and pre-register (candidates are in DESIGN-v0.md).
 * **O9** Licence and contribution rules.
+* **O11** How the link weight r is set or learned (curated, structural, from E0 decoding, from usage), kept separate from the phase.
+* **O12** How the pull propagates and decays over neighbouring labels, and how flooding is prevented (a rule, not a wish).
+* **O13** Steven's confirmation that r should be read as the pull weight (section 3a).
+* **O14** Whether a four-sector phase (yes, turn, no, open) beats binary 0/pi, and how a 1D chain of links maps to the sector map (Steven's 16:33 note; reading unconfirmed).
 * **O10** Whether Adhara's frozen 40-query set can be reused or only as a regression set (n = 40 is too small to decide anything).
 
 ## 8. Process

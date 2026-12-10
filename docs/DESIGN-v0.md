@@ -51,7 +51,7 @@ Merges the two proposals where they agree, and keeps Opus's order of constructio
 8. **Sector test (separate, later):** four-sector vs binary on the same weights, only if >= 20 queries touch each of "unwitnessed" and "sideways/replaced" links; Adhara may not have them.
 
 ## 4a. Note: Steven's 16:39 reply (added after the round; the council has not seen it)
-**[S]** "Correct, it's often not 100% fully related like 1+1=2, more like "glass is +0.9 entangled with brittle", so how related two or more concepts are!" This confirms the four-sector phase (CHARTER 3a). It adds a **graded** relatedness (+0.9). Where that value sits (angle, weight, or yes-projection) is asked of Steven, unanswered (CHARTER O15).
+**[S]** "Correct, it's often not 100% fully related like 1+1=2, more like "glass is +0.9 entangled with brittle", so how related two or more concepts are!" This confirms the four-sector phase (CHARTER 3a). It adds a **graded** relatedness (+0.9). Where that value sits (angle, weight, or yes-projection) is asked of Steven, unanswered (CHARTER O15); answered at 16:40, see below.
 * **On the Opus/Neon r-formula disagreement:** both derive r from counts. If +0.9 is the weight, a link needs a graded strength that is more than counts. If it is the angle or the projection, the weight formulas may stand and the grade enters the phase or the score.
 * **On "`?` held at ±i":** "open" becomes one of four sectors. A graded value between the sectors (e.g. +0.9) makes the boundaries between yes, turn, no and open a design question, not only which sector a link sits in.
 

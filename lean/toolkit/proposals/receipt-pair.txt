@@ -1,0 +1,4 @@
+2026-12-10 21:10:13 CET
+CMD: og add 3fa6f74726c5 --hub pnp --propose <pair.txt>
+PROPOSED   proposal 6c58ac15b9eaa2d22ddd83625be94442cb2d2276ac2c16fea770de3ae9ce1737 on 3fa6f74726c546ca362bbd797fa97c06ac60699a9194637404c58829e5227a02: its owner library decides; not adopted within 14 days it expires. og show 3fa6f74726c5 lists it once the screen has passed it
+exit=0

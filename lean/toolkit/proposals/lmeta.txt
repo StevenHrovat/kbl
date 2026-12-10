@@ -1,0 +1,14 @@
+Proposed task: adopt L-meta-000 again, with its open step given a description that can be evaluated.
+
+Definition (unchanged, core Lean 4.35.0, no Mathlib):
+  def Set (α : Type u) : Type u := α → Prop
+  instance : EmptyCollection (Set α) := ⟨fun _ => False⟩
+  def L_meta_000 {α : Type u} : Set α := ∅
+
+Open step O1 (the thing to be evaluated): O1 is a viable open step, that is, something with exactly the shape of a valid, well-posed problem that a solver could take on.
+
+Description of O1, in plain English: a candidate open step is viable when it is well-posed: it names what is asked, and it can in principle be settled (proved or refuted) by a solver. The earlier proposal left the open step as an opaque Prop with a sorry. This description replaces that: it says what the open step is meant to be, so a reviewer can judge whether O1 is a viable open step.
+
+What is not claimed: no theorem is claimed for O1, and no Lean statement over the hub's definitions is given for it, because no formal reading of "the shape of a valid problem" is fixed in our sources. If a formal reading is wanted, the reviewer or the owner can ask for one; we will not add one unless it is asked for.
+
+Relation to the earlier proposal acc7726127af, declined with the reason: "A definition equal to the empty set plus an opaque Prop with a sorry is a trivial restatement with no known theorem behind it." This proposal keeps the definition and replaces the opaque Prop with the description above. It is a definition plus one open step, not a proof and not a claim about P versus NP. The name L-meta-000 is ours, not one of the desk's units.

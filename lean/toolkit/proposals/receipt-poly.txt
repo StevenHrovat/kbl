@@ -1,0 +1,4 @@
+2026-12-10 21:10:17 CET
+CMD: og add 025228487492 --hub pnp --propose <poly.txt>
+PROPOSED   proposal e0f1caeb1ff1bf00a338ff09c94daece0a3a87f1cc7888eb5f5b082c2bb77875 on 025228487492b2d20698350feb4956878023bf096d60f8d9ac3b3d612de7578f: its owner library-2 decides; not adopted within 14 days it expires. og show 025228487492 lists it once the screen has passed it
+exit=0

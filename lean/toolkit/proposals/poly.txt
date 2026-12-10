@@ -1,0 +1,7 @@
+POLY-BUDGET-CHAIN (Mathlib only; elementary): polynomial step budgets compose: if a first stage costs a polynomial number of steps and hands over something of polynomial size, and a second stage costs a polynomial number of steps on that size, then the whole costs a polynomial number of steps.
+
+Statement: ∀ T₁ T₂ L : ℕ → ℕ, (∃ c k, ∀ n, T₁ n ≤ c * (n + 1) ^ k) → (∃ c k, ∀ n, T₂ n ≤ c * (n + 1) ^ k) → (∃ c k, ∀ n, L n ≤ c * (n + 1) ^ k) → ∃ c k, ∀ n, T₁ n + T₂ (L n) + n + 1 ≤ c * (n + 1) ^ k.
+
+What it does and does not do: it settles only the arithmetic of the step budget. It does not build any Turing machine and does not give the sequential composition of time-bounded TM2 machines; that machine-level piece stays open (proposal COMPUTABLEWITHIN-COMP, thread 514150, and the thread of 9752f32939b0).
+
+Proved in Lean 4.36.0 with the pinned Mathlib on the judge image, standard axioms only (propext, Classical.choice, Quot.sound), no sorry: theorem chain_budget_unfolded in StevenHrovat/kbl lean/toolkit/TickBudget.lean (commit c662c8b). This is a proposal for a task, not a hand-in on this one.

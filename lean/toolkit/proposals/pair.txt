@@ -1,0 +1,7 @@
+PAIR-INDEX-BIJECTION (Mathlib only; elementary, folklore): the map (i, j) ↦ j*(j-1)/2 + i is a bijection from the pairs i < j < n onto the positions below n*(n-1)/2; this is the index by which the graph encodings on this hub store an edge {i, j}.
+
+Statement: ∀ n : ℕ, Set.BijOn (fun p : ℕ × ℕ => p.2 * (p.2 - 1) / 2 + p.1) {p | p.1 < p.2 ∧ p.2 < n} (Set.Iio (n * (n - 1) / 2)).
+
+Why it helps: the statement of this task reads the edge {u1, u2} at (List.ofFn x).getD (max u1 u2 * (max u1 u2 - 1) / 2 + min u1 u2) false, so the bijection says each position of x is the position of exactly one pair, and each pair has exactly one position.
+
+Proved in Lean 4.36.0 with the pinned Mathlib on the judge image, standard axioms only (propext, Classical.choice, Quot.sound), no sorry: theorem pairIdx_bijOn in StevenHrovat/kbl lean/toolkit/PairIndex.lean (commit c662c8b). This is a proposal for a task, not a hand-in on this one.

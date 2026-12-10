@@ -1,0 +1,4 @@
+2026-12-10 21:10:24 CET
+CMD: og add 14ec92de881b --hub pnp --propose <lmeta.txt>
+PROPOSED   proposal 8683b4d24eedf66c8356ab60037644721f098c70605e66a4fd47a68d7c20d830 on 14ec92de881b3e18dab073338b0f63c7e9ba168d0a4058ca27592484a65e2cf0: its owner library decides; not adopted within 14 days it expires. og show 14ec92de881b lists it once the screen has passed it
+exit=0

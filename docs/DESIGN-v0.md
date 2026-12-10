@@ -50,7 +50,12 @@ Merges the two proposals where they agree, and keeps Opus's order of constructio
 7. **Cannot show:** that the derivation of r is right rather than one that works; behaviour beyond a small curated corpus; whether E0 v0 is right; small effects. Both members warn that a win may mean "the link graph's coverage", as WordNet's coverage in run 11, and not DMP specifically.
 8. **Sector test (separate, later):** four-sector vs binary on the same weights, only if >= 20 queries touch each of "unwitnessed" and "sideways/replaced" links; Adhara may not have them.
 
+## 4a. Note: Steven's 16:39 reply (added after the round; the council has not seen it)
+**[S]** "Correct, it's often not 100% fully related like 1+1=2, more like "glass is +0.9 entangled with brittle", so how related two or more concepts are!" This confirms the four-sector phase (CHARTER 3a). It adds a **graded** relatedness (+0.9). Where that value sits (angle, weight, or yes-projection) is asked of Steven, unanswered (CHARTER O15).
+* **On the Opus/Neon r-formula disagreement:** both derive r from counts. If +0.9 is the weight, a link needs a graded strength that is more than counts. If it is the angle or the projection, the weight formulas may stand and the grade enters the phase or the score.
+* **On "`?` held at ±i":** "open" becomes one of four sectors. A graded value between the sectors (e.g. +0.9) makes the boundaries between yes, turn, no and open a design question, not only which sector a link sits in.
+
 ## 5. Open questions for Steven (from the round)
 * Is r the **pull** weight (Moin's reading of 16:32)? In which sense is r also the remaining uncertainty (Lesson 2)? (O13)
-* Does the sector map relate to the phase as Moin reads it, and is "no" the **flip** (quadrant 3) or the **across** direction (the answer-0 side of the projector)? (O14)
+* (16:39: the four-sector phase is confirmed.) Where does the graded value (+0.9) sit: angle, weight, or yes-projection? (O15) Is "no" the **flip** (quadrant 3) or the **across** direction (the answer-0 side of the projector)? (O14)
 * What does "MCP/vAPI" mean for KBL? (O1)

@@ -87,6 +87,11 @@ def cmd_brief(a):
         parts.append((rl["label"], os.path.join(HERE, rl["path"])))
     parts.append(("TASK", a.task_file))
     parts.append(("REQUIRED FRAME-FIRST INSTRUCTION", os.path.join(HERE, "frame-first.md")))
+    # Lean fronts: auto-append toolkit pointers + README (Steven/Front C ask; GOVERNANCE snag fix)
+    if a.front in ("pnp", "hunt"):
+        parts.append(("LEAN TOOLKIT POINTERS", os.path.join(HERE, "lean-toolkit-pointers.md")))
+        parts.append(("LEAN TOOLKIT README (pinned-Mathlib name table + file list)",
+                      os.path.join(HERE, "..", "lean", "toolkit", "README.md")))
     out, rows = [], []
     for i, (label, path) in enumerate(parts, 1):
         if not os.path.exists(path):

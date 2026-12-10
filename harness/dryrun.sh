@@ -28,13 +28,22 @@ S2=$($C session new meta); echo "session: $S2"; $C brief meta $T/task.md --sessi
 ok "$(grep -c '^front meta, 3 parts' $T/brief-meta.txt)" 1 "meta brief has exactly 3 parts (LESSONS, TASK, FRAME-FIRST)"
 for f in pnp rd hunt; do
   $C brief $f $T/task.md --out $T/b-$f.md > $T/brief-$f.txt
-  n_rules=$(grep -cE "^=== PART [0-9]/5: (WORKER RULES|DMP BLOCK SOURCES)" $T/b-$f.md)
-  order=$(grep -oE "^=== PART [0-9]/5: [^|]*" $T/b-$f.md | sed 's/^=== PART [0-9]\/5: //' | cut -c1-14 | tr '\n' '>')
+  n_rules=$(grep -cE "^=== PART [0-9]+/[0-9]+: (WORKER RULES|DMP BLOCK SOURCES)" $T/b-$f.md)
+  order=$(grep -oE "^=== PART [0-9]+/[0-9]+: [^|]*" $T/b-$f.md | sed -E 's/^=== PART [0-9]+\/[0-9]+: //' | cut -c1-14 | tr '\n' '>')
   echo "$f order: $order"
   ok "$n_rules" 1 "$f brief has its rules part"
 done
-grep -q "^=== PART 4/5: TASK" $T/b-pnp.md && echo "PASS task is part 4 of 5" || { echo "FAIL task position"; FAILS=$((FAILS+1)); }
-grep -q "^=== REQUIRED: WRITE THE DMP FRAME FIRST" $T/b-pnp.md && echo "PASS frame-first is last" || { echo "FAIL frame-first position"; FAILS=$((FAILS+1)); }
+# rd stays 5 parts; pnp/hunt gain toolkit pointers+README (7 parts)
+grep -q "^=== PART 4/5: TASK" $T/b-rd.md && echo "PASS rd task is part 4 of 5" || { echo "FAIL rd task position"; FAILS=$((FAILS+1)); }
+grep -q "^=== PART 4/7: TASK" $T/b-pnp.md && echo "PASS pnp task is part 4 of 7" || { echo "FAIL pnp task position"; FAILS=$((FAILS+1)); }
+grep -q "^=== PART 4/7: TASK" $T/b-hunt.md && echo "PASS hunt task is part 4 of 7" || { echo "FAIL hunt task position"; FAILS=$((FAILS+1)); }
+grep -q "LEAN TOOLKIT POINTERS" $T/b-pnp.md && echo "PASS pnp has toolkit pointers" || { echo "FAIL pnp toolkit"; FAILS=$((FAILS+1)); }
+grep -q "LEAN TOOLKIT POINTERS" $T/b-hunt.md && echo "PASS hunt has toolkit pointers" || { echo "FAIL hunt toolkit"; FAILS=$((FAILS+1)); }
+grep -q "LEAN TOOLKIT POINTERS" $T/b-rd.md && { echo "FAIL rd must not get Lean toolkit"; FAILS=$((FAILS+1)); } || echo "PASS rd has no Lean toolkit"
+grep -q "^=== REQUIRED: WRITE THE DMP FRAME FIRST" $T/b-pnp.md && echo "PASS frame-first still present" || { echo "FAIL frame-first missing"; FAILS=$((FAILS+1)); }
+# 1d. Lean toolkit parts resolve on disk
+ok "$(grep -c '^front hunt, 7 parts' $T/brief-hunt.txt)" 1 "hunt brief reports 7 parts"
+ok "$(test -f $HERE/lean-toolkit-pointers.md && echo 1 || echo 0)" 1 "lean-toolkit-pointers.md exists"
 echo "council root: ${COUNCIL_ROOT:-/workspace/council} ; harness dir: $HERE"
 
 echo; echo "## 2. ask --dry-run (exact commands, nothing executed)"
@@ -47,6 +56,8 @@ $C step --note "stamped" $S "og submit (fake, stands in for a hand-in)" -- true;
 echo; echo "## 4. step log written by the harness"; cat $S/steps.md
 echo; echo "## 5. lock registry on COPIES of the real lock files (real ones are not touched)"
 cp -p /workspace/og-neon/session-*.lock $T/locks/ 2>/dev/null
+# Seed a young pnp lock so the BUSY check does not depend on Front A being live
+printf '%s\n' "routine run dryrun-seed front A" > $T/locks/session-pnp.lock
 $C lock all status
 $C lock pnp take >/dev/null; ok $? 3 "take refused while a young lock exists"
 $C lock rd free; $C lock rd take 40d1ef2a988b; $C lock hunt free; $C lock hunt take

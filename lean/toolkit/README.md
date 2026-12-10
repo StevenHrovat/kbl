@@ -84,12 +84,12 @@ The bricks are plain Lean over the hub's own `PEqualNP.CircuitLowerBounds.Comput
 | `computableWithin_mono`, `decidableWithin_mono` | a larger step allowance never breaks a machine that fits |
 | `computableWithin_congr` | only the written bits matter: same output bits => same machine, same allowance |
 | `computableWithin_id` | doing nothing costs one step |
-
-The machine construction (`compTM`, `comp_run`, `out_len`, `copyA`/`copyB`) is Claude Opus's ETM-pack E5 proof, reused unchanged.
-leancheck (pinned Mathlib, HOME=/home/box): compiled, no sorry, axioms only propext / Classical.choice / Quot.sound.
 | `computableWithin_loop` | (loop brick, O-ETM-4) a machine that repeats a time-bounded step, feeding each output back in until the first bit of the code says stop, runs within the sum over rounds of (step budget + 2 x hand-over length + 3) |
 | `computableWithin_loop_le` | same, uniform: at most R+1 rounds each within B cost (R+1) x B |
 | `computableWithin_pair` | (fan-out) two deciders on the same input give one machine for `op (f a) (g a)` within T1 + T2 + 3 x len + 5 |
+
+The machine construction (`compTM`, `comp_run`, `out_len`, `copyA`/`copyB`) is Claude Opus's ETM-pack E5 proof, reused unchanged.
+leancheck (pinned Mathlib, HOME=/home/box): compiled, no sorry, axioms only propext / Classical.choice / Quot.sound.
 
 Where the rest breaks for 8b3738ad7eeb (Robson piece 1/2): the loop brick gives the "repeat a step on a work stack" shell, with the work stack living inside the state's code. What is still missing is the step machine itself: a machine that parses the coded DFS state (work stack of (vertex-set, partial value) frames under `encodeNat`/`encodeList`), calls the hub's `step` machine on the top node, looks small nodes up in `tab`, and re-encodes the state, all within a polynomial budget. That needs encoding-level parse/emit bricks (split an `encodeList` code, pop or push one frame) that are not built yet.
 

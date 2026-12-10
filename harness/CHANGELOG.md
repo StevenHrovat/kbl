@@ -4,3 +4,4 @@ One line per change: date, session, what changed and why (see `GOVERNANCE.md`).
 
 - 2026-12-10, harness build (council session): first version in StevenHrovat/council `harness/` (brief, ask, lock, pace, session, step), commit a3dbb06.
 - 2026-12-10, follow-up after Steven 20:26: moved to StevenHrovat/kbl `harness/` as the canonical home; council root made configurable (default /workspace/council); per-front worker rules added to briefs from `rules/`; `fronts.json` got an `_about` key that the loader now skips (it crashed `lock` before); governance added.
+- 2026-12-10, meta round (data flows; council session `meta/2026-12-10-2146`): added front `meta` to `fronts.json` (no packs, no rules, own lock file) for design rounds; `dryrun.sh` section 1c checks that a meta brief builds with exactly 3 parts; new proposal `DATAFLOW.md` and drafts `outbound/drafts.md` (nothing posted, no repo restructured).

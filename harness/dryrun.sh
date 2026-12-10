@@ -23,6 +23,9 @@ for f in ("pnp", "rd", "hunt"):
         print("rules-present", f, os.path.exists(os.path.join(here, r["path"])))
 PY
 cat $T/rules-check.txt
+echo; echo "## 1c. the meta front (design rounds with no og lock and no packs): session + brief with LESSONS, task, frame-first only"
+S2=$($C session new meta); echo "session: $S2"; $C brief meta $T/task.md --session $S2 > $T/brief-meta.txt; ok $? 0 "meta brief builds"
+ok "$(grep -c '^front meta, 3 parts' $T/brief-meta.txt)" 1 "meta brief has exactly 3 parts (LESSONS, TASK, FRAME-FIRST)"
 for f in pnp rd hunt; do
   $C brief $f $T/task.md --out $T/b-$f.md > $T/brief-$f.txt
   n_rules=$(grep -cE "^=== PART [0-9]/5: (WORKER RULES|DMP BLOCK SOURCES)" $T/b-$f.md)

@@ -8,5 +8,6 @@
            "rules": [{"path": "rules/rd.md", "label": "WORKER RULES, Front B (copy of council opengoat/sessions/rd/2026-12-10-2003/rd-brief-rules.md)", "source": "council opengoat/sessions/rd/2026-12-10-2003/rd-brief-rules.md"}]},
   "hunt": {"letter": "C", "lock": "session-hunt.lock",
            "packs": [{"path": "opengoat/etm-pack/PACK.md", "label": "ETM knowledge pack"}],
-           "rules": [{"path": "rules/hunt.md", "label": "DMP BLOCK SOURCES + HOW TO WORK, Front C (copy of /workspace/og-neon/prompts/hunt/9657-2010.md lines 239-260)", "source": "/workspace/og-neon/prompts/hunt/9657-2010.md lines 239-260; identical in 576e-2026.md lines 243-264"}]}
+           "rules": [{"path": "rules/hunt.md", "label": "DMP BLOCK SOURCES + HOW TO WORK, Front C (copy of /workspace/og-neon/prompts/hunt/9657-2010.md lines 239-260)", "source": "/workspace/og-neon/prompts/hunt/9657-2010.md lines 239-260; identical in 576e-2026.md lines 243-264"}]},
+  "meta": {"letter": "M", "lock": "session-meta.lock", "packs": [], "rules": []}
 }

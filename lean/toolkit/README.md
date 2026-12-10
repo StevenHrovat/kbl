@@ -119,7 +119,7 @@ The hub's poly-time notion [R] is `PEqualNP.Library.ComputableInPolyTime ea eb f
 | `DecidesFrom.polyTime`, `polyTimeReducible_of_runsFrom` | a decider / reduction handed in with its start setting is hub poly-time / a hub Karp reduction |
 
 Worked example: `vETM/examples/ReduceThenFilter_polytime.lean` (whole toolkit file + `VETM.Example`): a Karp reduction to a language in P, intersected with a language in P, is in P; same with the reduction handed in as a machine with its start setting; the complement too.
-leancheck (pinned Mathlib, HOME=/home/box, 2026-12-10 ~22:25 CET): both files compiled, no sorry, every `#print axioms` shows only propext / Classical.choice / Quot.sound (34 in VETM.lean, 38 in the example).
+leancheck (pinned Mathlib, HOME=/home/box, 2026-12-10 ~22:18 CET): both files compiled, no sorry, every `#print axioms` shows only propext / Classical.choice / Quot.sound (34 in VETM.lean, 38 in the example).
 
 Already on the hub [R] (RESTS of the open pnp rows, `og show`): several of these facts are accepted results a hand-in can import instead of pasting: `b57c9517ba32` (ComputableInPolyTime composes, any alphabets), `8387585bde47` (identity), `4aa6164c5aa0` (poly-long output), `eaf3d199c2e5` / `7f2077267ffe` (reducibility refl, trans, pulls P back), `1be6069d8c7f` (diagonal into the pair code). What is new here: the bridge between those and the vETM `ComputableWithin` bricks (loop, fan-out), the explicit start-setting bound through composition, and the `DecidableInPolyTime` closure under ∩ / complement for any `List Bool`-coded type.
 

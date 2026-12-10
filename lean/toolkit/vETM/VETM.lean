@@ -1831,3 +1831,743 @@ end VETM
 #print axioms VETM.DecidesFrom.comp
 #print axioms VETM.DecidesFrom.polyTime
 #print axioms VETM.polyTimeReducible_of_runsFrom
+
+
+/-! ## Raw machine bricks for self-delimiting codes (`encodeNat`, `encodeInt`, `encodeList`)
+
+English first: single-stack machines pop or push one bit, drop `k` bits, skip one self-delimiting
+natural number (`encodeNat`), skip a tagged list element, and loop an element-skipping machine to
+skip an entire self-delimiting list (`encodeList`), all with explicit step budgets and
+`StartSetting` / `RunsFrom` bounds.
+
+The three code definitions (`encodeNat`, `encodeInt`, `encodeList`) are copied byte for byte from
+the hub file `PEqualNP/Defs/CircuitLowerBounds.lean` (OpenGoat pnp closure 695e454d3e42,
+lines 162-174), placed in `namespace VETM` so this file compiles against Mathlib alone. In a
+hand-in: delete the three local definitions, add `import PEqualNP.Defs.CircuitLowerBounds` and
+`open PEqualNP.CircuitLowerBounds`. -/
+
+namespace VETM
+open Turing
+
+attribute [local instance] FinTM2.kDecidableEq FinTM2.kFin FinTM2.ΛFin FinTM2.σFin
+
+-- hub PEqualNP/Defs/CircuitLowerBounds.lean (pnp closure 695e454d3e42), lines 162-174, byte for byte:
+/-- A natural number in binary, self-delimiting: each bit is preceded by `true`, and `false`
+ends the number. -/
+def encodeNat (m : ℕ) : List Bool :=
+  (Nat.bits m).flatMap (fun b => [true, b]) ++ [false]
+
+/-- An integer: a sign bit (`true` for negative), then its absolute value. -/
+def encodeInt (z : ℤ) : List Bool :=
+  decide (z < 0) :: encodeNat z.natAbs
+
+/-- A list, self-delimiting: each element is preceded by `true`, and `false` ends the list. -/
+def encodeList {α : Type} (e : α → List Bool) (l : List α) : List Bool :=
+  l.flatMap (fun a => true :: e a) ++ [false]
+
+/-! ### Code-length and pullback helpers -/
+
+/-- Restricting the inputs of a time-bounded machine along a map `f` keeps the same machine and
+pulls back the step budget; drafted by Neon, checked by Moin. Reuses `ComputableWithin` from
+`VETM.lean` (vETM toolkit). -/
+theorem computableWithin_pullback {α α' β : Type} (f : α' → α) (ea : α → List Bool)
+    (eb : β → List Bool) (g : α → β) (T : α → ℕ) (h : ComputableWithin ea eb g T) :
+    ComputableWithin (ea ∘ f) eb (g ∘ f) (T ∘ f) := by
+  obtain ⟨c, hc⟩ := h
+  exact ⟨c, fun a' => hc (f a')⟩
+
+/-- Restricting the inputs of a machine running from a start setting preserves the same start
+setting; drafted by Neon, checked by Moin. Reuses `RunsFrom` from `VETM.lean` (vETM toolkit,
+start-setting packaging first author StevenHrovat, DMP). -/
+theorem runsFrom_pullback {α α' β : Type} {σ : StartSetting} (f : α' → α) (ea : α → List Bool)
+    (eb : β → List Bool) (g : α → β) (h : RunsFrom σ ea eb g) :
+    RunsFrom σ (ea ∘ f) eb (g ∘ f) :=
+  computableWithin_pullback f ea eb g (fun a => σ.bound (ea a).length) h
+
+/-- Doubling each bit with a leading `true` tag produces a list of twice the length; drafted by
+Neon, checked by Moin. -/
+theorem flatMap_pair_length (bs : List Bool) :
+    (bs.flatMap (fun b => [true, b])).length = 2 * bs.length := by
+  induction bs with
+  | nil => rfl
+  | cons b bs ih => simp [List.flatMap_cons, ih]; omega
+
+/-- The self-delimiting binary code of `m` has length `2 * (Nat.bits m).length + 1`; drafted by
+Neon, checked by Moin. -/
+theorem encodeNat_length (m : ℕ) : (encodeNat m).length = 2 * (Nat.bits m).length + 1 := by
+  unfold encodeNat
+  rw [List.length_append, flatMap_pair_length]
+  rfl
+
+/-- An empty list encodes to the single stop bit `[false]`; drafted by Neon, checked by Moin. -/
+theorem encodeList_nil {α : Type} (e : α → List Bool) : encodeList e [] = [false] := rfl
+
+/-- A non-empty list encodes to a leading `true` tag, the head's code, and the tail's list code;
+drafted by Neon, checked by Moin. -/
+theorem encodeList_cons {α : Type} (e : α → List Bool) (a : α) (as : List α) :
+    encodeList e (a :: as) = true :: (e a ++ encodeList e as) := by
+  simp [encodeList, List.append_assoc]
+
+/-- Every encoded list is at least as long as its element count plus one (the tags and stop bit);
+drafted by Neon, checked by Moin. -/
+theorem encodeList_length_ge {α : Type} (e : α → List Bool) (l : List α) :
+    l.length + 1 ≤ (encodeList e l).length := by
+  induction l with
+  | nil => simp [encodeList_nil]
+  | cons a as ih =>
+    rw [encodeList_cons, List.length_cons, List.length_cons, List.length_append]
+    omega
+
+/-! ### N1: pop one bit (`List.tail`) -/
+
+/-- The one-stack machine whose single statement pops the top bit and halts (adapted from `idTM`
+in `VETM.lean`). -/
+def tailTM : FinTM2 where
+  K := Unit
+  k₀ := ()
+  k₁ := ()
+  Γ := fun _ => Bool
+  Λ := Unit
+  main := ()
+  σ := Unit
+  initialState := ()
+  m := fun _ => TM2.Stmt.pop () (fun _ _ => ()) TM2.Stmt.halt
+
+/-- Mapping the identity function over a bit list leaves it unchanged; drafted by Neon, checked by
+Moin. -/
+theorem list_map_id (l : List Bool) : l.map id = l := by
+  induction l with
+  | nil => rfl
+  | cons b bs ih => simp [ih]
+
+/-- Updating the single stack of a `Unit`-indexed stack family replaces its value everywhere;
+drafted by Neon, checked by Moin. -/
+theorem unit_update_eq (l : List Bool) :
+    Function.update (fun _ : Unit => ([] : List Bool)) () l = fun _ : Unit => l := by
+  funext u; cases u; simp
+
+/-- Dropping the head of a bit list costs one step on a single-stack machine; drafted by Neon,
+checked by Moin. Reuses the `idTM` / `computableWithin_id` template from `VETM.lean`
+(vETM toolkit). -/
+theorem computableWithin_tail :
+    ComputableWithin (fun l : List Bool => l) (fun l : List Bool => l) List.tail (fun _ => 1) := by
+  refine ⟨⟨tailTM, Equiv.refl Bool, Equiv.refl Bool⟩, fun l => ⟨⟨⟨1, ?_⟩, le_refl _⟩⟩⟩
+  have h1 : l.map (Equiv.refl Bool).invFun = l := list_map_id l
+  have h2 : l.tail.map (Equiv.refl Bool).invFun = l.tail := list_map_id l.tail
+  refine (congrArg (fun x : List Bool =>
+    (flip bind tailTM.step)^[1] (some (initList tailTM x))) h1).trans ?_
+  refine Eq.trans ?_ (congrArg (fun y : List Bool => some (haltList tailTM y)) h2.symm)
+  rw [Function.iterate_one]
+  have hI : (initList tailTM l).stk = fun _ : Unit => l :=
+    (initList_stk tailTM l).trans (unit_update_eq l)
+  have hH : (haltList tailTM l.tail).stk = fun _ : Unit => l.tail :=
+    (haltList_stk tailTM l.tail).trans (unit_update_eq l.tail)
+  change some (TM2.stepAux (TM2.Stmt.pop () (fun _ _ => ()) TM2.Stmt.halt) ()
+    (initList tailTM l).stk) = some ⟨none, (), (haltList tailTM l.tail).stk⟩
+  rw [hI, hH]
+  refine congrArg some ?_
+  simp only [TM2.stepAux]
+  congr 1
+
+/-- Dropping the head of a bit list runs from the constant start setting `⟨1, 0⟩`; drafted by
+Neon, checked by Moin. Reuses `RunsFrom` and `computableWithin_id` pattern from `VETM.lean`
+(vETM toolkit; start-setting packaging first author StevenHrovat, DMP). -/
+theorem runsFrom_tail :
+    RunsFrom ⟨1, 0⟩ (fun l : List Bool => l) (fun l : List Bool => l) List.tail :=
+  computableWithin_mono _ _ _ _ _ (fun _ => by simp [StartSetting.bound]) computableWithin_tail
+
+/-! ### N4: skip one `encodeNat` block (and `encodeInt` block) -/
+
+/-- The single-stack loop machine that skips one self-delimiting `encodeNat` block: on a leading
+`true` it discards the tag and payload bit and loops; on `false` (or empty) it halts. -/
+def skipNatTM : FinTM2 where
+  K := Unit
+  k₀ := ()
+  k₁ := ()
+  Γ := fun _ => Bool
+  Λ := Unit
+  main := ()
+  σ := Bool
+  initialState := false
+  m := fun _ =>
+    TM2.Stmt.pop () (fun _ o => o.getD false)
+      (TM2.Stmt.branch id
+        (TM2.Stmt.pop () (fun _ _ => false) (TM2.Stmt.goto fun _ => ()))
+        TM2.Stmt.halt)
+
+/-- Running `skipNatTM` on a tagged bit stream `bs.flatMap (fun b => [true, b]) ++ (false :: rest)`
+halts with `rest` in exactly `bs.length + 1` steps; drafted by Neon, checked by Moin. Adapts the
+iterated-step induction pattern of `phaseA`/`phaseB` in `VETM.lean` (vETM toolkit) and
+`estep_iterate` (Steven Hrovat, GUID ETM). -/
+theorem skipNatTM_run (bs rest : List Bool) :
+    (flip bind skipNatTM.step)^[bs.length + 1]
+      (some (initList skipNatTM (bs.flatMap (fun b => [true, b]) ++ (false :: rest)))) =
+    some (haltList skipNatTM rest) := by
+  induction bs with
+  | nil =>
+    rw [List.length_nil, zero_add, Function.iterate_one]
+    change some (TM2.stepAux (skipNatTM.m ()) false
+      (initList skipNatTM (false :: rest)).stk) = some (haltList skipNatTM rest)
+    rw [initList_stk]
+    simp only [skipNatTM, TM2.stepAux]
+    refine congrArg some ?_
+    show TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
+    congr 1
+  | cons b bs ih =>
+    rw [List.length_cons, Function.iterate_succ_apply]
+    have hstep : flip bind skipNatTM.step
+        (some (initList skipNatTM ((b :: bs).flatMap (fun b => [true, b]) ++ (false :: rest)))) =
+        some (initList skipNatTM (bs.flatMap (fun b => [true, b]) ++ (false :: rest))) := by
+      change some (TM2.stepAux (skipNatTM.m ()) false
+        (initList skipNatTM (true :: b :: (bs.flatMap (fun b => [true, b]) ++ (false :: rest)))).stk) =
+        some (initList skipNatTM (bs.flatMap (fun b => [true, b]) ++ (false :: rest)))
+      rw [initList_stk]
+      simp only [skipNatTM, TM2.stepAux]
+      refine congrArg some ?_
+      show TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
+      congr 1
+    rw [hstep]
+    exact ih
+
+/-- Skipping one self-delimiting natural number `encodeNat m` from `encodeNat m ++ rest` is
+computed in `(Nat.bits m).length + 1` steps; drafted by Neon, checked by Moin. Reuses
+`ComputableWithin` from `VETM.lean` (vETM toolkit). -/
+theorem computableWithin_skipNat :
+    ComputableWithin (fun p : ℕ × List Bool => encodeNat p.1 ++ p.2) (fun l : List Bool => l)
+      Prod.snd (fun p => (Nat.bits p.1).length + 1) := by
+  refine ⟨⟨skipNatTM, Equiv.refl Bool, Equiv.refl Bool⟩, fun ⟨m, rest⟩ => ?_⟩
+  have hcode : encodeNat m ++ rest = (Nat.bits m).flatMap (fun b => [true, b]) ++ (false :: rest) := by
+    unfold encodeNat
+    rw [List.append_assoc]
+    rfl
+  refine ⟨⟨⟨(Nat.bits m).length + 1, ?_⟩, le_refl _⟩⟩
+  have h1 : (encodeNat m ++ rest).map (Equiv.refl Bool).invFun =
+      (Nat.bits m).flatMap (fun b => [true, b]) ++ (false :: rest) :=
+    (list_map_id (encodeNat m ++ rest)).trans hcode
+  have h2 : rest.map (Equiv.refl Bool).invFun = rest := list_map_id rest
+  refine (congrArg (fun x : List Bool =>
+    (flip bind skipNatTM.step)^[(Nat.bits m).length + 1] (some (initList skipNatTM x))) h1).trans ?_
+  exact (skipNatTM_run (Nat.bits m) rest).trans
+    (congrArg (fun y : List Bool => some (haltList skipNatTM y)) h2.symm)
+
+/-- Skipping one self-delimiting natural number `encodeNat m` from `encodeNat m ++ rest` runs
+within the input code length; drafted by Neon, checked by Moin. Reuses `computableWithin_mono`
+from `VETM.lean` (vETM toolkit). -/
+theorem computableWithin_skipNat_len :
+    ComputableWithin (fun p : ℕ × List Bool => encodeNat p.1 ++ p.2) (fun l : List Bool => l)
+      Prod.snd (fun p => (encodeNat p.1 ++ p.2).length) := by
+  refine computableWithin_mono _ _ _ _ _ (fun ⟨m, rest⟩ => ?_) computableWithin_skipNat
+  rw [List.length_append, encodeNat_length]
+  omega
+
+/-- Skipping one self-delimiting natural number runs from the linear start setting `⟨1, 1⟩`;
+drafted by Neon, checked by Moin. Reuses `RunsFrom` and `computableWithin_mono` from `VETM.lean`
+(vETM toolkit; start-setting packaging first author StevenHrovat, DMP). -/
+theorem runsFrom_skipNat :
+    RunsFrom ⟨1, 1⟩ (fun p : ℕ × List Bool => encodeNat p.1 ++ p.2) (fun l : List Bool => l)
+      Prod.snd := by
+  refine computableWithin_mono _ _ _ _ _ (fun p => ?_) computableWithin_skipNat_len
+  simp only [StartSetting.bound, one_mul, pow_one]
+  omega
+
+/-! ### N5a: skip a tagged self-delimiting block (including one `encodeList` element and `encodeInt`) -/
+
+/-- If a machine skips a self-delimiting code `e a` within `T (a, rest)` steps, then a composite
+machine skips a single tag bit followed by `e a` within a linear combination of `T` and input
+length; drafted by Neon, checked by Moin. Reuses `computableWithin_comp`,
+`computableWithin_congr` from `VETM.lean` (vETM toolkit) and `computableWithin_tail` (N1). -/
+theorem computableWithin_skipTagged {α : Type} (e : α → List Bool) (tag : α → Bool)
+    (T : α × List Bool → ℕ)
+    (hskip : ComputableWithin (fun p : α × List Bool => e p.1 ++ p.2) (fun l : List Bool => l)
+      Prod.snd T) :
+    ∃ K : ℕ, ComputableWithin (fun p : α × List Bool => tag p.1 :: (e p.1 ++ p.2))
+      (fun l : List Bool => l) Prod.snd
+      (fun p => K * (1 + T p + (tag p.1 :: (e p.1 ++ p.2)).length + 1)) := by
+  have h1 : ComputableWithin (fun p : α × List Bool => tag p.1 :: (e p.1 ++ p.2))
+      (fun p : α × List Bool => e p.1 ++ p.2) id (fun _ => 1) := by
+    have hp := computableWithin_pullback (fun p : α × List Bool => tag p.1 :: (e p.1 ++ p.2))
+      (fun l : List Bool => l) (fun l : List Bool => l) List.tail (fun _ => 1) computableWithin_tail
+    exact computableWithin_congr _ _ _ _ id _ (fun _ => rfl) hp
+  exact computableWithin_comp _ _ _ id Prod.snd _ _ h1 hskip
+
+/-- Start-setting form of `computableWithin_skipTagged`: peeling a leading tag bit and skipping a
+self-delimiting block running from `σ` runs from `StartSetting.comp ⟨1, 0⟩ σ K M`; drafted by
+Neon, checked by Moin. Reuses `RunsFrom.comp` from `VETM.lean` (vETM toolkit; start-setting
+packaging first author StevenHrovat, DMP). -/
+theorem runsFrom_skipTagged {α : Type} {σ : StartSetting} (e : α → List Bool) (tag : α → Bool)
+    (hskip : RunsFrom σ (fun p : α × List Bool => e p.1 ++ p.2) (fun l : List Bool => l) Prod.snd) :
+    ∃ K M : ℕ, RunsFrom (StartSetting.comp ⟨1, 0⟩ σ K M)
+      (fun p : α × List Bool => tag p.1 :: (e p.1 ++ p.2)) (fun l : List Bool => l) Prod.snd := by
+  have h1 : RunsFrom ⟨1, 0⟩ (fun p : α × List Bool => tag p.1 :: (e p.1 ++ p.2))
+      (fun p : α × List Bool => e p.1 ++ p.2) id := by
+    have hp := runsFrom_pullback (fun p : α × List Bool => tag p.1 :: (e p.1 ++ p.2))
+      (fun l : List Bool => l) (fun l : List Bool => l) List.tail runsFrom_tail
+    exact computableWithin_congr _ _ _ _ id _ (fun _ => rfl) hp
+  exact RunsFrom.comp h1 hskip
+
+/-- Skipping one self-delimiting integer `encodeInt z` from `encodeInt z ++ rest` is computed
+within a linear budget in the input code length; drafted by Neon, checked by Moin. Reuses
+`computableWithin_skipTagged` and `computableWithin_skipNat_len`. -/
+theorem computableWithin_skipInt :
+    ∃ K : ℕ, ComputableWithin (fun p : ℤ × List Bool => encodeInt p.1 ++ p.2)
+      (fun l : List Bool => l) Prod.snd
+      (fun p => K * (1 + (encodeNat p.1.natAbs ++ p.2).length + (encodeInt p.1 ++ p.2).length + 1)) := by
+  have hnat : ComputableWithin (fun p : ℤ × List Bool => encodeNat p.1.natAbs ++ p.2)
+      (fun l : List Bool => l) Prod.snd (fun p => (encodeNat p.1.natAbs ++ p.2).length) :=
+    computableWithin_pullback (fun p : ℤ × List Bool => (p.1.natAbs, p.2)) _ _ Prod.snd _
+      computableWithin_skipNat_len
+  exact computableWithin_skipTagged (fun z : ℤ => encodeNat z.natAbs) (fun z : ℤ => decide (z < 0))
+    _ hnat
+
+/-- Skipping one self-delimiting integer runs from the explicit composite start setting
+`StartSetting.comp ⟨1, 0⟩ ⟨1, 1⟩ K M`; drafted by Neon, checked by Moin. Reuses
+`runsFrom_skipTagged` and `runsFrom_skipNat`. -/
+theorem runsFrom_skipInt :
+    ∃ K M : ℕ, RunsFrom (StartSetting.comp ⟨1, 0⟩ ⟨1, 1⟩ K M)
+      (fun p : ℤ × List Bool => encodeInt p.1 ++ p.2) (fun l : List Bool => l) Prod.snd := by
+  have hnat : RunsFrom ⟨1, 1⟩ (fun p : ℤ × List Bool => encodeNat p.1.natAbs ++ p.2)
+      (fun l : List Bool => l) Prod.snd :=
+    runsFrom_pullback (fun p : ℤ × List Bool => (p.1.natAbs, p.2)) _ _ Prod.snd runsFrom_skipNat
+  exact runsFrom_skipTagged (fun z : ℤ => encodeNat z.natAbs) (fun z : ℤ => decide (z < 0)) hnat
+
+/-- Skipping one tagged `encodeList` element (`true :: e a ++ rest`) reduces to `tail` followed by
+the element skipper; drafted by Neon, checked by Moin. Reuses `computableWithin_skipTagged`. -/
+theorem computableWithin_skipListElem {α : Type} (e : α → List Bool) (T : α × List Bool → ℕ)
+    (hskip : ComputableWithin (fun p : α × List Bool => e p.1 ++ p.2) (fun l : List Bool => l)
+      Prod.snd T) :
+    ∃ K : ℕ, ComputableWithin (fun p : α × List Bool => true :: (e p.1 ++ p.2))
+      (fun l : List Bool => l) Prod.snd
+      (fun p => K * (1 + T p + (true :: (e p.1 ++ p.2)).length + 1)) :=
+  computableWithin_skipTagged e (fun _ => true) T hskip
+
+/-- Skipping the head element of a non-empty `encodeList` leaves the encoded tail list followed by
+the suffix; drafted by Neon, checked by Moin. Reuses `computableWithin_skipListElem` and
+`computableWithin_pullback`. -/
+theorem computableWithin_skipListCons {α : Type} (e : α → List Bool) (T : α × List Bool → ℕ)
+    (hskip : ComputableWithin (fun p : α × List Bool => e p.1 ++ p.2) (fun l : List Bool => l)
+      Prod.snd T) :
+    ∃ K : ℕ, ComputableWithin
+      (fun p : (α × List α) × List Bool => encodeList e (p.1.1 :: p.1.2) ++ p.2)
+      (fun l : List Bool => l)
+      (fun p => encodeList e p.1.2 ++ p.2)
+      (fun p => K * (1 + T (p.1.1, encodeList e p.1.2 ++ p.2) +
+        (encodeList e (p.1.1 :: p.1.2) ++ p.2).length + 1)) := by
+  obtain ⟨K, hK⟩ := computableWithin_skipListElem e T hskip
+  refine ⟨K, ?_⟩
+  have hp := computableWithin_pullback
+    (fun p : (α × List α) × List Bool => (p.1.1, encodeList e p.1.2 ++ p.2))
+    (fun p : α × List Bool => true :: (e p.1 ++ p.2)) (fun l : List Bool => l) Prod.snd _ hK
+  have hcode : ∀ p : (α × List α) × List Bool,
+      true :: (e p.1.1 ++ (encodeList e p.1.2 ++ p.2)) = encodeList e (p.1.1 :: p.1.2) ++ p.2 :=
+    fun p => by rw [encodeList_cons, List.cons_append, List.append_assoc]
+  simpa only [Function.comp_def, hcode] using hp
+
+/-- Start-setting form of skipping the head element of a non-empty `encodeList`; drafted by Neon,
+checked by Moin. Reuses `runsFrom_skipTagged` and `runsFrom_pullback`. -/
+theorem runsFrom_skipListCons {α : Type} {σ : StartSetting} (e : α → List Bool)
+    (hskip : RunsFrom σ (fun p : α × List Bool => e p.1 ++ p.2) (fun l : List Bool => l) Prod.snd) :
+    ∃ K M : ℕ, RunsFrom (StartSetting.comp ⟨1, 0⟩ σ K M)
+      (fun p : (α × List α) × List Bool => encodeList e (p.1.1 :: p.1.2) ++ p.2)
+      (fun l : List Bool => l)
+      (fun p => encodeList e p.1.2 ++ p.2) := by
+  obtain ⟨K, M, hKM⟩ := runsFrom_skipTagged e (fun _ => true) hskip
+  refine ⟨K, M, ?_⟩
+  have hp := runsFrom_pullback
+    (fun p : (α × List α) × List Bool => (p.1.1, encodeList e p.1.2 ++ p.2))
+    (fun p : α × List Bool => true :: (e p.1 ++ p.2)) (fun l : List Bool => l) Prod.snd hKM
+  have hcode : ∀ p : (α × List α) × List Bool,
+      true :: (e p.1.1 ++ (encodeList e p.1.2 ++ p.2)) = encodeList e (p.1.1 :: p.1.2) ++ p.2 :=
+    fun p => by rw [encodeList_cons, List.cons_append, List.append_assoc]
+  simpa only [Function.comp_def, hcode] using hp
+
+/-! ### N5b: skip an entire `encodeList` block given a self-delimiting element skipper -/
+
+section SkipList
+
+variable (c : TM2ComputableAux Bool Bool)
+
+/-- Lift `c`'s statements onto the list-skipping machine; `halt` jumps to phase A (`copyAL`) to
+pour `c`'s output back onto `c`'s input stack (adapted from `liftL` in `VETM.lean`). -/
+def liftSL : TM2.Stmt c.tm.Γ c.tm.Λ c.tm.σ → TM2.Stmt (LΓ c) (LΛ c) (Lσ c)
+  | .push k f q => .push (.inl k) (fun s => f s.1) (liftSL q)
+  | .peek k f q => .peek (.inl k) (fun s o => (f s.1 o, s.2)) (liftSL q)
+  | .pop k f q => .pop (.inl k) (fun s o => (f s.1 o, s.2)) (liftSL q)
+  | .load f q => .load (fun s => (f s.1, s.2)) (liftSL q)
+  | .branch p q₁ q₂ => .branch (fun s => p s.1) (liftSL q₁) (liftSL q₂)
+  | .goto f => .goto (fun s => .inl (f s.1))
+  | .halt => .goto (fun _ => .inr (some false))
+
+/-- List-tag check: pop the first input bit; `true` runs the element skipper `c`, `false` halts. -/
+def checkSL : TM2.Stmt (LΓ c) (LΛ c) (Lσ c) :=
+  .pop (.inl c.tm.k₀) (fun s o => (s.1, o.map c.inputAlphabet))
+    (.branch (fun s => s.2.getD false)
+      (.load (fun s => (s.1, none)) (.goto fun _ => .inl c.tm.main))
+      (.load (fun s => (s.1, none)) .halt))
+
+/-- Pour the aux stack onto `c`'s input stack (reversing again, encoding), then return to the
+list-tag check (adapted from `copyBL` in `VETM.lean`). -/
+def copyBSL : TM2.Stmt (LΓ c) (LΛ c) (Lσ c) :=
+  .pop (.inr ()) (fun s o => (s.1, o))
+    (.branch (fun s => s.2.isSome)
+      (.push (.inl c.tm.k₀) (fun s => c.inputAlphabet.symm (s.2.getD false))
+        (.load (fun s => (s.1, none)) (.goto fun _ => .inr (some true))))
+      (.goto fun _ => .inr none))
+
+def progSL : LΛ c → TM2.Stmt (LΓ c) (LΛ c) (Lσ c)
+  | .inl l => liftSL c (c.tm.m l)
+  | .inr none => checkSL c
+  | .inr (some false) => copyAL c
+  | .inr (some true) => copyBSL c
+
+/-- The list-skipping machine built from an element-skipping machine `c`: pop `true`, run `c`,
+pour output back to input, repeat until `false` halts (adapted from `loopTM` in `VETM.lean`). -/
+def skipListTM : FinTM2 where
+  K := LK c
+  k₀ := .inl c.tm.k₀
+  k₁ := .inl c.tm.k₀
+  Γ := LΓ c
+  Λ := LΛ c
+  main := .inr none
+  σ := Lσ c
+  initialState := (c.tm.initialState, none)
+  Γk₀Fin := c.tm.Γk₀Fin
+  m := progSL c
+
+variable {c}
+
+def liftCfgSL (x : List Bool) (d : c.tm.Cfg) : (skipListTM c).Cfg :=
+  ⟨match d.l with
+    | some l => some (.inl l)
+    | none => some (.inr (some false)), (d.var, none), mkL c d.stk x⟩
+
+/-- Lifting `c`'s statement commutes with `TM2.stepAux` on `skipListTM`; drafted by Neon, checked
+by Moin. Reuses `stepAux_liftL` pattern and `updL1` from `VETM.lean` (vETM toolkit). -/
+theorem stepAux_liftSL (x : List Bool) (q : TM2.Stmt c.tm.Γ c.tm.Λ c.tm.σ) :
+    ∀ (v : c.tm.σ) (S : ∀ k, List (c.tm.Γ k)),
+      TM2.stepAux (liftSL c q) (v, none) (mkL c S x) = liftCfgSL x (TM2.stepAux q v S) := by
+  induction q with
+  | push k f q ih =>
+    intro v S
+    exact (congrArg (TM2.stepAux (liftSL c q) (v, none)) (updL1 S x k _)).trans (ih _ _)
+  | peek k f q ih => intro v S; exact ih _ _
+  | pop k f q ih =>
+    intro v S
+    exact (congrArg (TM2.stepAux (liftSL c q) (f v (S k).head?, none))
+      (updL1 S x k _)).trans (ih _ _)
+  | load f q ih => intro v S; simp only [liftSL, TM2.stepAux]; exact ih _ _
+  | branch p q₁ q₂ ih₁ ih₂ =>
+    intro v S
+    simp only [liftSL, TM2.stepAux]
+    cases p v
+    · exact ih₂ _ _
+    · exact ih₁ _ _
+  | goto f => intro v S; rfl
+  | halt => intro v S; rfl
+
+/-- Single-step simulation of `c` inside `skipListTM`; drafted by Neon, checked by Moin. Reuses
+`simL` pattern from `VETM.lean` (vETM toolkit). -/
+theorem simSL (x : List Bool) (d d' : c.tm.Cfg) (h : c.tm.step d = some d') :
+    (skipListTM c).step (liftCfgSL x d) = some (liftCfgSL x d') := by
+  obtain ⟨l, v, S⟩ := d
+  cases l with
+  | none => cases h
+  | some l =>
+    change some (TM2.stepAux (c.tm.m l) v S) = some d' at h
+    cases h
+    exact congrArg some (stepAux_liftSL x _ v S)
+
+/-- Phase A of `skipListTM` pours `c`'s output stack onto the aux stack in `xs.length + 1` steps;
+drafted by Neon, checked by Moin. Reuses `phaseAL` pattern and `copyAL` from `VETM.lean`
+(vETM toolkit). -/
+theorem phaseASL (i : c.tm.σ) (S : ∀ k, List (c.tm.Γ k)) (xs : List (c.tm.Γ c.tm.k₁)) :
+    ∀ acc : List Bool,
+    (flip bind (skipListTM c).step)^[xs.length + 1]
+      (some ⟨some (.inr (some false)), (i, none), mkL c (Function.update S c.tm.k₁ xs) acc⟩) =
+      some ⟨some (.inr (some true)), (i, none),
+        mkL c (Function.update S c.tm.k₁ []) ((xs.map c.outputAlphabet).reverseAux acc)⟩ := by
+  induction xs with
+  | nil =>
+    intro acc
+    change some (TM2.stepAux (copyAL c) _ _) = _
+    simp [copyAL, TM2.stepAux, mkL, updL1]; rfl
+  | cons x xs ih =>
+    intro acc
+    rw [List.length_cons, Function.iterate_succ_apply]
+    have hs : flip bind (skipListTM c).step (some ⟨some (.inr (some false)), (i, none),
+        mkL c (Function.update S c.tm.k₁ (x :: xs)) acc⟩) =
+        some ⟨some (.inr (some false)), (i, none),
+          mkL c (Function.update S c.tm.k₁ xs) (c.outputAlphabet x :: acc)⟩ := by
+      change some (TM2.stepAux (copyAL c) _ _) = _
+      simp [copyAL, TM2.stepAux, mkL, updL1, updL2]; rfl
+    rw [hs, ih]
+    rfl
+
+/-- Phase B of `skipListTM` pours the aux stack back onto `c`'s input stack and returns to the
+list-tag check in `zs.length + 1` steps; drafted by Neon, checked by Moin. Reuses `phaseBL`
+pattern from `VETM.lean` (vETM toolkit). -/
+theorem phaseBSL (i : c.tm.σ) (S : ∀ k, List (c.tm.Γ k)) (zs : List Bool) :
+    ∀ ys : List (c.tm.Γ c.tm.k₀),
+    (flip bind (skipListTM c).step)^[zs.length + 1]
+      (some ⟨some (.inr (some true)), (i, none), mkL c (Function.update S c.tm.k₀ ys) zs⟩) =
+      some ⟨some (.inr none), (i, none),
+        mkL c (Function.update S c.tm.k₀ ((zs.map c.inputAlphabet.symm).reverseAux ys)) []⟩ := by
+  induction zs with
+  | nil =>
+    intro ys
+    change some (TM2.stepAux (copyBSL c) _ _) = _
+    simp [copyBSL, TM2.stepAux, mkL, updL2]; rfl
+  | cons z zs ih =>
+    intro ys
+    rw [List.length_cons, Function.iterate_succ_apply]
+    have hs : flip bind (skipListTM c).step (some ⟨some (.inr (some true)), (i, none),
+        mkL c (Function.update S c.tm.k₀ ys) (z :: zs)⟩) =
+        some ⟨some (.inr (some true)), (i, none),
+          mkL c (Function.update S c.tm.k₀ (c.inputAlphabet.symm z :: ys)) zs⟩ := by
+      change some (TM2.stepAux (copyBSL c) _ _) = _
+      simp [copyBSL, TM2.stepAux, mkL, updL1, updL2]; rfl
+    rw [hs, ih]
+    rfl
+
+/-- Unfolding `initList (skipListTM c) L` into `mkL` form; drafted by Neon, checked by Moin.
+Reuses `initL` pattern from `VETM.lean` (vETM toolkit). -/
+theorem initSL (L : List (c.tm.Γ c.tm.k₀)) :
+    initList (skipListTM c) L =
+      ⟨some (.inr none), (c.tm.initialState, none),
+        mkL c (Function.update (fun _ => []) c.tm.k₀ L) []⟩ := by
+  show TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
+  congr 1
+  funext j
+  rcases j with j | j
+  · by_cases h : j = c.tm.k₀
+    · subst h; simp [mkL, skipListTM]; rfl
+    · simp [mkL, skipListTM, h]
+  · simp [mkL, skipListTM]
+
+/-- Unfolding `haltList (skipListTM c) L` into `mkL` form; drafted by Neon, checked by Moin.
+Reuses `haltL'` pattern from `VETM.lean` (vETM toolkit). -/
+theorem haltSL (L : List (c.tm.Γ c.tm.k₀)) :
+    haltList (skipListTM c) L =
+      ⟨none, (c.tm.initialState, none),
+        mkL c (Function.update (fun _ => []) c.tm.k₀ L) []⟩ := by
+  show TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
+  congr 1
+  funext j
+  rcases j with j | j
+  · by_cases h : j = c.tm.k₀
+    · subst h; simp [mkL, skipListTM]; rfl
+    · simp [mkL, skipListTM, h]
+  · simp [mkL, skipListTM]
+
+/-- Step-count recurrence for `skipListTM` over an encoded list `l` with suffix `rest`. -/
+def skipListTime {α : Type} (e : α → List Bool) (T : α × List Bool → ℕ) :
+    List α × List Bool → ℕ
+  | ([], _) => 1
+  | (a :: as, rest) =>
+      T (a, encodeList e as ++ rest) + 2 * (encodeList e as ++ rest).length + 3 +
+        skipListTime e T (as, rest)
+
+/-- Running `skipListTM c` on `encodeList e l ++ rest` halts with `rest` within
+`skipListTime e T (l, rest)` steps; drafted by Neon, checked by Moin. Reuses `iter_sim`,
+`iter_trans`, `initList_stk`, `haltList_stk` from `VETM.lean` (vETM toolkit). -/
+theorem skipListTM_run {α : Type} (e : α → List Bool) (T : α × List Bool → ℕ)
+    (hc : ∀ p : α × List Bool, Nonempty (TM2OutputsInTime c.tm
+      ((e p.1 ++ p.2).map c.inputAlphabet.invFun)
+      (some (p.2.map c.outputAlphabet.invFun)) (T p)))
+    (l : List α) (rest : List Bool) :
+    ∃ N, N ≤ skipListTime e T (l, rest) ∧
+      (flip bind (skipListTM c).step)^[N]
+        (some (initList (skipListTM c) ((encodeList e l ++ rest).map c.inputAlphabet.invFun))) =
+      some (haltList (skipListTM c) (rest.map c.inputAlphabet.invFun)) := by
+  induction l with
+  | nil =>
+    refine ⟨1, by simp [skipListTime], ?_⟩
+    rw [Function.iterate_one]
+    have hI := initSL (c := c) ((encodeList e [] ++ rest).map c.inputAlphabet.invFun)
+    have hF := haltSL (c := c) (rest.map c.inputAlphabet.invFun)
+    refine (congrArg (fun x => flip bind (skipListTM c).step (some x)) hI).trans ?_
+    refine Eq.trans ?_ (congrArg some hF.symm)
+    rw [encodeList_nil, List.singleton_append, List.map_cons]
+    change some (TM2.stepAux (checkSL c) _ _) = _
+    simp only [checkSL, TM2.stepAux, updL1, mkL, Function.update_self, List.head?_cons,
+      Option.map_some, Equiv.invFun_as_coe, Equiv.apply_symm_apply, Option.getD_some,
+      Bool.cond_false, List.tail_cons, Function.update_idem]
+    rfl
+  | cons a as ih =>
+    set tailBits : List Bool := encodeList e as ++ rest
+    have hcode : encodeList e (a :: as) ++ rest = true :: (e a ++ tailBits) := by
+      rw [encodeList_cons, List.cons_append, List.append_assoc]
+    obtain ⟨⟨⟨n, en⟩, bn⟩⟩ := hc (a, tailBits)
+    change n ≤ T (a, tailBits) at bn
+    -- 1. pop leading `true` and enter `c.tm.main`
+    have s1 : (flip bind (skipListTM c).step)^[1]
+        (some (initList (skipListTM c) ((encodeList e (a :: as) ++ rest).map c.inputAlphabet.invFun))) =
+        some (liftCfgSL [] (initList c.tm ((e a ++ tailBits).map c.inputAlphabet.invFun))) := by
+      rw [Function.iterate_one]
+      have hI := initSL (c := c) ((encodeList e (a :: as) ++ rest).map c.inputAlphabet.invFun)
+      refine (congrArg (fun x => flip bind (skipListTM c).step (some x)) hI).trans ?_
+      rw [hcode, List.map_cons]
+      change some (TM2.stepAux (checkSL c) _ _) = _
+      simp only [checkSL, TM2.stepAux, updL1, mkL, Function.update_self, List.head?_cons,
+        Option.map_some, Equiv.invFun_as_coe, Equiv.apply_symm_apply, Option.getD_some,
+        Bool.cond_true, List.tail_cons, Function.update_idem]
+      unfold liftCfgSL
+      rw [initList_stk]
+      rfl
+    -- 2. simulate `c` for `n` steps
+    have s2 := iter_sim _ _ _ (simSL []) n _ _ en
+    have hH : liftCfgSL [] (haltList c.tm (tailBits.map c.outputAlphabet.invFun)) =
+        ⟨some (.inr (some false)), (c.tm.initialState, none),
+          mkL c (Function.update (fun _ => []) c.tm.k₁ (tailBits.map c.outputAlphabet.invFun)) []⟩ := by
+      unfold liftCfgSL; rw [haltList_stk]; rfl
+    rw [hH] at s2
+    -- 3. pour `c.tm.k₁` onto aux stack
+    have s3 := phaseASL c.tm.initialState (fun _ => []) (tailBits.map c.outputAlphabet.invFun) []
+    have hB : ((tailBits.map c.outputAlphabet.invFun).map c.outputAlphabet).reverseAux [] =
+        tailBits.reverse := by
+      simp [List.reverseAux_eq, List.map_map, Function.comp_def, Equiv.invFun_as_coe]
+    rw [hB] at s3
+    have e1 : Function.update (fun j => ([] : List (c.tm.Γ j))) c.tm.k₁ [] =
+        Function.update (fun j => ([] : List (c.tm.Γ j))) c.tm.k₀ [] := by
+      funext j; simp
+    rw [e1] at s3
+    -- 4. pour aux stack back onto `c.tm.k₀` and jump to `checkSL`
+    have s4 := phaseBSL c.tm.initialState (fun _ => []) tailBits.reverse []
+    have hB2 : (tailBits.reverse.map c.inputAlphabet.symm).reverseAux [] =
+        tailBits.map c.inputAlphabet.invFun := by
+      simp [List.reverseAux_eq, List.map_reverse, Equiv.invFun_as_coe]
+    rw [hB2, ← initSL] at s4
+    -- 5. glue with IH on `as`
+    obtain ⟨N₂, hN₂, s5⟩ := ih
+    refine ⟨_, ?_,
+      iter_trans _ (iter_trans _ (iter_trans _ (iter_trans _ s1 s2) s3) s4) s5⟩
+    simp only [skipListTime, List.length_reverse, List.length_map, tailBits] at bn ⊢
+    omega
+
+end SkipList
+
+/-- Skipping an entire self-delimiting list `encodeList e l` from `encodeList e l ++ rest` is
+computed within `skipListTime e T (l, rest)` steps whenever elements of code `e` can be skipped
+within `T`; drafted by Neon, checked by Moin. Reuses `loopTM` lifting and `ComputableWithin`
+from `VETM.lean` (vETM toolkit). -/
+theorem computableWithin_skipList {α : Type} (e : α → List Bool) (T : α × List Bool → ℕ)
+    (hskip : ComputableWithin (fun p : α × List Bool => e p.1 ++ p.2) (fun l : List Bool => l)
+      Prod.snd T) :
+    ComputableWithin (fun p : List α × List Bool => encodeList e p.1 ++ p.2)
+      (fun l : List Bool => l) Prod.snd (skipListTime e T) := by
+  obtain ⟨c, hc⟩ := hskip
+  refine ⟨⟨skipListTM c, c.inputAlphabet, c.inputAlphabet⟩, fun ⟨l, rest⟩ => ?_⟩
+  obtain ⟨N, hN, hrun⟩ := skipListTM_run e T hc l rest
+  exact ⟨⟨⟨N, hrun⟩, hN⟩⟩
+
+/-- Start setting for skipping a whole `encodeList` given an element skipper running from `σ`. -/
+def StartSetting.skipList (σ : StartSetting) : StartSetting :=
+  ⟨σ.c + 3, max σ.k 1 + 1⟩
+
+/-- Auxiliary polynomial bound on `skipListTime` when the element skipper runs from start setting
+`σ`; drafted by Neon, checked by Moin. Reuses `StartSetting` from `VETM.lean` (vETM toolkit;
+start-setting packaging first author StevenHrovat, DMP). -/
+theorem skipListTime_le {α : Type} (e : α → List Bool) (σ : StartSetting)
+    (l : List α) (rest : List Bool) (M : ℕ) (hM : (encodeList e l ++ rest).length ≤ M) :
+    skipListTime e (fun p => σ.bound (e p.1 ++ p.2).length) (l, rest) ≤
+      l.length * ((σ.c + 3) * (M + 1) ^ max σ.k 1) + 1 := by
+  induction l with
+  | nil => simp [skipListTime]
+  | cons a as ih =>
+    have hlen : (encodeList e (a :: as) ++ rest).length =
+        1 + (e a).length + (encodeList e as ++ rest).length := by
+      rw [encodeList_cons]
+      simp only [List.cons_append, List.length_cons, List.append_assoc, List.length_append]
+      omega
+    have htail : (encodeList e as ++ rest).length ≤ M := by omega
+    have helem : (e a ++ (encodeList e as ++ rest)).length ≤ M := by
+      rw [List.length_append]; omega
+    have ih' := ih htail
+    have hM1 : 1 ≤ M + 1 := Nat.succ_pos M
+    have hpow1 : (M + 1) ^ σ.k ≤ (M + 1) ^ max σ.k 1 :=
+      Nat.pow_le_pow_right hM1 (le_max_left _ _)
+    have hpow2 : M + 1 ≤ (M + 1) ^ max σ.k 1 := by
+      calc M + 1 = (M + 1) ^ 1 := (pow_one _).symm
+        _ ≤ (M + 1) ^ max σ.k 1 := Nat.pow_le_pow_right hM1 (le_max_right _ _)
+    have hstep : σ.bound (e a ++ (encodeList e as ++ rest)).length ≤ σ.c * (M + 1) ^ max σ.k 1 := by
+      unfold StartSetting.bound
+      calc σ.c * ((e a ++ (encodeList e as ++ rest)).length + 1) ^ σ.k
+          ≤ σ.c * (M + 1) ^ σ.k :=
+            Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)
+        _ ≤ σ.c * (M + 1) ^ max σ.k 1 := Nat.mul_le_mul_left _ hpow1
+    have hcopy : 2 * (encodeList e as ++ rest).length + 3 ≤ 3 * (M + 1) ^ max σ.k 1 := by
+      nlinarith
+    simp only [skipListTime, List.length_cons]
+    nlinarith
+
+/-- Skipping an entire self-delimiting list runs from the explicit start setting
+`σ.skipList = ⟨σ.c + 3, max σ.k 1 + 1⟩` whenever elements can be skipped from `σ`; drafted by
+Neon, checked by Moin. Reuses `RunsFrom` and `computableWithin_mono` from `VETM.lean`
+(vETM toolkit; start-setting packaging first author StevenHrovat, DMP). -/
+theorem runsFrom_skipList {α : Type} {σ : StartSetting} (e : α → List Bool)
+    (hskip : RunsFrom σ (fun p : α × List Bool => e p.1 ++ p.2) (fun l : List Bool => l) Prod.snd) :
+    RunsFrom σ.skipList (fun p : List α × List Bool => encodeList e p.1 ++ p.2)
+      (fun l : List Bool => l) Prod.snd := by
+  refine computableWithin_mono _ _ _ _ _ (fun ⟨l, rest⟩ => ?_) (computableWithin_skipList e _ hskip)
+  set M := (encodeList e l ++ rest).length
+  have h1 := skipListTime_le e σ l rest M (le_refl M)
+  have hlen : l.length + 1 ≤ M := by
+    have := encodeList_length_ge e l
+    simp only [M, List.length_append]
+    omega
+  have hpos : 1 ≤ (σ.c + 3) * (M + 1) ^ max σ.k 1 :=
+    Nat.mul_pos (by omega) (Nat.pow_pos (Nat.succ_pos M))
+  have h2 : l.length * ((σ.c + 3) * (M + 1) ^ max σ.k 1) + 1 ≤
+      (l.length + 1) * ((σ.c + 3) * (M + 1) ^ max σ.k 1) := by
+    nlinarith
+  have h3 : (l.length + 1) * ((σ.c + 3) * (M + 1) ^ max σ.k 1) ≤
+      (M + 1) * ((σ.c + 3) * (M + 1) ^ max σ.k 1) :=
+    Nat.mul_le_mul_right _ (by omega)
+  have h4 : (M + 1) * ((σ.c + 3) * (M + 1) ^ max σ.k 1) = σ.skipList.bound M := by
+    simp only [StartSetting.skipList, StartSetting.bound, pow_succ]
+    ring
+  dsimp only
+  omega
+
+/-- Skipping an entire self-delimiting list of natural numbers (`encodeList encodeNat`) runs from
+the quadratic start setting `⟨4, 2⟩`; drafted by Neon, checked by Moin. Reuses `runsFrom_skipList`
+and `runsFrom_skipNat`. -/
+theorem runsFrom_skipNatList :
+    RunsFrom ⟨4, 2⟩ (fun p : List ℕ × List Bool => encodeList encodeNat p.1 ++ p.2)
+      (fun l : List Bool => l) Prod.snd :=
+  runsFrom_skipList encodeNat runsFrom_skipNat
+
+end VETM
+
+#print axioms VETM.computableWithin_pullback
+#print axioms VETM.runsFrom_pullback
+#print axioms VETM.flatMap_pair_length
+#print axioms VETM.encodeNat_length
+#print axioms VETM.encodeList_nil
+#print axioms VETM.encodeList_cons
+#print axioms VETM.encodeList_length_ge
+#print axioms VETM.list_map_id
+#print axioms VETM.unit_update_eq
+#print axioms VETM.computableWithin_tail
+#print axioms VETM.runsFrom_tail
+#print axioms VETM.skipNatTM_run
+#print axioms VETM.computableWithin_skipNat
+#print axioms VETM.computableWithin_skipNat_len
+#print axioms VETM.runsFrom_skipNat
+#print axioms VETM.computableWithin_skipTagged
+#print axioms VETM.runsFrom_skipTagged
+#print axioms VETM.computableWithin_skipInt
+#print axioms VETM.runsFrom_skipInt
+#print axioms VETM.computableWithin_skipListElem
+#print axioms VETM.computableWithin_skipListCons
+#print axioms VETM.runsFrom_skipListCons
+#print axioms VETM.stepAux_liftSL
+#print axioms VETM.simSL
+#print axioms VETM.phaseASL
+#print axioms VETM.phaseBSL
+#print axioms VETM.initSL
+#print axioms VETM.haltSL
+#print axioms VETM.skipListTM_run
+#print axioms VETM.computableWithin_skipList
+#print axioms VETM.skipListTime_le
+#print axioms VETM.runsFrom_skipList
+#print axioms VETM.runsFrom_skipNatList

@@ -55,7 +55,10 @@ Merges the two proposals where they agree, and keeps Opus's order of constructio
 * **On the Opus/Neon r-formula disagreement:** both derive r from counts. If +0.9 is the weight, a link needs a graded strength that is more than counts. If it is the angle or the projection, the weight formulas may stand and the grade enters the phase or the score.
 * **On "`?` held at ±i":** "open" becomes one of four sectors. A graded value between the sectors (e.g. +0.9) makes the boundaries between yes, turn, no and open a design question, not only which sector a link sits in.
 
+**Steven 16:40 (added after the round; the council has not seen it):** "+0.9 is the yes state of the 0...1 relatedness superposition." (CHARTER primitive 10; O15 closed with Moin's reading, O16 open: is the remainder 0.1 "no" or "?"?)
+* **Consequence (flag for the next council round):** the r-from-counts formulas (Opus: k/(k+u); Neon: why-prior x witness saturation x specificity) must produce a **yes-state weight in [0, 1]** of a relatedness superposition, not only a pull strength. Neither formula was built for this. They must also say what the remainder is (O16).
+
 ## 5. Open questions for Steven (from the round)
 * Is r the **pull** weight (Moin's reading of 16:32)? In which sense is r also the remaining uncertainty (Lesson 2)? (O13)
-* (16:39: the four-sector phase is confirmed.) Where does the graded value (+0.9) sit: angle, weight, or yes-projection? (O15) Is "no" the **flip** (quadrant 3) or the **across** direction (the answer-0 side of the projector)? (O14)
+* (16:39: the four-sector phase is confirmed.) O15 closed 16:40; O16: does the remainder (0.1) count as "no" or as "?". Is "no" the **flip** (quadrant 3) or the **across** direction (the answer-0 side of the projector)? (O14)
 * What does "MCP/vAPI" mean for KBL? (O1)

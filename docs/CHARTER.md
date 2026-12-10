@@ -49,6 +49,7 @@ The council repository is private; it is cited by commit only. Its design-round 
    **R.11b** (the first author's reading plus classical parts): "a question is a point by its definiteness, its answer a line through it that gives it only +, never a vector; ... the sector map ., r, ., ? and "Is there a right angle?" as the universally answerable question ... Care: the question is the projector, its eigenvalues the answers; "only the + side carries meaning" is a reading (R.9a), since the answer-0 side holds states too; quadrant 3 is two r from quadrant 1, the right angle the corner at quadrant 2".
    **Nothing in these rows says "yes", "no", "link", "phase" or "retrieval".**
 9. **[S]** (Steven, 2026-12-10, 16:39, replying to Moin's four-sector reading "the phase isn't just yes (0) or no (π)... any of the four sectors, yes and no opposite, the turn at r, and an open ?"): "Correct, it's often not 100% fully related like 1+1=2, more like "glass is +0.9 entangled with brittle", so how related two or more concepts are!"
+10. **[S]** (Steven, 2026-12-10, 16:40, answering O15): "+0.9 is the yes state of the 0...1 relatedness superposition."
 
 ## 3a. Design core of KBL
 **[I]** (the group's reading of primitives 1, 6 and 7; **not yet confirmed by Steven**): every link is (A, why, B) and carries one complex factor r*e^{i*phi}.
@@ -107,7 +108,8 @@ Changes (each is a proposal until DESIGN-v0 is decided):
 * **O12** How the pull propagates and decays over neighbouring labels, and how flooding is prevented (a rule, not a wish).
 * **O13** Steven's confirmation that r should be read as the pull weight (section 3a).
 * **O14** The four-sector phase is CONFIRMED (Steven 16:39). Still open: whether it beats binary 0/pi in retrieval, and how a 1D chain of links maps to the sector map.
-* **O15** Where the graded value sits (Steven 16:39: "glass is +0.9 entangled with brittle"). Is the graded value (+0.9) (a) the angle phi, (b) the weight r with phi in {0, pi}, or (c) the yes-projection Re(r*e^{i*phi})? Asked of Steven; unanswered.
+* **O15 (closed, answered by Steven 16:40, primitive 10).** **[I] Moin's reading, not Steven's words:** a link is a superposition on a 0..1 relatedness scale between not-related (0) and related (1); the graded value (+0.9) is its yes-state weight, closest to option (c), the yes-projection Re(r*e^{i*phi}). This connects to the confirmed tick reading (decay = uncertainty decaying into certainty, count +1) as the moment a check settles a link.
+* **O16** Does the remainder (0.1) count as "no" (pi) or as still-undecided "?"? Asked of Steven; unanswered.
 * **O10** Whether Adhara's frozen 40-query set can be reused or only as a regression set (n = 40 is too small to decide anything).
 
 ## 8. Process

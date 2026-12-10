@@ -93,6 +93,38 @@ leancheck (pinned Mathlib, HOME=/home/box): compiled, no sorry, axioms only prop
 
 Where the rest breaks for 8b3738ad7eeb (Robson piece 1/2): the loop brick gives the "repeat a step on a work stack" shell, with the work stack living inside the state's code. What is still missing is the step machine itself: a machine that parses the coded DFS state (work stack of (vertex-set, partial value) frames under `encodeNat`/`encodeList`), calls the hub's `step` machine on the top node, looks small nodes up in `tab`, and re-encodes the state, all within a polynomial budget. That needs encoding-level parse/emit bricks (split an `encodeList` code, pop or push one frame) that are not built yet.
 
+### 2c. vETM poly-time machine bricks (end of `vETM/VETM.lean`)
+
+[S] Steven, 2026-12-10 22:09 (CET): "A vETM polynomial time machine seems to be the next missing piece of tooling :)".
+[S] Steven, 2026-12-10 22:15 (CET), relayed: the machine's start setting is the polynomial bound (c, k), handed in up front and not computed; every step after it is counted; first author StevenHrovat (DMP). The attribution sits in docstrings/comments only.
+
+The hub's poly-time notion [R] is `PEqualNP.Library.ComputableInPolyTime ea eb f := Nonempty (Turing.TM2ComputableInPolyTime ea eb f)` (hub file `PEqualNP/Defs/Base.lean`, pnp closure 6b010a357760, lines 30-32), i.e. Mathlib's machine with a `time : Polynomial ℕ` and runs within `time.eval (ea a).length` steps. `DecidableInPolyTime`, `P`, `PolyTimeReducible` sit on top of it (lines 40-41, 55-56, 68-71). Their bodies are copied byte for byte into namespace `VETM`; in a hand-in delete them, `import PEqualNP.Defs.Base`, `open PEqualNP.Library`. Only `List Bool` codes are covered (the alphabet of `P` and `PolyTimeReducible`), not `NP`'s `Bool ⊕ Bool` pair code.
+
+| brick | English |
+|---|---|
+| `poly_eval_le` | every polynomial over ℕ is below `c * (n+1)^k` for some c, k |
+| `computableInPolyTime_iff` | hub poly-time = `ComputableWithin` within `p.eval (length)` for some polynomial p |
+| `decidableInPolyTime_iff` | the same for deciders and `DecidableWithin` |
+| `computableInPolyTime_of_within` | a vETM machine within `c * (length+1)^k` steps is poly-time in the hub's sense |
+| `computableWithin_out_len`, `computableInPolyTime_out_len` | a machine writes at most input length + M x steps symbols, so poly-time output is poly-long |
+| `computableInPolyTime_comp` | poly-time machines compose |
+| `computableInPolyTime_id`, `computableInPolyTime_congr` | identity is poly-time; only the output bits matter |
+| `decidableInPolyTime_comp` | (Karp) poly-time reduction then poly-time decider = poly-time decider for the pulled-back set |
+| `computableInPolyTime_pair`, `decidableInPolyTime_inter`, `decidableInPolyTime_compl` | two poly deciders combine through any 2-bit op; so intersection and complement stay poly-time |
+| `computableInPolyTime_loop` | a time-bounded step repeated a polynomial number of rounds, each within a polynomial budget, is poly-time |
+| `P_of_polyTimeReducible`, `polyTimeReducible_refl`, `_trans`, `polyTimeReducible_of_within` | Karp reductions pull P back, are reflexive and chain; a vETM machine with a polynomial budget is a Karp reduction |
+| `StartSetting`, `.bound`, `RunsFrom`, `DecidesFrom` | start setting: the bound `c * (n+1)^k` is given up front; a machine runs from it if every counted step fits |
+| `RunsFrom.polyTime`, `exists_runsFrom`, `RunsFrom.mono` | running from a start setting is exactly hub poly-time; a larger setting still fits |
+| `RunsFrom.comp`, `DecidesFrom.comp` | the start setting carries through composition: the composite runs from the explicit `σ₁.comp σ₂ K M = ⟨K*(c₁ + c₂*(2+c₁*M)^k₂ + 2), (k₁+1)*(k₂+1)⟩` (K, M machine constants) |
+| `DecidesFrom.polyTime`, `polyTimeReducible_of_runsFrom` | a decider / reduction handed in with its start setting is hub poly-time / a hub Karp reduction |
+
+Worked example: `vETM/examples/ReduceThenFilter_polytime.lean` (whole toolkit file + `VETM.Example`): a Karp reduction to a language in P, intersected with a language in P, is in P; same with the reduction handed in as a machine with its start setting; the complement too.
+leancheck (pinned Mathlib, HOME=/home/box, 2026-12-10 ~22:25 CET): both files compiled, no sorry, every `#print axioms` shows only propext / Classical.choice / Quot.sound (34 in VETM.lean, 38 in the example).
+
+Already on the hub [R] (RESTS of the open pnp rows, `og show`): several of these facts are accepted results a hand-in can import instead of pasting: `b57c9517ba32` (ComputableInPolyTime composes, any alphabets), `8387585bde47` (identity), `4aa6164c5aa0` (poly-long output), `eaf3d199c2e5` / `7f2077267ffe` (reducibility refl, trans, pulls P back), `1be6069d8c7f` (diagonal into the pair code). What is new here: the bridge between those and the vETM `ComputableWithin` bricks (loop, fan-out), the explicit start-setting bound through composition, and the `DecidableInPolyTime` closure under ∩ / complement for any `List Bool`-coded type.
+
+Open steps: (1) `NP`-side bricks need the `Bool ⊕ Bool` alphabet of `encodePair`; the vETM machines here are `Bool → Bool` only. (2) Parse/emit bricks for `encodeList`/`encodeNat` codes (still the missing piece for 8b3738ad7eeb, see above). (3) `StartSetting.comp` names K and M only existentially; they come from the two machines, not from the settings alone.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

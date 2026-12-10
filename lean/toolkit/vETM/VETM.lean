@@ -16,6 +16,11 @@ The machine construction (`compTM`, `comp_run`, `out_len`, the `copyA`/`copyB` b
 council's ETM-pack proof of hub task 9752f32939b0 by Claude Opus (council
 opengoat/etm-pack/runs/claude/E5.lean, 2026-12-10), reused unchanged; the new bricks are at the end.
 
+Poly-time section (end of file): the hub's `PEqualNP.Library.ComputableInPolyTime`,
+`DecidableInPolyTime`, `P`, `PolyTimeReducible` (bodies byte for byte, pnp closure 6b010a357760)
+and bricks that read them as `ComputableWithin` budgets, plus the start-setting packaging
+(`StartSetting`, `RunsFrom`, `DecidesFrom`; first author StevenHrovat, DMP, in comments only).
+
 DMP gloss: [S] "I called DMP an Existence Turing Machine (ETM)" (gravity PREP.md 1315-1317).
 [S] O-ETM-1 (Steven, 2026-12-10 18:06): a competent ETM = time-bounded machines that chain
 together with step counts adding up. [S] "vETM" is Steven's name (limit docs/vETM-E0-CLM-design.md).
@@ -1425,3 +1430,404 @@ end VETM
 #print axioms VETM.computableWithin_loop_le
 
 #print axioms VETM.computableWithin_pair
+
+/-! ## vETM polynomial-time machine bricks
+
+English first: a machine that runs within a polynomial number of steps in the length of its
+input code, followed by another such machine, is again such a machine; so poly-time reductions
+compose, and a poly-time decider after a poly-time reduction is a poly-time decider.
+
+The hub's own polynomial-time notions are `PEqualNP.Library.ComputableInPolyTime`,
+`DecidableInPolyTime`, `P` and `PolyTimeReducible` (hub file `PEqualNP/Defs/Base.lean`, pnp closure
+6b010a357760, lines 30-32, 40-41, 55-56, 68-71). Their bodies are copied byte for byte below, in
+the local namespace `VETM`. In a hand-in: delete the four local definitions, add
+`import PEqualNP.Defs.Base` and `open PEqualNP.Library`. These bricks cover the binary alphabet
+(`List Bool` codes), which is the alphabet of `P` and `PolyTimeReducible`; `NP`'s verifier uses the
+`Bool ⊕ Bool` alphabet of `encodePair` and is not covered here. -/
+
+namespace VETM
+open Turing
+
+def ComputableInPolyTime {α β αΓ βΓ : Type} (ea : α → List αΓ) (eb : β → List βΓ) (f : α → β) :
+    Prop :=
+  Nonempty (Turing.TM2ComputableInPolyTime ea eb f)
+
+def DecidableInPolyTime {α αΓ : Type} (ea : α → List αΓ) (S : Set α) : Prop :=
+  ∃ f : α → Bool, (∀ a, a ∈ S ↔ f a = true) ∧ ComputableInPolyTime ea Computability.encodeBool f
+
+def P : Set (Language Bool) :=
+  {L | DecidableInPolyTime (fun x : List Bool => x) L}
+
+def PolyTimeReducible (L₁ L₂ : Language Bool) : Prop :=
+  ∃ f : List Bool → List Bool,
+    ComputableInPolyTime (fun x : List Bool => x) (fun x : List Bool => x) f ∧
+      ∀ x, x ∈ L₁ ↔ f x ∈ L₂
+
+/-- Every polynomial with natural coefficients is bounded by `c * (n+1)^k` for some `c` and `k`
+(the `PolyBdd` shape of `TickBudget.lean`). -/
+theorem poly_eval_le (p : Polynomial ℕ) : ∃ c k : ℕ, ∀ n : ℕ, p.eval n ≤ c * (n + 1) ^ k := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+    obtain ⟨c₁, k₁, h₁⟩ := hp
+    obtain ⟨c₂, k₂, h₂⟩ := hq
+    refine ⟨c₁ + c₂, max k₁ k₂, fun n => ?_⟩
+    have e₁ : (n + 1) ^ k₁ ≤ (n + 1) ^ max k₁ k₂ :=
+      Nat.pow_le_pow_right (Nat.succ_pos n) (le_max_left _ _)
+    have e₂ : (n + 1) ^ k₂ ≤ (n + 1) ^ max k₁ k₂ :=
+      Nat.pow_le_pow_right (Nat.succ_pos n) (le_max_right _ _)
+    rw [Polynomial.eval_add]
+    calc p.eval n + q.eval n ≤ c₁ * (n + 1) ^ k₁ + c₂ * (n + 1) ^ k₂ :=
+          Nat.add_le_add (h₁ n) (h₂ n)
+      _ ≤ c₁ * (n + 1) ^ max k₁ k₂ + c₂ * (n + 1) ^ max k₁ k₂ :=
+          Nat.add_le_add (Nat.mul_le_mul_left _ e₁) (Nat.mul_le_mul_left _ e₂)
+      _ = (c₁ + c₂) * (n + 1) ^ max k₁ k₂ := by ring
+  | monomial i a =>
+    refine ⟨a, i, fun n => ?_⟩
+    rw [Polynomial.eval_monomial]
+    exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (Nat.le_succ n) i)
+
+/-- The hub's poly-time notion, read as a `ComputableWithin` budget: computable in polynomial time
+means computable within `p (length of the input code)` steps for some polynomial `p`. -/
+theorem computableInPolyTime_iff {α β : Type} (ea : α → List Bool) (eb : β → List Bool)
+    (g : α → β) :
+    ComputableInPolyTime ea eb g ↔
+      ∃ p : Polynomial ℕ, ComputableWithin ea eb g (fun a => p.eval (ea a).length) := by
+  constructor
+  · rintro ⟨c⟩
+    exact ⟨c.time, c.toTM2ComputableAux, fun a => ⟨c.outputsFun a⟩⟩
+  · rintro ⟨p, c, hc⟩
+    exact ⟨{ toTM2ComputableAux := c, time := p, outputsFun := fun a => (hc a).some }⟩
+
+/-- A machine within a budget bounded by `c * (length + 1)^k` is a poly-time machine in the
+hub's sense. -/
+theorem computableInPolyTime_of_within {α β : Type} (ea : α → List Bool) (eb : β → List Bool)
+    (g : α → β) (T : α → ℕ) (h : ComputableWithin ea eb g T)
+    (hT : ∃ c k : ℕ, ∀ a, T a ≤ c * ((ea a).length + 1) ^ k) :
+    ComputableInPolyTime ea eb g := by
+  obtain ⟨c, k, hck⟩ := hT
+  refine (computableInPolyTime_iff ea eb g).2
+    ⟨Polynomial.C c * (Polynomial.X + 1) ^ k, computableWithin_mono ea eb g T _ (fun a => ?_) h⟩
+  simpa using hck a
+
+/-- A time-bounded machine writes at most a constant number of symbols per step, so the output
+code is at most the input length plus `M` times the step budget, for a constant `M`. -/
+theorem computableWithin_out_len {α β : Type} (ea : α → List Bool) (eb : β → List Bool)
+    (g : α → β) (T : α → ℕ) (h : ComputableWithin ea eb g T) :
+    ∃ M : ℕ, ∀ a, (eb (g a)).length ≤ (ea a).length + T a * M := by
+  obtain ⟨c, hc⟩ := h
+  refine ⟨maxPush c.tm, fun a => ?_⟩
+  obtain ⟨⟨⟨n, e⟩, b⟩⟩ := hc a
+  change n ≤ T a at b
+  have hl := out_len c.tm _ _ n e
+  simp only [List.length_map] at hl
+  have : n * maxPush c.tm ≤ T a * maxPush c.tm := Nat.mul_le_mul_right _ b
+  omega
+
+/-- A poly-time machine writes an output code of length polynomial in the input length. -/
+theorem computableInPolyTime_out_len {α β : Type} (ea : α → List Bool) (eb : β → List Bool)
+    (g : α → β) (h : ComputableInPolyTime ea eb g) :
+    ∃ c k : ℕ, ∀ a, (eb (g a)).length ≤ c * ((ea a).length + 1) ^ k := by
+  obtain ⟨p, hp⟩ := (computableInPolyTime_iff ea eb g).1 h
+  obtain ⟨M, hM⟩ := computableWithin_out_len ea eb g _ hp
+  obtain ⟨c, k, hck⟩ := poly_eval_le p
+  refine ⟨1 + c * M, k + 1, fun a => ?_⟩
+  set n := (ea a).length
+  have h1 : n ≤ (n + 1) ^ (k + 1) :=
+    (Nat.le_succ n).trans (Nat.le_self_pow (Nat.succ_ne_zero k) _)
+  have h2 : (n + 1) ^ k ≤ (n + 1) ^ (k + 1) := Nat.pow_le_pow_right (Nat.succ_pos n) (Nat.le_succ k)
+  have h3 : p.eval n * M ≤ c * (n + 1) ^ (k + 1) * M :=
+    Nat.mul_le_mul_right _ ((hck n).trans (Nat.mul_le_mul_left _ h2))
+  calc (eb (g a)).length ≤ n + p.eval n * M := hM a
+    _ ≤ (n + 1) ^ (k + 1) + c * (n + 1) ^ (k + 1) * M := Nat.add_le_add h1 h3
+    _ = (1 + c * M) * (n + 1) ^ (k + 1) := by ring
+
+/-- **Poly-time machines compose.** A poly-time machine for `g` followed by a poly-time machine
+for `h` is a poly-time machine for `h ∘ g` (the budgets add, and the hand-over is poly-long). -/
+theorem computableInPolyTime_comp {α β γ : Type} (ea : α → List Bool) (eb : β → List Bool)
+    (ec : γ → List Bool) (g : α → β) (h : β → γ) (h₁ : ComputableInPolyTime ea eb g)
+    (h₂ : ComputableInPolyTime eb ec h) : ComputableInPolyTime ea ec (h ∘ g) := by
+  obtain ⟨C, K', hC⟩ := computableInPolyTime_out_len ea eb g h₁
+  obtain ⟨p₁, hp₁⟩ := (computableInPolyTime_iff ea eb g).1 h₁
+  obtain ⟨p₂, hp₂⟩ := (computableInPolyTime_iff eb ec h).1 h₂
+  obtain ⟨c₂, k₂, hc₂⟩ := poly_eval_le p₂
+  obtain ⟨K, hK⟩ := computableWithin_comp ea eb ec g h _ _ hp₁ hp₂
+  refine (computableInPolyTime_iff ea ec (h ∘ g)).2
+    ⟨Polynomial.C K * (p₁ + Polynomial.C c₂ *
+        (Polynomial.C (C + 1) * (Polynomial.X + 1) ^ K') ^ k₂ + Polynomial.X + 1),
+      computableWithin_mono ea ec (h ∘ g) _ _ (fun a => ?_) hK⟩
+  simp only [Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_pow, Polynomial.eval_C,
+    Polynomial.eval_X, Polynomial.eval_one]
+  set n := (ea a).length
+  have hp : 1 ≤ (n + 1) ^ K' := Nat.one_le_pow _ _ (Nat.succ_pos n)
+  have hL : (eb (g a)).length + 1 ≤ (C + 1) * (n + 1) ^ K' := by
+    have := hC a
+    calc (eb (g a)).length + 1 ≤ C * (n + 1) ^ K' + (n + 1) ^ K' := Nat.add_le_add this hp
+      _ = (C + 1) * (n + 1) ^ K' := by ring
+  have hT : p₂.eval (eb (g a)).length ≤ c₂ * ((C + 1) * (n + 1) ^ K') ^ k₂ :=
+    (hc₂ _).trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hL _))
+  exact Nat.mul_le_mul_left _ (by omega)
+
+/-- **Identity is poly-time**: the do-nothing machine on bit lists. -/
+theorem computableInPolyTime_id :
+    ComputableInPolyTime (fun l : List Bool => l) (fun l : List Bool => l) id :=
+  computableInPolyTime_of_within _ _ _ _ computableWithin_id ⟨1, 0, fun _ => by simp⟩
+
+/-- Only the output bits matter: two functions with the same output codes are poly-time together. -/
+theorem computableInPolyTime_congr {α β γ : Type} (ea : α → List Bool) (eb : β → List Bool)
+    (ec : γ → List Bool) (g : α → β) (g' : α → γ) (hbits : ∀ a, eb (g a) = ec (g' a))
+    (h : ComputableInPolyTime ea eb g) : ComputableInPolyTime ea ec g' := by
+  obtain ⟨p, hp⟩ := (computableInPolyTime_iff ea eb g).1 h
+  exact (computableInPolyTime_iff ea ec g').2 ⟨p, computableWithin_congr ea eb ec g g' _ hbits hp⟩
+
+/-- The hub's poly-time decidability, read as a `DecidableWithin` budget: decidable in polynomial
+time means decidable within `p (length of the input code)` steps for some polynomial `p`. -/
+theorem decidableInPolyTime_iff {α : Type} (ea : α → List Bool) (S : Set α) :
+    DecidableInPolyTime ea S ↔
+      ∃ p : Polynomial ℕ, DecidableWithin ea S (fun a => p.eval (ea a).length) := by
+  constructor
+  · rintro ⟨f, hf, hc⟩
+    obtain ⟨p, c, hc⟩ := (computableInPolyTime_iff ea _ f).1 hc
+    exact ⟨p, f, c, hf, hc⟩
+  · rintro ⟨p, f, c, hf, hc⟩
+    exact ⟨f, hf, (computableInPolyTime_iff ea _ f).2 ⟨p, c, hc⟩⟩
+
+/-- **Karp brick.** A poly-time decider for `S` after a poly-time machine for `g` is a poly-time
+decider for `{a | g a ∈ S}`. -/
+theorem decidableInPolyTime_comp {α β : Type} (ea : α → List Bool) (eb : β → List Bool)
+    (g : α → β) (S : Set β) (h₁ : ComputableInPolyTime ea eb g)
+    (h₂ : DecidableInPolyTime eb S) : DecidableInPolyTime ea {a | g a ∈ S} := by
+  obtain ⟨f, hf, hc⟩ := h₂
+  exact ⟨f ∘ g, fun a => hf (g a),
+    computableInPolyTime_comp ea eb Computability.encodeBool g f h₁ hc⟩
+
+/-- **Fan-out brick, poly-time.** Two poly-time deciders on the same input combine, through any
+two-bit operation, into one poly-time decider. -/
+theorem computableInPolyTime_pair {α : Type} (ea : α → List Bool) (f g : α → Bool)
+    (op : Bool → Bool → Bool) (h₁ : ComputableInPolyTime ea Computability.encodeBool f)
+    (h₂ : ComputableInPolyTime ea Computability.encodeBool g) :
+    ComputableInPolyTime ea Computability.encodeBool (fun a => op (f a) (g a)) := by
+  obtain ⟨p₁, hp₁⟩ := (computableInPolyTime_iff ea _ f).1 h₁
+  obtain ⟨p₂, hp₂⟩ := (computableInPolyTime_iff ea _ g).1 h₂
+  refine (computableInPolyTime_iff ea _ _).2
+    ⟨p₁ + p₂ + 3 * Polynomial.X + 5, computableWithin_mono ea _ _ _ _ (fun a => ?_)
+      (computableWithin_pair ea f g op _ _ hp₁ hp₂)⟩
+  simp
+
+/-- Poly-time deciders are closed under intersection. -/
+theorem decidableInPolyTime_inter {α : Type} (ea : α → List Bool) (S S' : Set α)
+    (h₁ : DecidableInPolyTime ea S) (h₂ : DecidableInPolyTime ea S') :
+    DecidableInPolyTime ea (S ∩ S') := by
+  obtain ⟨f, hf, hc⟩ := h₁
+  obtain ⟨g, hg, hd⟩ := h₂
+  refine ⟨fun a => f a && g a, fun a => ?_, computableInPolyTime_pair ea f g (· && ·) hc hd⟩
+  simp [Set.mem_inter_iff, hf, hg]
+
+/-- Poly-time deciders are closed under complement. -/
+theorem decidableInPolyTime_compl {α : Type} (ea : α → List Bool) (S : Set α)
+    (h : DecidableInPolyTime ea S) : DecidableInPolyTime ea Sᶜ := by
+  obtain ⟨f, hf, hc⟩ := h
+  refine ⟨fun a => !f a, fun a => ?_, computableInPolyTime_pair ea f f (fun x _ => !x) hc hc⟩
+  simp [hf]
+
+/-- **Loop brick, poly-time.** A time-bounded step repeated a polynomial number of rounds, each
+round within a polynomial budget (step plus hand-over), is a poly-time machine in the hub's sense. -/
+theorem computableInPolyTime_loop {S' : Type} (e : S' → List Bool) (F : S' → S') (T R B : S' → ℕ)
+    (hF : ComputableWithin e e F T)
+    (hgo : ∀ s, ∀ i < R s, (e (F^[i + 1] s)).head?.getD false = false)
+    (hstop : ∀ s, (e (F^[R s + 1] s)).head?.getD false = true)
+    (hB : ∀ s, ∀ i ≤ R s, T (F^[i] s) + 2 * (e (F^[i + 1] s)).length + 3 ≤ B s)
+    (hR : ∃ c k : ℕ, ∀ s, R s + 1 ≤ c * ((e s).length + 1) ^ k)
+    (hBp : ∃ c k : ℕ, ∀ s, B s ≤ c * ((e s).length + 1) ^ k) :
+    ComputableInPolyTime e e (fun s => F^[R s + 1] s) := by
+  obtain ⟨c₁, k₁, h₁⟩ := hR
+  obtain ⟨c₂, k₂, h₂⟩ := hBp
+  refine computableInPolyTime_of_within e e _ _
+    (computableWithin_loop_le e F T R B hF hgo hstop hB) ⟨c₁ * c₂, k₁ + k₂, fun s => ?_⟩
+  calc (R s + 1) * B s ≤ (c₁ * ((e s).length + 1) ^ k₁) * (c₂ * ((e s).length + 1) ^ k₂) :=
+        Nat.mul_le_mul (h₁ s) (h₂ s)
+    _ = c₁ * c₂ * ((e s).length + 1) ^ (k₁ + k₂) := by ring
+
+/-- **Karp reductions transfer membership in P.** If `L₁` poly-time reduces to `L₂` and `L₂` is in
+`P`, then `L₁` is in `P`. -/
+theorem P_of_polyTimeReducible {L₁ L₂ : Language Bool} (hr : PolyTimeReducible L₁ L₂)
+    (h : L₂ ∈ P) : L₁ ∈ P := by
+  obtain ⟨f, hf, hx⟩ := hr
+  have := decidableInPolyTime_comp (fun x : List Bool => x) (fun x : List Bool => x) f L₂ hf h
+  have e : L₁ = {a | f a ∈ L₂} := Set.ext hx
+  show DecidableInPolyTime (fun x : List Bool => x) L₁
+  rw [e]
+  exact this
+
+/-- A vETM machine for `f` within a `c * (length + 1)^k` budget that maps members to members and
+non-members to non-members is a Karp reduction in the hub's sense. -/
+theorem polyTimeReducible_of_within {L₁ L₂ : Language Bool} (f : List Bool → List Bool)
+    (T : List Bool → ℕ) (hf : ComputableWithin (fun x : List Bool => x) (fun x : List Bool => x) f T)
+    (hT : ∃ c k : ℕ, ∀ x : List Bool, T x ≤ c * (x.length + 1) ^ k)
+    (hx : ∀ x, x ∈ L₁ ↔ f x ∈ L₂) : PolyTimeReducible L₁ L₂ :=
+  ⟨f, computableInPolyTime_of_within _ _ f T hf hT, hx⟩
+
+/-- Every language poly-time reduces to itself. -/
+theorem polyTimeReducible_refl (L : Language Bool) : PolyTimeReducible L L :=
+  ⟨id, computableInPolyTime_id, fun _ => Iff.rfl⟩
+
+/-- Poly-time reductions chain. -/
+theorem polyTimeReducible_trans {L₁ L₂ L₃ : Language Bool} (h₁ : PolyTimeReducible L₁ L₂)
+    (h₂ : PolyTimeReducible L₂ L₃) : PolyTimeReducible L₁ L₃ := by
+  obtain ⟨f, hf, hx⟩ := h₁
+  obtain ⟨g, hg, hy⟩ := h₂
+  exact ⟨g ∘ f, computableInPolyTime_comp _ _ _ f g hf hg, fun x => (hx x).trans (hy (f x))⟩
+
+end VETM
+
+#print axioms VETM.poly_eval_le
+#print axioms VETM.computableInPolyTime_iff
+#print axioms VETM.computableInPolyTime_of_within
+#print axioms VETM.computableWithin_out_len
+#print axioms VETM.computableInPolyTime_out_len
+#print axioms VETM.computableInPolyTime_comp
+#print axioms VETM.computableInPolyTime_id
+#print axioms VETM.computableInPolyTime_congr
+#print axioms VETM.decidableInPolyTime_iff
+#print axioms VETM.decidableInPolyTime_comp
+#print axioms VETM.computableInPolyTime_pair
+#print axioms VETM.decidableInPolyTime_inter
+#print axioms VETM.decidableInPolyTime_compl
+#print axioms VETM.computableInPolyTime_loop
+#print axioms VETM.P_of_polyTimeReducible
+#print axioms VETM.polyTimeReducible_of_within
+#print axioms VETM.polyTimeReducible_refl
+#print axioms VETM.polyTimeReducible_trans
+
+/-! ### Start setting: the polynomial bound handed in up front
+
+[S] Steven Hrovat, 2026-12-10 22:15 (CET), relayed: the poly-time machine's initial start setting is
+the polynomial bound `(c, k)`, handed in up front and not computed; every step after it is counted.
+First author of this packaging: StevenHrovat (DMP). Attribution lives in comments only; the hub
+definitions above are unchanged. -/
+
+namespace VETM
+
+/-- Start setting (first author: StevenHrovat, DMP): the polynomial bound `c * (n+1)^k` is given
+up front; every step after it is counted. -/
+structure StartSetting where
+  /-- the constant factor of the bound -/
+  c : ℕ
+  /-- the exponent of the bound -/
+  k : ℕ
+
+/-- The step allowance a start setting grants on an input code of length `n`: `c * (n+1)^k`. -/
+def StartSetting.bound (σ : StartSetting) (n : ℕ) : ℕ := σ.c * (n + 1) ^ σ.k
+
+/-- A machine for `g` runs from start setting `σ`: on every input it halts with the code of
+`g a` within `σ.bound (length of the input code)` counted steps. -/
+def RunsFrom {α β : Type} (σ : StartSetting) (ea : α → List Bool) (eb : β → List Bool)
+    (g : α → β) : Prop :=
+  ComputableWithin ea eb g (fun a => σ.bound (ea a).length)
+
+/-- A decider for `S` runs from start setting `σ`. -/
+def DecidesFrom {α : Type} (σ : StartSetting) (ea : α → List Bool) (S : Set α) : Prop :=
+  DecidableWithin ea S (fun a => σ.bound (ea a).length)
+
+/-- The start setting of a composite, from the two given settings and two machine constants:
+`K` (the chaining factor of `computableWithin_comp`) and `M` (symbols written per step). -/
+def StartSetting.comp (σ₁ σ₂ : StartSetting) (K M : ℕ) : StartSetting :=
+  ⟨K * (σ₁.c + σ₂.c * (2 + σ₁.c * M) ^ σ₂.k + 2), (σ₁.k + 1) * (σ₂.k + 1)⟩
+
+/-- A machine that runs from a start setting is poly-time in the hub's sense. -/
+theorem RunsFrom.polyTime {α β : Type} {σ : StartSetting} {ea : α → List Bool}
+    {eb : β → List Bool} {g : α → β} (h : RunsFrom σ ea eb g) : ComputableInPolyTime ea eb g :=
+  computableInPolyTime_of_within ea eb g _ h ⟨σ.c, σ.k, fun _ => le_refl _⟩
+
+/-- Every poly-time machine in the hub's sense runs from some start setting. -/
+theorem exists_runsFrom {α β : Type} (ea : α → List Bool) (eb : β → List Bool) (g : α → β)
+    (h : ComputableInPolyTime ea eb g) : ∃ σ : StartSetting, RunsFrom σ ea eb g := by
+  obtain ⟨p, hp⟩ := (computableInPolyTime_iff ea eb g).1 h
+  obtain ⟨c, k, hck⟩ := poly_eval_le p
+  exact ⟨⟨c, k⟩, computableWithin_mono ea eb g _ _ (fun a => hck _) hp⟩
+
+/-- A larger start setting never breaks a machine that already runs from a smaller one. -/
+theorem RunsFrom.mono {α β : Type} {σ σ' : StartSetting} {ea : α → List Bool}
+    {eb : β → List Bool} {g : α → β} (hle : ∀ n, σ.bound n ≤ σ'.bound n)
+    (h : RunsFrom σ ea eb g) : RunsFrom σ' ea eb g :=
+  computableWithin_mono ea eb g _ _ (fun a => hle _) h
+
+/-- **The start setting carries through composition.** If `g` runs from `σ₁` and `h` runs from
+`σ₂`, then `h ∘ g` runs from the explicit setting `σ₁.comp σ₂ K M`, for two machine constants. -/
+theorem RunsFrom.comp {α β γ : Type} {σ₁ σ₂ : StartSetting} {ea : α → List Bool}
+    {eb : β → List Bool} {ec : γ → List Bool} {g : α → β} {h : β → γ}
+    (h₁ : RunsFrom σ₁ ea eb g) (h₂ : RunsFrom σ₂ eb ec h) :
+    ∃ K M : ℕ, RunsFrom (σ₁.comp σ₂ K M) ea ec (h ∘ g) := by
+  obtain ⟨M, hM⟩ := computableWithin_out_len ea eb g _ h₁
+  obtain ⟨K, hK⟩ := computableWithin_comp ea eb ec g h _ _ h₁ h₂
+  refine ⟨K, M, computableWithin_mono ea ec (h ∘ g) _ _ (fun a => ?_) hK⟩
+  obtain ⟨c₁, k₁⟩ := σ₁
+  obtain ⟨c₂, k₂⟩ := σ₂
+  have h0 := hM a
+  simp only [StartSetting.bound, StartSetting.comp] at h0 ⊢
+  set n := (ea a).length
+  have hk1 : k₁ ≤ (k₁ + 1) * (k₂ + 1) := by nlinarith
+  have hk2 : 1 ≤ (k₁ + 1) * (k₂ + 1) := by nlinarith
+  have hn1 : 1 ≤ n + 1 := Nat.succ_pos n
+  have hA : (n + 1) ^ k₁ ≤ (n + 1) ^ (k₁ + 1) := Nat.pow_le_pow_right hn1 (Nat.le_succ _)
+  have hB : n + 1 ≤ (n + 1) ^ (k₁ + 1) := Nat.le_self_pow (Nat.succ_ne_zero _) _
+  -- the hand-over: its length plus one is at most (2 + c₁ M) (n+1)^(k₁+1)
+  have hL : (eb (g a)).length + 1 ≤ (2 + c₁ * M) * (n + 1) ^ (k₁ + 1) := by
+    have : c₁ * (n + 1) ^ k₁ * M ≤ c₁ * M * (n + 1) ^ (k₁ + 1) := by
+      calc c₁ * (n + 1) ^ k₁ * M = c₁ * M * (n + 1) ^ k₁ := by ring
+        _ ≤ c₁ * M * (n + 1) ^ (k₁ + 1) := Nat.mul_le_mul_left _ hA
+    have h1 : 1 ≤ (n + 1) ^ (k₁ + 1) := Nat.one_le_pow _ _ hn1
+    calc (eb (g a)).length + 1 ≤ n + c₁ * (n + 1) ^ k₁ * M + 1 := by omega
+      _ ≤ (n + 1) ^ (k₁ + 1) + c₁ * M * (n + 1) ^ (k₁ + 1) + (n + 1) ^ (k₁ + 1) := by omega
+      _ = (2 + c₁ * M) * (n + 1) ^ (k₁ + 1) := by ring
+  have hT₂ : c₂ * ((eb (g a)).length + 1) ^ k₂ ≤ c₂ * (2 + c₁ * M) ^ k₂ * (n + 1) ^ ((k₁ + 1) * (k₂ + 1)) := by
+    calc c₂ * ((eb (g a)).length + 1) ^ k₂ ≤ c₂ * ((2 + c₁ * M) * (n + 1) ^ (k₁ + 1)) ^ k₂ :=
+          Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hL _)
+      _ = c₂ * (2 + c₁ * M) ^ k₂ * (n + 1) ^ ((k₁ + 1) * k₂) := by rw [mul_pow, ← pow_mul]; ring
+      _ ≤ c₂ * (2 + c₁ * M) ^ k₂ * (n + 1) ^ ((k₁ + 1) * (k₂ + 1)) :=
+          Nat.mul_le_mul_left _ (Nat.pow_le_pow_right hn1 (Nat.mul_le_mul_left _ (Nat.le_succ _)))
+  have hE1 : (n + 1) ^ k₁ ≤ (n + 1) ^ ((k₁ + 1) * (k₂ + 1)) :=
+    Nat.pow_le_pow_right hn1 hk1
+  have hE2 : n + 1 ≤ (n + 1) ^ ((k₁ + 1) * (k₂ + 1)) := by
+    calc n + 1 = (n + 1) ^ 1 := (pow_one _).symm
+      _ ≤ (n + 1) ^ ((k₁ + 1) * (k₂ + 1)) := Nat.pow_le_pow_right hn1 hk2
+  have hE3 : 1 ≤ (n + 1) ^ ((k₁ + 1) * (k₂ + 1)) := Nat.one_le_pow _ _ hn1
+  have hsum : c₁ * (n + 1) ^ k₁ + c₂ * ((eb (g a)).length + 1) ^ k₂ + n + 1 ≤
+      (c₁ + c₂ * (2 + c₁ * M) ^ k₂ + 2) * (n + 1) ^ ((k₁ + 1) * (k₂ + 1)) := by
+    have := Nat.mul_le_mul_left c₁ hE1
+    nlinarith
+  calc K * (c₁ * (n + 1) ^ k₁ + c₂ * ((eb (g a)).length + 1) ^ k₂ + n + 1)
+      ≤ K * ((c₁ + c₂ * (2 + c₁ * M) ^ k₂ + 2) * (n + 1) ^ ((k₁ + 1) * (k₂ + 1))) := Nat.mul_le_mul_left _ hsum
+    _ = K * (c₁ + c₂ * (2 + c₁ * M) ^ k₂ + 2) * (n + 1) ^ ((k₁ + 1) * (k₂ + 1)) := by ring
+
+/-- **Karp brick from start settings.** A reduction running from `σ₁` followed by a decider
+running from `σ₂` decides the pulled-back set from the explicit setting `σ₁.comp σ₂ K M`. -/
+theorem DecidesFrom.comp {α β : Type} {σ₁ σ₂ : StartSetting} {ea : α → List Bool}
+    {eb : β → List Bool} {g : α → β} {S : Set β}
+    (h₁ : RunsFrom σ₁ ea eb g) (h₂ : DecidesFrom σ₂ eb S) :
+    ∃ K M : ℕ, DecidesFrom (σ₁.comp σ₂ K M) ea {a | g a ∈ S} := by
+  obtain ⟨f, c, hf, hc⟩ := h₂
+  obtain ⟨K, M, hKM⟩ := RunsFrom.comp (h := f) h₁ ⟨c, hc⟩
+  obtain ⟨c', hc'⟩ := hKM
+  exact ⟨K, M, f ∘ g, c', fun a => hf (g a), hc'⟩
+
+/-- A decider that runs from a start setting decides in polynomial time in the hub's sense. -/
+theorem DecidesFrom.polyTime {α : Type} {σ : StartSetting} {ea : α → List Bool} {S : Set α}
+    (h : DecidesFrom σ ea S) : DecidableInPolyTime ea S := by
+  obtain ⟨f, c, hf, hc⟩ := h
+  exact ⟨f, hf, RunsFrom.polyTime (σ := σ) ⟨c, hc⟩⟩
+
+/-- A Karp reduction handed in as a machine with its start setting is a hub Karp reduction. -/
+theorem polyTimeReducible_of_runsFrom {L₁ L₂ : Language Bool} (σ : StartSetting)
+    (f : List Bool → List Bool) (hf : RunsFrom σ (fun x : List Bool => x) (fun x : List Bool => x) f)
+    (hx : ∀ x, x ∈ L₁ ↔ f x ∈ L₂) : PolyTimeReducible L₁ L₂ :=
+  ⟨f, hf.polyTime, hx⟩
+
+end VETM
+
+#print axioms VETM.RunsFrom.polyTime
+#print axioms VETM.exists_runsFrom
+#print axioms VETM.RunsFrom.mono
+#print axioms VETM.RunsFrom.comp
+#print axioms VETM.DecidesFrom.comp
+#print axioms VETM.DecidesFrom.polyTime
+#print axioms VETM.polyTimeReducible_of_runsFrom

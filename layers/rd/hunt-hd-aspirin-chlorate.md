@@ -1,6 +1,6 @@
 # Hunt: DNA / Huntington / Huntingtin / Aspirin / Kaliumchlorat (potassium chlorate)
 
-Status: **v0, started 2026-12-10 19:47 CET; extended 2026-12-10 20:19 CET (session 2026-12-10-2003, +L17–L21, GSE3790 Kir4.1 check); extended 2026-12-10 20:45 CET (session 2026-12-10-2033, +L22–L29); extended 2026-12-10 21:06 CET (session 2026-12-10-2102, +L30–L31); extended 2026-12-10 21:33 CET (session 2026-12-10-2124, +L32: chlorate ClO3− neuronal senescence in human iPSC DA neurons; chlorate∧Huntington PubMed 0); extended 2026-12-10 21:50 CET (session 2026-12-10-2145, +L33: CDKN1A protects human HD patient-derived MSNs from oxidative DNA damage / mHTT aggregates; F2-isoprostane abstracts incomplete); extended 2026-12-10 22:05 CET (session 2026-12-10-2156, +L34 human post-mortem COX-2↑ in HD microglia; +L35 aspirin inhibits COX/COX-2 — completes aspirin→COX-2←HD middle-node; L4 null COX-2-selective still constrains treatability)** by Front B (Moin + Opus worker), sessions under `council/opengoat/sessions/rd/`. Built from PubMed E-utilities and Europe PMC searches stamped in that session's `hunt/` folder. Every link below has a witness (PMID + verbatim quote from the abstract or open full text). **Never invent a PMID.** Steven's uncited readings stay tagged as his readings, never as links.
+Status: **v0, started 2026-12-10 19:47 CET; extended 2026-12-10 20:19 CET (session 2026-12-10-2003, +L17–L21, GSE3790 Kir4.1 check); extended 2026-12-10 20:45 CET (session 2026-12-10-2033, +L22–L29); extended 2026-12-10 21:06 CET (session 2026-12-10-2102, +L30–L31); extended 2026-12-10 21:33 CET (session 2026-12-10-2124, +L32: chlorate ClO3− neuronal senescence in human iPSC DA neurons; chlorate∧Huntington PubMed 0); extended 2026-12-10 21:50 CET (session 2026-12-10-2145, +L33: CDKN1A protects human HD patient-derived MSNs from oxidative DNA damage / mHTT aggregates; F2-isoprostane abstracts incomplete); extended 2026-12-10 22:05 CET (session 2026-12-10-2156, +L34 human post-mortem COX-2↑ in HD microglia; +L35 aspirin inhibits COX/COX-2 — completes aspirin→COX-2←HD middle-node; L4 null COX-2-selective still constrains treatability); extended 2026-12-10 22:35 CET (session 2026-12-10-2220, L33 FOCUS: +L36 mHTT fragment represses the p21 promoter (cell, hop 1 upstream), +L37 p21 required for JAZ neuroprotection incl. vs mutant huntingtin (neurons, hop 4 downstream); new 'L33 chain' subsection)** by Front B (Moin + Opus worker), sessions under `council/opengoat/sessions/rd/`. Built from PubMed E-utilities and Europe PMC searches stamped in that session's `hunt/` folder. Every link below has a witness (PMID + verbatim quote from the abstract or open full text). **Never invent a PMID.** Steven's uncited readings stay tagged as his readings, never as links.
 
 Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-state r in 0..1; remainder undecided). Species and study type recorded per link. Tags: **[S]** source quote, **[R]** check, **[I]** interpretation (per layers/rd/README.md).
 
@@ -36,6 +36,18 @@ Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-stat
 | Aspirin → COX-2 ← HD (middle-node route) | **assembled from L34+L35** | L3/L4 mouse treatability **mixed/null** | no human outcome | Mechanistic path now human-sourced at both ends; **does not** imply aspirin treats HD (L4 rofecoxib null) |
 | Human HD snRNA-seq astrocytes ↔ Kir4.1 | — | cites Tong mouse only | **no primary KCNJ10 measure** in opened full text of PMID 39112488 (PMC11306246; Kir4.1 only in bibliography) | Al-Dalahmah/Paryani 2020/2024 human HD astrocyte states do not report Kir4.1 loss |
 | Chlorate ↔ Huntington / HTT | — | — | **not found** (PubMed 0; EPMC title/abs 0) this session 21:31 CET | Witness: q6.txt |
+
+### L33 chain (L33 FOCUS; hops walked outward from PMID 42409247, one witnessed hop per step)
+
+| Hop | Status | Link | Human-sourced? | Joined to L33 in the same system? |
+|---|---|---|---|---|
+| 0. CDKN1A low in human HD MSNs; restoring it lowers DSBs, oxidative DNA damage, mHTT aggregates | **closed** | L33 (PMID 42409247) | **yes** (patient-derived MSNs) | — (anchor) |
+| 1. Upstream: what sets CDKN1A in HD | **partly closed, model only** | L36 (PMID 10823891): expanded HTT exon-1 fragment binds p53 and represses the p21(WAF1/CIP1) promoter | **no** (cell culture; cell type not named in abstract; full text fetch failed this session) | **no**: same direction as L33's lower CDKN1A expression and promoter accessibility, but different system; no source joins them |
+| 2. Aspirin arm: aspirin / salicylate / COX vs CDKN1A in neurons or HD | **open** | none (session 2156: CDKN1A∧aspirin hits are cerebellar / neuroblastoma / AD, not HD MSNs) | — | — |
+| 3. Potassium / chlorate / Kir4.1 vs CDKN1A | **open**; L32 (chlorate induces p21 senescence, human iPSC DA neurons) has the opposite sign and a different cell, kept separate | — | — | no |
+| 4. Downstream: what p21 does in neurons | **partly closed, model only** | L37 (PMID 25331946): p21 knockdown removes JAZ neuroprotection; JAZ protects neurons incl. against mutant-huntingtin toxicity, via p21 and blocked cell-cycle re-entry | **no** (cultured neurons; species not named in abstract) | **no**: consistent with L33's "CDKN1A-dependent survival", different system |
+
+Echo check (this session): L36 and L37 are independent primary studies (2000, 2014), not reviews of L33 and not each other's citations as far as the abstracts show; L33's own full text was not available to check whether it cites L36, so that stays open [U]. Neither adds r to L33: they are separate hops in other systems, not repeat witnesses of L33.
 
 **Session 2156 addendum:** L34+L35 add a second human-sourced middle-node route that does *not* need Kir4.1 or chlorate: aspirin → **inhibits COX/COX-2** (L35) and COX-2 is **elevated in human HD post-mortem brain** (mainly microglia, L34). This path is constrained by L4 (COX-2-selective rofecoxib **null** in HD mice) — elevation ≠ treatability. L32 salt form still unspecified (ClO₃⁻ only). F2-isoprostane letters still have no abstract body in PubMed/EPMC/Crossref. Chlorate∧Huntington PubMed still 0 beyond L14 reagent use.
 
@@ -297,6 +309,24 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 - Species: human pharmacology / historical (review). Study: review of mechanism.
 - **[S]** PMID 14592543 (2003) Thromb Res: "In 1971, Vane discovered the mechanism by which aspirin exerts its anti-inflammatory, analgesic and antipyretic actions. He proved that aspirin and other non-steroid anti-inflammatory drugs (NSAIDs) inhibit the activity of the enzyme now called cyclooxygenase (COX) which leads to the formation of prostaglandins (PGs) that cause inflammation, swelling, pain and fever. … The constitutive isoform, COX-1, supports the beneficial homeostatic functions, whereas the inducible isoform, COX-2, becomes upregulated by inflammatory mediators…"
 - **[I]** Places aspirin on COX-1 and COX-2. Combined with L34, yields the assembled route aspirin→COX-2←human HD. Not an HD outcome claim. Classic Vane 1971 primary (PMID 5284360) has no abstract in PubMed XML this run; this review carries the quoted mechanism.
+
+### L36. (expanded huntingtin exon-1 fragment, represses / binds p53 at, p21 (WAF1/CIP1) promoter) — phase **yes**, r = 0.5 — **cell culture** — NEW session 2220 (L33 hop 1)
+
+- Species: not named in the abstract (cell culture + in vitro; CBP in NIIs of a transgenic HD mouse). Study: in_vitro. Full text (PMC18731) fetch failed this session (Europe PMC 500; PMC page gave a bot check), so the cell type is an open step.
+- **[S]** PMID 10823891 (2000) PNAS, "The Huntington's disease protein interacts with p53 and CREB-binding protein and represses transcription": "httex1p was found to coaggregate with p53 in inclusions generated in cell culture and to interact with p53 in vitro and in cell culture." / "Expanded httex1p represses transcription of the p53-regulated promoters, p21(WAF1/CIP1) and MDR-1."
+- **[I]** Upstream hop for L33: mutant HTT can lower p21 transcription through p53, in the same direction as L33's lower CDKN1A expression and promoter accessibility in human HD MSNs. Different system, so not one chain with L33 until a source joins them.
+
+### L37. (p21 / CDKN1A, required for, JAZ (Znf346) neuroprotection incl. against mutant-huntingtin toxicity) — phase **yes**, r = 0.5 — **cultured neurons** — NEW session 2220 (L33 hop 4)
+
+- Species: not named in the abstract (cerebellar granule and cortical neurons, cell lines). Study: in_vitro.
+- **[S]** PMID 25331946 (2014) J Biol Chem (PMC3985865): "JAZ also protects neurons against toxicity induced by mutant huntingtin and mutant ataxin-1 expression." / "Furthermore, knockdown of p21 expression inhibits the neuroprotective effect of JAZ." / "Together, our results suggest that JAZ protects neurons by inhibiting cell cycle re-entry through the transcriptional stimulation of p21 expression."
+- **[I]** Downstream hop for L33: in neurons p21 mediates survival by blocking cell-cycle re-entry. The abstract does not say that the p21 knockdown test used the mutant-huntingtin paradigm, so the HD-specific part of the hop is open.
+
+## Hunt method (session 2026-12-10-2220)
+
+- PubMed esearch/efetch in `council/opengoat/sessions/rd/2026-12-10-2220/hunt/` (`esearch.xml`, `efetch1.xml`, `efetch2.xml`).
+- Queries: huntingtin∧p53∧(p21 OR CDKN1A OR WAF1) → 2 (10823891 used; 18585004 SETD2/p53 targets, not HD); Huntington∧CDKN1A → 10 (42409247 = L33; 25331946 used; others mouse transcriptome / iPSC / non-HD radiation and leukemia papers, not promoted).
+- No new human-sourced link; no L33 hop closed with a human source; no clear published contradiction.
 
 ## Hunt method (session 2026-12-10-2156)
 

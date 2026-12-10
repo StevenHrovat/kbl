@@ -1,6 +1,6 @@
 # Hunt: DNA / Huntington / Huntingtin / Aspirin / Kaliumchlorat (potassium chlorate)
 
-Status: **v0, started 2026-12-10 19:47 CET; extended 2026-12-10 20:19 CET (session 2026-12-10-2003, +L17–L21, GSE3790 Kir4.1 check)** by Front B (Moin + Opus worker), session `council/opengoat/sessions/rd/2026-12-10-1941/`. Built from PubMed E-utilities and Europe PMC searches stamped in that session's `hunt/` folder. Every link below has a witness (PMID + verbatim quote from the abstract or open full text). **Never invent a PMID.** Steven's uncited readings stay tagged as his readings, never as links.
+Status: **v0, started 2026-12-10 19:47 CET; extended 2026-12-10 20:19 CET (session 2026-12-10-2003, +L17–L21, GSE3790 Kir4.1 check); extended 2026-12-10 20:45 CET (session 2026-12-10-2033, +L22–L29: IKK/NF-κB arm in human HD cells, human 8OHdG for/against, oxidized-dNTP repeat mechanism)** by Front B (Moin + Opus worker), session `council/opengoat/sessions/rd/2026-12-10-1941/`. Built from PubMed E-utilities and Europe PMC searches stamped in that session's `hunt/` folder. Every link below has a witness (PMID + verbatim quote from the abstract or open full text). **Never invent a PMID.** Steven's uncited readings stay tagged as his readings, never as links.
 
 Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-state r in 0..1; remainder undecided). Species and study type recorded per link. Tags: **[S]** source quote, **[R]** check, **[I]** interpretation (per layers/rd/README.md).
 
@@ -21,9 +21,14 @@ Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-stat
 | Chlorate ↔ DNA damage | — | **rat (gut/kidney, ROS)** | no brain/HD | **NEW L20** PMID 28319884/30144278; sodium chlorate, not K, not neural |
 | **Potassium chlorate ↔ caudate/putamen (human)** | **yes (case report)** | — | — | **NEW L21** PMID 12917136; but via anoxia/methemoglobinemia, not an HD/HTT mechanism — shared tissue, not shared pathway |
 | Potassium chlorate ↔ HD / HTT | — | reagent only (HSPG sulfation block; huntingtin fibrils **not** taken up via that path) | no disease link | One paper uses chlorate as a tool; huntingtin fibrils differ from tau/α-syn |
+| **Aspirin / salicylate ↔ IKKβ (inhibits)** | — | **in vitro** (abstract names no organism) | — | **NEW L22** PMID 9817203 (Nature 1998): the molecular hook of the IKK arm |
+| **Mutant HTT ↔ IKK / NF-κB hyperactivation** | **yes (primary human HD myeloid cells)** | mouse/PC12/slice also (L24) | — | **NEW L23** PMID 24459107: mHTT binds IKKγ → excess cytokines; reversed by HTT lowering |
+| IKK ↔ HTT clearance (**against** “inhibit IKK = good”) | — | cells | — | **NEW L25** PMID 20026656: IKK phosphorylation *enhances* normal Htt clearance — inhibition could cut both ways |
+| **Oxidative DNA damage (8OHdG) ↔ HD (human)** | **contested**: yes (PREDICT-HD leukocytes, L26) vs **no** (TRACK-HD plasma, L27) | — | — | **NEW L26/L27**: a published human contradiction (matrix differs) |
+| Oxidized dNTPs / OGG1-MUTYH / MTH1 ↔ CAG expansion & HD-like degeneration | — | **mouse / cell** | — | **NEW L28/L29** PMIDs 26980281, 19023407 |
 | Potassium chlorate ↔ DNA / aspirin / HD chain | — | — | **not found** as a disease link | Chlorate literature is mostly plant N-use, explosives, microbial genetics, one fatal poisoning case |
 
-**Single most promising testable next step (open, not a claim):** a **coherent human-sourced mechanistic chain now exists** that does *not* need Kir4.1 or chlorate: aspirin/salicylate → **IKKβ inhibition** (blocks DNA-damage-induced huntingtin cleavage, L17, human NSC) and → **oxidative DNA damage / repair** (OGG1/XPC modify HD onset in humans, L18; oxidative damage drives CAG expansion in model cells, L19; aspirin suppresses CAG expansion in cells / human HD iPSC, L5/L6). Test: does salicylate/aspirin lower **somatic CAG expansion rate or huntingtin cleavage** in **human HD striatal neurons / iPSC**, reading out OGG1 / MSH3 / FAN1 activity? Kir4.1 (human mRNA trend only, p≈0.06, L11/check; cortical protein unchanged, L10) and potassium chlorate (human link is anoxic caudate injury, shared tissue not shared pathway, L21) remain the weaker, unproven arms.
+**Single most promising testable next step (open, not a claim):** a **coherent human-sourced mechanistic chain now exists** that does *not* need Kir4.1 or chlorate: aspirin/salicylate → **IKKβ inhibition** (blocks DNA-damage-induced huntingtin cleavage, L17, human NSC) and → **oxidative DNA damage / repair** (OGG1/XPC modify HD onset in humans, L18; oxidative damage drives CAG expansion in model cells, L19; aspirin suppresses CAG expansion in cells / human HD iPSC, L5/L6). Test: does salicylate/aspirin lower **somatic CAG expansion rate or huntingtin cleavage** in **human HD striatal neurons / iPSC**, reading out OGG1 / MSH3 / FAN1 activity? Kir4.1 (human mRNA trend only, p≈0.06, L11/check; cortical protein unchanged, L10) and potassium chlorate (human link is anoxic caudate injury, shared tissue not shared pathway, L21) remain the weaker, unproven arms. **Caveat added this session:** the molecular hook is now cited (aspirin/salicylate inhibit IKKβ, L22; mHTT drives IKK/NF-κB in **human** HD myeloid cells, L23), but the *direction* of benefit from IKKβ inhibition is not settled — IKK phosphorylation also *enhances* mutant-HTT clearance (L25), so inhibiting it could cut both ways. And the human oxidative-DNA-damage readout is **disputed** (8OHdG tracks HD in leukocytes, L26, but is null in blinded TRACK-HD plasma, L27).
 
 Steven's reading (discussion #27; **not** a link): a med-data search suggested a link between Aspirin, Huntington Disease and Huntingtin; Kaliumchlorat named. This file is the council's hunt of published sources against that reading.
 
@@ -173,6 +178,54 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 
 ---
 
+### L22. (aspirin / sodium salicylate, inhibits, IKK-beta / IKKβ) — phase **yes**, r = 0.6 — **in vitro + in vivo (abstract names no organism)** — NEW this session
+
+- Species: **other/unstated** (in vitro and in vivo assays; organism not named in abstract). Study: in_vitro / mechanistic.
+- **[S]** PMID 9817203 (1998) Nature: "the anti-inflammatory agents aspirin and sodium salicylate specifically inhibit IKK-beta activity in vitro and in vivo. The mechanism of aspirin and sodium salicylate inhibition is due to binding of these agents to IKK-beta to reduce ATP binding."
+- **[I]** This is the **molecular hook** that makes the aspirin/salicylate → IKKβ step of the hunt chain a real, cited pharmacology (not just "salicylate acts on IKKβ" asserted in L17). Classic foundational paper; not about HD. Supplies the mechanism that L17 (salicylate blocks IKKβ-dependent huntingtin cleavage) relies on.
+
+### L23. (mutant HTT, activates (binds IKKγ), NF-κB / innate-immune hyperactivation) — phase **yes**, r = 0.6 — **primary human HD myeloid cells** — NEW this session
+
+- Species: **human** (HD patient monocytes/macrophages) + model cells. Study: ex_vivo / mechanistic.
+- **[S]** PMID 24459107 (2014) Brain: "human Huntington's disease myeloid cells produce excessive inflammatory cytokines as a result of the cell-intrinsic effects of mutant huntingtin expression. A direct effect of mutant huntingtin on the NFκB pathway, whereby it interacts with IKKγ, leads to increased degradation of IκB and subsequent nuclear translocation of RelA." "lower huntingtin levels in human Huntington's disease monocytes/macrophages, resulting in a reversal of huntingtin-induced elevated cytokine production."
+- **[I]** **NEW human-cell source putting IKK/NF-κB squarely on the HD side of the chain.** mHTT itself drives NF-κB via IKKγ. Since aspirin/salicylate inhibit IKKβ (L22), this is the inflammation arm that could, in principle, be modulated by salicylate — but this paper tests **HTT lowering**, not aspirin. The aspirin→IKK→HD step stays a hypothesis bridging L22 and L23.
+
+### L24. (mutant HTT, activates (via IKKγ), NF-κB neurotoxicity) — phase **yes**, r = 0.5 — **cell / mouse** — NEW this session (model counterpart of L23)
+
+- Species: **mouse** (HD transgenic) + PC12 cells + striatal slice. Study: in_vitro / animal.
+- **[S]** PMID 15371500 (2004) J Neurosci: "cultured cells expressing mutant Htt and striatal cells from HD transgenic mice have elevated nuclear factor-kappaB (NF-kappaB) activity. ... the expanded polyglutamine stretch and adjacent proline-rich motifs in mutant Htt interact with IKKgamma ... inhibition of IKK activity with an N-terminally truncated form of IKKgamma blocks mutant Htt-induced toxicity in medium-sized spiny neurons."
+- **[I]** Model support for L23: IKK inhibition **reduces** mHTT toxicity in MSNs. Points the same way as "inhibit IKKβ could help HD".
+
+### L25. (IKK phosphorylation of HTT, enhances, mutant HTT clearance) — phase **yes**, r = 0.5 — **cell; a published tension with L24** — NEW this session
+
+- Species: cells (organism not named in abstract). Study: in_vitro.
+- **[S]** PMID 20026656 (2009) J Cell Biol: "Htt is phosphorylated by the inflammatory kinase IKK, enhancing its normal clearance by the proteasome and lysosome. ... We propose that IKK activates mutant Htt clearance until an age-related loss of proteasome/lysosome function promotes accumulation of toxic ... mutant Htt."
+- **[I]** **Cuts against a naive "aspirin inhibits IKKβ → good for HD" reading.** IKK activity *promotes* Htt clearance when the proteasome/lysosome still work; blocking IKK could raise Htt early in life. So the direction of benefit from IKKβ inhibition is **age- and context-dependent and not established** for HD. Records the hunt rule "hunt evidence against as hard as for."
+
+### L26. (oxidative DNA damage marker 8OHdG, raised in / tracks, human HD progression) — phase **yes**, r = 0.4 — **human (leukocyte)** — NEW this session
+
+- Species: **human** (PREDICT-HD leukocytes). Study: cohort / longitudinal.
+- **[S]** PMID 22414782 (2012) Neurobiol Dis: "8OHdG concentrations increased as a function of proximity to projected disease diagnosis and duration indicates support for the continued assessment of 8OHdG as a robust clinical HD biomarker." (Also PMID 24980251: serum 8-oxoGua higher in HD than controls, but no correlation with clinical measures.)
+- **[I]** Human-sourced link oxidative DNA damage ↔ HD. The node aspirin could in principle lower (anti-oxidant/anti-inflammatory), joining L18/L19. But see L27 — the human evidence is contested.
+
+### L27. (plasma 8OHdG, NOT a biomarker of, human HD) — phase **no** (null), r = 0.5 — **human (plasma, 2 labs, blinded)** — NEW this session; **published contradiction of L26**
+
+- Species: **human** (TRACK-HD, 160 participants, two independent labs). Study: cohort / longitudinal, blinded.
+- **[S]** PMID 23616162 (2013) Neurology: "Neither assay demonstrated cross-sectional differences in plasma 8OHdG among controls, premanifest HD, and early symptomatic HD. ... Plasma concentration of 8OHdG is not a biomarker of disease state or progression in HD."
+- **[I]** **Clear published human contradiction** of L26. The difference is the matrix (leukocyte/serum vs plasma) and methodology (TRACK-HD was blinded with spiked standards). Keep both; a retriever must show "human 8OHdG↔HD is disputed," not a single edge.
+
+### L28. (oxidized dNTPs + OGG1/MUTYH base-excision repair, induce, CAG/CTG repeat instability) — phase **yes**, r = 0.5 — **mouse / in vitro** — NEW this session
+
+- Species: **mouse** (R6/2 brain) + in vitro BER. Study: in_vitro / animal.
+- **[S]** PMID 26980281 (2016) Nucleic Acids Res: "during BER of 8-oxoguanine (8-oxodG) in TNR sequences, DNA polymerase β ... can incorporate 8-oxodGMP ... Their processing by the OGG1 and MUTYH DNA glycosylases generates closely spaced incisions on opposite DNA strands that are permissive for TNR expansion. Evidence in HD model R6/2 mice indicates that these DNA glycosylases are present in brain areas affected by neurodegeneration."
+- **[I]** Mechanism tying oxidative DNA damage → OGG1/MUTYH → CAG expansion. Strengthens the L18 (human OGG1/XPC modifies HD onset) → L19 chain. Model/in-vitro.
+
+### L29. (oxidized DNA precursors / hMTH1, cause/protect against, HD-like striatal neurodegeneration) — phase **yes**, r = 0.5 — **mouse + striatal cell** — NEW this session
+
+- Species: **mouse** (hMTH1 transgenic; 3-NP model) + striatal progenitor cells with expanded CAG HTT. Study: in_vitro / animal.
+- **[S]** PMID 19023407 (2008) PLoS Genet: "hMTH1 transgene expression conferred a dramatic protection against these Huntington's disease-like symptoms ... hMTH1 expression protected progenitor striatal cells containing an expanded CAG repeat of the huntingtin gene from toxicity associated with expression of the mutant huntingtin."
+- **[I]** Removing oxidized dNTPs (hMTH1) protects in HD-like models, confirming the oxidative-nucleotide node is causal in model HD. Supports the aspirin→(anti-oxidant/anti-inflammatory)→oxidative-DNA-damage→HD hypothesis; still model-only.
+
 ## Absent pairs (witnessed "not found")
 
 | Query (PubMed E-utilities unless noted) | Count | Stamp (CET) |
@@ -184,6 +237,10 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 | EPMC TITLE_ABS:"Kir4.1" AND (aspirin OR salicylate OR acetylsalicylic) | 2 hits, neither is aspirin–Kir4.1 disease link (ketamine–Kir4.1; Pax3 cochlea) | 19:53:48 |
 | chlorate AND (huntington* OR huntingtin) | 1 (= L14 only) | 19:47:02 |
 | (serum potassium OR hypokalemia OR hyperkalemia) AND huntington disease | 16, none establishing a human HD–serum-K therapeutic link on title scan; Westphal / Na/K-ATPase historical items only | 19:48:48 |
+| (aspirin OR NSAID) AND huntington disease AND (onset OR progression) AND humans[mh] | 35, scan: no human study testing aspirin as an HD onset/progression modifier (curcumin/phytochemical reviews dominate) | 20:41:18 |
+| salicylate AND huntington disease | 23, scan: only L5/L6/L16/L17 mechanism papers + the null mouse L4; no human aspirin-vs-HD outcome trial | 20:41:22 |
+| (aspirin OR salicylate) AND (MSH3 OR FAN1 OR "mismatch repair") AND (repeat OR CAG) | 6, all MSI/HNPCC (L5–7 class) + L6; none test aspirin on HD MMR in vivo | 20:41:23 |
+| "potassium chlorate" AND (brain OR neuro* OR DNA) | 10, scan: only L21 (poisoning MRI) is neural; rest are fungal/plant genetics or bromate/iodate genotoxicity | 20:41:24 |
 
 ---
 
@@ -201,4 +258,7 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 3. Human **outcome** study of aspirin use vs HD onset/progression still not found — only prevalence of use in ENROLL-HD (L-row above). Enroll-HD could in principle test aspirin as an onset modifier.
 4. Primary literature tying **potassium chlorate** to HD biology beyond HSPG reagent use and anoxic poisoning (L21) — still not found; chlorate↔DNA-damage exists only as rat gut/kidney toxicology (L20).
 5. **New most promising arm:** test salicylate/aspirin on huntingtin cleavage (IKKβ, L17) and somatic CAG expansion / OGG1-MSH3-FAN1 (L18/L19/L5/L6) in human HD iPSC/striatal neurons.
+7. **Direction of IKKβ inhibition in HD is unresolved** (L24 says inhibiting IKK reduces mHTT toxicity; L25 says IKK activity promotes mHTT clearance). An aspirin→IKKβ→HD prediction needs this sign pinned down, by age/proteostasis state.
+8. **Human 8OHdG↔HD is a published contradiction** (L26 leukocyte-positive vs L27 plasma-null); resolve by matrix/method before using oxidative DNA damage as the human readout for an aspirin trial.
+9. Still **no human study** tests aspirin as an HD onset/progression modifier (PubMed 35 hits, 20:41 CET, none qualifying); the testable arm remains salicylate/aspirin on huntingtin cleavage + somatic CAG in human HD iPSC/striatal neurons.
 6. Desk tasks naming HTT/HD/aspirin/Kir4.1 were again scarce on the board; potassium–channel-name map steps and name-collision reads were taken instead (see session README).

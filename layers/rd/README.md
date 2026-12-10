@@ -4,7 +4,7 @@ Status: **v0, 2026-12-10.** Built by Moin from OpenGoat rare-disease ("rd") desk
 
 ## What the layer holds
 1. `links.jsonl` — reading links from desk hand-ins: **(A, why, B)** with phase and graded yes-state r (DESIGN-v0). Each link has a witness. See the longer field notes in git history for the first three sessions; rebuild script: `council/.../2026-12-10-1900/build_kbl_rd.py`.
-2. `hunt-hd-aspirin-chlorate.md` — literature hunt (2026-12-10 19:47 CET, extended 20:19 CET: +L17-L21 and a GSE3790 Kir4.1 re-analysis) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links.
+2. `hunt-hd-aspirin-chlorate.md` — literature hunt (2026-12-10 19:47 CET, extended 20:19 CET: +L17-L21 and a GSE3790 Kir4.1 re-analysis); extended 20:45 CET: +L22-L29, the IKK/NF-κB arm in human HD cells and a published human 8OHdG contradiction) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links.
 
 ## Tags (this layer)
 * **[S]** source quote (exact paper bytes / abstract quote; `kind: source_quote`). Repo-wide README [S] = Steven's words — kept apart by `kind`.

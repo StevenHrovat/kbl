@@ -1,6 +1,6 @@
 # Hunt: DNA / Huntington / Huntingtin / Aspirin / Kaliumchlorat (potassium chlorate)
 
-Status: **v0, started 2026-12-10 19:47 CET** by Front B (Moin + Opus worker), session `council/opengoat/sessions/rd/2026-12-10-1941/`. Built from PubMed E-utilities and Europe PMC searches stamped in that session's `hunt/` folder. Every link below has a witness (PMID + verbatim quote from the abstract or open full text). **Never invent a PMID.** Steven's uncited readings stay tagged as his readings, never as links.
+Status: **v0, started 2026-12-10 19:47 CET; extended 2026-12-10 20:19 CET (session 2026-12-10-2003, +L17–L21, GSE3790 Kir4.1 check)** by Front B (Moin + Opus worker), session `council/opengoat/sessions/rd/2026-12-10-1941/`. Built from PubMed E-utilities and Europe PMC searches stamped in that session's `hunt/` folder. Every link below has a witness (PMID + verbatim quote from the abstract or open full text). **Never invent a PMID.** Steven's uncited readings stay tagged as his readings, never as links.
 
 Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-state r in 0..1; remainder undecided). Species and study type recorded per link. Tags: **[S]** source quote, **[R]** check, **[I]** interpretation (per layers/rd/README.md).
 
@@ -16,10 +16,14 @@ Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-stat
 | Aspirin ↔ MMR / MSI (via Lynch) | **yes** (human RCT CAPP2; cell) | cell | — | Middle node only: aspirin ↔ MMR phenotype in Lynch / MSI cells, **not** tested in HD |
 | Kir4.1 / K+ buffering ↔ HD | **partial** (human cortex Kir4.1 **unchanged** in one study; Tong cites subtle Kir4.1 mRNA drop in Grade 3 HD via Strand 2007 — Strand full text not opened here) | **mouse** strong (Tong 2014) | — | Model rescue clear; human Kir4.1 loss **not** confirmed by the 2024 human cortex study |
 | Aspirin / salicylate ↔ Kir4.1 | — | — | **not found** (PubMed 0; EPMC title/abs 0 for aspirin+Kir4.1) | Salicylate activates **KATP** (not Kir4.1) in rat DCN neurons |
+| **Salicylate ↔ HTT (via IKKβ, DNA damage)** | **yes (human NSC)** | mouse striatal line also | — | **NEW L17** PMID 19488402: salicylate blocks DNA-damage-induced huntingtin cleavage |
+| **Oxidative DNA repair (OGG1/XPC) ↔ HD onset** | **yes (human genetic)** | — | — | **NEW L18** PMID 23830927; middle node on aspirin→oxidative-stress→HD |
+| Chlorate ↔ DNA damage | — | **rat (gut/kidney, ROS)** | no brain/HD | **NEW L20** PMID 28319884/30144278; sodium chlorate, not K, not neural |
+| **Potassium chlorate ↔ caudate/putamen (human)** | **yes (case report)** | — | — | **NEW L21** PMID 12917136; but via anoxia/methemoglobinemia, not an HD/HTT mechanism — shared tissue, not shared pathway |
 | Potassium chlorate ↔ HD / HTT | — | reagent only (HSPG sulfation block; huntingtin fibrils **not** taken up via that path) | no disease link | One paper uses chlorate as a tool; huntingtin fibrils differ from tau/α-syn |
 | Potassium chlorate ↔ DNA / aspirin / HD chain | — | — | **not found** as a disease link | Chlorate literature is mostly plant N-use, explosives, microbial genetics, one fatal poisoning case |
 
-**Single most promising testable next step (open, not a claim):** measure whether aspirin (or salicylate) changes **somatic CAG expansion rate** or **MSH3/FAN1 pathway activity** in a human HD cell system (fibroblasts / iPSC neurons), building on the cell CAG-suppression result (PMID 15155855) and the HD iPSC spermatogenic result (PMID 36066723), **without** assuming a Kir4.1 or chlorate step. Human Kir4.1 in striatum (not only cortex) remains an open measurement.
+**Single most promising testable next step (open, not a claim):** a **coherent human-sourced mechanistic chain now exists** that does *not* need Kir4.1 or chlorate: aspirin/salicylate → **IKKβ inhibition** (blocks DNA-damage-induced huntingtin cleavage, L17, human NSC) and → **oxidative DNA damage / repair** (OGG1/XPC modify HD onset in humans, L18; oxidative damage drives CAG expansion in model cells, L19; aspirin suppresses CAG expansion in cells / human HD iPSC, L5/L6). Test: does salicylate/aspirin lower **somatic CAG expansion rate or huntingtin cleavage** in **human HD striatal neurons / iPSC**, reading out OGG1 / MSH3 / FAN1 activity? Kir4.1 (human mRNA trend only, p≈0.06, L11/check; cortical protein unchanged, L10) and potassium chlorate (human link is anoxic caudate injury, shared tissue not shared pathway, L21) remain the weaker, unproven arms.
 
 Steven's reading (discussion #27; **not** a link): a med-data search suggested a link between Aspirin, Huntington Disease and Huntingtin; Kaliumchlorat named. This file is the council's hunt of published sources against that reading.
 
@@ -125,6 +129,48 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 - **[S]** PMID 28537433 (2017) Antioxid Redox Signal: "Aspirin was substantially more effective than salicylate in reducing or delaying aggregation in human neuroblastoma cells grown in vitro, and in Caenorhabditis elegans models of human neurodegenerative diseases in vivo." Aims name Huntington's disease among the disorders characterized by aggregates.
 - **[I]** Aggregation / acetylation path, not Kir4.1 or chlorate. PubMed `aspirin acetylation huntingtin` → **0** direct hits (19:48 CET).
 
+
+### L17. (sodium salicylate, prevents DNA-damage-induced cleavage of, huntingtin) — phase **yes**, r = 0.5 — **human neural stem cell line + HD knock-in mouse striatal line** — NEW this session
+
+- Species: **human** embryonic neuronal stem cell line (MESC2.10) and **mouse** HD knock-in striatal line (Hdh^Q111/Q111). Study: in_vitro (mechanistic).
+- **[S]** PMID 19488402 (2009) PLoS One (full text PMC2685016): "Elevated levels of IKKα, or inhibition of IKKβ expression by a specific small hairpin RNA (shRNA) or its activity by sodium salicylate, prevents Htt proteolysis and increases neuronal resistance to DNA damage." Full text: cell line "isolated from the midbrain of an eight-week-old embryo"; "a striatal neuronal line obtained from HD knock-in mice (Hdh Q111/Q111) … etoposide treatment also promotes cleavage of full-length, mutant Htt protein."
+- **[I]** **NEW published salicylate↔HTT↔DNA-damage link with a human-cell source.** Salicylate is aspirin's active metabolite; here it acts by inhibiting IKKβ, blocking DNA-damage-triggered huntingtin proteolysis. Not a clinical / human in vivo outcome. Ties aspirin's known anti-inflammatory target (IKKβ/NF-κB) to HTT processing and to the DNA-damage node — a distinct route from Kir4.1 or chlorate.
+
+### L18. (OGG1 / XPC oxidative-DNA-repair variants, associated_with, HD age at onset) — phase **yes**, r = 0.67 — **human genetic** — NEW this session
+
+- Species: **human** (299 HD, 582 controls). Study: genetic association / modifier.
+- **[S]** PMID 23830927 (2013) Mutat Res: "two OGG1/XPC haplotypes were found to be associated with younger age at onset independently of the number of CAG repeats within the HTT gene. … These results highlight the potential role of oxidative stress in determining the age at onset of HD."
+- **[I]** Human-sourced middle node: oxidative DNA damage / base-excision repair (OGG1) modifies HD onset. Sits on the aspirin → oxidative stress / DNA repair → HD chain (not aspirin itself).
+
+### L19. (oxidative DNA damage / genotoxic agents, cause, somatic CAG triplet expansion in HD) — phase **yes**, r = 0.5 — **mouse ESC (cell)**
+
+- Species: **mouse** R6/1 HD embryonic stem cells. Study: in_vitro.
+- **[S]** PMID 24041806 (2013) Stem Cell Res: "repeated exposure to genotoxic agents inducing oxidative DNA damage gave a significant and dose dependent increase in somatic triplet expansion."
+- **[I]** Mechanistic bridge oxidative DNA damage → CAG expansion (model). Makes the aspirin↔DNA-repeat result (L5/L6) and the oxidative-stress modifiers (L18) part of one chain; model-only.
+
+### L20. (sodium chlorate, induces, DNA damage / DNA-protein cross-links via ROS) — phase **yes**, r = 0.5 — **rat (in vivo), non-neural** — NEW this session
+
+- Species: **rat** (intestine, kidney). Study: animal toxicology.
+- **[S]** PMID 28319884 (2017) Chemosphere: "Administration of NaClO3 caused significant DNA damage in a dose dependent manner in the rat intestine … probably through chlorate induced production of reactive oxygen species." Confirmed by PMID 30144278 (2018) Environ Toxicol (kidney, "induced DNA fragmentation and increased DNA-protein cross-linking").
+- **[I]** **First chlorate↔DNA(damage) link found** — but it is **sodium** chlorate in rat gut/kidney, not potassium chlorate, not brain, not HD/HTT. Connects to HD only hypothetically through the oxidative-stress → DNA-damage node (L18/L19). Not a disease link.
+
+### L21. (potassium chlorate poisoning, causes, bilateral basal-ganglia / caudate-putamen hypoxic injury) — phase **yes**, r = 0.5 — **human (case report)** — NEW this session
+
+- Species: **human** (single case; corroborated by a second human poisoning case PMID 23243935). Study: case report (MRI).
+- **[S]** PMID 12917136 (2003) AJNR: "MR imaging revealed symmetric hyperintense signal within the deep gray matter and medial temporal lobes." Full text: "hypointense signal in the caudate nuclei and putamina … hyperintense signal changes in both lentiform nuclei, head of the caudate nuclei, and thalamus because of hypoxic changes"; mechanism "anoxia from methemoglobinemia."
+- **[I]** The **only human link found between potassium chlorate and the striatum** (caudate/putamen — the region HD destroys). But the mechanism is **methemoglobinemia / anoxia from chlorate poisoning, not an HD or HTT mechanism**. Reading: shared vulnerable tissue (basal ganglia are a watershed, high-metabolism region), **not** a shared molecular pathway. Do not promote to an HD link.
+
+### Enroll-HD aspirin use (observational, not an outcome) — **[S]** PMID 39431460 (2024) Mov Disord Clin Pract (PMC11647978)
+
+- "In adult-onset manifest HD, the top 10 of most often reported medications consisted of olanzapine (9.6%), sertraline (9.3%), tetrabenazine (8.7%), **acetylsalicylic acid (6.9%)**…"; painkillers used by 21.8%. Species: **human** (8546 manifest HD, ENROLL-HD).
+- **[I]** HD patients commonly take aspirin, but this reports **use, not outcome** → desk rule: not a treats link (no reported effect on HD). The open step "aspirin use vs HD onset/progression (Enroll-HD meds)" is **still not answered**: no study tests aspirin as an HD modifier; only prevalence of use.
+
+### Kir4.1 mRNA in human HD caudate — Moin check resolving the Strand 2007 open step (L11)
+
+- **[R]** Own re-analysis of GEO **GSE3790** (Hodges et al. 2006 human postmortem data, PMID 16467349), caudate nucleus only, probe 206692_at (KCNJ10/Kir4.1), Welch t vs control (see `hunt/gse3790-kcnj10-check.txt`): grade 3 KCNJ10 −0.53 log2, **p≈0.056**; all HD −0.24 log2, **p≈0.059**; GFAP positive-control strongly up (grade 3 +0.81, p≈6e-4; all HD p≈2e-8). 
+- **[I]** The "subtle" caudate Kir4.1 mRNA reduction Tong 2014 cites (via Strand 2007, same GSE3790 dataset) is **directionally reproduced and grade-dependent, but not significant at p<0.05** for a single probe without covariate correction. So human Kir4.1 **mRNA** trends down in HD caudate (weak), while human cortical Kir4.1 **protein** is unchanged (L10). This is a Moin check of public data, not a published claim.
+
+
 ---
 
 ## Absent pairs (witnessed "not found")
@@ -150,8 +196,9 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 
 ## Open steps
 
-1. Open Strand 2007 (PMID 17959817) data for the Kir4.1 mRNA claim Tong cites (L11).
-2. Search human HD striatum/caudate for Kir4.1 protein/function (L10 is cortex MTG only).
-3. Human observational data on aspirin use vs HD onset/progression (Enroll-HD meds) — not found under the queries above.
-4. Any primary literature tying **potassium chlorate** (Kaliumchlorat) to HD biology beyond the HSPG reagent use — not found.
-5. Desk tasks naming HTT/HD/aspirin/Kir4.1 were scarce on the board this session; potassium–channelopathy / KCNJ11 map steps were taken instead (see session README).
+1. ~~Open Strand 2007 (PMID 17959817) for the Kir4.1 mRNA claim~~ — **partly resolved** this session by re-analysing the underlying GSE3790 caudate data (Strand and Tong both cite it): KCNJ10 mRNA trends down with HD grade but p≈0.06 (not significant for a single probe). Strand's own paper text/supplement stayed behind a publisher 403.
+2. Human HD **striatal/caudate Kir4.1 protein/function** still open (GSE3790 is mRNA; L10 is cortical protein, unchanged).
+3. Human **outcome** study of aspirin use vs HD onset/progression still not found — only prevalence of use in ENROLL-HD (L-row above). Enroll-HD could in principle test aspirin as an onset modifier.
+4. Primary literature tying **potassium chlorate** to HD biology beyond HSPG reagent use and anoxic poisoning (L21) — still not found; chlorate↔DNA-damage exists only as rat gut/kidney toxicology (L20).
+5. **New most promising arm:** test salicylate/aspirin on huntingtin cleavage (IKKβ, L17) and somatic CAG expansion / OGG1-MSH3-FAN1 (L18/L19/L5/L6) in human HD iPSC/striatal neurons.
+6. Desk tasks naming HTT/HD/aspirin/Kir4.1 were again scarce on the board; potassium–channel-name map steps and name-collision reads were taken instead (see session README).

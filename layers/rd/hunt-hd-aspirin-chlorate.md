@@ -361,6 +361,13 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 - **[S]** PMID 23355003 (2013) Neurotox Res (PMC3692569): "we found that free PGD₂ and the J₂ series CyPGs (PGJ₂, Δ¹²-PGJ₂, and 15d-PGJ₂) were increased in post-ischemic rat brain as detected by UPLC-MS/MS with 15d-PGJ₂ being the most abundant CyPG." / "These increases were attenuated by pre-treating with the cyclooxygenase (COX) inhibitor piroxicam." / "Ubiquitinated protein accumulation and aggregation was observed after 96 h 15d-PGJ₂ incubation, accompanied by compromised 20S proteasome activity."
 - **[I]** One paper joins COX → CyPGs (rat brain in vivo) and added 15d-PGJ2 → ubiquitin aggregation (cultured neurons): two systems joined by the paper's argument (Opus review). Measures 20S activity, not 26S assembly, so not the same claim as L41. Independent lab from L41. Ischemia, not HD.
 
+### Structure check (AlphaFold 3 server, model-only) — HTT (full) × COX-2 dimer — NEW 2026-12-10 23:10 CET
+
+- **[M, model-only — not a source link]** AlphaFold 3 server job "HTT_full_x_PTGS2_dimer" on Steven's Google account (non-commercial). Result: https://alphafoldserver.com/fold/26e3fd8da97140b4 . Composition: HTT (UniProt P42858, aa 1–3142) ×1 + PTGS2/COX-2 (P35354) ×2, ~4350 tokens. Files kept in council `opengoat/alphafold/fold_htt_full_x_ptgs2_dimer/` (summaries + best model; full PAE/MSA dropped, re-downloadable).
+- Metrics (all 5 models consistent): **ipTM 0.35, pTM 0.65**. Chain-pair iptm / PAE_min (model_0): COX-2–COX-2 **0.75 / 3.3 Å** (confident homodimer, expected); HTT–COX-2 **0.24–0.25 / ~29 Å** (no confident relative placement).
+- **Reading:** AF3 finds **no high-confidence HTT–COX-2 interface** in the folded full-length pair. Per the structure-check rule, a low ipTM is **no support, not disproof**: this neither backs nor rules out Steven's COX-2 lens, it only shows no confident in-silico contact. Not a human source and not a published witness; stays labelled [M].
+
+
 ## Hunt method (session 2026-12-10-2300)
 
 - PubMed esearch/esummary/efetch and Europe PMC full text (PMC6345698) in `council/opengoat/sessions/rd/2026-12-10-2300/hunt/`.

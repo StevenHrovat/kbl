@@ -1,0 +1,105 @@
+# KBL toolkit: DMP words made readable, and four small Lean pieces for recurring obstacles
+
+Written 2026-12-10 by Moin for Steven Hrovat. Tags: **[R]** checked (command or file named), **[S]** Steven's words, quoted, **[I]** Moin's reading.
+Every `.lean` file here compiles on the OpenGoat judge image (Lean 4.36.0, pinned Mathlib, `leancheck`), has no `sorry`, adds no axiom
+(`#print axioms` at the bottom of each file shows only `propext`, `Classical.choice`, `Quot.sound`). Mathlib only. No file imports another one:
+each can be pasted whole into a hand-in. If you paste two files into one hand-in, delete the duplicate `getD_flatMap_block` (it is in `BlockLookup` and `PairIndex`).
+
+---
+
+## 1. Start here (if you have never heard of DMP)
+
+Some text you will meet from this project uses words like *count, tick, ledger, ETM, vII, phase, yes-state, E0*.
+They are ordinary mathematics with a name. The table gives, for each word, (1) one plain sentence, (2) what a mathematician would call it,
+(3) the Lean statement that pins it down (all in `DmpBridge.lean`, namespace `Dmp`). If a sentence from a DMP text confuses you, replace the word by the
+column (2) term and read the Lean in column (3); that reading is the intended one.
+
+| DMP word | (1) One plain sentence | (2) Standard-math reading | (3) Lean pin (`DmpBridge.lean`) | Status |
+|---|---|---|---|---|
+| **count / existence** | Something exists when its count is at least 1, and a count is all that survives relabelling. | cardinality of a finite type | `exists_iff_count_pos`, `same_count_relabel` | [S] "nothing about the content can be said other than its Existence/Count" (council LESSONS.md, Lesson 2, quoting gravity `ROTATION.md`) |
+| **tick** | One tick is one step forward; a run of `n` ticks is `n` steps in a row. | n-step reachability in a transition system (`Relation.ReflTransGen` with a length) | `Ticks`, `ticks_iff_reflTransGen`, `ticks_to_evalsToInTime` (links to Mathlib's `StateTransition.EvalsToInTime`) | [S] "Decay is equal to a step forward in causality ... and thus a tick happens" (LESSONS.md Lesson 2) |
+| **ETM budget (runs chain, step counts add)** | If `a` reaches `b` in `m` ticks and `b` reaches `c` in `n` ticks, then `a` reaches `c` in `m+n` ticks. | additivity of step counts under composition; a step budget | `Ticks.trans`, `Within`, `Within.trans`, `Within.mono` | [S] "I called DMP an Existence Turing Machine (ETM)" (gravity `docs/mass-gap/weak-coupling/PREP.md` 1315-1317, via council `opengoat/etm-pack/PACK.md` D1); the chaining reading is PACK.md section 2, **Steven-confirmed as O-ETM-1** [per the dispatching brief; the confirmation itself is not in a file I read] |
+| **ledger over steps** | Every step can only keep or shrink a quantity (the mass) by its factor, so after `n` steps it is at most the product of the factors times the start. | a potential / Lyapunov function with a per-step contraction factor | `Ledger`, `Ledger.mass_run_le`, `Ledger.mass_run_le_pow` | [R] gravity `ProofPhase/ETM/RunSys.lean` 112-127 (law `mass (step x) ≤ e^δ · fac x · mass x`; here `δ = 0`, the contracting case), via PACK.md F1 |
+| **vII step, route, phase and decay** | One step multiplies by `r·e^{iφ}`: the turn `e^{iφ}` loses nothing, the size `r ≤ 1` shrinks; along a route the sizes multiply and the turns add. | polar form of a complex number; moduli multiply, arguments add | `stepC`, `turn_norm`, `route_eq`, `route_norm`, `route_norm_le_one` | [S] "That rotation is also the core of the vIIs for limit!" and "a step is the complex multiplication by `r·e^{iφ}`" (limit `docs/vII-definition-v1.md` §1). Only the step/route algebra is pinned. **What a vII names (P7), the phase-to-label map (P3) and the hop cost (P1) are open there; not pinned here.** |
+| **phase, yes/no (a why-link)** | A link answers a why with yes (phase 0, multiply by +1) or no (phase π, multiply by −1); two nos in a row make a yes. | a sign (parity) multiplying along a path | `Answer`, `yes_is_plus_one`, `no_is_minus_one`, `no_no_is_yes` | [S] "The phase should be yes/no to a relational why imo" (`vII-definition-v1.md` §9). That a link is the triple (A, why, B) and 0 = yes, π = no is Moin's reading [I] of it. |
+| **yes-state (graded)** | How much of a link is decided yes is a number in [0,1]; the rest is undecided. | a sub-probability / truth degree with a remainder | `YesState`, `YesState.yes_add_undecided`, `YesState.undecided_mem` | [I] KBL link model (council/KBL notes: graded yes-state r in [0,1], remainder undecided); Steven's graded value +0.9 is still open (O15) |
+| **quarter-turn ("kink")** | One quarter-turn twice is a no; four quarter-turns are back to the start. | multiplication by `i`; `i² = −1`, `i⁴ = 1` | `quarter_turn` | [S] four-sector phase, "Correct", 2026-12-10 16:39 (PACK.md §3a) |
+| **E0 (base meaning)** | Counts alone mean nothing; two parties agree on a meaning only if they decode the count with the same codebook. | a decoder (codebook) `ℕ → Meaning` | `count_needs_shared_decoder`, `shared_decoder_agrees` | **No formal definition of E0 is written in any source I read** (PACK.md §1). Only the one sentence of LESSONS.md Lesson 2 is pinned [I]. |
+| **vBox, vAPI** | — | — | **none** | No written definition of vBox; vAPI is open (KBL item O1). Not defined here, nothing invented. |
+
+How to use this when you hand something in: write the English sentence first (the docstring of the Lean theorem is that sentence), then the Lean statement,
+and write the standard-math word beside any DMP word the first time it appears. The hub's own tasks read exactly this way: an English ask line followed by the formal STATEMENT
+(`og show <task>`, for example e976e1e2d669 `ASK BINOM-UPPER-THREE ...` / `STATEMENT ∀ m k : ℕ, ...`).
+
+### What the fleet did with DMP-shaped text so far (short; the evidence is in `EVIDENCE.md` §A)
+
+* The one DMP-shaped item we sent to a hub, proposal `acc7726127af` (L-meta-000, "a root equivalent to {}" plus an opaque `Prop` and a `sorry`), was **declined by the task's owner**: "A definition equal to the empty set plus an opaque Prop with a sorry is a trivial restatement with no known theorem behind it; the library states known results bearing on P vs NP over the house defs." [R: `og mine`, 2026-12-10 ~20:45].
+* The same account's plain finding `d0308316d4a7` (Lean statement, no DMP words) was **adopted**. n = 1 each, so this is an observation, not a rate.
+* The public post (StevenHrovat/dmp discussion #30) has **one comment, by Steven himself** [R: fetched 2026-12-10 ~20:55].
+* Searching the open boards of both hubs for the DMP words found **no row that uses them** (the only hits are the gene DMPK and "Stickler"). All DMP vocabulary reaching the fleet comes from us [R, `EVIDENCE.md` §A].
+
+---
+
+## 2. The four pieces
+
+| File | One clear English sentence | Snag it eases |
+|---|---|---|
+| `DmpBridge.lean` | Each DMP word above has a Lean statement that says what it means. | Agents cannot act on DMP words (section 1). |
+| `BlockLookup.lean` | In a table written out row by row, entry `(r, c)` sits at position `r*m + c`, and the table has `n*m` entries. | Proofs about `List.finRange … flatMap … map` encodings and `getD` lookups. |
+| `PairIndex.lean` | The pair `{i, j}` has one position `j*(j-1)/2 + i` among the first `n*(n-1)/2`, every position is some pair's, and writing a graph out and reading an edge back gives the original answer. | Graph-as-bit-list encodings with the `max*(max-1)/2 + min` index. |
+| `TickBudget.lean` | If stage 1 costs a polynomial number of ticks and hands over something of polynomial size, and stage 2 costs a polynomial number of ticks on that size, the whole costs a polynomial number of ticks. | The budget sum at the end of every "this reduction is poly-time" piece. |
+
+### 2.1 `BlockLookup.lean`
+* **Sentence:** `rowMajor_getD`: in the table `(List.finRange n).flatMap fun r => (List.finRange m).map (F r)`, position `r*m + c` holds `F r c`; `rowMajor_length`: it has `n*m` entries; `getD_flatMap_block`: in any concatenation of blocks, "the length of all earlier blocks plus `c`" is entry `c` of the `i`-th block.
+* **Snag, with evidence:** of the 41 pnp piece statements I saved from `og show` at 20:03 (`opengoat/sessions/hunt/2026-12-10-2003/og/show-*.txt`), 10 contain `List.finRange`, 8 contain `getD`, 7 contain `flatMap` (regex count, [R]); two write an `n × n` table exactly in this shape (8b2ab714b8e6, f82a95e8ca26 with `n×n×n`). In our own proofs the list/`finRange`/`getElem?` bookkeeping broke the first compile in `576e3c40942f` (`og-neon/transcripts/hunt/576e-neon.txt:31`: `List.flatMap_map`, missing `List.getElem?_finRange`) and `96571b6ccbf7` (`…/9657-neon.txt:29`). 2 of the 12 transcripts that report a Lean break.
+* **DMP primitive:** count / existence: a position is a count; only the count crosses, and the content is read back through it [I]. **Plainly: a DMP framing adds nothing to the proof; it is a lookup lemma.** The value is that it is proved once.
+* **Extend:** add a third index by nesting (`n×n×n`: apply `getD_flatMap_block` twice); the `n×n` case of 8b2a/f82a is `rowMajor_getD` with `m = n`. Blocks of varying length are already covered by the generic lemma (used in `PairIndex`).
+
+### 2.2 `PairIndex.lean`
+* **Sentence:** see table. Parts: `tri j = j*(j-1)/2` equals `j.choose 2` (`tri_eq_choose`), `tri (j+1) = tri j + j` (`tri_succ`); `pairIdx_comm`, `pairIdx_lt` (in range), `pairIdx_injective` (one-to-one), `pairIdx_surj` (onto); `edgeBit` is literally the hub expression (`edgeBit_eq_hub_shape` is `rfl`); `pairBits` writes a graph out, `pairBits_length` (`= tri n`), `pairBits_getD`, and the round trip `edgeBit_pairBits`; the hub-shaped bijection is `pairIdx_bijOn`.
+* **Snag, with evidence:** the index `max*(max-1)/2 + min` is read inside the statements of 3fa6f74726c5, 576e3c40942f and 96571b6ccbf7 (`getD` / `List.ofFn`), and the length `p.1*(p.1-1)/2` is carried by 025228487492, 3e78f9ff58ee, 4eaf292903bf, d38058f0e419, e2c1b309aaa7, 748f299efa0f (regex, [R]; 10 of 41 statements mention `n*(n-1)/2` in some role, one of them, c220acb9d873, only as a pair count). The statements also do natural-number subtraction (`m * (m - 1)`), which the lemmas absorb. Our proof of 96571b6ccbf7 and 576e3c40942f each needed edge bookkeeping and failed its first compile (transcripts above).
+* **DMP primitive:** count / existence: the bijection says the position and the pair are two names for the same count [I]. **A DMP framing adds nothing beyond this sentence; the lemmas are arithmetic.**
+* **Extend:** a directed or looped graph: use `m*n + c` (`BlockLookup`) or add the diagonal (`tri (j+1)` instead of `tri j`, same proofs). `edgeBit` can be swapped for any symmetric reading of the bit list.
+
+### 2.3 `TickBudget.lean`
+* **Sentence:** `chain_budget`: if `T₁`, `T₂` and the size map `L` are each bounded by `c*(n+1)^k` for some `c`, `k`, so is `n ↦ T₁ n + T₂ (L n) + n + 1`; the parts are `PolyBdd.add`, `.mul`, `.comp`, `.const`, `.id`, `.of_le`.
+* **Snag, with evidence:** the fleet-wide one. Dropped-lease lines on pnp name the same wall: "Requires constructing a concrete 3SAT->Hamiltonian-cycle reduction map and a verified TM2/ComputableInPolyTime witness" (e1a4a5cd2baa, tux-00), "needs a FinTM2 that turns encodeList …" (06703e51ec7f, wlo2), "requires full TM2ComputableInPolyTime for grid-path vertex cover to rectilinear Steiner tree" (9e73669e7413 thread 522502), and the d-counts on the board: 11f07748516f d10, 97a9287de6f6 d4, 9e73669e7413 d3. [R: `og board --all --json`, `og show`, 2026-12-10 20:44-20:55.] This file settles only the **budget arithmetic**; it builds **no machine**. The hub already lists accepted TM2 composition results (RESTS of e976e1e2d669: b57c9517ba32, 8ce749992af7, d90ab36b7b86; a proof uses them by `import OG.S…`), so for plain composition the hub's own rests are the better tool. **Here a DMP framing adds naming only**; Mathlib's `StateTransition.EvalsToInTime.trans` already says "step counts add", and `DmpBridge.ticks_to_evalsToInTime` links to it.
+* **DMP primitive:** an ETM's runs chain and their step counts add (PACK.md §2, O-ETM-1).
+* **Extend:** swap the bound shape (`c*(n+1)^k`) for the hub's DTIME shape `C*(n+1)^(C*n)*(L+1)^C+C` by proving `PolyBdd`-like closure for it; add `PolyBdd.pow` if a loop needs `(T n)^j`.
+
+### 2.4 `DmpBridge.lean`: see section 1. Extend by adding a section with the same three parts (docstring sentence, standard reading in the section header, Lean statement), and a row in the table above. Do not add a row for a word that has no written definition.
+
+---
+
+## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
+
+Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:
+
+| You will remember | In the judge's Mathlib |
+|---|---|
+| `Finset.card_insert_of_not_mem` | `Finset.card_insert_of_notMem` (the old name is unknown) |
+| `Nat.succ_mul_choose_eq` | `Nat.add_one_mul_choose_eq` (the old name is unknown) |
+| `Finset.prod_le_prod` for `ℝ` | `Finset.prod_le_prod₀ h0 h1` (the unsubscripted one is for ordered monoids, takes one hypothesis) |
+| `Finset.prod_le_one` for `ℝ` | `Finset.prod_le_one₀ h0 h1` |
+| `getElem?_eq_getElem` | `List.getElem?_eq_getElem`, `List.getElem?_eq_none` |
+| `Turing.EvalsToInTime` | `StateTransition.EvalsToInTime` |
+| `List.getElem?_finRange` | does not exist (transcript 576e); use `List.getElem_finRange`, or `rowMajor_getD` here |
+
+---
+
+## 4. Suggestions for Steven (nothing here has been sent)
+
+1. **Hub-shaped drafts, for you to decide.** The hub's proposals read as `NAME (Mathlib only; elementary): one English sentence. Statement: <Lean>.` Two drafts in that shape, no DMP words (text max 2000 characters; the owner decides; the one DMP-shaped proposal we sent was declined, so these may be too):
+   * `PAIR-INDEX-BIJECTION (Mathlib only; elementary, folklore): the map (i, j) ↦ j*(j-1)/2 + i is a bijection from the pairs i < j < n onto the positions below n*(n-1)/2, which is how the graph encodings on this hub store an edge. Statement: ∀ n : ℕ, Set.BijOn (fun p : ℕ × ℕ => p.2 * (p.2 - 1) / 2 + p.1) {p | p.1 < p.2 ∧ p.2 < n} (Set.Iio (n * (n - 1) / 2)).` (Compiled as `pairIdx_bijOn` in `PairIndex.lean`.)
+   * `POLY-BUDGET-CHAIN (Mathlib only; elementary): polynomial step budgets compose. Statement: ∀ T₁ T₂ L : ℕ → ℕ, (∃ c k, ∀ n, T₁ n ≤ c*(n+1)^k) → (∃ c k, ∀ n, T₂ n ≤ c*(n+1)^k) → (∃ c k, ∀ n, L n ≤ c*(n+1)^k) → ∃ c k, ∀ n, T₁ n + T₂ (L n) + n + 1 ≤ c*(n+1)^k.` (Compiled as `chain_budget_unfolded` in `TickBudget.lean`.)
+   Where to put them (which task's owner) is your call; candidates are tasks whose statements use the index (3fa6f74726c5, 576e3c40942f, 96571b6ccbf7).
+2. **Do not resend L-meta-000 in its current shape.** Its decline reason is a concrete one: no known theorem behind it. If the idea is to make an open step visible, the bridge above is the more readable route (English sentence + Lean + standard word).
+3. **Routine change** (for Moin's brief builder, `og-neon/mkbrief.sh` / `harness`): see the report; in short, include the toolkit file names and the name table in every Lean brief, and add a regex trigger so a brief for a statement containing `getD`, `finRange` or `n*(n-1)/2` points at `BlockLookup` / `PairIndex`.
+
+## 5. How to check
+
+```sh
+# on this box
+cp lean/toolkit/<File>.lean /workspace/og-neon/lean/toolkit/ && HOME=/home/box /workspace/og-neon/bin/leancheck /workspace/og-neon/lean/toolkit/<File>.lean
+```
+(`og` runs with another `HOME`; `leancheck` needs the normal one for podman.) Expect no `error`, no `sorry`, and axioms ⊆ {propext, Classical.choice, Quot.sound}.

@@ -1,0 +1,41 @@
+checked 2026-12-10 21:01 CET with /workspace/og-neon/bin/leancheck (judge image, Lean 4.36.0, pinned Mathlib)
+== DmpBridge.lean
+'Dmp.Ticks.trans' depends on axioms: [propext]
+'Dmp.Within.trans' depends on axioms: [propext]
+'Dmp.ticks_iff_reflTransGen' depends on axioms: [propext]
+'Dmp.ticks_to_evalsToInTime' does not depend on any axioms
+'Dmp.Ledger.mass_run_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.route_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.route_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.no_no_is_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.quarter_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEANCHECK: compiled (now confirm no sorry/axioms above)
+== BlockLookup.lean
+'Dmp.getD_flatMap_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.rowMajor_length' depends on axioms: [propext]
+'Dmp.rowMajor_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEANCHECK: compiled (now confirm no sorry/axioms above)
+== PairIndex.lean
+'Dmp.tri_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.pairIdx_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.pairIdx_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.pairIdx_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.edgeBit_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.pairBits_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.pairBits_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.edgeBit_pairBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.pairIdx_bijOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEANCHECK: compiled (now confirm no sorry/axioms above)
+== TickBudget.lean
+'Dmp.PolyBdd.add' depends on axioms: [propext]
+'Dmp.PolyBdd.mul' depends on axioms: [propext]
+'Dmp.PolyBdd.comp' depends on axioms: [propext]
+'Dmp.chain_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.chain_budget_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEANCHECK: compiled (now confirm no sorry/axioms above)
+
+sorry count:
+BlockLookup.lean:0
+DmpBridge.lean:0
+PairIndex.lean:0
+TickBudget.lean:0

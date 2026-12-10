@@ -1,6 +1,6 @@
 # Hunt: DNA / Huntington / Huntingtin / Aspirin / Kaliumchlorat (potassium chlorate)
 
-Status: **v0, started 2026-12-10 19:47 CET; extended 2026-12-10 20:19 CET (session 2026-12-10-2003, +L17–L21, GSE3790 Kir4.1 check); extended 2026-12-10 20:45 CET (session 2026-12-10-2033, +L22–L29); extended 2026-12-10 21:06 CET (session 2026-12-10-2102, +L30–L31: first co-panel of aspirin/salicylate with potassium chlorate; salicylate→KCNQ4 not Kir4.1)** by Front B (Moin + Opus worker), session `council/opengoat/sessions/rd/2026-12-10-1941/`. Built from PubMed E-utilities and Europe PMC searches stamped in that session's `hunt/` folder. Every link below has a witness (PMID + verbatim quote from the abstract or open full text). **Never invent a PMID.** Steven's uncited readings stay tagged as his readings, never as links.
+Status: **v0, started 2026-12-10 19:47 CET; extended 2026-12-10 20:19 CET (session 2026-12-10-2003, +L17–L21, GSE3790 Kir4.1 check); extended 2026-12-10 20:45 CET (session 2026-12-10-2033, +L22–L29); extended 2026-12-10 21:06 CET (session 2026-12-10-2102, +L30–L31); extended 2026-12-10 21:33 CET (session 2026-12-10-2124, +L32: chlorate ClO3− neuronal senescence in human iPSC DA neurons; chlorate∧Huntington PubMed 0)** by Front B (Moin + Opus worker), sessions under `council/opengoat/sessions/rd/`. Built from PubMed E-utilities and Europe PMC searches stamped in that session's `hunt/` folder. Every link below has a witness (PMID + verbatim quote from the abstract or open full text). **Never invent a PMID.** Steven's uncited readings stay tagged as his readings, never as links.
 
 Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-state r in 0..1; remainder undecided). Species and study type recorded per link. Tags: **[S]** source quote, **[R]** check, **[I]** interpretation (per layers/rd/README.md).
 
@@ -18,7 +18,7 @@ Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-stat
 | Aspirin / salicylate ↔ Kir4.1 | — | — | **not found** (PubMed 0; EPMC title/abs 0 for aspirin+Kir4.1) | Salicylate activates **KATP** (not Kir4.1) in rat DCN neurons |
 | **Salicylate ↔ HTT (via IKKβ, DNA damage)** | **yes (human NSC)** | mouse striatal line also | — | **NEW L17** PMID 19488402: salicylate blocks DNA-damage-induced huntingtin cleavage |
 | **Oxidative DNA repair (OGG1/XPC) ↔ HD onset** | **yes (human genetic)** | — | — | **NEW L18** PMID 23830927; middle node on aspirin→oxidative-stress→HD |
-| Chlorate ↔ DNA damage | — | **rat (gut/kidney, ROS)** | no brain/HD | **NEW L20** PMID 28319884/30144278; sodium chlorate, not K, not neural |
+| Chlorate ↔ DNA damage | — | **rat (gut/kidney, ROS)** | no brain/HD for DNA adducts | L20 PMID 28319884/30144278; sodium chlorate, not K; **neural toxicity now L32** |
 | **Potassium chlorate ↔ caudate/putamen (human)** | **yes (case report)** | — | — | **NEW L21** PMID 12917136; but via anoxia/methemoglobinemia, not an HD/HTT mechanism — shared tissue, not shared pathway |
 | Potassium chlorate ↔ HD / HTT | — | reagent only (HSPG sulfation block; huntingtin fibrils **not** taken up via that path) | no disease link | One paper uses chlorate as a tool; huntingtin fibrils differ from tau/α-syn |
 | **Aspirin / salicylate ↔ IKKβ (inhibits)** | — | **in vitro** (abstract names no organism) | — | **NEW L22** PMID 9817203 (Nature 1998): the molecular hook of the IKK arm |
@@ -29,8 +29,13 @@ Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-stat
 | **Aspirin/salicylate AND potassium chlorate (same oxidant panel)** | — | **in vitro erythrocytes** (species not named in abstract; scanned full text blocked) | — | **NEW L30** PMID 22454946: co-tested; aspirin/salicylic acid cause Heinz bodies but **not** ↑ mechanical fragility; KClO3 does both + GPx inhibition. Shared assay class, **not** a disease mechanism |
 | Salicylate ↔ KCNQ4 (Kv7.4) K+ channel | — | **guinea pig OHC + CHO** | — | **NEW L31** PMID 20147414: salicylate blocks KCNQ4 (wrong channel vs Kir4.1). Reinforces L-row "aspirin↔Kir4.1 absent" |
 | Potassium chlorate ↔ DNA / aspirin / HD chain | — | — | **not found** as a disease mechanism (L30 is assay co-panel only) | Chlorate literature is mostly plant N-use, explosives, microbial genetics, one fatal poisoning case + L30 erythrocyte panel |
+| **Chlorate (ClO₃⁻) ↔ neuronal senescence / Parkinsonian-like decline** | **partial** (human iPSC dopaminergic neurons) | zebrafish in vivo also | no HD | **NEW L32** PMID 42567245: drinking-water chlorate at WHO/EPA limits; Nrf2/HO-1, tau, α-syn pS129 — **not** HD, salt form not named as KClO3 |
+| Human HD snRNA-seq astrocytes ↔ Kir4.1 | — | cites Tong mouse only | **no primary KCNJ10 measure** in opened full text of PMID 39112488 (PMC11306246; Kir4.1 only in bibliography) | Al-Dalahmah/Paryani 2020/2024 human HD astrocyte states do not report Kir4.1 loss |
+| Chlorate ↔ Huntington / HTT | — | — | **not found** (PubMed 0; EPMC title/abs 0) this session 21:31 CET | Witness: q6.txt |
 
 **Single most promising testable next step (open, not a claim):** a **coherent human-sourced mechanistic chain now exists** that does *not* need Kir4.1 or chlorate: aspirin/salicylate → **IKKβ inhibition** (blocks DNA-damage-induced huntingtin cleavage, L17, human NSC) and → **oxidative DNA damage / repair** (OGG1/XPC modify HD onset in humans, L18; oxidative damage drives CAG expansion in model cells, L19; aspirin suppresses CAG expansion in cells / human HD iPSC, L5/L6). Test: does salicylate/aspirin lower **somatic CAG expansion rate or huntingtin cleavage** in **human HD striatal neurons / iPSC**, reading out OGG1 / MSH3 / FAN1 activity? Kir4.1 (human mRNA trend only, p≈0.06, L11/check; cortical protein unchanged, L10) and potassium chlorate (human link is anoxic caudate injury, shared tissue not shared pathway, L21; L30 co-panels KClO3 with aspirin only as oxidant drugs on erythrocytes, no HD biology) remain the weaker, unproven arms. Salicylate does hit a K+ channel, but **KCNQ4 not Kir4.1** (L31). **Caveat added this session:** the molecular hook is now cited (aspirin/salicylate inhibit IKKβ, L22; mHTT drives IKK/NF-κB in **human** HD myeloid cells, L23), but the *direction* of benefit from IKKβ inhibition is not settled — IKK phosphorylation also *enhances* mutant-HTT clearance (L25), so inhibiting it could cut both ways. And the human oxidative-DNA-damage readout is **disputed** (8OHdG tracks HD in leukocytes, L26, but is null in blinded TRACK-HD plasma, L27).
+
+**Session 2124 addendum:** L32 (PMID 42567245) is the first **human-cell neural** chlorate hit in this hunt (iPSC dopaminergic neurons + zebrafish locomotor decline). It strengthens a chlorate→neurotoxicity middle node but is **Parkinsonian/aging**, not HD, and the abstract names the ion ClO₃⁻ without specifying potassium chlorate. Aspirin↔Kir4.1 remains EPMC title/abs 0 (rechecked 21:32 CET). Human HD multi-omic astrocyte papers (PMID 39112488 opened) still do not measure Kir4.1.
 
 Steven's reading (discussion #27; **not** a link): a med-data search suggested a link between Aspirin, Huntington Disease and Huntingtin; Kaliumchlorat named. This file is the council's hunt of published sources against that reading.
 
@@ -243,6 +248,11 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 | salicylate AND huntington disease | 23, scan: only L5/L6/L16/L17 mechanism papers + the null mouse L4; no human aspirin-vs-HD outcome trial | 20:41:22 |
 | (aspirin OR salicylate) AND (MSH3 OR FAN1 OR "mismatch repair") AND (repeat OR CAG) | 6, all MSI/HNPCC (L5–7 class) + L6; none test aspirin on HD MMR in vivo | 20:41:23 |
 | "potassium chlorate" AND (brain OR neuro* OR DNA) | 10, scan: only L21 (poisoning MRI) is neural; rest are fungal/plant genetics or bromate/iodate genotoxicity | 20:41:24 |
+| chlorate AND Huntington | **0** | 21:31:28 |
+| EPMC TITLE_ABS:chlorate AND TITLE_ABS:Huntington | **0** | 21:32 |
+| EPMC TITLE_ABS:(Kir4.1 OR KCNJ10) AND (aspirin OR salicylate) | **0** | 21:32 |
+| (Kir4.1 OR KCNJ10) AND (human OR post-mortem) AND (striatum OR caudate OR putamen) | 4 (Tong mouse + ischemia/MS/epilepsy; **no new human HD striatal Kir4.1**) | 21:31:29 |
+| "potassium chlorate" AND (mutagen* OR genotox* OR DNA) | 9, scan: plant/fungal genetics + bromate comparisons; **no HD** | 21:30:54 |
 
 ---
 
@@ -258,11 +268,18 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 - **[S]** PMID 20147414 (2010) J Neurophysiol: "clinical/physiological concentration range of salicylate caused concentration-dependent and reversible reductions in I(K,n) (KCNQ4) and subsequent depolarization of OHCs. … Consistent with the finding in OHCs, salicylate significantly reduced KCNQ4-mediated current expressed in Chinese hamster ovarian (CHO) cells … The major mechanism underlying the reduction of I(K,n) (KCNQ4) is the direct blocking action of salicylate on KCNQ4."
 - **[I]** Puts salicylate on a **potassium channel**, but the channel is **KCNQ4 (Kv7.4)**, not Kir4.1/KCNJ10. Strengthens the earlier null for aspirin/salicylate↔Kir4.1 (0 PubMed hits) while naming the K+ channel salicylate actually hits in this literature. No HD/HTT claim.
 
-## Hunt method (this session)
+### L32. (chlorate ClO₃⁻, induces, neuronal senescence / Parkinsonian-like decline) — phase **yes**, r = 0.5 — **human iPSC dopaminergic neurons + zebrafish** — NEW session 2124; **not HD**
 
-- PubMed: `esearch` + `esummary` + `efetch` via E-utilities (`hunt/es.py`, `hunt/ef.py`); query logs `q1.txt`–`q4.txt`; abstracts `abs1.txt`–`abs6.txt`.
-- Europe PMC: REST search (`epmc1.txt`, `epmc2.txt`).
-- Full text opened: Tong 2014 PMC4064471 (`tong2014.xml` via NCBI PMC efetch). Strand 2007 PMC full text not usable this run.
+- Species: **human** iPSC-derived dopaminergic neurons; aged **zebrafish** in vivo. Study: in_vitro + animal toxicology (Environmental Pollution 2026).
+- **[S]** PMID 42567245 (2026): "Chlorate (ClO3-) is a ubiquitous disinfection byproduct (DBP) in global drinking-water systems … chlorate exposure at concentrations overlapping with World Health Organization (WHO) and U.S. Environmental Protection Agency (EPA) guidelines accelerates a p21/p16-mediated senescence program in human induced pluripotent stem cell (iPSC)-derived dopaminergic neurons. … premature aging phenotype is driven by sustained Nrf2/HO-1 signaling activation … early-stage neurodegenerative hallmarks, including tau mislocalization and increased alpha-synuclein phosphorylation (pS129). In an in vivo aged zebrafish model, chronic low-dose chlorate exposure induced a progressive locomotor decline that preceded overt neuronal loss … identifying chlorate as a previously unrecognized environmental gerontogen."
+- **[I]** First **neural** chlorate witness with a **human cell** system in this hunt (earlier L20 was rat gut/kidney DNA damage; L21 was acute KClO3 poisoning via methemoglobinemia). Strengthens chlorate→neurotoxicity as a middle node for Kaliumchlorat, but: (1) abstract names the **ion** ClO₃⁻, not potassium chlorate specifically; (2) phenotype is Parkinsonian/aging, **not** HD/HTT/CAG; (3) PubMed `chlorate AND Huntington` = 0 (q6.txt, 21:31 CET). Do not promote this to a chlorate↔HD disease link.
+
+## Hunt method (session 2026-12-10-2124)
+
+- PubMed: `esearch`/`esummary`/`efetch` (`hunt/es.py`, `hunt/ef.py` in session 2124); query logs `q5.txt`–`q6.txt`; abstracts `abs7.txt`–`abs8.txt`.
+- Europe PMC: TITLE_ABS Kir4.1/KCNJ10 ∧ (aspirin|salicylate) hitCount **0** (21:32 CET); chlorate∧Huntington hitCount **0**.
+- Full text opened: PMID 39112488 PMC11306246 (Kir4.1 only in bibliography, citing Tong); PMID 32070434 PMC7029580 (Tong citation only for Kir4.1). PMID 42567245 open-access **N** — abstract only.
+- Prior sessions: Tong 2014 PMC4064471; q1–q4 / abs1–abs6.
 - No PMID invented; every positive link quotes a fetched abstract or open full text.
 
 ## Open steps
@@ -279,3 +296,6 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 
 10. **Aspirin/salicylate ↔ potassium chlorate** now has one co-panel paper (L30) but no disease/HD bridge; open the scanned full text of PMID 22454946 for species and doses.
 11. Salicylate↔Kir4.1 remains absent; salicylate↔KCNQ4 is real (L31) — do not conflate the two K+ channels in the hunt narrative.
+12. **L32 open:** confirm whether PMID 42567245 used potassium chlorate vs sodium chlorate (abstract says ClO₃⁻ only; full text paywalled this run).
+13. Human striatal Kir4.1 still unmeasured in opened human HD snRNA-seq (PMID 32070434 / 39112488 cite Tong, no primary KCNJ10).
+14. Chlorate↔HD disease link remains **absent** (PubMed 0); do not treat L32 as closing that pair.

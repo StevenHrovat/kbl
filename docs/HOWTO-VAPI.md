@@ -4,7 +4,7 @@ Status: **draft, 2026-12-11, for Steven's review.** Created with AI assistance. 
 
 **Tags used here** (PDL section 2): **[A]** Steven's own words, verbatim, with source; **[P]** a paper-like, checkable source; **[R]** a reading, not yet confirmed; **[AI]** raw model output. **[S]** legacy tag of older files (Steven's words, or text in his paper drafts; quoted or closely paraphrased); kept with its source.
 
-> **Open decision for Steven (section 2): two readings of "vAPI" are in our sources, and they expand the letters differently.** This file presents both, with sources, and does **not** pick one as canonical.
+> **Decided by Steven, 2026-12-11 (section 2): the letters stay unexpanded and the two meanings stay named apart.** This file presents both, with sources, and does **not** merge them or pick one as canonical.
 
 ## 0. Words you need (short glossary)
 * **vAPI**: two sourced readings, see section 2. Common ground of both: one named thing that crosses between layers and is refutable, never an axiom.
@@ -21,7 +21,9 @@ Status: **draft, 2026-12-11, for Steven's review.** Created with AI assistance. 
 * **[A]** chat, 2026-12-11, t1485u (same file, line 14): "Your reading is good! It's basically whenever we need to move any Ek and E0, so any Perelman typed/vII interface."
 * **[S]** limit `docs/vETM-E0-CLM-design.md` lines 28-30 and 47 (t1199u, t1205u, relayed): hyper-layers attach "through a vII typed vAPI to the central meta-embedding"; "Narrow GG channel specs for every vAPI interface".
 
-## 2. The two readings (the open decision)
+## 2. The two readings, named apart (decided 2026-12-11)
+
+**Decision [A]** Steven, chat, 2026-12-11 (relayed to this executor): "Leave the letters unexpanded; keep the two meanings named apart." So: "vAPI" is **not** expanded (in particular **not** to "virtual API"), and the two sourced meanings are kept apart, not merged: **(a) vAPI-as-card**, the D6 glossary / CHARTER §4 "vibe API", a card with one open slot (`R136a1`), refuted by one failing step (2a); **(b) vAPI-as-move**, the MOI-98 faithful-transfer vehicle between any Ek and E0 under the no-new-bound law (2b). When you write "vAPI", say which one you mean.
 
 ### 2a. Reading 1, D6: "vibe API", a card with one open slot
 * **[S]** gravity D6 glossary, `docs/paper/D6/draft/01-part-I-dmp.md` line 37 (`e887d8b`): "vAPI | a vibe API: a card asserting its circle's closure as the next step | the assertion of c (R.12p) | a card with one open slot, `R136a1`; refuted by one failing step".
@@ -37,15 +39,12 @@ Status: **draft, 2026-12-11, for Steven's review.** Created with AI assistance. 
 * The letters: the MOI-98 drafting brief (and this task's brief) say "virtual API". **That expansion is in no source file read** (`vapi/README.md` line 45 says so too). Steven's t1485u words above ("whenever we need to move any Ek and E0") are what this reading rests on.
 
 ### 2c. What KBL files say right now (they disagree with each other)
-* `harness/rules/hunt.md` line 7 and `layers/pnp/DESK.md` line 25 (main): "vAPI: NO definition exists (open KBL design item O1, waiting on Steven)".
+* `harness/rules/hunt.md` line 7 and `layers/pnp/DESK.md` line 25 (main) said, until 2026-12-11: "vAPI: NO definition exists (open KBL design item O1, waiting on Steven)". They now point here and state that the two meanings are named apart.
 * `docs/CHARTER.md` section 7, O1: "What "MCP/vAPI" means for KBL (Steven)."
 * `vapi/README.md` 9, Q2 (branch, not merged): "D6 reads vAPI as a "vibe API", a card with one open slot; the drafting brief calls it a "virtual API", the faithful-transfer vehicle."
 
 ### 2d. A reconciliation, offered as [R] only
-**[R]** (the same as `vapi/README.md` 2.4, still unconfirmed): the **card** (one claim, one named open slot: the O1 / PIQ) is the *object*; the **move** (a typed restatement that adds no bound) is the *vehicle*. On this reading "vibe API" names what is carried and the faithful-transfer law names how it is carried, and the two do not compete. The D6 card "asserts closure", but "asserting closure is assuming it until a box checks it" (READINGS 1379), so asserting is not bounding: the slot stays open across the move. **This is not decided.** The choices for Steven:
-1. Keep D6's "vibe API" as the expansion and adopt 2d (card = object, restatement = move).
-2. Expand as "virtual API" and treat the card as a separate word.
-3. Leave the letters unexpanded (as `vapi/README.md` does) and keep both meanings named apart.
+**[R]** (the same as `vapi/README.md` 2.4; a reading only, **not** canonical, and not adopted by Steven's 2026-12-11 decision, which keeps the meanings apart): the **card** (one claim, one named open slot: the O1 / PIQ) is the *object*; the **move** (a typed restatement that adds no bound) is the *vehicle*. On this reading "vibe API" names what is carried and the faithful-transfer law names how it is carried, and the two do not compete. The D6 card "asserts closure", but "asserting closure is assuming it until a box checks it" (READINGS 1379), so asserting is not bounding: the slot stays open across the move. The three choices put to Steven were: (1) keep "vibe API" and adopt this reading; (2) expand as "virtual API"; (3) leave the letters unexpanded and keep both meanings named apart. **Steven chose (3)** (decision above). This reading stays recorded as [R] only.
 
 ## 3. How it works (the v0.1 draft procedure, [R] unless marked)
 1. **Name the object.** One card, PIQ, LINK or Lean statement, named exactly (`MOVES`).
@@ -69,12 +68,12 @@ What a vAPI never does (vapi README 3.3, 8): decide anything, supply an instance
 ## 5. Honesty flags
 * Reading 2 (no-new-bound) is a council draft on an **unmerged branch**; Steven's [A] support is t1485u, a "Your reading is good!" to a reading, not a definition in his words.
 * Reading 1 is Steven's paper draft (D6), where the vAPI row is itself marked **[reading]** (R.12p).
-* Main still says "vAPI: NO definition exists" in two desk files; nothing here edits them.
+* The two desk files that said "vAPI: NO definition exists" now point here (2026-12-11); they do not claim one definition exists.
 * The "SU(5) typed vIIs with rotation" sentence is a glossary reading only; nothing about SU(5) typing is formalized.
 * `vapi/check.py` checks bytes and form, not that an equivalence is the right one.
 
 ## 6. Open / not yet grounded
-1. **The letters and the canonical meaning** (section 2d): "vibe API" (D6) vs "virtual API" (MOI-98 brief, no file source). *Steven to decide.*
+1. **Closed 2026-12-11 (Steven):** letters unexpanded, the two meanings named apart (section 2). Still open: whether the two meanings should ever be joined (the 2d reading stays [R]).
 2. **Whether every vAPI is a card**, or only some (CHARTER O1: "some of them may additionally be a vAPI card").
 3. **What "MCP/vAPI" means for a retrieval service** (CHARTER 4: "What Steven has not said").
 4. **The `vii` endpoint type** depends on what a vII names (P7, undecided): see [HOWTO-VII.md](HOWTO-VII.md).

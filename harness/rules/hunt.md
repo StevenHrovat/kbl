@@ -4,7 +4,7 @@ vII, Steven 2026-12-10, verbatim (StevenHrovat/limit docs/vII-definition-v1.md s
 > "The phase is ultimately linked to one Label, which may be filled with anything a vBox can be. The meaning step is the hierarchical order, related to the meaning-net of the query, by which the chain/route from input form to output meaning+identity can be constructed."
 (rotation = a step multiplies by r*e^{i phi}: phase transported losslessly, modulus r < 1 decays. What "vII" names exactly - one step, one label, or a codec - is open parameter P7, undecided.)
 vBox: the only source text is the clause "anything a vBox can be" above; there is NO written definition. Do not invent one.
-vAPI: NO definition exists (open KBL design item O1, waiting on Steven). Do not invent one; say "no source" if you think one fits.
+vAPI: two sourced meanings, kept named apart (Steven, 2026-12-11: "Leave the letters unexpanded; keep the two meanings named apart."): (a) the D6 card with one open slot, (b) the MOI-98 faithful-transfer move between Ek and E0 (no new bound). See docs/HOWTO-VAPI.md. There is no single definition; do not expand the letters, do not merge the two, do not invent one; name which meaning you use, or say "no source".
 ETM: see the ETM pack above (sections 1-4). The time-bounded / chaining reading is Steven-confirmed intent (O-ETM-1) but still not a quoted definition.
 
 === HOW TO WORK (Front C) ===

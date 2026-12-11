@@ -39,3 +39,13 @@ BlockLookup.lean:0
 DmpBridge.lean:0
 PairIndex.lean:0
 TickBudget.lean:0
+
+checked 2026-12-11 09:45 CET with lean/toolkit/check-o1-lclb036.sh (judge image 0a9d9a8ac3f6, Lean 4.36.0, pinned Mathlib; LClb036 compiled to .olean first)
+== O1LClb036.lean
+'KBL.O1LClb036.L_meta_000_eq_empty' does not depend on any axioms
+'KBL.O1LClb036.O1_iff_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KBL.O1LClb036.not_O1_iff_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KBL.O1LClb036.O1_of_failing_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KBL.O1LClb036.not_O1_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK: O1LClb036 compiled
+sorryAx in #print axioms: none; no warnings

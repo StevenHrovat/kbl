@@ -11,7 +11,7 @@ Status: **v0, 2026-12-10.** Built by Moin from OpenGoat rare-disease ("rd") desk
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add (session rd/2026-12-11-0143): **L54** (PMID 33156570) basal p21CIP1 mRNA decreased in human HD 72Q iPSC-NSCs vs isogenic CAG-corrected C116 — independent lab, same direction as L33 (NSC not MSN); hop 1 side-witness, no closure. Previous (rd/2026-12-11-0111): L52/L53 ASA→p21 side-witnesses for hop 2.
+Latest hunt add (session rd/2026-12-11-0212): donor/echo check — L54's 72Q line and L39's 71Q lines are **one donor** (Coriell GM04281, STR-matched in PMID 27892468 Suppl. Table 3): donor count cut from 3 to 2, opposite directions under different contrasts left unresolved; no new link. Previous (rd/2026-12-11-0143): **L54** (PMID 33156570) basal p21CIP1 mRNA decreased in human HD 72Q iPSC-NSCs vs isogenic CAG-corrected C116 — independent lab, same direction as L33 (NSC not MSN); hop 1 side-witness, no closure. Previous (rd/2026-12-11-0111): L52/L53 ASA→p21 side-witnesses for hop 2.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

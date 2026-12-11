@@ -1,0 +1,7 @@
+name = "kbl"
+version = "0.1.0"
+defaultTargets = ["ODP"]
+
+[[lean_lib]]
+name = "ODP"
+srcDir = "toolkit"

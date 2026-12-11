@@ -128,13 +128,28 @@ def show(rows):
     return fails
 
 
+# A mint marks a real structural step forward, not a counter ticking (decision recorded in
+# docs/DECISIONS.md, note to D-003). In each desk file the volatile bookkeeping lines of the
+# state block are dropped before hashing, found by their stable label at the start of the line
+# (not by line number): the session count and the last-tidy id.
+DESK_FILE = re.compile(r"^layers/[^/]+/DESK\.md$")
+VOLATILE_LINE = re.compile(rb"^\s*[-*]\s*(?:\*\*)?\s*(?:Sessions since last desk tidy|Last desk tidy)\s*(?:\*\*)?\s*:", re.I)
+
+
+def manifest_bytes(f):
+    data = open(os.path.join(KBL, f), "rb").read()
+    if DESK_FILE.match(f):
+        data = b"\n".join(l for l in data.split(b"\n") if not VOLATILE_LINE.match(l))
+    return data
+
+
 def manifest():
     files = sorted(f for f in git("ls-files").splitlines()
                    if f.startswith(("layers/", "docs/", "harness/", "e0/")) and not f.endswith("SETUP-MINTED.json"))
     h = hashlib.sha256()
     for f in files:
         h.update(f.encode() + b"\0")
-        h.update(open(os.path.join(KBL, f), "rb").read())
+        h.update(manifest_bytes(f))
     return files, h.hexdigest()
 
 

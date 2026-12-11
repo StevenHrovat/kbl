@@ -88,3 +88,11 @@ That would be the state that is best representative of our current early-minting
 * **[P]** `harness/odp mint --write` is idempotent. If the manifest sha256 equals the last mint's, it writes nothing, leaves N as it is, prints "no change, still mint-N-<sha>" and exits 0. N goes up only when the manifest changed. While any check fails it still refuses with exit 3. A mint is one file, `harness/SETUP-MINTED.json`, and git can remove it.
 * **[P]** `harness/dryrun.sh` section 9b tests three cases: (a) a failing check, and mint refuses; (b) all green with the manifest unchanged, a no-op; (c) all green with the manifest changed, a mint with N up by one. The full dryrun passes with 0 failures.
 * **[R]** The idempotency rule does not stop mint spam completely. The manifest covers `layers/`, so a session that updates a desk state block in its final commit changes the manifest. A later green session would then write mint-N+1. Whether a changed state count should count as a new mint, or whether the state blocks should stay out of the manifest, is an open step.
+
+#### Follow-up to the D-003 note: volatile desk counters are left out of the mint manifest
+
+* **[A]** Authority: Steven, t1606: "I ask The Desks for a full step forward, please relay and, if the desks agree, step forward and remint."
+* **[R]** Decision, Steven's call as relayed: a mint marks a real structural step forward, not a counter ticking. A mint tracks genuine structural change; volatile desk counters are excluded from the mint manifest.
+* **[P]** `harness/odp` now drops two lines from each `layers/<desk>/DESK.md` before hashing: the ones whose label is "Sessions since last desk tidy" or "Last desk tidy". It finds them by that label at the start of the line, not by line number. Everything else under `layers/ docs/ harness/ e0/` still counts, including the "Open threads" and "Open steps" lines of the state block.
+* **[P]** `harness/dryrun.sh` section 9c: when only the counters change, `mint --write` prints "no change, still mint-2-<sha>" and writes nothing. A real content change in a desk file gives mint-3, and a change to the "Open threads" line gives mint-4. The full dryrun passes with 0 failures.
+* **[R]** This resolves the gap logged in the note above.

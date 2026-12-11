@@ -114,6 +114,28 @@ $OG $OT/root/harness/odp mint --write > $OT/c2.txt; ok $? 0 "(c) mint after a ma
 M2=$(python3 -c "import json;print(json.load(open('$MF'))['id'])"); echo "second mint: $M2"
 case "$M2" in mint-2-*) echo "PASS (c) changed manifest gives mint-2-<sha>";; *) echo "FAIL (c) second mint id $M2"; FAILS=$((FAILS+1));; esac
 ok "$(python3 -c "import json;print(json.load(open('$MF'))['previous'])")" "$M1" "(c) mint-2 records mint-1 as previous"
+echo; echo "## 9c. mint manifest ignores volatile desk counters, still sees real content changes"
+# (d) only the state-block counters change: no new mint
+sed -i -E 's/^- Sessions since last desk tidy:.*$/- Sessions since last desk tidy: 0 (recounted later, same count)/; s/^- Last desk tidy:.*$/- Last desk tidy: session 2099-12-31-2358/' $OT/root/layers/pnp/DESK.md
+cp $MF $OT/m2.json
+$OG $OT/root/harness/odp mint --write > $OT/d.txt; ok $? 0 "(d) counter-only change: mint exits 0"
+ok "$(grep -c "^no change, still $M2$" $OT/d.txt)" 1 "(d) counter-only change prints 'no change, still mint-2-<sha>'"
+cmp -s $MF $OT/m2.json && echo "PASS (d) counter-only change wrote nothing" || { echo "FAIL (d) mint file changed"; FAILS=$((FAILS+1)); }
+# same for the other two desks, and a bold-label variant
+sed -i -E 's/^- Sessions since last desk tidy:.*$/- Sessions since last desk tidy: 0 (recounted)/' $OT/root/layers/hunt/DESK.md $OT/root/layers/rd/DESK.md
+$OG $OT/root/harness/odp mint --write > $OT/d2.txt
+ok "$(grep -c "^no change, still $M2$" $OT/d2.txt)" 1 "(d) hunt/rd counter changes still no change"
+cmp -s $MF $OT/m2.json && echo "PASS (d) still nothing written" || { echo "FAIL (d) mint file changed"; FAILS=$((FAILS+1)); }
+# (e) a real content change in a desk file (not a counter) mints N+1
+echo "- Open steps named, not assumed: dryrun structural change" >> $OT/root/layers/pnp/DESK.md
+$OG $OT/root/harness/odp mint --write > $OT/e.txt; ok $? 0 "(e) real desk content change: mint exits 0"
+M3=$(python3 -c "import json;print(json.load(open('$MF'))['id'])"); echo "third mint: $M3"
+case "$M3" in mint-3-*) echo "PASS (e) real content change gives mint-3-<sha>";; *) echo "FAIL (e) mint id $M3"; FAILS=$((FAILS+1));; esac
+# (e2) a change to the other state-block lines (open threads) is content too and mints
+sed -i -E 's/^- Open threads:.*$/- Open threads: dryrun changed/' $OT/root/layers/rd/DESK.md
+$OG $OT/root/harness/odp mint --write > $OT/e2.txt
+M4=$(python3 -c "import json;print(json.load(open('$MF'))['id'])")
+case "$M4" in mint-4-*) echo "PASS (e2) open-threads change gives mint-4-<sha>";; *) echo "FAIL (e2) mint id $M4"; FAILS=$((FAILS+1));; esac
 if [ "${1:-}" = "--real" ]; then
   echo; echo "## 8. one tiny real call to each worker"
   echo "Reply with exactly one line: the word OK. Do nothing else, use no tools." > $S/briefs/tiny.md

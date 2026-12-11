@@ -7,11 +7,15 @@
                           Without --write it prints what it would do. Refuses (exit 3) while any check fails.
                       Idempotent: if the manifest sha256 equals the last mint's, nothing is written, N is not
                       bumped, exit 0 ("no change, still mint-N-<sha>"). N goes up only on a changed manifest.
-                      A mint is one file under harness/, removable with git.
+                      A mint is one file under harness/, removable with git. The manifest is the ARTIFACT SET
+                      (verified results, grounded entries, open/contradiction ledger, shape); each mint records
+                      its step kind(s): VERIFY, GROUND, RESOLVE, SHAPE, WITNESS, GENESIS (D-005).
   odp og [args]           prints the og command a human would run. NEVER runs it (exit 3).
 
 Rule (Steven, 2026-12-11, t1443u): the MINTED harness never runs og; it may print or wrap the og command.
-This file starts no subprocess except read-only `git log` / `git ls-files` on the kbl repo.
+This file starts no subprocess except read-only `git log` / `git ls-files` on the kbl repo and a read-only
+`git ls-files` on the council repo (COUNCIL_ROOT), whose committed verdict snapshots and knowledge files feed
+the artifact-set manifest (D-005).
 Python 3 standard library only. Created with AI assistance.
 """
 import hashlib, json, os, re, subprocess, sys, time
@@ -191,29 +195,198 @@ def show(rows):
     return fails
 
 
-# A mint marks a real structural step forward, not a counter ticking (decision recorded in
-# docs/DECISIONS.md, note to D-003). In each desk file the volatile bookkeeping lines of the
-# state block are dropped before hashing, found by their stable label at the start of the line
-# (not by line number): the session count and the last-tidy id.
-DESK_FILE = re.compile(r"^layers/[^/]+/DESK\.md$")
-VOLATILE_LINE = re.compile(rb"^\s*[-*]\s*(?:\*\*)?\s*(?:Sessions since last desk tidy|Last desk tidy)\s*(?:\*\*)?\s*:", re.I)
+# ---------------------------------------------------------------------------------------------
+# The mint manifest is the ARTIFACT SET (Steven, 2026-12-11, t1614/t1616/t1617; docs/DECISIONS.md D-005;
+# replay backing: council opengoat/MINT-SHAPE-EXPERIMENT.md). A mint fires iff the set changes; it may
+# carry a single step ("something always steps"), and it records which kind(s) of step it carried (the
+# embedded Ck). The set has three parts, each atom tagged with its part:
+#   V  verified hub results: our task ids whose hand-in the hub judged passed/proved, read from the
+#      `og status --json` snapshots the sessions commit (council opengoat/sessions/**/*.json).
+#   G  grounded knowledge: (anchor, source ids) for every line carrying a real source id (PMID, DOI, PMC,
+#      arXiv, GEO). Anchor = the L-ids on the line, so rewording or moving a sourced line is not a step.
+#   L  the open-question / contradiction ledger: items under "Open ..." headings, the desk state-block
+#      "Open threads" / "Open steps named" items, lines naming a contradiction, a witnessed no or a closed
+#      step, and hub verdicts judged rejected.
+#   S  shape: headings, the remaining knowledge sentences (tags and wall-time stamps stripped, so a
+#      reformat or a pure move changes nothing), and code / Lean / registry files by content.
+# Left out (bookkeeping, never a step): the desk state-block counters ("Sessions since last desk tidy",
+# "Last desk tidy"), "Status:" header lines, layer README indexes, harness/CHANGELOG.md, session logs.
+# ---------------------------------------------------------------------------------------------
+STEP_KINDS = {   # extensible: add a kind here (name -> what it means), then teach classify() to emit it
+    "VERIFY":  "a hand-in judged by the hub (a new verified result)",
+    "GROUND":  "a genuinely sourced entry landed (a source id not grounded before, or a new sourced L-link)",
+    "RESOLVE": "an item left the open-question / contradiction ledger (closed)",
+    "SHAPE":   "a layout / structure / tool change that moves the knowledge",
+    "WITNESS": "an item entered the ledger (an open step named, a witnessed no, a rejected verdict)",
+    "GENESIS": "the first mint: the whole set is new",
+}
+KIND_ORDER = ["VERIFY", "GROUND", "RESOLVE", "SHAPE", "WITNESS", "GENESIS"]
+
+KBL_PARTS = ("layers/", "docs/", "harness/", "e0/", "lean/")
+KBL_SKIP = re.compile(r"(^|/)SETUP-MINTED\.json$|^harness/CHANGELOG\.md$|^layers/[^/]+/README\.md$")
+COUNCIL_PARTS = ("LESSONS.md", "toolkit/", "opengoat/exams/", "opengoat/ROUTINE.md", "mint/", "opengoat/steven-readings.md")
+CODE_EXT = (".py", ".sh", ".lean", ".json", ".jsonl.schema")
+VOLATILE_LINE = re.compile(r"^\s*[-*]\s*(?:\*\*)?\s*(?:Sessions since last desk tidy|Last desk tidy)\s*(?:\*\*)?\s*:", re.I)
+STATUS_LINE = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?Status:", re.I)
+SRC = re.compile(r"PMID[:\s]*\d{6,9}|\bdoi:?\s*10\.\d{4,}/[^\s)\];,]+|\bPMC\d{5,}|arXiv:?\s*\d{4}\.\d{4,5}|\bGSE\d{4,}", re.I)
+LID = re.compile(r"\bL(\d{1,4})\b")
+OPEN_HDR = re.compile(r"^#+\s.*\b(open|not yet grounded)\b", re.I)
+LEDGER_LINE = re.compile(r"^\s*[-*]\s*(?:\*\*)?\s*(Open threads|Open steps named)", re.I)
+LEDGER_WORDS = re.compile(r"contradict|witnessed absent|witnessed .no|\bclosed\b", re.I)
+TIME = re.compile(r"\b\d{4}-\d{2}-\d{2}T[\d:.+Z-]+|\b\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:CET|UTC|Z))?")
+TAG = re.compile(r"^(?:\[(?:A|P|R|S|I|Lean|open)\]\s*)+", re.I)
 
 
-def manifest_bytes(f):
-    data = open(os.path.join(KBL, f), "rb").read()
-    if DESK_FILE.match(f):
-        data = b"\n".join(l for l in data.split(b"\n") if not VOLATILE_LINE.match(l))
-    return data
+def src_ids(line):
+    return tuple(sorted({re.sub(r"\s+", "", m.group(0)).upper().replace("PMID:", "PMID") for m in SRC.finditer(line)}))
+
+
+def norm(t):
+    t = TIME.sub("<t>", t)
+    t = re.sub(r"[*_`]+", "", t)
+    t = re.sub(r"\s+", " ", t).strip(" -|>#")
+    return TAG.sub("", t).strip()
+
+
+def sentences(t, sep=r"(?<=[.!?])\s+"):
+    return [x for x in (norm(p) for p in re.split(sep, t)) if x]
+
+
+def text_atoms(raw, A):
+    in_open = in_state = False
+    for l in raw.decode("utf-8", "replace").splitlines():
+        if not l.strip() or VOLATILE_LINE.match(l) or STATUS_LINE.match(l):
+            continue
+        if l.lstrip().startswith("#"):
+            in_open = bool(OPEN_HDR.match(l.strip())); in_state = "state block" in l.lower()
+            A.add(("S", "h", norm(l))); continue
+        ids = src_ids(l)
+        if ids:
+            A.add(("G", ",".join(sorted(set(LID.findall(l)))), ids)); continue
+        if in_open or LEDGER_LINE.match(l) or LEDGER_WORDS.search(l):
+            body = re.sub(r"^\s*[-*]\s*(?:\*\*)?\s*(Open threads|Open steps named[^:]*)\s*(?:\*\*)?:", "", l, flags=re.I)
+            for item in sentences(body, r";\s+|(?<=[.!?])\s+"):
+                A.add(("L", item))
+            continue
+        if in_state:
+            continue
+        for x in sentences(l):
+            A.add(("S", x))
+
+
+def verdict_atoms(raw, A):
+    try:
+        js = json.loads(raw.decode("utf-8", "replace"))
+    except ValueError:
+        return
+    def walk(o):
+        if isinstance(o, dict):
+            if "task" in o and isinstance(o.get("hand_ins"), list):
+                for hi in o["hand_ins"]:
+                    st = hi.get("stage") if isinstance(hi, dict) else None
+                    if st in ("passed", "proved"):
+                        A.add(("V", str(o["task"])[:12]))
+                    elif st == "rejected":
+                        A.add(("L", "verdict-rejected " + str(o["task"])[:12]))
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(js)
+
+
+def artifact_atoms(kbl_files, council_files):
+    """kbl_files / council_files: iterables of (path, bytes). Returns the artifact set (a set of tuples)."""
+    A = set()
+    for p, raw in kbl_files:
+        if not p.startswith(KBL_PARTS) and p != "README.md" or KBL_SKIP.search(p):
+            continue
+        if p.endswith(CODE_EXT) or p == "harness/odp":
+            A.add(("S", "f", p, hashlib.sha256(re.sub(rb"\s+", b" ", raw)).hexdigest()[:16]))
+        else:
+            text_atoms(raw, A)
+    for p, raw in council_files:
+        if p.startswith("opengoat/sessions/") and p.endswith(".json"):
+            verdict_atoms(raw, A)
+        elif p.startswith("dangle/") and p.endswith(".lean") or p.startswith(COUNCIL_PARTS):
+            if p.endswith(CODE_EXT):
+                A.add(("S", "f", "council:" + p, hashlib.sha256(re.sub(rb"\s+", b" ", raw)).hexdigest()[:16]))
+            else:
+                text_atoms(raw, A)
+    return A
+
+
+def atom_key(a):
+    return a[0] + ":" + hashlib.sha256(json.dumps(a, ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def classify(prev_atoms, cur_atoms):
+    """prev/cur: sets of tuples (prev may be None for the first mint). Returns (kinds, counts)."""
+    if prev_atoms is None:
+        return ["GENESIS"], {"added": len(cur_atoms), "removed": 0}
+    add, rem = cur_atoms - prev_atoms, prev_atoms - cur_atoms
+    kinds = set()
+    old_src = {i for a in prev_atoms if a[0] == "G" for i in a[2]}
+    old_lid = {l for a in prev_atoms if a[0] == "G" for l in a[1].split(",") if l}
+    for a in add:
+        if a[0] == "V": kinds.add("VERIFY")
+        elif a[0] == "G":
+            new = set(a[2]) - old_src or {l for l in a[1].split(",") if l} - old_lid
+            kinds.add("GROUND" if new else "SHAPE")
+        elif a[0] == "L": kinds.add("WITNESS")
+        elif a[0] == "S": kinds.add("SHAPE")
+    for a in rem:
+        if a[0] == "L": kinds.add("RESOLVE")
+        elif a[0] in ("S", "G"): kinds.add("SHAPE")
+        elif a[0] == "V": kinds.add("SHAPE")   # a verdict record vanished: still a change, never silent
+    by = {}
+    for a in add: by.setdefault("+" + a[0], 0); by["+" + a[0]] += 1
+    for a in rem: by.setdefault("-" + a[0], 0); by["-" + a[0]] += 1
+    return [k for k in KIND_ORDER if k in kinds], by
+
+
+def classify_keys(add, rem, cur_by_key, atoms):
+    """Kinds when the previous mint is known only by its atom keys (KIND:hash). Added atoms are known in full;
+    removed ones only by their part letter, which is enough: a removed L is RESOLVE, any other removal is SHAPE.
+    GROUND vs re-anchoring needs the previous source ids, which the keys do not carry, so an added G atom counts
+    as GROUND only when one of its source ids appears in no other current G atom (a source new to the set)."""
+    kinds = set(); by = {}
+    for k in add:
+        a = cur_by_key[k]; by["+" + a[0]] = by.get("+" + a[0], 0) + 1
+        if a[0] == "V": kinds.add("VERIFY")
+        elif a[0] == "L": kinds.add("WITNESS")
+        elif a[0] == "S": kinds.add("SHAPE")
+        elif a[0] == "G":
+            others = {i for b in atoms if b[0] == "G" and b != a for i in b[2]}
+            kinds.add("GROUND" if set(a[2]) - others else "SHAPE")
+    for k in rem:
+        p = k.split(":", 1)[0]; by["-" + p] = by.get("-" + p, 0) + 1
+        kinds.add("RESOLVE" if p == "L" else "SHAPE")
+    return [k for k in KIND_ORDER if k in kinds], by
+
+
+def council_listing():
+    root = COUNCIL_ROOT
+    out = subprocess.run(["git", "-C", root, "ls-files"], capture_output=True, text=True)
+    paths = out.stdout.splitlines() if out.returncode == 0 else []
+    for p in paths:
+        if p.startswith("opengoat/sessions/") and p.endswith(".json") or p.startswith(COUNCIL_PARTS) or p.startswith("dangle/"):
+            f = os.path.join(root, p)
+            if os.path.isfile(f):
+                yield p, open(f, "rb").read()
+
+
+def kbl_listing():
+    for p in git("ls-files").splitlines():
+        f = os.path.join(KBL, p)
+        if os.path.isfile(f):
+            yield p, open(f, "rb").read()
 
 
 def manifest():
-    files = sorted(f for f in git("ls-files").splitlines()
-                   if f.startswith(("layers/", "docs/", "harness/", "e0/")) and not f.endswith("SETUP-MINTED.json"))
-    h = hashlib.sha256()
-    for f in files:
-        h.update(f.encode() + b"\0")
-        h.update(manifest_bytes(f))
-    return files, h.hexdigest()
+    A = artifact_atoms(kbl_listing(), council_listing())
+    keys = sorted(atom_key(a) for a in A)
+    h = hashlib.sha256("\n".join(keys).encode()).hexdigest()
+    return A, keys, h
 
 
 def main(argv):
@@ -238,17 +411,26 @@ def main(argv):
             print("REFUSED: still pressing (%d failing). No mint written. Current mint: %s." %
                   (fails, prev["id"] if prev else "none (no mint has ever been written)"))
             return 3
-        files, sha = manifest()
+        atoms, keys, sha = manifest()
         if prev and prev.get("manifest_sha256") == sha:
             print("no change, still " + prev["id"]); return 0
         n = (prev["mint"] + 1) if prev else 1
+        prev_keys = set(prev["atoms"]) if prev and isinstance(prev.get("atoms"), list) else None
+        if prev_keys is None:
+            kinds, by = classify(None, set(keys))
+        else:   # kinds from the stored atom keys: rebuild key-level sets, then read kinds per part
+            ck = set(keys)
+            add = ck - prev_keys; rem = prev_keys - ck
+            cur_by_key = {atom_key(a): a for a in atoms}
+            kinds, by = classify_keys(add, rem, cur_by_key, atoms)
         rec = {"mint": n, "id": "mint-%d-%s" % (n, sha[:12]), "previous": prev["id"] if prev else None,
+               "kinds": kinds, "step": kinds[0] if kinds else None, "delta": by,
                "kbl_commit": git("rev-parse", "HEAD"), "minted_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-               "manifest_sha256": sha, "manifest_files": len(files), "checks": rows}
+               "manifest_sha256": sha, "manifest_atoms": len(keys), "checks": rows, "atoms": keys}
         if "--write" not in argv:
-            print("would write %s: %s" % (MINT_FILE, rec["id"])); return 0
+            print("would write %s: %s (kinds: %s; delta %s)" % (MINT_FILE, rec["id"], ",".join(kinds), by)); return 0
         json.dump(rec, open(MINT_FILE, "w"), indent=1); open(MINT_FILE, "a").write("\n")
-        print("minted " + rec["id"]); return 0
+        print("minted %s (kinds: %s)" % (rec["id"], ",".join(kinds))); return 0
     print("unknown subcommand " + sub); return 2
 
 

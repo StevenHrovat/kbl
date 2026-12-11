@@ -161,6 +161,41 @@ mv $LD/sessions/pnp/2099-12-31-2358/steps.md $LD/steps.bak
 $OL $OT/root/harness/odp check > $OT/i.txt
 grep -q "steps.md not readable" $OT/i.txt && echo "PASS (i) unreadable steps.md counts as LIVE" || { echo "FAIL (i) missing steps.md"; FAILS=$((FAILS+1)); }
 mv $LD/steps.bak $LD/sessions/pnp/2099-12-31-2358/steps.md
+echo; echo "## 9e. artifact-set manifest (D-005): each step kind mints, churn does not"
+# fresh green fixture; council fixture is a git repo so committed verdict snapshots are read
+AT=$T/odpart; mkdir -p $AT/sessions $AT/locks; cp -r $OT/root $AT/root; rm -f $AT/root/harness/SETUP-MINTED.json
+cp -r $OT/council $AT/council; mkdir -p $AT/council/opengoat/sessions/pnp/2099-12-31-2300
+(cd $AT/council && git init -q && git add -A && git -c user.name=dryrun -c user.email=dryrun@example.invalid commit -qm seed)
+OA="env COUNCIL_ROOT=$AT/council COUNCIL_SESSIONS=$AT/sessions COUNCIL_LOCK_DIR=$AT/locks ODP_MINT_FILE=$AT/root/harness/SETUP-MINTED.json"
+AM=$AT/root/harness/SETUP-MINTED.json
+kinds() { python3 -c "import json;print(','.join(json.load(open('$AM'))['kinds']))"; }
+mintid() { python3 -c "import json;print(json.load(open('$AM'))['id'])"; }
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "GENESIS" "(k0) first artifact-set mint is GENESIS"
+nochange() { cp $AM $AT/before.json; $OA $AT/root/harness/odp mint --write > $AT/nc.txt; cmp -s $AM $AT/before.json && grep -q "^no change, still $(mintid)$" $AT/nc.txt && echo "PASS $1" || { echo "FAIL $1"; cat $AT/nc.txt | tail -1; FAILS=$((FAILS+1)); }; }
+# churn: counter bump, wall-time stamp, whitespace reformat, verbatim move, Status: line -> no mint
+sed -i -E "s/^- Sessions since last desk tidy:.*$/- Sessions since last desk tidy: 0 (recounted, dryrun)/" $AT/root/layers/rd/DESK.md; nochange "(k1) counter bump does not mint"
+F=$AT/root/docs/LEARNINGS.md; printf '\nA zqdry sentence stamped 12:00 CET.\n' >> $F; $OA $AT/root/harness/odp mint --write > /dev/null
+sed -i 's/12:00 CET/18:45 CET/' $F; nochange "(k2) wall-time-only edit does not mint"
+sed -i 's/A zqdry sentence stamped/A  zqdry   sentence **stamped**/' $F; nochange "(k3) whitespace/emphasis reformat does not mint"
+grep -v 'zqdry' $F > $F.tmp; { echo "A zqdry sentence stamped 18:45 CET."; cat $F.tmp; } > $F; rm $F.tmp; nochange "(k4) verbatim move of a line does not mint"
+sed -i '0,/^Status:/s//Status: retimed 23:59 CET;/' $AT/root/layers/rd/DESK.md; nochange "(k5) Status: header bookkeeping does not mint"
+# VERIFY: a committed og status snapshot with a proved hand-in
+printf '{"takes":[{"cause":"pnp","task":"abcdefabcdef0000","hand_ins":[{"stage":"proved","result":"proved"}]}]}\n' > $AT/council/opengoat/sessions/pnp/2099-12-31-2300/status-end.json
+(cd $AT/council && git add -A && git -c user.name=dryrun -c user.email=dryrun@example.invalid commit -qm v)
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "VERIFY" "(k6) a judged proof mints VERIFY"
+nochange "(k6b) same verdict again: no mint (idempotent)"
+# GROUND: a new sourced line (a source id not in the set before)
+echo "- L9999 dryrun link, witness quoted (PMID 99999999)." >> $AT/root/docs/LEARNINGS.md
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "GROUND" "(k7) a newly sourced entry mints GROUND"
+# SHAPE: a layout change (new heading)
+echo "## Dryrun section" >> $AT/root/docs/LEARNINGS.md
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "SHAPE" "(k8) a layout change mints SHAPE"
+# WITNESS then RESOLVE: an open item enters the ledger, then is closed (removed)
+echo "- Open steps named, not assumed: dryrun contradiction between X and Y" >> $AT/root/layers/hunt/DESK.md
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "WITNESS" "(k9) a new open item mints WITNESS"
+sed -i '/dryrun contradiction between X and Y/d' $AT/root/layers/hunt/DESK.md
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "RESOLVE" "(k10) closing a ledger item mints RESOLVE"
+ok "$(mintid | cut -d- -f2)" "7" "(k11) seven mints: GENESIS, the k2 seed sentence, VERIFY, GROUND, SHAPE, WITNESS, RESOLVE (churn k1-k5 never counted)"
 if [ "${1:-}" = "--real" ]; then
   echo; echo "## 8. one tiny real call to each worker"
   echo "Reply with exactly one line: the word OK. Do nothing else, use no tools." > $S/briefs/tiny.md

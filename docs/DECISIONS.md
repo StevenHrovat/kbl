@@ -139,3 +139,34 @@ We are still nannying WAY too much!"
 ### 3. No gated og
 
 * **[P]** No `og` verb was run. No fleet-facing say/propose/papercut was staged.
+
+## D-005 — 2026-12-11: the full mint system: a mint is one genuine step of the artifact set, and it names its step kind
+
+### Steven's words
+
+**[A]** Steven, chat, 2026-12-11 (t1614): "A minting is many things at once, but it mustn't always be, it can just be one step, because something always steps, it could also carry a verification as content, or a layout change, there are many possible command embedded Ck possible on a ODP C0 step from G0 on E0."
+**[A]** Approval of the full mint system and "get it started now": Steven, t1616/t1617, as relayed by Entropy to the executor that built it (the turn text itself was not in the executor's view).
+
+### What was decided
+
+* **[R]** The mint manifest hashes only the **artifact set**: (a) verified hub results, (b) grounded (genuinely sourced) knowledge entries, (c) the open-question / contradiction ledger, plus (d) shape, the structure that carries them. A mint fires iff this set changes. Churn never mints: a tidy pass of verbatim moves, a counter bump, a wall-time edit, a reformat with no content change.
+* **[R]** A mint may carry a single step ("something always steps"); it need not bundle several.
+* **[R]** Each mint records its step kind(s), the embedded Ck, in `SETUP-MINTED.json` (`kinds`, `step`): **VERIFY** (a hand-in judged by the hub), **GROUND** (a source id or L-link new to the set), **RESOLVE** (an item left the ledger), **SHAPE** (a layout / structure / tool change), and the extensions **WITNESS** (an item entered the ledger: an open step named, a witnessed no, a rejected verdict) and **GENESIS** (first mint). The kind set is extensible (`STEP_KINDS` in `harness/odp`).
+* **[R]** Kept unchanged: mint id `mint-N-<manifest-sha-prefix>`; idempotent (no set change, no write); written only when all 16 odp checks pass and no desk lock is LIVE; `odp` never runs og.
+
+### Replay backing
+
+* **[P]** Council `opengoat/MINT-SHAPE-EXPERIMENT.md` (commit fef04ac): 141 real commits (council + kbl, 2026-12-11 12:00–18:16 CET) replayed against hand labels. The implemented artifact set (C5) would mint 73 times with 2 false mints and 4 missed steps (audited); the earlier manifest (whole kbl bytes minus counters) would mint 45 times with 6 false mints and 45 missed steps (blind to every council-side verdict, lesson and Lean brick). Clean-cycle alone: 3 false, 82 missed.
+
+### What was built
+
+* **[P]** `harness/odp`: `manifest()` now builds the atom set (`artifact_atoms`) from `git ls-files` of kbl and a read-only `git ls-files` of the council repo (`COUNCIL_ROOT`); the sha256 is over the sorted atom keys. `mint` stores the atom keys in the mint record (about 134 KB at 6,678 atoms) so the next mint can name its kinds, plus `kinds`, `step`, `delta`, `manifest_atoms`. The 16 checks are unchanged (same pass/fail on the live state before and after).
+* **[P]** `harness/dryrun.sh` section 9e: GENESIS, then counter bump / wall-time edit / reformat / verbatim move / `Status:` edit give no mint; a committed proved verdict mints VERIFY (and again: no mint); a new PMID line mints GROUND; a new heading mints SHAPE; a new open item mints WITNESS; removing it mints RESOLVE. Full dryrun: 0 failures. Sections 9–9d unchanged and passing.
+
+### Open steps named (from the replay, for the polish phase)
+
+* **[open]** Whether Steven's own words ([A], turn ids) count as a source for GROUND; today HOWTO and decision entries grounded only in his words mint as SHAPE.
+* **[open]** Ledger items have no stable id, so a reworded open item reads as RESOLVE + WITNESS.
+* **[open]** A `.lean` draft counts as SHAPE whether or not it compiles.
+* **[open]** Steps recorded only in session logs or council `STATE.md` do not mint by design; such a step must land in a knowledge file to count.
+

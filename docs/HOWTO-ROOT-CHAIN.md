@@ -1,0 +1,102 @@
+# The DAG-like root chain: one root, layers that point one way, one door each
+
+Status: **draft, 2026-12-11, for Steven's review.** Created with AI assistance. One self-contained how-to in a series of five (section 8). This is the frame the other four hang on: vAPIs, vIIs, the de/encoder at a DB and (v)ETMs all describe something that happens *on* this chain.
+
+**Tags used here** (the repo's tag set, decided by Steven 2026-12-11; PDL section 2): **[A]** Steven's own words, verbatim, with source; **[P]** a paper-like, checkable source (a spec file, a Lean statement, a commit); **[R]** a reading, not yet confirmed; **[AI]** raw model output. **[S]** is the legacy tag of older files (Steven's words, quoted *or closely paraphrased*, often relayed from chat); an [S] quoted here keeps its source. "Relayed" means the words reached the file through Moin/Entropy, not from Steven's own hand.
+
+Steven, chat, 2026-12-11 **[A]** (t1499u, relayed to this executor): "vAPIs, vIIs, (v)ETMs, the de/encoder mechanism at a DB, and the DAG like root chain should all get easily digestible how-to's, since they are our bread and butter! In KBL, PDL, and the desks/fleet!"
+
+## 0. Words you need (short glossary)
+* **Root chain**: DMP's name for how the four root repositories hold each other (section 1a). The phrase "DAG-like" is from Steven's t1499u ask only (flag 5.1).
+* **E0**: the shared root meaning layer; in KBL, Open English WordNet 2025, pinned in `e0/pin.pdl`.
+* **Ek**: one layer's own extra vocabulary on top of E0, one per hyper-meaning-layer (rd, pnp, ...).
+* **GG door / GG channel**: the one narrow, checked opening through which a layer talks to the root (section 1b). The letters GG are never expanded in any source read.
+* **vAPI**: the interface that moves an object across a door (see [HOWTO-VAPI.md](HOWTO-VAPI.md)).
+
+## 1. What it is, in sourced words
+Two sources use "root" at two scales. Both are quoted; how they are one rule is a reading (section 2).
+
+### 1a. The root chain of the root repositories
+StevenHrovat/dmp `00-preamble.md`, section "The root chain" (dmp `4400cce`, lines 81-113):
+* **[P]** (the DMP text, line 87): "Each is complete in itself, and each depends only on the ones before it, in one direction".
+* **[P]** (lines 89-95, the four rungs, abridged by line): "**DMP stands singular.** It depends on nothing." / "**Gravity** holds the version of DMP it is based on." / "**IM** holds DMP and Gravity in the versions it is intended for." / "**CM** holds everything it needs to be axiomatically sound: DMP, Gravity and IM in the versions it is built against".
+* **[P]** (lines 97-101): "To hold a repository is to carry a byte-for-byte copy of it in a folder of its own, next to a pin: the source repository, the commit, the version, and a sha256 over its files in ordinal path order. A copy that no longer matches its pin is refused by the gate. Nothing ever points back up the chain".
+* **[A]** the owner, 2026-10-26, quoted in the same section (lines 103-108): "DMP is the ultimate abstraction layer between information layers and how they interact, as well as how their interaction shapes the VIBE field through interconnected layers of separate information types. If something can be broken down to a layer or a sublayer of other information, it should be done that way. Everything should be complete in itself. DMP stands singular. Gravity has the DMP version it is based on in its repo. IM has DMP and Gravity in the version it is intended for. CM contains all that is needed for it to be axiomatically sound. This seems logical for me and also fulfils the Event Horizon guarantee."
+* Status of that section (line 110-113): "stable since DMP 0.9.4", "Enforced by: none yet".
+
+### 1b. The meaning root E0 and the layers on it
+* **[S]** limit `docs/vETM-E0-CLM-design.md` (branch `dmp-layered`, `57321ca`), line 41: "one central 'meaning space' is at the root" ("just like with GRH and the reals", relayed chat 2026-12-09).
+* **[S]** same file, lines 28-30: hyper-layers attach "through a vII typed vAPI to the central meta-embedding", "each Hyper-Layer attaching ... to the root" (t1205u; the words "in parallel" / "side by side" are the paraphrase relayed by Moin, line 42).
+* **[S]** limit `docs/run3-preregistration.md` line 10 (Steven, 2026-12-09, relayed): "The GG-Channel is the one door per layer to the root E0 ETM."
+* **[S]** limit `docs/vETM-E0-CLM-design.md` line 47 (t1199u): "Narrow GG channel specs for every vAPI interface". Line 46 (t1200u): GG = "the content part of any external IM, so the thing that survived rotation (in binary just dropping the leading 0), so complex multiplication with another part".
+* **[A]** `docs/PDL-v0.md` status block (chat, 2026-12-11, relayed verbatim): "The E0 gets enhanced with a custom Ek for each Hyper-Meaning-Layer, like the RD desk."
+* **[A]** `vapi/README.md` line 14 (branch `moin/vapi-v0.1`, `0ada104`; chat 2026-12-11, t1485u): "Your reading is good! It's basically whenever we need to move any Ek and E0, so any Perelman typed/vII interface."
+* **[A]** `docs/BLANK-METHOD.md` (chat, 2026-12-11), about BLANK: "It's the main reduction of the meaning and absurdum that we use to tie the Ek meaning hyper layers together! ♥️"
+* **[A]** gravity `docs/guid-v9/drafts/d6-claim09/ROTATION.md` line 46 (`e887d8b`): "What is transported by GRH is the dimensionless integer content. As in any DMP system, nothing about the content can be said other than it's Existence/Count. This is why the en/decode needs to have a base E0 meaning embedding to map to."
+* **[S]** gravity D6 glossary (`docs/paper/D6/draft/01-part-I-dmp.md` line 43): "GG | the verified protocol between clusters of systems".
+* **[P]** `e0/pin.pdl`: `E0 PIN oewn-2025 SHA256 9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe ;`
+
+### 1c. The word "DAG"
+No source read uses "DAG" for either chain. The DAG hits in the corpus are other things: the Lean dependency-graph exports (`dag/CHAIN.md` in gravity's guid-v9 drafts) and dag-like proof systems (gravity `docs/unified/NP-LIFTING.md`). Reading t1499u's "DAG like" as "directed, acyclic, every edge pointing toward the root" is **[R]**.
+
+## 2. How it works
+**[R]** One rule at two scales: *everything depends only on what is nearer the root, and nothing points back up.* Each rule below names where it comes from.
+
+1. **One direction.** Repos: "each depends only on the ones before it" (1a). Meaning: an Ek extends E0 "with that vocabulary and with nothing else" and "does not touch E0 and never edits a WordNet sense" (PDL 3.6, itself [R]).
+2. **Pinned, so a copy can be checked.** Repos: commit + sha256, a mismatching copy "is refused by the gate" (1a). E0: the SHA-256 pin above. Ek: a `HASH` that names the E0 pin it was written against, `EK rd OVER E0 @oewn-2025 HASH ...` (PDL 3.6; no Ek hash is computed yet).
+3. **Layers side by side, not stacked.** In the vETM design every spoke attaches to E0 in parallel; "A spoke never receives another spoke's output" (limit vETM design line 28-29, marked [S] there, the hub-and-spoke shape [I]).
+4. **One door per layer.** Everything a layer sends to the root passes its GG door (1b). Inside, the door is a narrow channel spec per vAPI (1b, t1199u). How "one door per layer" and "specs for every vAPI interface" fit together is open (5.3).
+5. **Resolve toward the root.** PDL 3.6 [R]: a surface label resolves in E0 first, then in the layer's own Ek; resolved by neither, it is a countable open step. No silent shadowing.
+6. **No side door.** vapi README section 1 [R]: moving something from one Ek to another is "two moves through E0, never a side door".
+
+**Why "DAG-like" and not a plain line or a plain star [R].** The repo chain is not a single line: CM holds DMP, Gravity *and* IM, so there are skip edges; it is a DAG whose root is DMP. The meaning side is not a pure star either: PDL 3.6 lets a layer name a second Ek with `USES`, a side edge for *seeing* terms. Read together: E0 is the one root; Ek layers hang off it; a few declared side edges exist; no edge points from the root back out to a layer. That no `USES` edge may form a cycle is **not stated anywhere** (5.2).
+
+```
+        DMP ──► Gravity ──► IM ──► CM        repo chain: each holds the earlier ones, pinned; nothing points back
+         └─────────┴─────────┴────►┘
+                    E0 (OEWN 2025, pinned)   meaning root
+        ┌───────┬───┴────┬────────┐
+     GG door GG door  GG door   ...          one narrow door per layer; vAPIs move objects through it
+      Ek:rd   Ek:pnp  Ek:grh    Ek:…         each Ek: own terms only, never edits E0
+         └ ─ USES ─ ┘                        declared side edge (term visibility), acyclicity not stated
+```
+
+## 3. Worked example, short (rd and pnp, files in this repo)
+* **A word that E0 has.** "glass" resolves in E0 to `oewn-14905454-n` (PDL 3.4 lookup table). Nothing else is consulted.
+* **A word that E0 lacks.** "proteasome" is not in OEWN 2025 (PDL 3.4), so it falls through to the rd layer's own Ek: `TERM ek:rd:proteasome = "proteasome" DEF NOT_WRITTEN ;` (`layers/rd/ek.pdl`). It resolves (it has an id) but the gate marks it `def: open`: the root chain gives it a place, not a meaning.
+* **A layer's term with a source.** In pnp, "SAT" is `ek:pnp:sat ... DEF COMMIT 4571810 lean/toolkit/LClb036.lean` (`layers/pnp/ek.pdl`): resolved and defined, the definition one commit away.
+* **Moving something toward the root.** The pnp card for L-clb-036 crosses pnp's door to E0 as one vAPI endpoint, `vapi:o1-lclb036`, typed `perelman`, `ek:pnp → E0` (`vapi/INDEX.md`, branch `moin/vapi-v0.1`). How such a move works: [HOWTO-VAPI.md](HOWTO-VAPI.md).
+* **rd needing a pnp term.** There is no direct rd→pnp move. Either rd names pnp's Ek with `USES` (it then *sees* the term), or the object makes two vAPI moves, pnp → E0 → rd. Which one applies when is open (5.4).
+
+## 4. Honesty flags
+* The two scales (repos, meanings) are quoted separately; that they are **one rule** is this file's reading [R]. DMP 00 speaks only of repositories.
+* The DMP root-chain section is "stable" but "Enforced by: none yet": nothing checks it automatically.
+* Most of 1b is Steven's chat as relayed into limit files and tagged [S] there ("quoted or closely paraphrased", vETM design line 7); only the PDL, vapi, BLANK and ROTATION lines are verbatim [A].
+* PDL 3.6 (E0 first, Ek fall-through, `USES`) is Moin's shape [R] for Steven's one sentence; "No DMP file is cited for the Ek shape" (PDL 3.6, last paragraph).
+* No Ek hash exists yet; both Ek files are stubs marked "not pinned".
+* "Root G0" in DMP discussion #26 (e.g. comment 5, 2026-11-28T03:11:00Z: "True root G0!") is a third use of "root". Its relation to E0 or to the repo chain is not stated in any source read; it is not used here.
+
+## 5. Open / not yet grounded
+1. **What "DAG-like root chain" names.** The repo chain of DMP 00, the E0/Ek/GG layering, or both as one rule. No source uses "DAG" for either (1c). *Steven to say.*
+2. **Acyclicity of side edges.** Whether `USES` (and a possible Ek-extends-Ek, PDL open item 9.13d) may form cycles. Not stated.
+3. **Door vs channel.** "one door per layer" (run3 prereg line 10) and "Narrow GG channel specs for every vAPI interface" (t1199u) are both [S]; whether one door carries several channel specs is a reading. GG's own spec is not in any file read; channel field lists are Entropy's (vapi README 3.2).
+4. **USES vs "never a side door".** When a layer may just *see* another Ek's terms (`USES`) and when an object must make two vAPI moves through E0.
+5. **Where Lean/Mathlib sits.** Part of E0 (the shared checker vocabulary) or an Ek of its own (`ek:lean`): vapi README Q1, open.
+6. **Root G0 vs E0.** Not related in any source read.
+7. **Enforcement.** Neither the repo chain ("Enforced by: none yet") nor E0/Ek pins (hashes not computed) are checked by a tool yet.
+
+## 6. Rules that stay in force
+* A layer never edits the root; a change to E0 is a new pin, not a patch.
+* An unresolved term is a countable open step, never a guess.
+* Nothing goes to og or the fleet from this file; it is draft doctrine for Steven.
+
+## 7. Tag note
+Every quote above was opened in the cited file at the cited commit on 2026-12-11 (fresh clones). Line numbers are from those commits. Where a file tags a quote [S], this file keeps [S]; [A] is used only for words Steven wrote himself (GitHub) or that a file records as his verbatim chat.
+
+## 8. The series
+* **The DAG-like root chain** (this file): the frame.
+* [HOWTO-VAPI.md](HOWTO-VAPI.md): vAPIs, the moves across a door.
+* [HOWTO-VII.md](HOWTO-VII.md): vIIs, what a typed interface carries per step.
+* [HOWTO-ENDECODE-DB.md](HOWTO-ENDECODE-DB.md): the de/encoder at a DB, count in, meaning out through E0.
+* [HOWTO-VETM.md](HOWTO-VETM.md): (v)ETMs, machines that chain with step counts adding.
+* Method: [BLANK-METHOD.md](BLANK-METHOD.md), the reasoning that ties each Ek back to E0.

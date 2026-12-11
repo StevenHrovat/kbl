@@ -29,7 +29,7 @@ The `pnp` desk works the P vs NP hub of OpenGoat (`og --hub pnp`; harness front 
 - No private or health details about Steven in any file; secrets never printed.
 
 ## 5. Where things come from
-- Lessons: council `LESSONS.md` (private repo StevenHrovat/council); public layer [docs/LEARNINGS.md](../../docs/LEARNINGS.md). Lean-toolkit pointers: [harness/lean-toolkit-pointers.md](../../harness/lean-toolkit-pointers.md).
+- Lessons: council `LESSONS.md` (private repo StevenHrovat/council); public layer [docs/LEARNINGS.md](../../docs/LEARNINGS.md). Lean-toolkit pointers: [harness/lean-toolkit-pointers.md](../../harness/lean-toolkit-pointers.md). Rotation lens (spot "a step is a size and a turn" in rows that never say so; row-shape signals, the C2-13 worked case, the race lesson): [LEARNINGS.md](../../docs/LEARNINGS.md) entry "2026-12-11, the rotation lens", full how-to [HOWTO-ROTATION.md](https://github.com/StevenHrovat/kbl/blob/moin/howto-rotation/docs/HOWTO-ROTATION.md) (draft branch).
 - Steven's sentences: council `opengoat/steven-readings.md`.
 - Brief: council `opengoat/ROUTINE.md` (Front A, LANDING PRIORITY, TASK SELECTION: HARDEST FIRST, Lean toolkit). Worker rules: [harness/rules/pnp.md](../../harness/rules/pnp.md). Knowledge pack: council `opengoat/etm-pack/PACK.md`.
 

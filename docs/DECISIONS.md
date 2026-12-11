@@ -21,7 +21,8 @@ That would be the state that is best representative of our current early-minting
 
 ### 1. The expert/go-between Label is released; the seat is unheld
 
-* **[A]** Steven releases the Label from himself (t1603: "please remove the label from me"; t1604: "Please record it as such"). As of 2026-12-11, Steven no longer holds the DMP expert/go-between Label.
+* **[A]** Steven releases the Label from himself (t1603: "please remove the label from me"; t1604: "Please record it as such").
+* **[R]** As of 2026-12-11, Steven no longer holds the DMP expert/go-between Label.
 * **[R]** The seat is now unheld / vacant: no single person holds it.
 * **[R]** The "assign according to best knowledge" half was read as not executable, and Steven accepted that reading (t1604). Reasons given: (a) the Label is not a field in any system the assistant can write to (no registry, no og setting); it lives in the DMP reading and in whom the community recognizes. (b) The assistant cannot hand a real person a role that person has not accepted: not the published domain researchers behind the cited sources, not the OpenGoat operators for the desk and system mechanics. Declaring them holders would claim an authority the assistant does not have. The assistant (Entropy) and the council do the work but do not hold the expert seat.
 * **[R]** Per DMP's own rule as the reading states it, the community would need to recognize a new go-between. That cannot be Entropy (the assistant is not an outside human expert) and should not be self-claimed by anyone. Open step: who, if anyone, the community recognizes as the new go-between.

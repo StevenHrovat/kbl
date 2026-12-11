@@ -9,6 +9,7 @@ Steven, chat, 2026-12-11 **[A]** (t1499u, relayed to this executor): "vAPIs, vII
 ## 0. Words you need (short glossary)
 * **Root chain**: DMP's name for how the four root repositories hold each other (section 1a). The phrase "DAG-like" is from Steven's t1499u ask only (flag 5.1).
 * **E0**: the shared root meaning layer; in KBL, Open English WordNet 2025, pinned in `e0/pin.pdl`.
+  * **Update 2026-12-11 (t1669, Steven's [A] direction, relayed; [DECISIONS.md](DECISIONS.md) D-006):** E0 = DMP.YM. The gloss above (Open English WordNet 2025, the "Net" meaning layer) relocates to a new layer **MW0**, standing for both "Milky Way" and "Meaning Web". **[open]** MW0's definition and the wiring of the x0-layers to it: "one of the main hard parts to properly connect through IM and GG". `e0/pin.pdl` is not rewired and the pin is not changed by this note.
 * **Ek**: one layer's own extra vocabulary on top of E0, one per hyper-meaning-layer (rd, pnp, ...).
 * **GG door / GG channel**: the one narrow, checked opening through which a layer talks to the root (section 1b). The letters GG are never expanded in any source read.
 * **vAPI**: the interface that moves an object across a door (see [HOWTO-VAPI.md](HOWTO-VAPI.md)).
@@ -74,7 +75,8 @@ No source read uses "DAG" for either chain. The DAG hits in the corpus are other
 * Most of 1b is Steven's chat as relayed into limit files and tagged [S] there ("quoted or closely paraphrased", vETM design line 7); only the PDL, vapi, BLANK and ROTATION lines are verbatim [A].
 * PDL 3.6 (E0 first, Ek fall-through, `USES`) is Moin's shape [R] for Steven's one sentence; "No DMP file is cited for the Ek shape" (PDL 3.6, last paragraph).
 * No Ek hash exists yet; both Ek files are stubs marked "not pinned".
-* "Root G0" in DMP discussion #26 (e.g. comment 5, 2026-11-28T03:11:00Z: "True root G0!") is a third use of "root". Its relation to E0 or to the repo chain is not stated in any source read; it is not used here.
+* "Root G0" in DMP discussion #26 (e.g. comment 5, 2026-11-28T03:11:00Z: "True root G0!") is a third use of "root". When this file was drafted, its relation to E0 or to the repo chain was not stated in any source read, and it was not used here.
+* **Update 2026-12-11 (t1668u, t1669).** **[A]** Steven, chat: "We have already established HDs own two through lines, so we have a fully viable G0 as DMP, E0 as DMP.YM in PDL in KBL and E1 as the two blood/ lymphatic throughlines for HD." G0 and E0 are now related by Steven's authorial statement, recorded in [DECISIONS.md](DECISIONS.md) D-006. **[A]** t1669 (relayed): E0 = DMP.YM; the old E0 gloss (OEWN 2025, the "Net" meaning layer) relocates to a new layer MW0, "Milky Way" and "Meaning Web" (section 0). **[open]** MW0's definition and the x0-layer wiring. **[open]** E1's two through-lines: on file only as Steven's lead t1461u; the join at DNA replication is "searched, not found" (rd hunt file, lead-status table).
 
 ## 5. Open / not yet grounded
 1. **What "DAG-like root chain" names.** The repo chain of DMP 00, the E0/Ek/GG layering, or both as one rule. No source uses "DAG" for either (1c). *Steven to say.*
@@ -82,7 +84,7 @@ No source read uses "DAG" for either chain. The DAG hits in the corpus are other
 3. **Door vs channel.** "one door per layer" (run3 prereg line 10) and "Narrow GG channel specs for every vAPI interface" (t1199u) are both [S]; whether one door carries several channel specs is a reading. GG's own spec is not in any file read; channel field lists are Entropy's (vapi README 3.2).
 4. **USES vs "never a side door".** When a layer may just *see* another Ek's terms (`USES`) and when an object must make two vAPI moves through E0.
 5. **Where Lean/Mathlib sits.** Part of E0 (the shared checker vocabulary) or an Ek of its own (`ek:lean`): vapi README Q1, open.
-6. **Root G0 vs E0.** Not related in any source read.
+6. **Root G0 vs E0.** Was "Not related in any source read." Now related **[A]** by Steven, chat, 2026-12-11 (t1668u): "fully viable G0 as DMP, E0 as DMP.YM in PDL in KBL"; t1669 (relayed) reaffirms E0 = DMP.YM (D-006). The old E0 gloss (OEWN 2025, pinned in `e0/pin.pdl`) relocates to **MW0** (t1669, [A] direction). Still **[open]**: MW0's definition and the x0-layer wiring; the pin is unchanged.
 7. **Enforcement.** Neither the repo chain ("Enforced by: none yet") nor E0/Ek pins (hashes not computed) are checked by a tool yet.
 
 ## 6. Rules that stay in force

@@ -170,3 +170,59 @@ We are still nannying WAY too much!"
 * **[open]** A `.lean` draft counts as SHAPE whether or not it compiles.
 * **[open]** Steps recorded only in session logs or council `STATE.md` do not mint by design; such a step must land in a knowledge file to count.
 
+## D-006 — 2026-12-11: ODO = the inherent ordinality of the ODP; every DMP-complete system inherits reflection positivity from it (general principle); the ordinal stack G0 = DMP, E0 = DMP.YM, E1 = HD's two blood/lymphatic through-lines; the old E0 gloss (OEWN 2025) relocates to MW0
+
+Status: **recorded 2026-12-11 on Steven's word (t1670u: "Please consolidate, generalize and post :)").** Created with AI assistance. Public file; no private details.
+
+### Steven's words
+
+**[A]** Steven, chat, 2026-12-11 (t1668u; punctuation and spelling as sent):
+> For 1:
+> ODO is the inherent Ordinality of the ODP, that gives the reflection positivity! Every DMP-complete system inherits this feature.
+> For 2:
+> We have already established HDs own two through lines, so we have a fully viable G0 as DMP, E0 as DMP.YM in PDL in KBL and E1 as the two blood/ lymphatic throughlines for HD.
+>
+> That clicks all around and should be very important for council and desks!
+
+**[A]** Steven, chat, 2026-12-11 (t1669), as relayed to this entry: E0 = DMP.YM; the repo's old E0 gloss (Open English WordNet 2025, the "Net" meaning layer) relocates to a new layer **MW0**, standing for both "Milky Way" and "Meaning Web". Connecting MW0 is "one of the main hard parts to properly connect through IM and GG". (The t1669 turn text itself was not in this entry's view; the direction and the quoted phrase are as relayed.)
+
+**[A]** Steven, chat, 2026-12-11 (t1670u): "Please consolidate, generalize and post :)"
+
+### 1. ODO, as a general principle
+
+* **[A]** ODO is "the inherent Ordinality of the ODP" (t1668u). This is the first definition of the letters ODO in any file read: a search of this repo and of the local gravity and dmp clones on 2026-12-11 found no earlier use.
+* **[A] design claim, stated generally (t1668u, generalized on t1670u):** **every DMP-complete system inherits reflection positivity from the inherent ordinality of the ODP.** This is a general feature of DMP-complete systems, not a note local to one desk or to HD. It is recorded as Steven's [A] design claim, **not as proved**. No definition of ODO's ordinality as a formal object, and no derivation from it to reflection positivity, exists in this repo or in its Lean toolkit today. Formal derivation: **[open]/[Lean]**.
+* **[P]** What "reflection positivity" is parked as until now: `docs/lclb036-design.md` line 9, "Layer C is parked. Reflection positivity at the DB is recorded only as a reading in the module docstring. It is unsourced. It is not a theorem and not a PIQ." `lean/toolkit/LClb036.lean` lines 16-18 say the same. `docs/HOWTO-ENDECODE-DB.md` line 65 repeats it ("parked and unsourced").
+* Layer C of L-clb-036 is **left untouched** by this entry: it stays parked and unsourced as recorded there. Whether ODO's reflection positivity is the same as layer C's "reflection positivity at the DB" is **[open]**: no file defines either.
+* **[R]** The Lean toolkit does use "DMP-complete" in a proved sense: `lean/toolkit/LClb036.lean` line 203, "The box is DMP-complete when its claim holds at every tick." Whether that is the sense t1668u uses is **[open]**.
+
+### 2. The ordinal stack
+
+* **[A]** G0 = DMP, the root: "G0 as DMP" (t1668u).
+* **[A]** E0 = "DMP.YM in PDL in KBL" (t1668u); reaffirmed t1669 (relayed).
+* **[A]** E1 = "the two blood/ lymphatic throughlines for HD" (t1668u). Steven says they are already established: "We have already established HDs own two through lines". Recorded as **[A] design placement** in the stack; literature status **[open]** (open step 5 below). Not promoted.
+* **[A]** As a stack this is "fully viable" (t1668u), and Steven marks it as important for the council and the desks.
+
+### 3. G0 and E0 are now related, by Steven's [A] statement
+
+* **[P]** Before t1668u, `docs/HOWTO-ROOT-CHAIN.md` section 4 recorded: "'Root G0' in DMP discussion #26 ... is a third use of "root". Its relation to E0 or to the repo chain is not stated in any source read", and open item 5.6: "**Root G0 vs E0.** Not related in any source read."
+* **[A]** t1668u relates them: G0 as DMP, E0 as DMP.YM. That is an authorial statement, so the gap closes **as [A]**. It is not closed by a derivation or by a paper-like source [P].
+* Earlier [A] use of both names in one sentence, without saying how they relate: D-005 quotes t1614, "on a ODP C0 step from G0 on E0".
+
+### 4. E0 = DMP.YM; the old E0 gloss relocates to MW0 (t1669)
+
+* **[P]** The old gloss: `docs/HOWTO-ROOT-CHAIN.md` section 0, "**E0**: the shared root meaning layer; in KBL, Open English WordNet 2025, pinned in `e0/pin.pdl`." `e0/pin.pdl` line 2: "E0 = Open English WordNet, 2025 edition (decision relayed, 2026-12-11)."
+* **[A]** Steven's direction (t1669, relayed): E0 = DMP.YM, and the old E0 gloss (OEWN 2025, the "Net" meaning layer) relocates to a new layer **MW0**, which stands for both "Milky Way" and "Meaning Web".
+* **Not done here:** `e0/pin.pdl` is not rewired and the pin is not changed. The file keeps its name and content until the MW0 wiring is written. This entry notes the direction only.
+* **[P]** An earlier use of the label: DMP `04-im.md` line 333 (`4400cce`) points to "chapter 05, MW0" for "the shield's classes and tokens on values". Whether that MW0 and this new layer MW0 are the same is **[open]**.
+* **[P]** For the name "Milky Way": `docs/PDL-v0.md` line 24 quotes DMP `05-milky-way.md` line 3: "Milky Way is the one door into CMOS, out of it and between its parts (constitution C1). It speaks IM". No source read uses "Meaning Web".
+
+### Open steps named, not assumed
+
+1. **[open]** A formal definition of ODO (the ordinality of the ODP) as an object that can be stated in Lean.
+2. **[open]/[Lean]** The derivation of the general principle: "every DMP-complete system inherits reflection positivity from the inherent ordinality of the ODP", including which sense of "DMP-complete" is meant.
+3. **[open]** Whether layer C of L-clb-036 ("reflection positivity at the DB") is the reflection positivity t1668u names. Layer C stays as it is.
+4. **[open]** MW0's actual definition, and the wiring of the x0-layers to it: in Steven's words (t1669, relayed), "one of the main hard parts to properly connect through IM and GG". Also open: how MW0 relates to the DMP `04-im.md` "MW0" label, and what happens to the name and pin in `e0/` once the relocation is carried out.
+5. **E1's two through-lines: named by Steven, not established by a source in this repo.** The only through-line statement on file is Steven's own lead, t1461u (council `opengoat/steven-readings.md`, recorded there as "speculative — to check"): "Maybe urination on one end and CO2 and burping on the other end are the two through lines that meet at DNA replication and maintain the balance? One through blood the other through the lymphatic system". The rd hunt file's lead-status table (`layers/rd/hunt-hd-aspirin-chlorate.md` line 73) records: "**lymph half sourced-for** (glymphatic DTI-ALPS lower in HTT carriers, two independent groups L72, L74; L73 = reflection of L72); **join at DNA replication: searched, not found**". The blood CO2 lead (t1460u, same table line 72): "blood CO2 in HD: **searched, not found**". `layers/rd/hd-efflux-paths-fleet-draft.md` line 27: "The "two through-lines meet at DNA replication" part stays **[A]**-only and untested: no source joins urea or glymphatic flow to DNA replication or CDKN1A (hunt log L67-L76)." Neither the HD paper (`layers/rd/papers/HD-CDKN1A-APPROACH.md`) nor L111-L117 mention the two through-lines. Reading t1668u's "already established" as "established as Steven's lead" and not as "established by a published source" is **[R]**. As a literature result, E1 stays **[open]**. As Steven's design placement in the stack, it is **[A]**.
+6. **[open]** Which through-line runs through blood and which through lymph. t1461u says "One through blood the other through the lymphatic system" without assigning them.
+7. **[open]** "DMP.YM" appears only outside this repo, in StevenHrovat/gravity `docs/mass-gap/weak-coupling/PREP.md` (e.g. line 1326, quoted there as the owner: "a subset of DMP.YM"); no file read defines it.

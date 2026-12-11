@@ -65,7 +65,7 @@ List the decisions this desk must not take itself, and where to ask: rule change
 === COPY ===
 
 ## How the desks inherit it (the loop)
-1. A session reads `layers/<desk>/DESK.md` first (the one or two lines to add to the routine prompt are proposed in the PR, not wired here).
+1. A session reads `layers/<desk>/DESK.md` first. This is wired: council `opengoat/ROUTINE.md` "Step 0b: the desk loop" (Steven, 2026-12-11, t1607: "Wire the desk loop into the council routine.") names `layers/pnp/DESK.md`, `layers/hunt/DESK.md` and `layers/rd/DESK.md`; `harness/odp check` reads that file.
 2. It works under sections 2 to 4, logs through the harness, and updates the state block (section 6) as part of its last commit.
 3. When a trigger in section 6 holds, the next session starts with a tidy pass instead of new work, then carries on.
 4. When the brief changes (e.g. a new standing rule from Steven), the change is folded into the template **and** each desk file in one commit, so the desks cannot drift from each other unnoticed. That commit names the rule and the date. (synthesis)

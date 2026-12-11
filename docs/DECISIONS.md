@@ -67,3 +67,16 @@ That would be the state that is best representative of our current early-minting
 1. A routine change, which is outside direction (DESK-TEMPLATE section 7: changes to routines are Steven's or Moin/Entropy's): add to council `opengoat/ROUTINE.md` the line that each session reads `layers/<desk>/DESK.md` first and updates its state block in its last commit.
 2. One tidy pass per desk, run by that desk's next session as its own section 6 describes. Each pass sets "Last desk tidy" to its session id and the count back to 0.
 3. A quiet moment with no desk lock live. Then `harness/odp mint --write` writes `mint-1` as `harness/SETUP-MINTED.json`. That is the step forward, and it is reversible: the file is removed with git.
+
+## D-003 — 2026-12-11: the desk loop is wired into the council routine (D-002 open step 1 done)
+
+### Steven's words
+
+**[A]** Steven, chat, 2026-12-11 (t1607): "Wire the desk loop into the council routine."
+
+### What changed
+
+* **[P]** Council `opengoat/ROUTINE.md` got a new section "Step 0b: the desk loop". It names `layers/pnp/DESK.md`, `layers/hunt/DESK.md` and `layers/rd/DESK.md` and asks each front to pull first, read its desk file, follow the section 6 tidy trigger (tidy pass instead of new work when it holds), and update the state block in the session's final commit. It changes no og verb and no safety rule.
+* **[P]** `docs/DESK-TEMPLATE.md`, "How the desks inherit it" step 1, now says the loop is wired there instead of "proposed in the PR, not wired here".
+* **[P]** `harness/odp status` against that ROUTINE.md: the three `desk-read-by-routine` checks pass (before 8 of 16 failing, after 5 of 16; the `desk-state-count` checks passed already after D-002).
+* **[R]** Still failing, expected: `desk-tidy-trigger-1` for pnp, hunt and rd (clears when each desk's next session runs its tidy pass and sets "Last desk tidy" to its session id), and `desk-lock-quiet` for pnp and hunt (clears when no session holds their lock). No mint was written.

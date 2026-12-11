@@ -67,8 +67,39 @@ theorem rowMajor_getD {α : Type*} (n m : ℕ) (F : Fin n → Fin m → α) (r :
   rw [key, hfin]
   simp
 
+/-- The same table written with `List.range` (indices as plain `ℕ`): it has `n * m` entries.
+Quoted need: pnp row 266d3897cc5f (`pack n E := (List.range n).flatMap fun i => (List.range n).map ...`),
+hunt/2026-12-11-1125. -/
+theorem rangeMajor_length {α : Type*} (n m : ℕ) (F : ℕ → ℕ → α) :
+    ((List.range n).flatMap fun r => (List.range m).map (F r)).length = n * m := by
+  have h : ∀ l : List ℕ, (l.flatMap fun r => (List.range m).map (F r)).length = l.length * m := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons x t ih => simp [List.flatMap_cons, ih, Nat.succ_mul, Nat.add_comm]
+  rw [h, List.length_range]
+
+/-- In the `List.range` table, entry `(r, c)` with `r < n`, `c < m` sits at position `r * m + c`. -/
+theorem rangeMajor_getD {α : Type*} (n m : ℕ) (F : ℕ → ℕ → α) (r c : ℕ) (hr : r < n) (hc : c < m)
+    (d : α) :
+    ((List.range n).flatMap fun r => (List.range m).map (F r)).getD (r * m + c) d = F r c := by
+  have hlen : ∀ l : List ℕ,
+      (l.flatMap fun r => (List.range m).map (F r)).length = l.length * m := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons x t ih => simp [List.flatMap_cons, ih, Nat.succ_mul, Nat.add_comm]
+  have hi : r < (List.range n).length := by simpa using hr
+  have hc' : c < ((fun r => (List.range m).map (F r)) ((List.range n)[r])).length := by simpa using hc
+  have key := getD_flatMap_block (fun r => (List.range m).map (F r)) (List.range n) r c hi hc' d
+  rw [hlen, List.take_range, List.length_range, Nat.min_eq_left (Nat.le_of_lt hr)] at key
+  rw [key]
+  simp [List.getD_eq_getElem?_getD, hc]
+
 end Dmp
 
 #print axioms Dmp.getD_flatMap_block
 #print axioms Dmp.rowMajor_length
 #print axioms Dmp.rowMajor_getD
+#print axioms Dmp.rangeMajor_length
+#print axioms Dmp.rangeMajor_getD

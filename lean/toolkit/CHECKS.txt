@@ -49,3 +49,11 @@ checked 2026-12-11 09:45 CET with lean/toolkit/check-o1-lclb036.sh (judge image 
 'KBL.O1LClb036.not_O1_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 CHECK: O1LClb036 compiled
 sorryAx in #print axioms: none; no warnings
+
+2026-12-11 hunt/2026-12-11-1125 (leancheck, judge image):
+'Dmp.rangeMajor_length' depends on axioms: [propext]
+'Dmp.rangeMajor_getD' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK: BlockLookup compiled
+'Dmp.nodup_eraseDups_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dmp.eraseDups_length_le_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK: Dedup compiled

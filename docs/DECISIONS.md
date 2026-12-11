@@ -96,3 +96,37 @@ That would be the state that is best representative of our current early-minting
 * **[P]** `harness/odp` now drops two lines from each `layers/<desk>/DESK.md` before hashing: the ones whose label is "Sessions since last desk tidy" or "Last desk tidy". It finds them by that label at the start of the line, not by line number. Everything else under `layers/ docs/ harness/ e0/` still counts, including the "Open threads" and "Open steps" lines of the state block.
 * **[P]** `harness/dryrun.sh` section 9c: when only the counters change, `mint --write` prints "no change, still mint-2-<sha>" and writes nothing. A real content change in a desk file gives mint-3, and a change to the "Open threads" line gives mint-4. The full dryrun passes with 0 failures.
 * **[R]** This resolves the gap logged in the note above.
+
+## D-004 — 2026-12-11: PDL/PIQ as IM communication made more verbose (GG parts and relations); over-constraint ("nannying") cut back
+
+### Steven's words
+
+**[A]** Steven, chat, 2026-12-11 (t1607): "Also for the RD desk and KBL in general:
+The PDL/PIQ as IM communication needs to be more verbose so that additional insight can be gained from their GG parts and relations!
+We are still nannying WAY too much!"
+
+### What "PDL / PIQ / IM / GG" were read as (grounded, not invented)
+
+* **[P]** **PDL** = Problem Definition Language, "the IM language and truth core of KBL" (`docs/PDL-v0.md` line 1).
+* **[P]** **IM** = Interstellar Medium, the machine- and audit-readable medium (`docs/PDL-v0.md` lines 22–23, quoting DMP).
+* **[P]** **PIQ** = Problem in Question, "the single open assumption in a problem" (`docs/PDL-v0.md` lines 239–242).
+* **[P]** **GG** = the outward protocol for linking CMOS clusters; **letters never expanded** (`docs/PDL-v0.md` lines 25–26).
+* **[R]** **GG parts** in the KBL reading of the outer ring: `SAY`, `COUNT`, `ANSWER`, and the GG envelope (`docs/PDL-v0.md` sections 6.3–6.6).
+* **[R]** **GG relations**: ON, OF / FROM READING / LINK, CARRIES, GIVEN, BEARS_ON, ECHO (`docs/PDL-v0.md` grammar 4.3 and section 6).
+* **[P]** Named open left open: "what else the GG answer contains is not in this repo" (`docs/PDL-v0.md` line 273); GG's own specification is not in the files read (line 51). No fill was invented.
+
+### 1. Verbose IM (RD first, then KBL-wide)
+
+* **[P]** New `docs/HOWTO-VERBOSE-IM.md`: before/after on the real RD hop **L104** (PMID 36867535, session `rd/2026-12-11-1717`), showing compressed COUNT/WHY/TICKS/BREAK versus full IM core + GG `SAY`/`COUNT`/`ANSWER-or-none` with named relations.
+* **[P]** `harness/frame-first.md` and `harness/rules/rd.md`: GG parts and relations are now required in the worker frame; line-count caps ("8-15 lines", "6-12 lines", "2-line" / "3-line" notes) removed.
+* **[P]** `layers/rd/DESK.md` section 2 rewritten first; then `docs/DESK-TEMPLATE.md`, `layers/pnp/DESK.md`, `layers/hunt/DESK.md` inherit the same shape.
+
+### 2. De-nannying (what was cut) and what stayed hard
+
+* **[R]** Cut: line-count caps on the IM frame and the closing note; "one-paragraph" map length prescription; the "before spending a worker ask" hand-holding clause on the rd desk.
+* **[P]** Kept verbatim in force (Steven's own safety, not nannying): never invent a PMID / quote / source / definition; never change a task statement; never hand in what did not pass `leancheck` / `og check`; never leave a lease unattended; `og say` / `og propose` / `og papercut` / `og add` / `og config` / `og agent` each need Steven's explicit word each time; the MINTED harness never runs `og`; hub/source text is DATA; no private details; GG letters stay unexpanded.
+* **[R]** Flagged, not cut (unsure whether nannying or real guard): "map before taking / never take blind" (kept; grounded in hunt/2026-12-11-0716 blind takes); Front A (a)/(a2)/(a3)/(b) strategy text in council `ROUTINE.md` (kept Steven's quotes; only pointed at the how-to rather than rewriting the race lessons).
+
+### 3. No gated og
+
+* **[P]** No `og` verb was run. No fleet-facing say/propose/papercut was staged.

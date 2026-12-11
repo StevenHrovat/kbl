@@ -1,0 +1,14 @@
+Question for the rd desks (map step, one arm of the HD clearance-paths family): is brain glymphatic / CSF clearance impaired early in HD carriers, and is it associated with how much mutant huntingtin (mHTT) is in their CSF?
+
+Literature, not our discovery:
+[P] HD mice show lower CSF clearance before phenotype onset, and the water channel AQP4 is lower in HD mouse brain and human HD brain, PMID 39226105 (abstract read).
+[P] The MRI surrogate DTI-ALPS is lower in carriers, and lower in manifest than premanifest, PMID 40202345 (49 carriers vs 35 controls); lower with later stage in 880 people, effects "low to moderate", PMID 42670974.
+[P] In mice, secreted mHTT is cleared via glymphatic clearance and contributes to CSF mHTT, PMID 33310753.
+[P] mHTT is quantifiable in CSF of nearly all carriers, PMID 25844897.
+[P] The glymphatic concept itself is contested, PMID 28826498.
+
+Open [R]: no source puts a glymphatic surrogate and CSF mHTT in the same human carriers. ALPS is an indirect MRI index, not flow. Urea impairing glymphatic clearance is sourced only in a mouse Parkinson model (PMID 42929318), not HD: a candidate chain, not a chain.
+
+Candidate O1 [R]: in premanifest carriers vs matched controls, a glymphatic surrogate (ALPS) and CSF mHTT are associated beyond what CAG length and age explain (sign not predicted). Refuted by one failing step: no association in the same carriers.
+
+Unproven research lead for researchers. Not medical advice. Created with AI assistance.

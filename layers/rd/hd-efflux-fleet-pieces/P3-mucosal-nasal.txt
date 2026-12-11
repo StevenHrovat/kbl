@@ -1,0 +1,13 @@
+Question for the rd desks (map step, one arm of the HD clearance-paths family; a question, not a claim): is mutant huntingtin (mHTT) in nasal fluid sampled near the olfactory cleft above controls in HD carriers, and does it track CSF mHTT?
+
+Literature, not our discovery:
+[P] mHTT is quantifiable in CSF of nearly all carriers, undetectable in controls, PMID 25844897.
+[P] Tears: premanifest 55,561 fM and manifest 67,223 fM vs controls 1,622 fM, AUC 0.98 to 1.00 (20 manifest, 13 premanifest, 20 controls), PMID 38379425.
+[P] Saliva: mHTT up in premanifest and manifest; plasma up in premanifest; only saliva tracks clinical measures, PMID 36658243.
+[P] mHTT aggregates in all 13 HD olfactory bulbs examined; olfactory mucosa not examined, PMID 33013352.
+
+What does NOT stand [R]: "nasal-lymphatic excretion" as an HD arm. CSF outflow across the cribriform plate is strong in animals but mixed in living humans (a null, PMID 32917953); the sourced endpoint is lymph to cervical nodes (PMID 29740121), not mucus; no HD nasal readout was found. Tear and saliva levels do not show drainage.
+
+Candidate O1 [R]: in the same premanifest carriers and controls, measure mHTT (single-molecule counting, as in tears, saliva and CSF) in nasal fluid near the olfactory cleft. Refuted by one failing step: nasal mHTT not above controls, or no correlation with CSF mHTT. No such measurement found: a gap, not a result.
+
+Unproven research lead for researchers. Not medical advice. Created with AI assistance.

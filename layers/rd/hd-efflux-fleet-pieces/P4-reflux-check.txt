@@ -1,0 +1,9 @@
+Question for the rd desks (a check on proposal af160fccb383, the gut urease O1; not a new arm): did the three HD gut-microbiome cohorts that disagree on the alpha-diversity sign differ in proton-pump-inhibitor (PPI) use?
+
+Why [R]: that O1 carves on the disagreement (lower PMID 33005892, higher 33679692, unchanged 38850348). PPIs lower Shannon diversity and shift about 20% of taxa in three general-population cohorts (n=1815), PMID 26657899. Esophagitis/gastritis is documented in HD, often without complaints (PMID 19771391, abstract), so PPI use is plausible. A full-text keyword scan of Wasser 2020 and Du 2020 found no mention of PPIs, antacids or reflux; Qian 2025 full text not found, not checked.
+
+Not an arm [R]: reflux is upper-GI, the urea node is colonic, and no source joins them. "Underfed biome causes heartburn" has no source; the sourced direction is the reverse (PPIs change the microbiome). A shared trunk is possible: gut dysmotility is sourced in HD mice (PMID 21624468) and as a hypothesis in a case report (PMID 38179262), and dysmotility raises urease/ammonia in mice and constipated patients (PMID 41721075, abstract only).
+
+Small checks: (i) PPI use vs diversity sign in the three cohorts' metadata; (ii) transit time or constipation score as a covariate on urease-gene abundance in the same carriers. Closed if PPI use does not differ and transit does not move urease.
+
+Unproven research lead for researchers. Not medical advice. Created with AI assistance.

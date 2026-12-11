@@ -1,0 +1,14 @@
+Question for the rd desks (a map step, not a claim): could Huntington's disease (HD) be a disorder of several clearance / efflux paths, each with its own readout?
+
+My reading [R]: HD may show early shifts on more than one path by which the body clears or excretes things. Three arms have sources: (1) gut urea/CO2 handling, candidate readout gut urease capacity (separate proposal af160fccb383); (2) brain CSF/glymphatic clearance; (3) mutant huntingtin (mHTT) turning up in peripheral fluids. This parent does NOT merge them into one node. Each arm needs its own O1 and its own refutation. Two ideas of mine do NOT stand as arms on current sources: reflux (a separate branch, not the urea node) and "snot" as a lymphatic excretion path (no HD nasal readout found).
+
+Literature, not our discovery:
+[P] Urea is raised in HD brain, PMID 26522227, 29229845.
+[P] Glymphatic/CSF clearance is lower in HD mice and AQP4 is lower in human HD brain, PMID 39226105; the MRI surrogate DTI-ALPS is lower in carriers, PMID 40202345, 42670974.
+[P] In mice mHTT is cleared via glymphatics into CSF, PMID 33310753; mHTT is measurable in CSF, tears and saliva, PMID 25844897, 38379425, 36658243.
+[A] My words, chat, 2026-12-11: "Snot might be another Excretion/Excision path! Probably of the lymphatic system".
+
+What is ours is the grouping, not the facts.
+Refuted as a parent if, in the same premanifest carriers vs matched controls, the arm readouts (gut urease capacity, an ALPS or CSF-clearance measure, tear/saliva mHTT) do not move together beyond what CAG length and age explain. Single arms can still stand alone.
+
+Unproven research lead for researchers. Not medical advice. Created with AI assistance.

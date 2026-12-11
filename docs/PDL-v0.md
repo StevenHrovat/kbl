@@ -1,10 +1,12 @@
-# PDL v0.3: Problem Definition Language, the IM language of KBL (DRAFT)
+# PDL v0.4: Problem Definition Language, the IM language of KBL (DRAFT)
 
-**Status: v0.3 design draft, 2026-12-11. Still a proposal written by Moin, not a built or scored system. Created with AI assistance.** v0.2 folded in Steven's answers to the v0.1 questions; v0.3 folds in two further decisions (magnitude bound with GG count content; a custom Ek per Hyper-Meaning-Layer). Unless quoted verbatim, Steven's answers reached this file **relayed by Moin** and are marked so. Every design detail that is not Steven's answer and not a source is a reading, tagged **[R]**. No parser exists.
+**Status: v0.4 design draft, 2026-12-11. Still a proposal written by Moin, not a built or scored system. Created with AI assistance.** v0.2 folded in Steven's answers to the v0.1 questions; v0.3 folded in two further decisions (magnitude bound with GG count content; a custom Ek per Hyper-Meaning-Layer); v0.4 folds in Steven's resolution of the π/2 quarter-turn (sections 4.2, 5.4, 6.6). Unless quoted verbatim, Steven's answers reached this file **relayed by Moin** and are marked so. Every design detail that is not Steven's answer and not a source is a reading, tagged **[R]**. No parser exists.
 
-Previous versions: v0.1 `ffd3bf9`, v0.2 `f74e4da`. Changelog at the end (section 10).
+Previous versions: v0.1 `ffd3bf9`, v0.2 `f74e4da`, v0.3 `463b54f`. Changelogs at the end (sections 10–12).
 
 **Steven's v0.3 decisions, verbatim [A]** (chat, 2026-12-11, message relayed to this executor): "Magnitude is always 0...1 with an additional count content allowed in GG." and "The E0 gets enhanced with a custom Ek for each Hyper-Meaning-Layer, like the RD desk." The mechanisms below (section 3.3, 3.6, 4, 6.4) are Moin's **[R]** shapes for those two sentences.
+
+**Steven's v0.4 decision, verbatim [A]** (chat, 2026-12-11, about 06:36 CET): "The quarter turn could be the check of the PIQ that collapses a viable reading into a link. Once that's been done, the reading becomes the GG answer with the links Meaning-Embedding resolved." Steven phrased it as "could be". This file encodes it as the working decision for v0.4, as instructed (relayed), and leaves it marked as a proposal in his own wording. The mechanism in 4.2, 5.4 and 6.6 is Moin's **[R]** shape of that sentence.
 
 ## 0. Tags used in this file (the new set, section 2)
 **[A]** Author's own words (Steven), verbatim, with source. **[P]** from a verifiable, paper-like source (paper, spec file, commit + file). **[R]** a viable reading, not yet verified. **[AI]** raw AI/model output.
@@ -157,10 +159,25 @@ v0.1 had two fields, `PHASE` (yes 0 / no π / open) and `R` (yes-state weight) p
 
 [R] Read as a complex number, a signed phase is CHARTER 3a's factor r·e^{iφ} with φ restricted to {0, π}. The sign is the phase and |s| is the modulus. So yes/no and weight were always one number, and v0.1 only stored it in two fields. Double negation still works by multiplication ((−)·(−) = +, DESIGN-v0 item 6), and `?` still must not compose (DESIGN-v0 item 11).
 
-### 4.3 Grammar (EBNF, v0.3)
+### 4.2.1 The quarter-turn π/2 (v0.4)
+**Steven's words [A]:** "The quarter turn could be the check of the PIQ that collapses a viable reading into a link. Once that's been done, the reading becomes the GG answer with the links Meaning-Embedding resolved."
+
+| State / act | Phase | Where it lives |
+|---|---|---|
+| Open / viable reading (the PIQ candidate) | `?`, unsigned, phase undefined | inner ring, held |
+| **The CHECK of the PIQ** | **π/2, the quarter-turn** | **an act, not a stored value** |
+| Checked true | 0 (yes, `+`) | a signed LINK |
+| Checked false | π (no, `−`) | a signed LINK |
+| The spent reading after the check | — | GG ring, as the recorded answer (6.6) |
+
+* **π/2 is the transition, not a resting state.** A link at rest is always 0, π, or `?`. **No resting link carries π/2.** π/2 names the act of checking that moves `?` to 0 or π.
+* **Grounding that fits [P]:** CHARTER 3a (confirmed 2026-12-10 16:39) calls quadrant 2 "the corner where the path turns (the r cell, phase pi/2)", and describes D6 R.11a as "the right angle r, multiplication by i on integer points" (CHARTER section 3). [A] CHARTER primitive 4: "Decay is equal to a step forward in causality, so the uncertainty of this moment decays into certainty and thus a tick happens." [R] The check is that tick: one quarter-turn takes the held `?` onto the real line. CHARTER 3a puts quadrant 4 (`?`, phase 3π/2) adjacent to quadrant 1 (0), and quadrant 2 between 1 and 3, so **which quarter-turn starts from `?` is not fixed by these words**; see 9.16.
+* **Grammar consequence [R].** `turn` was a reserved phase word in v0.1–v0.3; no statement used it. It is now not a phase value at all. The phase of a resting link is only `+m`, `−m` or `?` (already what 4.3 says).
+
+### 4.3 Grammar (EBNF, v0.4)
 ```ebnf
 document  = { statement } ;
-statement = ( entity | verb | e0pin | ek | link | piq | reading | searched | layer | say | count ) ";" ;
+statement = ( entity | verb | e0pin | ek | link | piq | reading | searched | layer | say | count | answer ) ";" ;
 
 entity    = "ENTITY" eid "=" "SENSE" synset [ "AS" string ] ;
 ek        = "EK" lname "OVER" "E0" "@" token "HASH" hex "{" ekterm { ekterm } "}" ;
@@ -178,9 +195,12 @@ compact   = sphase eid [ vid ] eid ;                 (* Steven's short form: "+0
 
 piq       = "PIQ" pid ":" string "FIXED" string "SEEMS" ( "viable" | "unclear" )
             "CHECK" string [ "SOURCE" source ]
-            [ "COLLAPSED" "TO" id ] ;                (* set once checked, section 5 *)
+            [ "COLLAPSED" "TO" id ]                  (* set once checked, section 5 *)
+            [ "FROM" "READING" id ] ;                (* the viable reading that was the PIQ candidate, section 5.4 *)
 
 reading   = "READING" id "BY" tag who [ "AT" token ] ( string | "TEXT_NOT_IN_REPO" ) ;
+answer    = "ANSWER" id "OF" pid "FROM" "READING" id "LINK" id [ "CHECK" string ] [ "BY" who ] [ "AT" token ]
+            "EMBEDDING" "RESOLVED" [ string ] ;      (* GG ring: the spent reading, retained as the answer, section 6.6 *)
 searched  = "SEARCHED" "(" eid "," vid "," eid ")" "IN" token "QUERY" string "HITS" int [ "SESSION" token ] ;
 layer     = "LAYER" lname "OVER" "E0" "@" token [ "EK" lname "@" hex ] [ "USES" lname { "," lname } ] ;
 say       = "SAY" who [ "ON" ref { "," ref } ] "[" tag "]" free_text ;   (* council layer, section 6 *)
@@ -205,7 +225,7 @@ The compact form is sugar. `+0.9 glass brittleness` (magnitude 0.9 = confidence,
 4. A signed (`+`/`−`) LINK needs at least one `[P]` or `[A]` witness. `[R]` and `[AI]` alone can only make `?`.
 5. `ECHO reflection_of` forces `EXTRA_R 0` (as the L50 record: `"extra_r": 0`).
 6. A LINK `GIVEN` an uncollapsed PIQ is held at `?` for voting (section 5), whatever sign it carries.
-7. `SAY` and `COUNT` statements (the GG ring) are never inputs to checks 1–6 (section 6). In particular a COUNT can never change a sign or a magnitude.
+7. `SAY`, `COUNT` and `ANSWER` statements (the GG ring) are never inputs to checks 1–6 (section 6). In particular a COUNT can never change a sign or a magnitude.
 
 [R] These are the form checks the DMP texts assign to a gate: hash and TTL "certify integrity and freshness, NOT meaning" (dmp-native.md line 172, D6 XI.3). Whether some of them can be stated in Lean is open (the "Lean-checkable" target is Steven's framing, relayed; nothing is in Lean yet).
 
@@ -236,6 +256,19 @@ PIQ PIQ:<name> : "<one proposition>"
 * **Collapse.** The check runs and the PIQ becomes a `LINK` with a definite sign, `+|s|` (true) or `−|s|` (false). |s| is the confidence the check supports. The PIQ gets `COLLAPSED TO <link id>`, so history keeps both. [A] CHARTER primitive 4: "Decay is equal to a step forward in causality, so the uncertainty of this moment decays into certainty and thus a tick happens." [R] A collapse is that tick.
 * **Dependants after collapse.** Collapse to `+` releases the held links with their written signs. Collapse to `−` withdraws them to `?`. It does **not** flip them to `−`, because a false premise removes support without proving the opposite. A `−` link needs its own witness (DESIGN-v0 item 1). This is v0.1's rule, kept [R].
 * A PIQ never collapses on `[R]` or `[AI]` alone, and never by vote.
+
+### 5.4 CHECK is the quarter-turn; collapse to a link; the reading becomes the GG answer (v0.4)
+Steven [A]: "The quarter turn could be the check of the PIQ that collapses a viable reading into a link. Once that's been done, the reading becomes the GG answer with the links Meaning-Embedding resolved."
+
+**One motion, four names [R].** The PIQ, the CHECK, `COLLAPSED TO` and GG are stages of one movement:
+1. **Before.** A `READING` that is a viable candidate for the PIQ (for example a lens, or a hypothesis) sits unsigned: `?`. `PIQ … FROM READING <id>` names it. The PIQ is the proposition; the reading is what proposes it.
+2. **The CHECK is the quarter-turn (π/2).** Running the PIQ's one check step (section 5.3) is the act that turns the held `?`. It is not a resting value of anything.
+3. **Collapse.** The check lands the phase on 0 (yes) or π (no). The PIQ "collapses into its link with a definite truth phase" (5.1): a signed LINK `±m`, and `COLLAPSED TO <link id>` records it.
+4. **After.** The spent reading leaves the inner ring and is **retained in the GG ring as the recorded answer**: an `ANSWER … OF <piq> FROM READING <reading> LINK <link> EMBEDDING RESOLVED` (6.6). "The links Meaning-Embedding resolved" is read here [R] as: the resulting LINK's terms are resolved through E0 + the layer's Ek (3.6), so the link is a fully resolved sentence.
+
+**What stays true from earlier versions.** The rules of 5.3 are unchanged. In particular: if a PIQ collapses to **false** (`−`), links that depend on it (`GIVEN` that PIQ) go back to `?`. They are **not** flipped to `−`. A collapse to `+` releases them with their written signs. A PIQ never collapses on `[R]` or `[AI]` alone or by vote.
+
+**Named, not settled.** Which reading may be "the" PIQ candidate, and whether the reading is itself a `READING` statement or a `SAY` (council layer), is open (9.16). The word "GG answer" is Steven's; what else the GG answer contains is not in this repo.
 
 Example (admitted; text as quoted in O1-TEST.md, D5 II.2.6):
 ```
@@ -278,6 +311,18 @@ COUNT ON rd:L41 [R] holders: 3, rank: 1, of: 3, headroom: "none known"  ;
 * **Why it fits GG.** [A] CHARTER primitive 3 (gravity `ROTATION.md` line 46): "nothing about the content can be said other than it's Existence/Count." Count content is count, attached to the outer act. The MW gate does not read it for truth (check 7).
 * What it replaces: the **normalisation against the strongest holder** that DESIGN-v0 (section 4a, O16) said r would need ("glass 0.9 brittle because a few things are more brittle"). In v0.3 that is a COUNT (rank among holders of the same verb and target), not the magnitude.
 * Not decided: how holders are counted or ranked (which links count as "the same (v, B)", across which layers), and who produces the count (a tool, a witness, a reading). Question 9.12.
+
+### 6.6 The GG answer: spent-reading provenance of a checked PIQ (v0.4, relayed) [R]
+Steven [A]: "Once that's been done, the reading becomes the GG answer with the links Meaning-Embedding resolved."
+
+```
+ANSWER gg:<name> OF PIQ:<name> FROM READING <reading id> LINK <link id>
+       CHECK "<what was run>" BY <who> AT <time> EMBEDDING RESOLVED ;
+```
+* The GG ring now holds, besides `SAY` (opinion, council talk), `COUNT` (count content) and the envelope, the **spent reading of a checked PIQ**, kept as the recorded answer and provenance of the check. It is never deleted: the inner ring has the signed LINK, the GG ring has the record of the reading that produced it.
+* It names three things: the PIQ, the reading it came from, and the LINK it collapsed to. `EMBEDDING RESOLVED` records that the link's terms resolve through E0 + the layer's Ek (3.6); if a term is still unresolved or an Ek term is `def: open` (4.4 check 1), the record says so instead. A GG answer is **not** a witness and does not enter gate checks 1–6 (check 7 extended to `ANSWER`).
+* The GG answer is kept in the outer ring because it is provenance and history, not a truth that is checked again [R]. Whether it travels with the GG envelope is a matter for the envelope design (9.9).
+* Because the GG letters are never expanded (9.2), "GG answer" is used only as Steven's phrase.
 
 ---
 
@@ -352,7 +397,7 @@ What the encoding shows [R]:
 5. **E0 coverage: resolved (v0.3, relayed).** Each Hyper-Meaning-Layer has its own Ek (section 3.6); the rd Ek supplies the terms WordNet lacks. The `UNDER` / external-id / local-extension options are dropped. "Open WordNet" is still read as Open English WordNet 2025 (the edition pinned in limit); Steven has not said otherwise, and this stays a reading. Details of the mechanism are open: see 9.13.
 6. **The closed verb set.** Which verbs are in v1, how they are pinned to OEWN verb senses, and what the compact form implies when no verb is written (`+0.9 glass brittleness`; glass–brittleness may be an attribute relation, not a verb).
 7. **PDL vs IM version 0.** IM already has a spec (`04-im.md`), and "A version of IM is accepted at a door only when it carries the composition proof for itself" (line 25). Is PDL IM's payload language, a proposed IM version, or a KBL-local dialect? Who writes the composition proof?
-8. **The quarter-turn (π/2): an explicit tension, not resolved.** Steven confirmed the four-sector phase on 2026-12-10 16:39 ("Correct …", CHARTER 3a: yes 0, turn π/2, no π, `?` 3π/2). The v0.3 value is a signed magnitude in [0, 1], and a plain signed [0, 1] value has no home for the π/2 "turn" sector. v0.2/v0.3 hold `turn` only as a reserved word (grammar: not used). Options that exist, **none chosen**: drop the sector, give it its own marker, or keep the value complex-valued underneath with the sign as its real projection. Needs Steven (O14).
+8. **The quarter-turn (π/2): resolved (v0.4).** Steven [A]: "The quarter turn could be the check of the PIQ that collapses a viable reading into a link. Once that's been done, the reading becomes the GG answer with the links Meaning-Embedding resolved." π/2 is the CHECK of a PIQ, a transition, not a resting value; a link at rest is 0, π or `?` (4.2.1, 5.4, 6.6). Follow-up details are in 9.16.
 9. **GG envelope fields.** GG's own spec is not in the files read. Section 6.4 is Moin's shape from the two DMP phrases.
 10. **"Lean-checkable" truth core.** Which gate checks (4.4) go into Lean first, and against which existing Lean (for example `im/arsenal`)? Nothing is written.
 11. **Migration** of the README, CHARTER, DESIGN-v0, the rd README, the hunt file and `links.jsonl` to the new tags and the signed phase: when, and with which tests (the `links.jsonl ⇄ PDL` round trip on 81 records is still the first one).
@@ -360,6 +405,7 @@ What the encoding shows [R]:
 13. **Ek details.** (a) Must an Ek term carry a definition, or is `NOT_WRITTEN` allowed long-term? (b) Collision rule when an Ek label also has an E0 sense (3.6: explicit id or `OVERRIDES`; proposal). (c) May an Ek declare verbs, or only terms (the closed verb set is "over E0")? (d) May one Ek extend another (parent Ek), or only `USES`? (e) Is each Ek hashed as a block (proposal) or per term? (f) Should an Ek term point at the nearest E0 sense as a hint (this was v0.2's `UNDER`, now dropped)? (g) Split compound terms such as "26S proteasome assembly and activity"? (h) Where the Ek file lives and who maintains it (the rd desk / council, under `harness/GOVERNANCE.md`)?
 14. **Zero magnitude.** Is `+0` / `−0` legal, or must magnitude 0 be written `?` (the data has only r = 0 for `undecided`)?
 15. **Steven's 22:30 COX-2 lens text** and D5 II.2.6's refuting step are not in this repo.
+16. **Quarter-turn details (v0.4, new).** (a) Steven's sentence says "could be"; it is encoded as the working decision for v0.4, as instructed. (b) The four-sector reading in CHARTER 3a puts `?` (3π/2, quadrant 4) next to yes (0) and the turn (π/2) between yes and no; which quarter-turn starts from `?`, and how it lands on π, is not fixed by the sources read. (c) What "the" PIQ candidate reading is, and whether it is a `READING` or a `SAY`. (d) Whether a check that ends undecided (no collapse) leaves the reading in place; nothing says. (e) Whether an `ANSWER` is one record per collapse or one per PIQ (ties to 9.1).
 
 ---
 
@@ -380,3 +426,10 @@ What the encoding shows [R]:
 * **L41:** `pgj2` and `p26s-asm` now resolve to `ek:rd:…` terms of the rd desk's Ek; the guessed WordNet anchor is gone. Quotes and notes are unchanged and byte-exact. The L41 `COUNT` line is a placeholder only.
 * **Still open, kept named:** PIQ one-per-problem vs one-per-layer; GG letters unexpanded; the π/2 quarter-turn has no home in a plain signed [0, 1] value (flagged, not forced); old measured [R] → [P] `kind: check` still **proposed, not applied**; verb set; PDL vs IM v0; Lean-checkable core; migration; GG envelope fields; new items 9.12–9.14.
 * Added a "Created with AI assistance" line to the status block, following Steven's draft-style instruction (relayed).
+
+## 12. Changelog v0.3 → v0.4
+* **π/2 = the CHECK of a PIQ.** New 4.2.1: the quarter-turn is the act of checking, not a resting phase; a link at rest is 0, π or `?`; no resting link carries π/2. The reserved `turn` phase word is dropped as a value (nothing used it).
+* **PIQ (5.4):** PIQ, CHECK, `COLLAPSED TO` and GG are written as one motion: a viable `READING` sits at `?` → CHECK (π/2) → collapse to a signed LINK (0 or π) → the spent reading is kept in GG as the answer, with the link's Meaning-Embedding resolved through E0 + the layer's Ek. Grammar: `PIQ … FROM READING <id>` added.
+* **GG (6.6):** new `ANSWER` statement in the GG ring records the spent reading, PIQ and resulting LINK. Gate check 7 extended to `ANSWER`.
+* **Kept:** a PIQ that collapses to false still sends dependants back to `?`, never to `−`.
+* **Resolved:** v0.3 open item 9.8 (quarter-turn). New follow-ups in 9.16.

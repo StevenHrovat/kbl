@@ -16,11 +16,13 @@ KBL is built on **[docs/PDL-v0.md](docs/PDL-v0.md)** (v0.4.1, 2026-12-11), which
 | Path | What | Status |
 |---|---|---|
 | `docs/PDL-v0.md` | the language (truth core) | draft v0.4.1 |
+| `docs/DESK-TEMPLATE.md` | the generic desk operating structure (the council's working discipline, copyable into any new desk layer) | draft |
 | `docs/CHARTER.md`, `docs/DESIGN-v0.md` | goal, lineage, primitives; earlier design round | draft; DESIGN-v0 annotated where PDL supersedes it |
 | `e0/` | E0 pin (OEWN 2025) and the declared verb stub | stub |
-| `layers/rd/` | rare-disease layer: `links.jsonl` (81 records), hunt file, Ek stub | data in **legacy tags** (see below) |
+| `layers/rd/` | rare-disease layer: `DESK.md` (operating structure), `links.jsonl` (81 records), hunt file, Ek stub | data in **legacy tags** (see below) |
 | `layers/fusion/` | the O1 fusion test | legacy tags |
-| `layers/pnp/` | an O1 from L-clb-036 in the L-meta-000 shape: PDL (one open PIQ + proved links), pnp Ek stub, unsent fleet proposal text; Lean in `lean/toolkit/O1LClb036.lean` | draft, new tags |
+| `layers/pnp/` | `DESK.md` (operating structure); an O1 from L-clb-036 in the L-meta-000 shape: PDL (one open PIQ + proved links), pnp Ek stub, unsent fleet proposal text; Lean in `lean/toolkit/O1LClb036.lean` | draft, new tags |
+| `layers/hunt/` | `DESK.md` only: operating structure of the DMP-block hunt desk (council Front C) | draft |
 | `layers/ref/` | a targeted reference reading: CMOS-DMP/cmos as the core repo and its working Discussions forum, plus unsent fleet note text | draft, new tags |
 | `layers/council/` | council PDL data (GG ring: SAY, COUNT, ANSWER) | empty, rules only |
 | `harness/` | the council harness (tooling), see GOVERNANCE | unchanged |

@@ -43,9 +43,9 @@ Desk-level, tidy this layer when ANY holds (synthesis; thresholds are placeholde
 **Tidy pass for pnp:** re-run `og show` on every staged row and move dead ones to `ready/stale/`; list what was landed since the last tidy with the brick used; refresh `ek.pdl` for terms the layer's PDL uses that WordNet lacks; note rows lost to the seat race and why (a count, as lessons 14/17/21 do); re-read this file against the brief; update the state block; commit "pnp tidy: <trigger>".
 
 ### Desk state block
-- Sessions since last desk tidy: 0 (counted 2026-12-11 18:3x CET by `harness/odp status`; desk tidy pass run in session pnp/2026-12-11-1810, trigger 2).
+- Sessions since last desk tidy: 1 (pnp/2026-12-11-1842; counted by `harness/odp status` at 18:58 CET from the last desk tidy pnp/2026-12-11-1810).
 - Last desk tidy: pnp/2026-12-11-1810 (og show on the 7 staged pnp rows: 2e39f4abdc18, 5cd4de9422d2, 7de6119a75e0, e908fed3f4e6, 5cc282b52524, f6db861cd24e verified by other seats, 7676360748f1 seated by another seat; files moved to og-neon ready/stale/ with an INDEX.tsv MOVED row; ready/pnp/ now holds no staged proof. Landed since the last tidy, brick = forced witness / glb witness + omega (Allen elimination): hand-ins 371fb2f94d2e, 3e507209da82, 95f3c247d00b (verdicts in council STATE.md). Race/seat losses this session: 3e5fa35c1ee3 race-cap between show and take, 35c521832c7c settled before take).
-- Open threads: the O1 proposal to the fleet (decided by its owner library; not this layer's call); queued hand-in adedea9e5a40 (pnp/1742, lease expired while queued; see council STATE.md)
+- Open threads: the O1 proposal to the fleet (decided by its owner library; not this layer's call); queued hand-in adedea9e5a40 (pnp/1742, lease expired while queued; see council STATE.md); staged 2026-12-11-1842: E09 determinant-door pre-solves 7825016ce814 (ARROWHEAD), 416d21c142d2 (CYCLE), b0bd1308bc33 (COL-DET, unlocked by CYCLE), leancheck clean, seats held by others until 18:19Z UTC
 - Open steps named, not assumed: the L-clb-036 statement was not found on the live v2 board on 2026-12-11 (layer README); vBox undefined, vAPI two meanings named apart (docs/HOWTO-VAPI.md); no NP-side brick (blocks 53ae0764e66f)
 
 ## 7. Outside direction

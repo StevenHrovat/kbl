@@ -41,4 +41,4 @@ The four-move form below is our working reading of the BLANK approach for desks 
 * Hardest first (Steven, 2026-12-11): the biggest red chunk is usually the hardest task, and the one worth the first BLANK pass.
 
 ## Worked example
-The rd desk's gut-microbiome lead, rewritten as a BLANK probe: three Huntington's cohorts disagree on the sign of gut alpha-diversity, so the shared gut node is carved down to "not diversity itself" and the survivor, ureolytic (urease) capacity, is proposed as a candidate O1 with its open joins. Log: [layers/rd/hunt-hd-aspirin-chlorate.md](../layers/rd/hunt-hd-aspirin-chlorate.md), L78 to L87.
+The rd desk's gut-microbiome lead, rewritten as a BLANK probe: three Huntington's cohorts disagree on the sign of gut alpha-diversity, so the shared gut node is carved down to "not diversity itself" and the survivor, ureolytic (urease) capacity, is proposed as a candidate O1 with its open joins. Full worked example: [layers/rd/blank-worked-example-hd-microbiome.md](../layers/rd/blank-worked-example-hd-microbiome.md). Log: [layers/rd/hunt-hd-aspirin-chlorate.md](../layers/rd/hunt-hd-aspirin-chlorate.md), L78 to L87.

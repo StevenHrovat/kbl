@@ -1,8 +1,10 @@
-# PDL v0.2: Problem Definition Language, the IM language of KBL (DRAFT)
+# PDL v0.3: Problem Definition Language, the IM language of KBL (DRAFT)
 
-**Status: v0.2 design draft, 2026-12-11. Still a proposal written by Moin, not a built or scored system.** v0.2 folds in Steven's answers to the v0.1 questions (2026-12-11, morning). Unless quoted verbatim, those answers reached this file **relayed by Moin** and are marked so. Every design detail that is not Steven's answer and not a source is a reading, tagged **[R]**. No parser exists.
+**Status: v0.3 design draft, 2026-12-11. Still a proposal written by Moin, not a built or scored system. Created with AI assistance.** v0.2 folded in Steven's answers to the v0.1 questions; v0.3 folds in two further decisions (magnitude bound with GG count content; a custom Ek per Hyper-Meaning-Layer). Unless quoted verbatim, Steven's answers reached this file **relayed by Moin** and are marked so. Every design detail that is not Steven's answer and not a source is a reading, tagged **[R]**. No parser exists.
 
-Previous version: v0.1, commit `ffd3bf9`. Changelog at the end (section 10).
+Previous versions: v0.1 `ffd3bf9`, v0.2 `f74e4da`. Changelog at the end (section 10).
+
+**Steven's v0.3 decisions, verbatim [A]** (chat, 2026-12-11, message relayed to this executor): "Magnitude is always 0...1 with an additional count content allowed in GG." and "The E0 gets enhanced with a custom Ek for each Hyper-Meaning-Layer, like the RD desk." The mechanisms below (section 3.3, 3.6, 4, 6.4) are Moin's **[R]** shapes for those two sentences.
 
 ## 0. Tags used in this file (the new set, section 2)
 **[A]** Author's own words (Steven), verbatim, with source. **[P]** from a verifiable, paper-like source (paper, spec file, commit + file). **[R]** a viable reading, not yet verified. **[AI]** raw AI/model output.
@@ -73,6 +75,8 @@ Read with: `README.md`, `docs/CHARTER.md`, `docs/DESIGN-v0.md`, `layers/rd/READM
 ### 3.1 Decision (relayed)
 E0 is the **open, WordNet-based base meaning layer: senses / synsets.** An `ENTITY` resolves to a WordNet meaning, not to a flat id. The verbs a statement may use are a **closed, declared set over E0**, not free-form.
 
+**Added in v0.3 (relayed, and verbatim [A] in the status block): E0 is enhanced with a custom Ek for each Hyper-Meaning-Layer** (for example the RD / rare-disease desk). E0 itself stays the open WordNet base. The rd desk's Ek supplies the domain terms WordNet lacks (proteasome, prostaglandin J2, 26S proteasome assembly, …). This **replaces** v0.2's `UNDER`-anchor and external-id proposal for missing terms (section 3.6).
+
 ### 3.2 Grounding
 * [A] gravity `ROTATION.md` line 46 (CHARTER primitive 3): "…the en/decode needs to have a base E0 meaning embedding to map to."
 * [P] KBL lineage (CHARTER section 2): LIMIT run 10 used "OEWN leakage measure"; run 11's why-route gain sits "on queries whose renamings WordNet links (0.401 vs 0.307); where it is blind it equals the baseline (0.145)". Open English WordNet is already the group's measured lexical base. Its coverage is also the known limit and leak (CHARTER section 6, item 6: "Name the construction leak").
@@ -80,8 +84,8 @@ E0 is the **open, WordNet-based base meaning layer: senses / synsets.** An `ENTI
 
 ### 3.3 Statements [R]
 ```
-ENTITY e0:<name> = SENSE oewn-<offset>-<pos> [ AS "<surface label>" ] ;
-ENTITY e0:<name> = UNDER oewn-<offset>-<pos> "<label>" ;      -- not in OEWN: anchored under its nearest sense, flagged
+ENTITY e0:<name> = SENSE oewn-<offset>-<pos> [ AS "<surface label>" ] ;   -- a WordNet meaning (E0)
+-- a domain term from a layer's Ek is written ek:<layer>:<name> and declared inside that Ek (section 3.6)
 VERB   v:<name>  = SENSE oewn-<offset>-v ARGS ( <type>, <type> ) [ INVERSE v:<name> ] ;
 E0 PIN oewn-2025 SHA256 9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe ;
 ```
@@ -99,36 +103,68 @@ A `LINK` may use only a declared `VERB`. A verb is declared once, pinned to a se
 | prostaglandin J2 | **not in OEWN** | — |
 | proteasome | **not in OEWN** | — |
 
-So Steven's glass examples resolve fully. The rd layer's domain terms often do not. **WordNet cannot be the whole of E0 for biomedicine** without an extension rule. `UNDER` (anchor below the nearest sense) is a proposal. Others are possible: external ids such as HGNC/ORPHA/ChEBI, already in `links.jsonl`, or an OEWN-style local extension. Open question 9.5.
+So Steven's glass examples resolve fully in E0. The rd layer's domain terms often do not: WordNet alone cannot cover biomedicine. **v0.3 answer (relayed): the rd desk's Ek supplies them** (section 3.6). The two "not in OEWN" rows above are exactly the terms the rd Ek declares. (Lookup unchanged: exact lemma match on the 2025 file; a multiword domain term such as "26S proteasome assembly" has no lemma, so it was never going to match.)
 
 ### 3.5 The closed verb set: starting inventory [R]
-The current rd `why` values are free text (examples in `links.jsonl`: "impairs", "associated_with", "any stated link", "hub (PPI-integrated) of"). [R] Proposed first step: harvest every distinct `why` from the 81 records and the hunt headings, map each to a declared `VERB` with an OEWN verb sense, and park the ones that do not map. Nothing is harvested yet. Until then, v0.2 declares only what the L41 example needs (`v:impair`).
+The current rd `why` values are free text (examples in `links.jsonl`: "impairs", "associated_with", "any stated link", "hub (PPI-integrated) of"). [R] Proposed first step: harvest every distinct `why` from the 81 records and the hunt headings, map each to a declared `VERB` with an OEWN verb sense, and park the ones that do not map. Nothing is harvested yet. Until then, only what the L41 example needs is declared (`v:impair`). Whether an Ek may also declare verbs is open (question 9.13).
+
+### 3.6 The Ek mechanism (v0.3) [R]
+**One Ek per Hyper-Meaning-Layer.** A Hyper-Meaning-Layer (HML) is a layer in the section 7 sense that has its own domain vocabulary (rd today; fusion, council later). Its Ek extends E0 with that vocabulary and with nothing else.
+
+**Declared.** An Ek is a block of `TERM` statements, written once, in the layer's own folder:
+```
+EK rd OVER E0 @oewn-2025 HASH <sha256 of this Ek block> {
+  TERM ek:rd:pgj2     = "prostaglandin J2 (PGJ2)"                    DEF <source or NOT_WRITTEN> ;
+  TERM ek:rd:p26s-asm = "26S proteasome assembly and activity"       DEF <source or NOT_WRITTEN> ;
+  TERM ek:rd:proteasome = "proteasome"                               DEF <source or NOT_WRITTEN> ;
+}
+```
+* A term has an id `ek:<layer>:<name>`, a label byte-identical to the label in the data (so `links.jsonl` A/B labels carry over unchanged), and a `DEF` that is a source (PMID, PMC, commit + file) or the explicit `NOT_WRITTEN`. **No definition is invented**: where none is written, the term still resolves (it has an id) but the gate marks it `def: open`. An optional `XID` (for example the HGNC or ORPHA ids that `links.jsonl` already carries) is kept as *metadata* only. It does not resolve anything.
+* The Ek does not touch E0 and never edits a WordNet sense.
+
+**Pinned.** `HASH` is the SHA-256 of the Ek block, and it names the E0 pin it was written against (`@oewn-2025`, hash in 3.3). A layer then declares `LAYER rd OVER E0 @oewn-2025 EK rd @<hash>`. Changing the Ek changes the hash, so a statement set always names the exact Ek it was checked against. (No Ek block is written or hashed yet; the example above has placeholders. Computing the hash is a step for the first real Ek file.)
+
+**Layered / resolved, E0 first.** To resolve a surface label in a statement of layer *L*:
+1. **E0 first.** If the pinned OEWN has a sense for the label, the term is that sense (`e0:…`, `oewn-…`). A polysemous label needs an explicit `SENSE` (or id) to pick one, as in the glass example.
+2. **Fall through to *L*'s Ek.** If E0 has no sense, look the label up in *L*'s Ek. Found: `ek:L:…`. 
+3. **Neither:** the term is unresolved. That is a gate error for a signed LINK and a countable open step otherwise.
+* **No silent shadowing.** If a label has an E0 sense *and* an Ek term, the Ek term must say which it is: its own id is used explicitly, or it declares `OVERRIDES oewn-…`. Otherwise the gate flags a collision. (This keeps "E0 first" from hiding a domain meaning, or the reverse.)
+* **Statements always carry the explicit id** (`e0:…` or `ek:rd:…`). The E0-first rule applies to the human-written surface label when a tool resolves it. It never changes an id already written.
+* **Layer scope.** *L* sees E0 plus its own Ek. A second HML's Ek is visible only if *L* names it (`USES`, section 4.3), so two layers compose when they share E0 and each can see the other's Ek terms, as before: "same pinned E0" (section 7), now plus the declared Ek.
+
+Grounding: the group's own earlier finding that a WordNet base has a blind spot ([P] CHARTER section 2, run 11: the why-route "is blind" where WordNet does not link, 0.145 = baseline) is the reason an Ek is needed. No DMP file is cited for the Ek shape; it is Moin's reading of Steven's two sentences.
 
 ---
 
 ## 4. The signed-phase sentence
 
 ### 4.1 Decision (relayed)
-A relation is written as a **signed phase. Sign = truth value; magnitude = confidence.** `?` (unsigned) = undecided / open. Steven's examples, relayed: `+0.9 glass brittleness` (true, strongly held); `-0.9 glass is bendable` (false, strongly held); `glass? tasty` (undecided). The +0.9 example goes back to [A] CHARTER primitive 9 (2026-12-10 16:39): "more like "glass is +0.9 entangled with brittle", so how related two or more concepts are!"
+A relation is written as a **signed phase. Sign = truth direction (`+` yes, `−` no, unsigned `?` = undecided / open); magnitude = confidence, always in [0, 1].** (v0.3, relayed; verbatim [A] in the status block: "Magnitude is always 0...1 with an additional count content allowed in GG.") **The degree/headroom nuance is not the magnitude.** [A] CHARTER primitive 11 (2026-12-10 16:41): "So 0.9 would mean that glass is very brittle, but there is still stuff that is more brittle, just not much." In v0.3 that comparative/headroom reading is **not encoded in the magnitude**. It is carried as additional **count content in the GG ring** (section 6.4). The magnitude says how sure; the count content says how much, relative to other holders. This resolves v0.2 question 9.3 (relayed).
+
+Steven's examples, relayed: `+0.9 glass brittleness` (true, strongly held); `-0.9 glass is bendable` (false, strongly held); `glass? tasty` (undecided). The +0.9 example goes back to [A] CHARTER primitive 9 (2026-12-10 16:39): "more like "glass is +0.9 entangled with brittle", so how related two or more concepts are!"
 
 ### 4.2 The unification
 v0.1 had two fields, `PHASE` (yes 0 / no π / open) and `R` (yes-state weight) plus `UNDECIDED`. v0.2 folds them into one value, `s`:
 
-| v0.1 | v0.2 signed phase `s` | Complex form (CHARTER 3a: r·e^{iφ}) |
+| v0.1 | v0.3 signed phase `s`, magnitude |s| ∈ [0, 1] | Complex form (CHARTER 3a: r·e^{iφ}) |
 |---|---|---|
 | PHASE yes, R r | `+r` | r·e^{i0} = +r |
 | PHASE no, R r | `−r` | r·e^{iπ} = −r |
 | PHASE open / `links.jsonl` `"undecided"` | `?` | held off the real line (the `?` sector, CHARTER 3a; DESIGN-v0 P4) |
 | UNDECIDED u | `1 − |s|`, implied, not written | — |
 
+**Bound.** The magnitude |s| is always in [0, 1]. [P] Check against the data (`layers/rd/links.jsonl` at `bac7e45`, run 2026-12-11): all 81 records have 0 ≤ r ≤ 1 (min 0.0, max 0.67), and r + `undecided` = 1 in all 81, so the implied remainder `1 − |s|` reproduces the old `undecided` field exactly. The 5 records with phase `undecided` all have r = 0, and no record has a sign with r = 0. [R] A magnitude of exactly 0 with a sign (`+0`, `−0`) therefore never occurs in the data; whether it is legal, or must be written `?`, is open (question 9.14).
+
 [R] Read as a complex number, a signed phase is CHARTER 3a's factor r·e^{iφ} with φ restricted to {0, π}. The sign is the phase and |s| is the modulus. So yes/no and weight were always one number, and v0.1 only stored it in two fields. Double negation still works by multiplication ((−)·(−) = +, DESIGN-v0 item 6), and `?` still must not compose (DESIGN-v0 item 11).
 
-### 4.3 Grammar (EBNF, v0.2)
+### 4.3 Grammar (EBNF, v0.3)
 ```ebnf
 document  = { statement } ;
-statement = ( entity | verb | e0pin | link | piq | reading | searched | layer | say ) ";" ;
+statement = ( entity | verb | e0pin | ek | link | piq | reading | searched | layer | say | count ) ";" ;
 
-entity    = "ENTITY" eid "=" ( "SENSE" synset [ "AS" string ] | "UNDER" synset string ) ;
+entity    = "ENTITY" eid "=" "SENSE" synset [ "AS" string ] ;
+ek        = "EK" lname "OVER" "E0" "@" token "HASH" hex "{" ekterm { ekterm } "}" ;
+ekterm    = "TERM" kid "=" string [ "OVERRIDES" synset ] [ "XID" xid ] "DEF" ( source | "NOT_WRITTEN" ) ";" ;
 verb      = "VERB" vid "=" "SENSE" synset "ARGS" "(" token "," token ")" [ "INVERSE" vid ] ;
 e0pin     = "E0" "PIN" token "SHA256" hex ;
 
@@ -136,8 +172,8 @@ link      = "LINK" id ":" sphase "(" eid "," vid "," eid ")"
             [ "CONTEXT" "{" kv { "," kv } "}" ] [ "SCOPE" string ]
             witness { witness }
             [ echo ] [ "GIVEN" pid ] [ "BEARS_ON" ref { "," ref } ] [ "SESSION" token ] ;
-sphase    = ( "+" | "-" ) magnitude | "?" ;          (* magnitude in (0, 1]; "?" = unsigned *)
-magnitude = number ;
+sphase    = ( "+" | "-" ) magnitude | "?" ;          (* sign = truth direction; "?" = unsigned = undecided *)
+magnitude = number ;                                 (* 0 <= magnitude <= 1, always; confidence only *)
 compact   = sphase eid [ vid ] eid ;                 (* Steven's short form: "+0.9 glass brittleness" *)
 
 piq       = "PIQ" pid ":" string "FIXED" string "SEEMS" ( "viable" | "unclear" )
@@ -146,8 +182,9 @@ piq       = "PIQ" pid ":" string "FIXED" string "SEEMS" ( "viable" | "unclear" )
 
 reading   = "READING" id "BY" tag who [ "AT" token ] ( string | "TEXT_NOT_IN_REPO" ) ;
 searched  = "SEARCHED" "(" eid "," vid "," eid ")" "IN" token "QUERY" string "HITS" int [ "SESSION" token ] ;
-layer     = "LAYER" lname "OVER" "E0" "@" token [ "USES" lname { "," lname } ] ;
+layer     = "LAYER" lname "OVER" "E0" "@" token [ "EK" lname "@" hex ] [ "USES" lname { "," lname } ] ;
 say       = "SAY" who [ "ON" ref { "," ref } ] "[" tag "]" free_text ;   (* council layer, section 6 *)
+count     = "COUNT" "ON" ref "[" tag "]" kv { "," kv } ;                 (* GG-ring count content, section 6.4; never gate input *)
 
 witness   = "WITNESS" "[" tag "]" kind [ source [ span ] ] string ;
 tag       = "A" | "P" | "R" | "AI" ;
@@ -157,23 +194,23 @@ source    = "PMID" int | "PMC" int | "COMMIT" hex [ path ] | "HAND_IN" hex | str
 span      = "@" int ".." int ;
 echo      = "ECHO" ( "independent_of" ref { "," ref } | "reflection_of" ref "EXTRA_R" number | "unchecked" ) [ string ] ;
 synset    = "oewn-" digits "-" ( "n" | "v" | "a" | "s" | "r" ) ;
-id = lname ":" token ;  eid = "e0:" token ;  vid = "v:" token ;  pid = "PIQ:" token ;  ref = id | pid ;
+id = lname ":" token ;  eid = "e0:" token | kid ;  kid = "ek:" lname ":" token ;  vid = "v:" token ;  pid = "PIQ:" token ;  ref = id | pid ;
 ```
-The compact form is sugar. `+0.9 glass brittleness` expands to `LINK _ : +0.9 (e0:glass, v:<declared>, e0:brittleness)`, plus witnesses before it can pass the gate. Which verb the compact form implies when none is written (for glass–brittleness, perhaps the WordNet attribute relation) is open question 9.6.
+The compact form is sugar. `+0.9 glass brittleness` (magnitude 0.9 = confidence, in [0,1]) expands to `LINK _ : +0.9 (e0:glass, v:<declared>, e0:brittleness)`, plus witnesses before it can pass the gate. Which verb the compact form implies when none is written (for glass–brittleness, perhaps the WordNet attribute relation) is open question 9.6.
 
 ### 4.4 Gate checks (what MW-style checking can do without judging meaning) [R]
-1. Every `ENTITY` resolves to a sense in the pinned E0, or carries an explicit `UNDER` flag. Every `LINK` uses a declared `VERB`.
-2. `sphase` is `?` or a sign with magnitude in (0, 1].
+1. Every `ENTITY` / term resolves to a sense in the pinned E0 or to a term in the layer's pinned Ek (E0 first, no silent shadowing, section 3.6). Every `LINK` uses a declared `VERB`. An Ek term with `DEF NOT_WRITTEN` is reported as `def: open`.
+2. `sphase` is `?` or a sign with magnitude in [0, 1].
 3. Every `[P] source_quote` has a source. With a span, the bytes match the fetched text (as `og_check` does today: "PASS (answer format and quote bytes; not meaning)", `links.jsonl`).
 4. A signed (`+`/`−`) LINK needs at least one `[P]` or `[A]` witness. `[R]` and `[AI]` alone can only make `?`.
 5. `ECHO reflection_of` forces `EXTRA_R 0` (as the L50 record: `"extra_r": 0`).
 6. A LINK `GIVEN` an uncollapsed PIQ is held at `?` for voting (section 5), whatever sign it carries.
-7. `SAY` statements are never inputs to checks 1–6 (section 6).
+7. `SAY` and `COUNT` statements (the GG ring) are never inputs to checks 1–6 (section 6). In particular a COUNT can never change a sign or a magnitude.
 
 [R] These are the form checks the DMP texts assign to a gate: hash and TTL "certify integrity and freshness, NOT meaning" (dmp-native.md line 172, D6 XI.3). Whether some of them can be stated in Lean is open (the "Lean-checkable" target is Steven's framing, relayed; nothing is in Lean yet).
 
 ### 4.5 [P] What the current data already holds (v0.1 count, unchanged)
-`layers/rd/links.jsonl` at `bac7e45`, 81 records: `id, A, why, B, scope, phase, r, undecided, witnesses` 81/81; `session` 74; `answer, task, map_step` 41; `species, study` 40; `hunt` 14; `note` 9; `echo` 1. Phases: yes 55, no 21, undecided 5. Witness (old tag, kind): (S, source_quote) 93, (R, og_check) 41, (R, hub_verdict) 41, (I, interpretation) 21, (S, source_span_of_ask) 19, (I, review) 8, (R, check) 2. Under v0.2 the 81 records map to: 55 `+r`, 21 `−r`, 5 `?`. That mapping is mechanical and not yet run.
+`layers/rd/links.jsonl` at `bac7e45`, 81 records: `id, A, why, B, scope, phase, r, undecided, witnesses` 81/81; `session` 74; `answer, task, map_step` 41; `species, study` 40; `hunt` 14; `note` 9; `echo` 1. Phases: yes 55, no 21, undecided 5. Witness (old tag, kind): (S, source_quote) 93, (R, og_check) 41, (R, hub_verdict) 41, (I, interpretation) 21, (S, source_span_of_ask) 19, (I, review) 8, (R, check) 2. Under the signed phase the 81 records map to: 55 `+r`, 21 `−r`, 5 `?`. That mapping is mechanical and not yet run.
 
 ---
 
@@ -231,15 +268,26 @@ GG FROM <cluster> TO <cluster> TRUST <signature/identity ref> AT <time> TTL <dur
 ```
 The fields follow the DMP words "existence/trust attached" ([A] PREP.md line 1178) and "TTL — time to live: how long a certified act stays valid" (D6 I.8, as quoted in dmp-native.md line 167). The concrete shape is Moin's.
 
+### 6.5 Count content in the GG ring (v0.3, relayed) [R]
+**Decision (relayed; verbatim [A] in the status block):** "…an additional count content allowed in GG." Magnitude stays confidence in [0, 1] inside the truth core. Degree and headroom (the comparative reading of [A] CHARTER primitives 10–11) go here, outside the checkable core.
+
+```
+COUNT ON rd:L41 [R] holders: 3, rank: 1, of: 3, headroom: "none known"  ;
+```
+* A `COUNT` is attached `ON` a LINK (or PIQ) and travels in the same GG envelope (`CARRIES … COUNT …`). It carries a tag like any other claim: [P] if a source supplies it, [R] if it is a reading, [AI] if raw model output. The keys above (`holders`, `rank`, `of`, `headroom`) are **a minimal Moin proposal**. The grammar leaves keys free (`kv`), so the shape can change without touching the core.
+* **Why it fits GG.** [A] CHARTER primitive 3 (gravity `ROTATION.md` line 46): "nothing about the content can be said other than it's Existence/Count." Count content is count, attached to the outer act. The MW gate does not read it for truth (check 7).
+* What it replaces: the **normalisation against the strongest holder** that DESIGN-v0 (section 4a, O16) said r would need ("glass 0.9 brittle because a few things are more brittle"). In v0.3 that is a COUNT (rank among holders of the same verb and target), not the magnitude.
+* Not decided: how holders are counted or ranked (which links count as "the same (v, B)", across which layers), and who produces the count (a tool, a witness, a reading). Question 9.12.
+
 ---
 
 ## 7. E0 and the layers
 
-[R], building on the 3.1 decision: E0 is the pinned OEWN sense layer plus declared VERBs and `UNDER` anchors. Every higher layer is `LAYER <name> OVER E0 @oewn-2025 …` (rd, fusion, council). Two layers compose when their terms resolve in the same pinned E0. A term without a sense is a countable open step. Example: in `links.jsonl`, L41's A and B have `"id": null`.
+[R], building on the 3.1 decision: E0 is the pinned OEWN sense layer plus declared VERBs. Every higher layer is a Hyper-Meaning-Layer, `LAYER <name> OVER E0 @oewn-2025 [EK <name> @<hash>] …` (rd, fusion, council), and **each HML has its own Ek** (section 3.6). Two layers compose when their terms resolve in the same pinned E0 (plus, for domain terms, a declared Ek that both can see). A term resolved by neither is a countable open step. Example: in `links.jsonl`, L41's A and B have `"id": null`. In v0.3 they resolve to `ek:rd:pgj2` and `ek:rd:p26s-asm`.
 
 ---
 
-## 8. Worked example: L41, prose and PDL v0.2 side by side
+## 8. Worked example: L41, prose and PDL v0.3 side by side
 
 **Current prose** (`layers/rd/hunt-hd-aspirin-chlorate.md`, lines 526–530 at `93a7f27` (524–528 at `bac7e45`), verbatim; it still uses the old tags):
 
@@ -249,16 +297,19 @@ The fields follow the DMP words "existence/trust attached" ([A] PREP.md line 117
 > - **[S]** PMID 16737963 (2006) J Biol Chem: "We demonstrate that PGJ2 impairs 26 S proteasome assembly, which is an ATP-dependent process." / "This increase failed to overcome PGJ2 inhibition of 26 S proteasome activity." / "PGJ2 triggered a "repair" response including increased expression of heat shock, protein folding, stress response, detoxification and cysteine metabolism genes."
 > - **[I]** A COX-pathway product (PGJ2, a PGD2 metabolite) acts on an assembly step of the protein-quality machinery. This is a source for the general shape of Steven's 22:30 reading, not for HD: no HTT or polyQ in the paper's abstract. Opus review: the abstract's ubiquitin-aggregation sentence is the lab's own earlier result (self-citation), so it is left out of B; that PGJ2 is a COX-pathway product is not stated in this abstract (L42 supplies the COX sensitivity). Direction matters: L41/L42 show COX products **disrupting** assembly, not COX-2 **verifying** it, so they bear on a different claim than the lens as Steven phrased it.
 
-**PDL v0.2:**
+**PDL v0.3:**
 ```
 E0 PIN oewn-2025 SHA256 9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe ;
-ENTITY e0:pgj2     = UNDER oewn-05422274-n "prostaglandin J2 (PGJ2)" ;              -- prostaglandin; PGJ2 not in OEWN
-ENTITY e0:p26s-asm = UNDER oewn-00913832-n "26S proteasome assembly and activity" ; -- anchor "assembly" (act of constructing) is a [R] guess; proteasome not in OEWN
-VERB   v:impair    = SENSE oewn-00263767-v ARGS (agent, process) ;                 -- "make worse or less effective"
+EK rd OVER E0 @oewn-2025 HASH <to-be-computed> {                                   -- the rd desk's Ek (section 3.6); no hash exists yet
+  TERM ek:rd:pgj2       = "prostaglandin J2 (PGJ2)"                DEF NOT_WRITTEN ;   -- not in OEWN: resolves here
+  TERM ek:rd:p26s-asm   = "26S proteasome assembly and activity"   DEF NOT_WRITTEN ;   -- not in OEWN: resolves here
+  TERM ek:rd:proteasome = "proteasome"                             DEF NOT_WRITTEN ;   -- not in OEWN; declared because Steven named it; L41 does not use it
+}
+VERB v:impair = SENSE oewn-00263767-v ARGS (agent, process) ;                          -- E0: "make worse or less effective"
 
 READING rd:hop5-lens BY [A] steven AT "2026-12-10 22:30" TEXT_NOT_IN_REPO ;
 
-LINK rd:L41 : +0.5 (e0:pgj2, v:impair, e0:p26s-asm)
+LINK rd:L41 : +0.5 (ek:rd:pgj2, v:impair, ek:rd:p26s-asm)
   CONTEXT { species: human, system: "SK-N-SH neuroblastoma", study: in_vitro,
             disease: "none named (no HTT or polyQ in abstract)" }
   SCOPE "hunt: L33 hop 5 COX-2 lens"
@@ -278,12 +329,15 @@ LINK rd:L41 : +0.5 (e0:pgj2, v:impair, e0:p26s-asm)
   SESSION 2026-12-10-2300 ;
 
 SAY opus ON rd:L41 [R] "L41/L42 show COX products disrupting assembly, not COX-2 verifying it." ;  -- example of the soft layer; the words are the review note above
+-- GG-ring count content (section 6.5); the numbers are illustrative placeholders, no count of L41's holders has been made:
+-- COUNT ON rd:L41 [R] holders: <n>, rank: <k>, of: <n>, headroom: <not-computed> ;
 ```
-Checks: the three [P] quotes and both [R] notes are byte-exact against the hunt file and `links.jsonl` line 61 (checked by script in v0.1; v0.2 changes only their tags). The old `phase yes, r 0.5, undecided 0.5` becomes `+0.5`, with the 0.5 remainder implied.
+Checks: the three [P] quotes and both [R] notes are byte-exact against the hunt file and `links.jsonl` line 61 (checked by script in v0.1; v0.2 and v0.3 change only tags, term ids and the phase). The old `phase yes, r 0.5, undecided 0.5` becomes `+0.5`, with the 0.5 remainder implied; 0.5 is within [0, 1].
 
 What the encoding shows [R]:
-* Two of the three terms are not in OEWN. Under the WordNet E0 they need `UNDER` anchors, and the anchor for "26S proteasome assembly" is a guess (`oewn-00913832-n` "the act of constructing something (as a piece of machinery)").
-* +0.5 now reads as *confidence*. In v0.1, r 0.5 was a yes-state weight with no derivation (DESIGN-v0 O13/O16). Whether 0.5 is a confidence at all is open (question 9.3).
+* The two terms WordNet lacks now resolve in the rd desk's Ek. v0.2's guessed `UNDER` anchor (`oewn-00913832-n` "the act of constructing something") is gone: no guess is needed. Cost: the Ek terms have `DEF NOT_WRITTEN`, so each is flagged `def: open` until someone writes a sourced definition.
+* B is the compound "26S proteasome assembly and activity", as in the data. Whether to split it into two terms (assembly, activity) is open (question 9.13).
+* +0.5 now reads as *confidence* in [0, 1] and nothing else. In v0.1, r 0.5 was a yes-state weight with no derivation (DESIGN-v0 O13/O16). How a confidence such as 0.5 is *set* (from witness counts, per DESIGN-v0 item 2, or otherwise) is still open (question 9.3).
 * No byte spans on the quotes. The echo is recorded on L42/L49, not on L41.
 * L41 bears on a READING (the lens), not on a PIQ. No PIQ is declared for the hunt yet (question 9.1).
 
@@ -293,16 +347,19 @@ What the encoding shows [R]:
 
 1. **PIQ: one per problem, or one per layer?** Named and left open by Steven's decision (relayed). It also governs whether a multi-step chain (the L33 hops) is one problem with sub-layers or several problems.
 2. **The letters GG are never expanded** in the DMP corpus read (dmp-native.md line 166; section 4 point 2). Function only. No expansion is used or invented here.
-3. **Magnitude: confidence or degree?** v0.2 says magnitude = confidence (relayed). Steven's earlier words treat the same number as degree and headroom: [A] CHARTER primitive 11, "So 0.9 would mean that glass is very brittle, but there is still stuff that is more brittle, just not much." Are "how sure" and "how much it relates" one number (and if so, how is it set, DESIGN-v0 O13/O16), or two?
+3. **How the confidence is set.** Magnitude = confidence in [0, 1] and degree/headroom is GG count content (v0.3, relayed). *Resolved:* the old "confidence or degree?" question. *Still open:* how a magnitude is derived (witness counts, DESIGN-v0 item 2 and O13; Opus's k/(k+u) and Neon's formula were built for a pull weight, not a confidence).
 4. **Old measured results under the new tags.** Proposal: old [R] (measured, commit + file) → [P] `kind: check`. Needs Steven's yes. Old [R] must never be renamed to new [R].
-5. **E0 coverage.** OEWN 2025 lacks rd domain terms (`proteasome`, `prostaglandin J2`). Is the extension rule `UNDER` (anchor below the nearest sense), external ids (HGNC/ORPHA/ChEBI, already in `links.jsonl`), or a local OEWN-format extension? "Open" WordNet is read here as Open English WordNet (the edition already pinned in limit). Confirm.
+5. **E0 coverage: resolved (v0.3, relayed).** Each Hyper-Meaning-Layer has its own Ek (section 3.6); the rd Ek supplies the terms WordNet lacks. The `UNDER` / external-id / local-extension options are dropped. "Open WordNet" is still read as Open English WordNet 2025 (the edition pinned in limit); Steven has not said otherwise, and this stays a reading. Details of the mechanism are open: see 9.13.
 6. **The closed verb set.** Which verbs are in v1, how they are pinned to OEWN verb senses, and what the compact form implies when no verb is written (`+0.9 glass brittleness`; glass–brittleness may be an attribute relation, not a verb).
 7. **PDL vs IM version 0.** IM already has a spec (`04-im.md`), and "A version of IM is accepted at a door only when it carries the composition proof for itself" (line 25). Is PDL IM's payload language, a proposed IM version, or a KBL-local dialect? Who writes the composition proof?
-8. **The quarter-turn (π/2).** A signed real phase has no place for the confirmed "turn" sector (CHARTER 3a). Is it dropped, kept as a separate marker, or does the signed phase stay complex-valued underneath (O14)?
+8. **The quarter-turn (π/2): an explicit tension, not resolved.** Steven confirmed the four-sector phase on 2026-12-10 16:39 ("Correct …", CHARTER 3a: yes 0, turn π/2, no π, `?` 3π/2). The v0.3 value is a signed magnitude in [0, 1], and a plain signed [0, 1] value has no home for the π/2 "turn" sector. v0.2/v0.3 hold `turn` only as a reserved word (grammar: not used). Options that exist, **none chosen**: drop the sector, give it its own marker, or keep the value complex-valued underneath with the sign as its real projection. Needs Steven (O14).
 9. **GG envelope fields.** GG's own spec is not in the files read. Section 6.4 is Moin's shape from the two DMP phrases.
 10. **"Lean-checkable" truth core.** Which gate checks (4.4) go into Lean first, and against which existing Lean (for example `im/arsenal`)? Nothing is written.
 11. **Migration** of the README, CHARTER, DESIGN-v0, the rd README, the hunt file and `links.jsonl` to the new tags and the signed phase: when, and with which tests (the `links.jsonl ⇄ PDL` round trip on 81 records is still the first one).
-12. **Steven's 22:30 COX-2 lens text** and D5 II.2.6's refuting step are not in this repo.
+12. **Count content (GG).** How holders are counted and ranked (what counts as "the same verb and target", across which layers), who produces the COUNT, and its keys (section 6.5 is a minimal proposal).
+13. **Ek details.** (a) Must an Ek term carry a definition, or is `NOT_WRITTEN` allowed long-term? (b) Collision rule when an Ek label also has an E0 sense (3.6: explicit id or `OVERRIDES`; proposal). (c) May an Ek declare verbs, or only terms (the closed verb set is "over E0")? (d) May one Ek extend another (parent Ek), or only `USES`? (e) Is each Ek hashed as a block (proposal) or per term? (f) Should an Ek term point at the nearest E0 sense as a hint (this was v0.2's `UNDER`, now dropped)? (g) Split compound terms such as "26S proteasome assembly and activity"? (h) Where the Ek file lives and who maintains it (the rd desk / council, under `harness/GOVERNANCE.md`)?
+14. **Zero magnitude.** Is `+0` / `−0` legal, or must magnitude 0 be written `?` (the data has only r = 0 for `undecided`)?
+15. **Steven's 22:30 COX-2 lens text** and D5 II.2.6's refuting step are not in this repo.
 
 ---
 
@@ -315,3 +372,11 @@ What the encoding shows [R]:
 * **Council:** `SAY` added as the soft, expressive layer in the GG ring, never a witness. GG envelope sketch added.
 * **L41** re-encoded: `+0.5`, OEWN anchors, new tags, same byte-exact quotes.
 * v0.1 questions on scope, declarative vs verbs, open-assumption design, E0, relation vocabulary, the [S] clash and the council layer are answered by Steven (relayed) or folded in. The new open items are listed in section 9.
+
+## 11. Changelog v0.2 → v0.3
+* **Magnitude bound:** the signed phase is `±m` with m ∈ [0, 1] (v0.2 said (0, 1]), or `?`. Mapping table and gate check 2 updated. Checked on the 81 records: all r in [0, 0.67], r + `undecided` = 1 everywhere.
+* **GG count content:** new `COUNT` statement (section 6.5) in the GG ring for comparative / headroom count content. It never feeds the gate and never changes a sign or magnitude. Degree/headroom is removed from the magnitude. v0.2 question 9.3 is resolved; the remaining question is how confidence is set.
+* **E0 + Ek:** E0 stays the open WordNet (OEWN 2025) layer. Each Hyper-Meaning-Layer gets its own pinned Ek (section 3.6): declared as a block of `TERM`s, hashed, named in the `LAYER` statement; resolution E0-first then the layer's Ek; no silent shadowing; no invented definitions (`DEF NOT_WRITTEN` is flagged). `UNDER` anchors and the external-id resolution proposal are removed (XID kept as metadata only). v0.2 question 9.5 is resolved.
+* **L41:** `pgj2` and `p26s-asm` now resolve to `ek:rd:…` terms of the rd desk's Ek; the guessed WordNet anchor is gone. Quotes and notes are unchanged and byte-exact. The L41 `COUNT` line is a placeholder only.
+* **Still open, kept named:** PIQ one-per-problem vs one-per-layer; GG letters unexpanded; the π/2 quarter-turn has no home in a plain signed [0, 1] value (flagged, not forced); old measured [R] → [P] `kind: check` still **proposed, not applied**; verb set; PDL vs IM v0; Lean-checkable core; migration; GG envelope fields; new items 9.12–9.14.
+* Added a "Created with AI assistance" line to the status block, following Steven's draft-style instruction (relayed).

@@ -1,0 +1,56 @@
+-- O1 from L-clb-036, in the shape of L-meta-000. PDL v0.4.1 (docs/PDL-v0.md). Created with AI assistance.
+-- Draft. Nothing parses PDL yet, so the gate checks below were done by hand and by grep, not by a gate.
+-- Lean: lean/toolkit/O1LClb036.lean (commit b0d951f) on top of lean/toolkit/LClb036.lean (commit 4571810, PR #3).
+-- Nothing here was sent to OpenGoat.
+
+E0 PIN oewn-2025 SHA256 9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe ;
+LAYER pnp OVER E0 @oewn-2025 EK pnp @<not-computed> ;      -- Ek in layers/pnp/ek.pdl; hash rule open (item 13e)
+
+-- Verbs this file needs. Not yet in e0/verbs.pdl: the closed verb set is Steven's to decide (PDL open item 6).
+-- Senses read from the pinned OEWN 2025 file on 2026-12-11 (glosses quoted from it).
+VERB v:equal  = SENSE oewn-02670846-v ARGS (statement, statement) ;   -- "be identical or equivalent to"
+VERB v:refute = SENSE oewn-00669665-v ARGS (evidence, statement) ;    -- "prove to be false or incorrect"
+
+-- What O1 means, in Steven's words [A] (lean/toolkit/PROPOSALS.md, Steven 2026-12-10 21:07, verbatim there):
+READING pnp:o1-definition BY [A] steven AT "2026-12-10 21:07"
+  "The definition of \"O1\" is simply a viable OpenStep, so exactly the shape of a valid problem." ;
+-- Why this file exists (chat 2026-12-11, relayed by Moin):
+READING pnp:o1-ask BY [A] steven AT "2026-12-11"
+  "Feels like we now need to supply the fleet with an \"O1\" in the shape of L-meta-000!" ;
+-- The reading that proposes this PIQ (the council's, not Steven's, not a source):
+READING pnp:vbox-through-line BY [R] moin AT "2026-12-11"
+  "L-clb-036 read as a vBox: for each constant c one box sizeBox c, one tick per input length n. The statement holds exactly when every box has a failing tick (reductio), and fails exactly when some box is complete (construction). So the one open step can be taken from either side, and the set of complete constants is either the root {} (L-meta-000) or not." ;
+
+-- The O1, as the one open assumption (PIQ, section 5). Unchecked, so it stays ?.
+PIQ PIQ:pnp-o1-lclb036 : "SAT has no fan-in two circuits of size O(n^1.01)"
+  FIXED "a statement about defined mathematical objects only: SAT and SIZE as defined in open-goat/pequalnp-proofs at 4db4bf951404 (copied in lean/toolkit/LClb036.lean), formalized there as L_clb_036; no free parameter, nothing that still has to be built or measured"
+  SEEMS viable
+  CHECK "settle L_clb_036 (= O1 in lean/toolkit/O1LClb036.lean) in Lean: prove it (every c has one input length with no fan-in-two circuit for SAT of size t with t^100 <= c*(n+1)^101), or refute it (one c and such a circuit at every length)"
+  SOURCE COMMIT b0d951f lean/toolkit/O1LClb036.lean
+  FROM READING pnp:vbox-through-line ;
+
+-- Proved around it: signed links, each with a [P] check witness quoting the Lean line verbatim.
+-- +1: a Lean kernel check on the judge image (axioms propext, Classical.choice, Quot.sound). Whether a kernel check
+-- may carry magnitude 1 is not decided anywhere (PDL open item 3, how a confidence is set); 1 is Moin's choice here [R].
+LINK pnp:bridge-reductio : +1 (ek:pnp:l-clb-036, v:equal, ek:pnp:every-box-refuted)
+  WITNESS [P] check COMMIT 4571810 lean/toolkit/LClb036.lean @268..268
+    "theorem L_clb_036_iff : L_clb_036 ↔ ∀ c, ¬ (sizeBox c).DMPComplete := by"
+  BEARS_ON PIQ:pnp-o1-lclb036 ;
+
+LINK pnp:bridge-construction : +1 (ek:pnp:not-l-clb-036, v:equal, ek:pnp:some-box-complete)
+  WITNESS [P] check COMMIT 4571810 lean/toolkit/LClb036.lean @283..283
+    "theorem not_L_clb_036_iff : ¬ L_clb_036 ↔ ∃ c, (sizeBox c).DMPComplete := by"
+  BEARS_ON PIQ:pnp-o1-lclb036 ;
+
+LINK pnp:one-tick-refutes : +1 (ek:pnp:failing-length, v:refute, ek:pnp:size-box)
+  WITNESS [P] check COMMIT 4571810 lean/toolkit/LClb036.lean @217..217
+    "theorem refuted_at (c n : ℕ) (h : ¬ satAtLength c n) : ¬ (sizeBox c).DMPComplete :="
+  BEARS_ON PIQ:pnp-o1-lclb036 ;
+
+LINK pnp:root-bridge : +1 (ek:pnp:l-clb-036, v:equal, ek:pnp:complete-set-is-root)
+  WITNESS [P] check COMMIT b0d951f lean/toolkit/O1LClb036.lean @57..57
+    "theorem O1_iff_root : O1 ↔ completeConstants = L_meta_000 := by"
+  BEARS_ON PIQ:pnp-o1-lclb036 ;
+
+-- Not written on purpose: no COLLAPSED TO and no ANSWER. The PIQ is open; nobody has checked it, and nothing here
+-- is a lower bound. Spans (@a..b) are line numbers, not byte offsets; the grammar's span unit is not stated (Moin [R]).

@@ -1,0 +1,23 @@
+# pnp layer: an O1 from L-clb-036, in the shape of L-meta-000
+
+I wanted to give the fleet a real O1, not just one more narrow task. By O1 I mean a viable open step: something with exactly the shape of a valid, well-posed problem that a solver could take on. The fusion test taught us one more thing: an O1 needs a truth value that is already fixed today, even if nobody knows it yet. A statement about a plant that is not built yet does not count. A mathematical statement does.
+
+So this is the one I picked: **"SAT has no fan-in two circuits of size O(n^1.01)"**, the hub unit L-clb-036. Its truth value is fixed today and unknown. It is not a lower bound and not a proof of anything. It is the open step, offered as an open step.
+
+It has the L-meta-000 shape. The root is the empty set, `L_meta_000 : Set α := ∅`, like in my first sketch (StevenHrovat/dmp discussion #30). Back then the open step was an opaque `OpenMeta` with a `sorry`, and the fleet rightly said there was no theorem behind it. This time the open step is a real statement, and what sits around it is proved:
+
+* **O1 holds exactly when the set of constants c with a complete size box is the root {}** (`O1_iff_root`).
+* **Reductio side:** if every c has one input length where no circuit fits the bound, O1 holds (`O1_of_failing_lengths`; one failing length refutes a box, `refuted_at`).
+* **Construction side:** one c with a circuit at every length refutes O1 (`not_O1_of_complete`).
+
+So a solver can take it from either side, and the vBox reading from PR #3 makes both sides exact. Neither side gets easier, and I do not claim it does.
+
+Files:
+* `o1-lclb036.pdl`: the O1 in PDL v0.4.1 (one PIQ, still `?`, and four proved links around it, each with its Lean line as a witness).
+* `ek.pdl`: the terms the PDL needs that WordNet does not have, each defined by a commit and file here.
+* `../../lean/toolkit/O1LClb036.lean`: the Lean. No `sorry`, axioms only propext, Classical.choice and Quot.sound, checked on the OpenGoat judge image (`../../lean/toolkit/check-o1-lclb036.sh`, record in `CHECKS.txt`).
+* `o1-lclb036-proposal.txt`: the text I would send to the fleet. **Not sent.**
+
+Honest limits: the statement is from the v1 hub export and a board search on 2026-12-11 did not find it on the live v2 board. The pnp library takes known results, and this is an open one, so it may be declined again.
+
+Created with AI assistance.

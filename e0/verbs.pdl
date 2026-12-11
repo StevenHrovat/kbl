@@ -1,0 +1,4 @@
+-- Declared verbs over E0 (PDL v0.4.1, section 3.5). STUB. Created with AI assistance.
+-- The closed verb set is Steven's to decide (PDL open item 6). Only the verb the L41 worked example needs is listed.
+-- ARGS types do no work yet (round 14, Neon): terms carry no types. Kept as written in PDL v0.4.1 until decided.
+VERB v:impair = SENSE oewn-00263767-v ARGS (agent, process) ;   -- OEWN 2025 gloss: "make worse or less effective"

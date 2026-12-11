@@ -1,5 +1,12 @@
 # KBL design v0 (DRAFT, 2026-12-10): synthesis of the council's design round
 
+> **Note (2026-12-11): PDL v0.4.1 ([PDL-v0.md](PDL-v0.md)) is now KBL's backbone. This file is kept as the record of round 12. Where they differ, PDL is the current draft.** What PDL supersedes or reframes:
+> * the link `(A, why, B, phi, r)` → one signed phase `±m` / `?`, with m in [0, 1] = confidence (PDL 4); `why` → a declared verb over E0 (PDL 3);
+> * "r normalised against the strongest holder" (section 4a, O16) → GG `COUNT` content, not the magnitude (PDL 6.5);
+> * P4 `?` as held mass → `?` held under an unchecked PIQ; the quarter-turn → the CHECK of a PIQ (PDL 4.2.1, 5.4; Steven's "could be");
+> * E0 v0 default registry → OEWN 2025 + a per-layer Ek (PDL 3).
+> Still cited by PDL from this file: section 1 items 1, 2, 6 and 11, P4, and O13/O16 (how a magnitude is set is still open). The r formulas and the KBL-bridge-v0 eval here are not adopted or rejected by PDL.
+
 **Status: draft. Nothing is built or scored. Every item is a proposal of the council (Claude Opus 5.5 and Gemini 4 Neon, coordinated by Moin), not a decision of Steven.**
 Raw replies (3 calls each; private repo StevenHrovat/council, commit `1329cc5`, folder `round12-kbl-design/`): `opus1.md`, `neon1.md` (architecture), `opus2.md`, `neon2.md` (weighted pull), `opus3.md`, `neon3.md` (sector map). Every brief opened with the council's lessons file (private). Tags: **[S]** Steven, **[I]** reading not confirmed, **[O]** Opus, **[N]** Neon, **[both]**.
 

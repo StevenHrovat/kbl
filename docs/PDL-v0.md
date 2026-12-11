@@ -1,8 +1,8 @@
-# PDL v0.4: Problem Definition Language, the IM language of KBL (DRAFT)
+# PDL v0.4.1: Problem Definition Language, the IM language and truth core of KBL (DRAFT)
 
-**Status: v0.4 design draft, 2026-12-11. Still a proposal written by Moin, not a built or scored system. Created with AI assistance.** v0.2 folded in Steven's answers to the v0.1 questions; v0.3 folded in two further decisions (magnitude bound with GG count content; a custom Ek per Hyper-Meaning-Layer); v0.4 folds in Steven's resolution of the π/2 quarter-turn (sections 4.2, 5.4, 6.6). Unless quoted verbatim, Steven's answers reached this file **relayed by Moin** and are marked so. Every design detail that is not Steven's answer and not a source is a reading, tagged **[R]**. No parser exists.
+**Status: v0.4.1 design draft, 2026-12-11. Still a proposal written by Moin, not a built or scored system. Created with AI assistance.** v0.2 folded in Steven's answers to the v0.1 questions; v0.3 folded in two further decisions (magnitude bound with GG count content; a custom Ek per Hyper-Meaning-Layer); v0.4 folds in Steven's resolution of the π/2 quarter-turn (sections 4.2, 5.4, 6.6). **v0.4.1** applies only the round-14 council errata that both members agreed on, or plain factual errors, and that touch no reserved decision (section 13). It is the version KBL now treats as its backbone (README). Unless quoted verbatim, Steven's answers reached this file **relayed by Moin** and are marked so. Every design detail that is not Steven's answer and not a source is a reading, tagged **[R]**. No parser exists.
 
-Previous versions: v0.1 `ffd3bf9`, v0.2 `f74e4da`, v0.3 `463b54f`. Changelogs at the end (sections 10–12).
+Previous versions: v0.1 `ffd3bf9`, v0.2 `f74e4da`, v0.3 `463b54f`, v0.4 `6ad544e`. Changelogs at the end (sections 10–13).
 
 **Steven's v0.3 decisions, verbatim [A]** (chat, 2026-12-11, message relayed to this executor): "Magnitude is always 0...1 with an additional count content allowed in GG." and "The E0 gets enhanced with a custom Ek for each Hyper-Meaning-Layer, like the RD desk." The mechanisms below (section 3.3, 3.6, 4, 6.4) are Moin's **[R]** shapes for those two sentences.
 
@@ -66,7 +66,7 @@ Read with: `README.md`, `docs/CHARTER.md`, `docs/DESIGN-v0.md`, `layers/rd/READM
 **The +AI rule.** [A] above: "Once a system is truly +AI, it can simply switch to [A]". [P] dmp-native.md line 162–163: +AI is "an intelligence that is DMP-complete: every act it lets out passes the one shared gate with the correct marker" (that note marks this as a reading, with only the edge in Lean). [R] So in PDL, `[AI]` → `[A]` is a change of who counts as an author. It happens once, when the system passes the gate. No single statement carries it.
 
 **Migration hazards (named, not resolved).**
-1. **Old [R] ≠ new [R].** In README, CHARTER, `links.jsonl` (43 witnesses: og_check 41, check 2) and the hunt file, the old [R] means "a measured result, with commit and file". In the new set, [R] means an unverified reading. A mechanical rename would turn verified results into readings. **No old [R] may be copied as new [R].** [R] Proposal: old measured results become **[P]** with `kind: check | og_check | hub_verdict` and a commit + file source. A commit is a verifiable source. This is a proposal, open question 9.4.
+1. **Old [R] ≠ new [R].** In README, CHARTER, `links.jsonl` (84 witnesses: og_check 41, hub_verdict 41, check 2; v0.2–v0.4 wrongly said 43, corrected in v0.4.1 after Neon's round-14 catch) and the hunt file, the old [R] means "a measured result, with commit and file". In the new set, [R] means an unverified reading. A mechanical rename would turn verified results into readings. **No old [R] may be copied as new [R].** [R] Proposal: old measured results become **[P]** with `kind: check | og_check | hub_verdict` and a commit + file source. A commit is a verifiable source. This is a proposal, open question 9.4.
 2. **The [S] clash is gone.** The repo-wide [S] and the rd-layer [S] (`layers/rd/README.md`, Tags, and Open item 3) now split into [A] and [P].
 3. The repo README, CHARTER, DESIGN-v0, the rd README, the hunt file and `links.jsonl` all still use the old tags. This draft changes none of them. Migration is an open step.
 
@@ -177,7 +177,7 @@ v0.1 had two fields, `PHASE` (yes 0 / no π / open) and `R` (yes-state weight) p
 ### 4.3 Grammar (EBNF, v0.4)
 ```ebnf
 document  = { statement } ;
-statement = ( entity | verb | e0pin | ek | link | piq | reading | searched | layer | say | count | answer ) ";" ;
+statement = ( entity | verb | e0pin | ek | link | compact | piq | reading | searched | layer | say | count | answer ) ";" ;   (* v0.4.1: compact added *)
 
 entity    = "ENTITY" eid "=" "SENSE" synset [ "AS" string ] ;
 ek        = "EK" lname "OVER" "E0" "@" token "HASH" hex "{" ekterm { ekterm } "}" ;
@@ -200,7 +200,7 @@ piq       = "PIQ" pid ":" string "FIXED" string "SEEMS" ( "viable" | "unclear" )
 
 reading   = "READING" id "BY" tag who [ "AT" token ] ( string | "TEXT_NOT_IN_REPO" ) ;
 answer    = "ANSWER" id "OF" pid "FROM" "READING" id "LINK" id [ "CHECK" string ] [ "BY" who ] [ "AT" token ]
-            "EMBEDDING" "RESOLVED" [ string ] ;      (* GG ring: the spent reading, retained as the answer, section 6.6 *)
+            [ "EMBEDDING" ( "RESOLVED" | "DEF_OPEN" | "UNRESOLVED" ) ] ;   (* GG ring, section 6.6; v0.4.1: a stamp written by the gate, not by the author *)
 searched  = "SEARCHED" "(" eid "," vid "," eid ")" "IN" token "QUERY" string "HITS" int [ "SESSION" token ] ;
 layer     = "LAYER" lname "OVER" "E0" "@" token [ "EK" lname "@" hex ] [ "USES" lname { "," lname } ] ;
 say       = "SAY" who [ "ON" ref { "," ref } ] "[" tag "]" free_text ;   (* council layer, section 6 *)
@@ -216,16 +216,18 @@ echo      = "ECHO" ( "independent_of" ref { "," ref } | "reflection_of" ref "EXT
 synset    = "oewn-" digits "-" ( "n" | "v" | "a" | "s" | "r" ) ;
 id = lname ":" token ;  eid = "e0:" token | kid ;  kid = "ek:" lname ":" token ;  vid = "v:" token ;  pid = "PIQ:" token ;  ref = id | pid ;
 ```
-The compact form is sugar. `+0.9 glass brittleness` (magnitude 0.9 = confidence, in [0,1]) expands to `LINK _ : +0.9 (e0:glass, v:<declared>, e0:brittleness)`, plus witnesses before it can pass the gate. Which verb the compact form implies when none is written (for glass–brittleness, perhaps the WordNet attribute relation) is open question 9.6.
+The compact form is sugar. `+0.9 glass brittleness` (magnitude 0.9 = confidence, in [0,1]) expands to `LINK <layer>:<new id> : +0.9 (e0:glass, v:<declared>, e0:brittleness)` (v0.4.1: an id is assigned on expansion; v0.4's `LINK _` did not match the `id` rule), plus witnesses before it can pass the gate. Which verb the compact form implies when none is written (for glass–brittleness, perhaps the WordNet attribute relation) is open question 9.6.
 
 ### 4.4 Gate checks (what MW-style checking can do without judging meaning) [R]
 1. Every `ENTITY` / term resolves to a sense in the pinned E0 or to a term in the layer's pinned Ek (E0 first, no silent shadowing, section 3.6). Every `LINK` uses a declared `VERB`. An Ek term with `DEF NOT_WRITTEN` is reported as `def: open`.
 2. `sphase` is `?` or a sign with magnitude in [0, 1].
 3. Every `[P] source_quote` has a source. With a span, the bytes match the fetched text (as `og_check` does today: "PASS (answer format and quote bytes; not meaning)", `links.jsonl`).
-4. A signed (`+`/`−`) LINK needs at least one `[P]` or `[A]` witness. `[R]` and `[AI]` alone can only make `?`.
+4. A signed (`+`/`−`) LINK needs at least one `[P]` or `[A]` witness. `[R]` and `[AI]` alone can only make `?`. **v0.4.1:** an `[A]` witness, like a `[P]` one, must carry a source and its verbatim text (the tag's own definition, section 2). `TEXT_NOT_IN_REPO` is never a witness; a `READING BY [A] … TEXT_NOT_IN_REPO` stays a placeholder.
 5. `ECHO reflection_of` forces `EXTRA_R 0` (as the L50 record: `"extra_r": 0`).
-6. A LINK `GIVEN` an uncollapsed PIQ is held at `?` for voting (section 5), whatever sign it carries.
+6. A LINK `GIVEN` a PIQ **not collapsed to `+`** (uncollapsed, or collapsed to `−`) is held at `?` for voting, whatever sign it carries. (v0.4.1: v0.4 said only "uncollapsed", so the 5.3 rule for a false PIQ was not enforced. Opus, round 14.)
 7. `SAY`, `COUNT` and `ANSWER` statements (the GG ring) are never inputs to checks 1–6 (section 6). In particular a COUNT can never change a sign or a magnitude.
+8. **Collapse integrity (v0.4.1).** `COLLAPSED TO` must name an existing **signed** LINK. A PIQ collapses at most once. An `ANSWER`'s `OF`, `FROM READING` and `LINK` ids must match its PIQ's record. Its `EMBEDDING` value is written by the gate from check 1 (`RESOLVED`, `DEF_OPEN` if an Ek term is `def: open`, `UNRESOLVED`), never asserted by the author. Both members, round 14.
+9. **Scoped absence (v0.4.1).** A `SEARCHED` statement never produces a `−`, and a `−` LINK may not rest on `SEARCHED` alone. A zero hit count is scoped absence, not falsity (rd README: "'searched, not found' (scoped), not 'witnessed absent'"). Both members, round 14.
 
 [R] These are the form checks the DMP texts assign to a gate: hash and TTL "certify integrity and freshness, NOT meaning" (dmp-native.md line 172, D6 XI.3). Whether some of them can be stated in Lean is open (the "Lean-checkable" target is Steven's framing, relayed; nothing is in Lean yet).
 
@@ -264,7 +266,7 @@ Steven [A]: "The quarter turn could be the check of the PIQ that collapses a via
 1. **Before.** A `READING` that is a viable candidate for the PIQ (for example a lens, or a hypothesis) sits unsigned: `?`. `PIQ … FROM READING <id>` names it. The PIQ is the proposition; the reading is what proposes it.
 2. **The CHECK is the quarter-turn (π/2).** Running the PIQ's one check step (section 5.3) is the act that turns the held `?`. It is not a resting value of anything.
 3. **Collapse.** The check lands the phase on 0 (yes) or π (no). The PIQ "collapses into its link with a definite truth phase" (5.1): a signed LINK `±m`, and `COLLAPSED TO <link id>` records it.
-4. **After.** The spent reading leaves the inner ring and is **retained in the GG ring as the recorded answer**: an `ANSWER … OF <piq> FROM READING <reading> LINK <link> EMBEDDING RESOLVED` (6.6). "The links Meaning-Embedding resolved" is read here [R] as: the resulting LINK's terms are resolved through E0 + the layer's Ek (3.6), so the link is a fully resolved sentence.
+4. **After.** The spent reading leaves the inner ring and is **retained in the GG ring as the recorded answer**: an `ANSWER … OF <piq> FROM READING <reading> LINK <link>`, with `EMBEDDING RESOLVED` stamped by the gate (6.6, check 8). "The links Meaning-Embedding resolved" is read here [R] as: the resulting LINK's terms are resolved through E0 + the layer's Ek (3.6), so the link is a fully resolved sentence.
 
 **What stays true from earlier versions.** The rules of 5.3 are unchanged. In particular: if a PIQ collapses to **false** (`−`), links that depend on it (`GIVEN` that PIQ) go back to `?`. They are **not** flipped to `−`. A collapse to `+` releases them with their written signs. A PIQ never collapses on `[R]` or `[AI]` alone or by vote.
 
@@ -317,7 +319,7 @@ Steven [A]: "Once that's been done, the reading becomes the GG answer with the l
 
 ```
 ANSWER gg:<name> OF PIQ:<name> FROM READING <reading id> LINK <link id>
-       CHECK "<what was run>" BY <who> AT <time> EMBEDDING RESOLVED ;
+       CHECK "<what was run>" BY <who> AT <time> [ EMBEDDING RESOLVED | DEF_OPEN | UNRESOLVED ] ;   -- stamped by the gate (v0.4.1)
 ```
 * The GG ring now holds, besides `SAY` (opinion, council talk), `COUNT` (count content) and the envelope, the **spent reading of a checked PIQ**, kept as the recorded answer and provenance of the check. It is never deleted: the inner ring has the signed LINK, the GG ring has the record of the reading that produced it.
 * It names three things: the PIQ, the reading it came from, and the LINK it collapsed to. `EMBEDDING RESOLVED` records that the link's terms resolve through E0 + the layer's Ek (3.6); if a term is still unresolved or an Ek term is `def: open` (4.4 check 1), the record says so instead. A GG answer is **not** a witness and does not enter gate checks 1–6 (check 7 extended to `ANSWER`).
@@ -433,3 +435,50 @@ What the encoding shows [R]:
 * **GG (6.6):** new `ANSWER` statement in the GG ring records the spent reading, PIQ and resulting LINK. Gate check 7 extended to `ANSWER`.
 * **Kept:** a PIQ that collapses to false still sends dependants back to `?`, never to `−`.
 * **Resolved:** v0.3 open item 9.8 (quarter-turn). New follow-ups in 9.16.
+
+## 13. Round 14 council review and v0.4 → v0.4.1 errata
+Council round 14 (2026-12-11, about 06:40 CET; Opus `claude-opus-5-5` and Neon `gemini-4-neon` through the KBL harness, brief opened with council `LESSONS.md`). Brief, task and both transcripts: private council repo, `round14-pdl-v04/` (brief sha256 prefix `cb39171c10e3`). The hold list (Steven's reserved decisions) was given to both members, and neither decided any of it.
+
+**Verdict.** Both say the two-ring spine hangs together. Both name the same weakness: the gate certifies form and bytes, not joins or meaning (see "strongest objections" below).
+
+**Applied in v0.4.1** (both members agree, or a plain factual error; no reserved decision touched):
+* the old-[R] count in section 2: 84 witnesses, not 43 (Neon);
+* `compact` added to `statement`; the `LINK _` expansion now gets an id (Opus);
+* `EMBEDDING` is a gate stamp `RESOLVED | DEF_OPEN | UNRESOLVED`, no longer a fixed keyword the author writes (both);
+* gate check 4: an `[A]` witness needs source and verbatim text (Opus);
+* gate check 6: links GIVEN a PIQ collapsed to `−` are held too (Opus);
+* new gate check 8, collapse integrity (both); new gate check 9, `SEARCHED` never yields `−` (both).
+
+**Agreed readings, recorded but not new rules:**
+* "Checked false → π" (the PIQ's own link) and "dependants go to `?`" do not contradict each other. The PIQ's own link records not-P; dependants assumed P and lose support without proving not-Q (both).
+* READING, SAY and ANSWER are not redundant: READING is the inner-ring candidate, SAY is outer-ring speech, ANSWER is the spent reading (both). They disagree on whether `PIQ … FROM READING` should stay (Opus: keep it, and derive ANSWER from it; Neon: drop it from PIQ). It stays as in v0.4 until decided.
+* Rules a form gate cannot check, only see as present: PIQ admission (`FIXED` "exists today", one proposition, `SEEMS viable`), `ECHO independent_of`, "|s| is the confidence the check supports", the +AI switch (both).
+
+**Found, not resolved (needs Steven, or a later version):**
+* **Unbound collapse.** PIQ and READING are prose, not `(eid, vid, eid)` triples, so the gate cannot check that the collapsed LINK encodes the PIQ (Neon; Opus: neither carries an `sphase`). A `TARGET` triple on PIQ/READING is a candidate fix. It is not applied, because it touches the PIQ design.
+* **`?` = 3π/2 (CHARTER 3a) vs "phase undefined" (v0.4 4.2.1, relayed).** Opus flags this. It is tied to the geometry question below (hold 10).
+* **Computed checks and tags.** A Lean run or a re-analysis can collapse a PIQ only if its result carries `[P]` (`kind: check`) or a new tag, since check 4 bars [R]/[AI]. That couples directly to hold item 4 (both). Not decided.
+* **`VERB … ARGS (type, type)` does no work.** ENTITY/TERM carry no types and check 1 ignores ARGS (Neon, Lesson 4). Either type the terms or drop ARGS. Not decided (it touches the verb set, hold 5).
+* **The GG envelope** (6.4) is not in `statement` and omits ANSWER/COUNT (Neon). It stays a proposal (open item 9).
+
+**The "checked false" geometry (hold 10): stays with Steven.**
+* *Opus* (moderate confidence that it follows from the quoted text): `?` = −i borders both quadrant 1 and quadrant 3. −i · i = 1 (yes) and −i · (−i) = −1 (no). So the CHECK has a fixed size (π/2) and **the direction of the turn is the verdict**. The reverse turn is r³, derivable from "four times is nothing" but not a named Lean primitive. A projection fails, because −i projects to 0.
+* *Neon* (high confidence that it is **underdetermined** by the quoted text; moderate that this is the cleanest option): the same object, written as `±1 · r(?)`. `r` always brings `?` onto the real line, and a check polarity of ±1 picks yes or no. `Possibility.lean` names only the counterclockwise `r`.
+* *Moin:* the two agree on one candidate (a signed quarter-turn, equivalently ±1·r applied to `?`) and agree it is Steven's to confirm. Nothing in the spec changes.
+
+**Strongest objections (both, recorded for Steven).**
+* Opus: "the backbone certifies provenance and calls it truth". Lessons 16/18/20/27 were correct quotes with a wrong join, and a verb or B swap passes every check. His crude candidate: a `[P]` span must contain both term labels and the verb's lemma (not applied; for L41 it would need aliases, because "prostaglandin J2 (PGJ2)" is not in the quote as written).
+* Neon: PDL risks Lesson 4 machinery, formal ceremony that catches none of the semantic errors in Lessons 11–31, while 12 decisions are held and no parser exists.
+* Both advise proving the gate catches real errors before leaning on it.
+
+**Repo structure** (both agree; applied in the KBL fold, see README):
+* `e0/` (pin + verb stub);
+* `layers/<layer>/` with an Ek stub;
+* `layers/council/` for council PDL data under `harness/GOVERNANCE.md`;
+* `harness/` unchanged;
+* README names PDL as the truth core;
+* DESIGN-v0 annotated rather than rewritten.
+
+**Not changed:** `links.jsonl`, the hunt file, the rd README, CHARTER, `lean/toolkit/`.
+
+**Is tag migration of `links.jsonl` purely mechanical and safe? No (both).** Only the phase part is mechanical (`phase/r/undecided → sphase` holds on all 81). The 84 old-[R] witnesses have no target tag without hold item 4, `[I] review` could be [R] or [AI], and `[S] source_span_of_ask` could be [P] or [A]. Migration stays an open item.

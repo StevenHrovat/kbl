@@ -1,17 +1,40 @@
 # KBL: Knowledge Beyond LIMIT
 
-A new knowledge-retrieval **MCP / vAPI** approach, built in the open. Status: **charter and design draft; nothing is built or scored yet.**
+A new knowledge-retrieval **MCP / vAPI** approach, built in the open. Status: **PDL v0.4.1 is the draft truth core; nothing is parsed, built or scored yet.** (Created with AI assistance.)
+
+## Backbone: PDL (Problem Definition Language)
+KBL is built on **[docs/PDL-v0.md](docs/PDL-v0.md)** (v0.4.1, 2026-12-11), which is the draft language of KBL's truth core. In short:
+* **Two rings, one gate** (the DMP IM / MW / GG split): PDL statements are the checkable **IM core**, a gate (**MW**) checks their form (not their meaning), and the **GG** ring carries everything expressive: council talk (`SAY`), count content (`COUNT`), the spent reading of a checked problem (`ANSWER`), provenance and trust.
+* **One sentence = one LINK** `(A, verb, B)` with a **signed phase**: sign = truth direction (`+` yes, `−` no, `?` undecided), magnitude in [0, 1] = confidence.
+* **E0** = Open English WordNet 2025 (pinned, [e0/pin.pdl](e0/pin.pdl)); each hyper-meaning-layer adds its own **Ek** for terms WordNet lacks (e.g. [layers/rd/ek.pdl](layers/rd/ek.pdl), a stub).
+* **PIQ** = the one open assumption of a problem; its CHECK (the π/2 quarter-turn, Steven's "could be") collapses a viable reading into a signed LINK.
+* Steven's reserved decisions are listed as open items in PDL section 9 and the round-14 review in section 13.
+
+**Known limit (council round 14, both members):** the gate certifies form and bytes, not joins or meaning; a well-formed link can still be false. Before relying on it, show that the gate catches real errors.
+
+## Layout
+| Path | What | Status |
+|---|---|---|
+| `docs/PDL-v0.md` | the language (truth core) | draft v0.4.1 |
+| `docs/CHARTER.md`, `docs/DESIGN-v0.md` | goal, lineage, primitives; earlier design round | draft; DESIGN-v0 annotated where PDL supersedes it |
+| `e0/` | E0 pin (OEWN 2025) and the declared verb stub | stub |
+| `layers/rd/` | rare-disease layer: `links.jsonl` (81 records), hunt file, Ek stub | data in **legacy tags** (see below) |
+| `layers/fusion/` | the O1 fusion test | legacy tags |
+| `layers/council/` | council PDL data (GG ring: SAY, COUNT, ANSWER) | empty, rules only |
+| `harness/` | the council harness (tooling), see GOVERNANCE | unchanged |
+| `lean/toolkit/` | Lean bricks, parked | unchanged |
 
 KBL starts from two earlier pieces of work by the same group (Steven Hrovat, the assistant Moin, and the advisors Claude Opus 5.5 and Gemini 4 Neon, "the council"):
 
 * [StevenHrovat/adhara](https://github.com/StevenHrovat/adhara): a knowledge warehouse turned into a read-only MCP server, with a why-link probe whose phase says yes (0) or no (pi).
 * [StevenHrovat/limit](https://github.com/StevenHrovat/limit): DMP-native arms on the LIMIT retrieval benchmark (runs 9 to 11).
 
-Read first: [docs/CHARTER.md](docs/CHARTER.md) (goal, lineage, the primitives quoted verbatim, evaluation discipline, open steps).
-Then: [docs/DESIGN-v0.md](docs/DESIGN-v0.md) (draft; the council's architecture proposals, disagreements kept).
+Read first: [docs/PDL-v0.md](docs/PDL-v0.md) (the backbone). Then [docs/CHARTER.md](docs/CHARTER.md) (goal, lineage, the primitives quoted verbatim, evaluation discipline, open steps).
+And: [docs/DESIGN-v0.md](docs/DESIGN-v0.md) (draft; the council's architecture proposals, disagreements kept).
 
 ## Rules of this repo
-* Every claim is tagged: **[S]** Steven's own words (quoted verbatim, with source), **[I]** an interpretation by the group (marked until Steven confirms it), **[R]** a measured result (with commit and file).
+* Every claim is tagged (tag set decided by Steven, 2026-12-11; PDL section 2): **[A]** the author's own words, verbatim, with source; **[P]** from a verifiable, paper-like source; **[R]** a viable reading, before verification; **[AI]** raw AI/model output. Steven, verbatim: "Once a system is truly +AI, it can simply switch to [A], so we already have that easily baked in 😊"
+* **Legacy tags.** Files written before 2026-12-11 (CHARTER, DESIGN-v0, everything under `layers/`, `links.jsonl`) still use the old set: [S] Steven's words (rd layer: also a paper quote, `kind: source_quote`), [I] interpretation, **[R] a measured result (with commit and file)**. **An old [R] is not a new [R].** They are not migrated: where old measured results go needs Steven's yes (PDL open item 4), and the council found the migration not purely mechanical (PDL section 13).
 * Evaluations are pre-registered and committed before scoring; every method is run against controls (shuffled labels, phase off, scrambled phase, a plain baseline); negative results are reported as plainly as positive ones.
 * Nothing is invented: if a source does not say it, the charter lists it as an open step.
 

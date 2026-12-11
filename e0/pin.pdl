@@ -1,0 +1,7 @@
+-- E0 pin (PDL v0.4.1, docs/PDL-v0.md section 3). Draft; nothing parses this yet. Created with AI assistance.
+-- E0 = Open English WordNet, 2025 edition (decision relayed, 2026-12-11). Not vendored here.
+-- Source of the pin: StevenHrovat/limit results/run10-oewn-fetch.json (limit d17025e):
+--   url https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.xml.gz
+--   bytes 11363503; licence CC BY 4.0 (OEWN team; derived from Princeton WordNet, WordNet licence); notice: limit docs/OEWN-NOTICE.md
+-- The box copy's SHA-256 was re-checked against this value on 2026-12-11.
+E0 PIN oewn-2025 SHA256 9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe ;

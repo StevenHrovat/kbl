@@ -1,0 +1,10 @@
+-- Ek of the rd hyper-meaning-layer (PDL v0.4.1, section 3.6). STUB, not pinned. Created with AI assistance.
+-- Terms the OEWN 2025 E0 lacks (exact-lemma lookup, 2026-12-11). Labels are byte-identical to links.jsonl.
+-- Open (PDL open item 13, Steven's): whether DEF is required, collision rule, Ek verbs, Ek-extends-Ek,
+-- hash granularity (block vs term), WordNet-sense hint, compound-term splitting, who maintains this file.
+-- No hash is computed until hash granularity is decided. DEF NOT_WRITTEN = def: open (gate check 1).
+EK rd OVER E0 @oewn-2025 HASH <not-computed> {
+  TERM ek:rd:pgj2       = "prostaglandin J2 (PGJ2)"              DEF NOT_WRITTEN ;
+  TERM ek:rd:p26s-asm   = "26S proteasome assembly and activity" DEF NOT_WRITTEN ;
+  TERM ek:rd:proteasome = "proteasome"                           DEF NOT_WRITTEN ;
+}

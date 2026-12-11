@@ -677,3 +677,7 @@ PubMed E-utilities (session `hunt/searches-raw.txt`): human HD single-nucleus / 
 - Hops searched: **1** (chromatin/ATAC at CDKN1A in HD: HD x ATAC-seq/"chromatin accessibility" x human = 7; CDKN1A/p21 x HD x promoter/chromatin/acetylation/methylation = 5, all known), **2/5** (aspirin/salicylate/NSAID/COX-2/PTGS2 x HD = 76; 6 never-seen PMIDs among the newest 60, all opened: 40918526, 37469159, 34012471, 30721650, 29970291, 22486999, HD only in background sentences). Queries in council `sessions/rd/2026-12-11-0713/hunt/searches.txt`.
 - Opened PMID 38066314 (Lee/Oh, Nat Aging 2024, PMC11456361 full text): no CDKN1A/p21 mention; same Oh lab and reprogrammed-neuron system as L33, so a reflection risk in any case (recorded, no r). PMID 38237588 (Neuron 2024, layer 5a corticostriatal neurons in HD) full text not opened (no open copy found this session) [U].
 - Nothing promoted; no hop closed; no published contradiction; no new human-sourced link.
+
+### Session log 2026-12-11-0921 (CET)
+- Hops searched: **1/2/3** by recency (PubMed edat 2026/11/01–2026/12/31): CDKN1A/p21 ∧ HD/polyQ = 0; aspirin/salicylate/PTGS2/COX-2 ∧ HD = 1 (43081064, false hit on an author address "Huntington, WV", already known); chlorate/KCNJ10/Kir4.1 ∧ HD/CDKN1A = 0. Raw in council `opengoat/sessions/rd/2026-12-11-0921/hunt/`.
+- Nothing promoted; no hop closed; no published contradiction; no new human-sourced link. No echo to record.

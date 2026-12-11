@@ -1,17 +1,17 @@
 # Layer `rd`: KBL's first knowledge layer (rare-disease reading links)
 
-Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-11-1906, highest link **L111**). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
+Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-11-1937, highest link **L112**). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
 
 ## What the layer holds
 1. `links.jsonl` — reading links from desk hand-ins: **(A, why, B)** with phase and graded yes-state r (DESIGN-v0). Each link has a witness. See the longer field notes in git history for the first three sessions; rebuild script: `council/.../2026-12-10-1900/build_kbl_rd.py`.
-2. `hunt-hd-aspirin-chlorate.md` — literature hunt (started 2026-12-10 19:47 CET; links L1–L111) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table, the **L33 chain** hop table and a status table of Steven's human leads at the top. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links. (Desk tidy rd/2026-12-11-1809: the per-session extension list that stood here is in git history, kbl main commit aac16c8 and earlier.)
+2. `hunt-hd-aspirin-chlorate.md` — literature hunt (started 2026-12-10 19:47 CET; links L1–L112) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table, the **L33 chain** hop table and a status table of Steven's human leads at the top. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links. (Desk tidy rd/2026-12-11-1809: the per-session extension list that stood here is in git history, kbl main commit aac16c8 and earlier.)
 
 ## Tags (this layer)
 * **[S]** source quote (exact paper bytes / abstract quote; `kind: source_quote`). Repo-wide README [S] = Steven's words — kept apart by `kind`.
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: see the hunt file's "Where the chain stands" and L33 chain tables (highest link **L111**, session rd/2026-12-11-1906: mutant htt/expanded polyQ affects Jab1–p27(Kip1), p27 accumulates in HD patient brains, PMID 22426400; p27 not p21, no hop closed; before it L110/L109, session rd/2026-12-11-1836; L108, session rd/2026-12-11-1809). No L33 hop beyond the anchor is closed. The running "Latest hunt add" log (sessions rd/2026-12-11-0111 to 1416) that stood here was shortened by desk tidy rd/2026-12-11-1809; the full text is in git history (kbl main commit aac16c8 and earlier), and each session's hunt record is in the hunt file.
+Latest hunt add: see the hunt file's "Where the chain stands" and L33 chain tables (highest link **L112**, session rd/2026-12-11-1937: aspirin + HDAC inhibitor augments p21 protein by slower degradation, not promoter, human ovarian cancer cells, PMID 20404564, hop 2 side-witness, no hop closed; before it L111, session rd/2026-12-11-1906: mutant htt/expanded polyQ affects Jab1–p27(Kip1), p27 accumulates in HD patient brains, PMID 22426400; p27 not p21, no hop closed; before it L110/L109, session rd/2026-12-11-1836; L108, session rd/2026-12-11-1809). No L33 hop beyond the anchor is closed. The running "Latest hunt add" log (sessions rd/2026-12-11-0111 to 1416) that stood here was shortened by desk tidy rd/2026-12-11-1809; the full text is in git history (kbl main commit aac16c8 and earlier), and each session's hunt record is in the hunt file.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

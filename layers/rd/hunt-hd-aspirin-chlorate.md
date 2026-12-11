@@ -561,3 +561,6 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 - Promoted: **L52** PMID 36263378 (full text PMC9575964); **L53** PMID 31429199 (abstract).
 - Screened not promoted: 32123852 (aspirin lowers p53/p21 in DOX fibroblasts, opposite sign, non-neural); 10817929 (aspirin→NF-κB block; glutamate induces p21 — aspirin not stated to change p21); EPMC aspirin∧p21∧huntington/striatal true joins 0; PubMed NSAID∧p21∧HD/polyQ/CAG/striat* 0.
 - No hop closed with a human HD/MSN source; no clear published contradiction of L33.
+### Session log 2026-12-11-0239 (CET)
+- Hops searched: **3** (potassium/chlorate/Kir4.1 vs CDKN1A), **1** (upstream, CDKN1A ∧ HD ∧ promoter/chromatin/p53), **4** (downstream); queries and Europe PMC runs in `sessions/rd/2026-12-11-0239/hunt/searches.txt`. PubMed `(Kir4.1 OR KCNJ10) AND (p21 OR CDKN1A) AND (Huntington OR striatal OR astrocyte)` = 0; `(potassium OR chlorate) AND (CDKN1A OR p21) AND Huntington` = 2 (27510036, 25331946, both already screened/L37); other hits were either already screened in earlier sessions or name collisions (author "Huntington KE", Huntington Avenue) or reviews.
+- Promoted: none. No hop closed, no human-sourced link, no contradiction. No echo to record this session.

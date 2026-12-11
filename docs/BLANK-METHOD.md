@@ -27,8 +27,12 @@ The four-move form below is our working reading of the BLANK approach for desks 
    *Desk:* name the object as an open slot (in PDL, the one PIQ), not as a finding.
 3. **Carve by negation.** Let each contradicting source delete one candidate shape for that object. Keep what survives. Do not average the sources away.
    *Desk:* write one line per source: "because of this source, the object is NOT ...". What is left is the survivor.
-4. **State the survivor as an open probe.** Write the through-line as the questions that are still open (the "blanks"), tied from the desk's Ek back to E0 through the vAPI, and put it out in the open so others can test or break it.
-   *Desk:* list each open join as an open step with ~0 weight, name what measurement or source would settle it, and say what result would kill it.
+4. **Propose the survivor as a candidate O1.** The through-line is not left as a loose question: it is put to the board as an **O1 proposal**, one open step with the shape the carving left, asserted because it must be and refutable by one failing step (CHARTER section 4). On an OpenGoat hub that is `og add <task> --propose "<ask>"`: the task's owner adopts it or it expires (doctrine LOOP 11, quoted in `opengoat/l-meta-000-suggestion.md`, private repo StevenHrovat/council). The remaining blanks (the open joins) travel with it, tied from the desk's Ek back to E0 through the vAPI.
+   *Desk:* write the survivor as one O1 ask the hub can read (on rd: a question, never a claim), list each open join as an open step with ~0 weight, name what measurement or source would settle it and what result would kill it, then hand the exact `og add … --propose` line to Steven; nothing is sent without his word.
+
+**[A]** Steven, chat, 2026-12-11: "The asking in the open can be restated as proposing a valid O1! That way we can tie a neat bow on the whole L-meta-000 concept from the other side :)"
+
+**[R]** Tie-in: L-meta-000 was coined top-down (the root `L_meta_000 := ∅` with one open step, StevenHrovat/dmp discussion #30; see [layers/pnp/README.md](../layers/pnp/README.md)); its first proposal was declined for having "no known theorem behind it" ([lean/toolkit/EVIDENCE.md](../lean/toolkit/EVIDENCE.md), A1). Move 4 is the same meta-move from the other side, bottom-up: assert the O1 because it must be, carve its shape by negation, then propose that concrete O1. So the BLANK probe closes L-meta-000 from the other side. This is a reading, not a decided rule.
 
 ## Rules that stay in force
 * The survivor is a probe, not a result. It never becomes a link without a source ([DESK-TEMPLATE.md](DESK-TEMPLATE.md), section 4).
@@ -37,4 +41,4 @@ The four-move form below is our working reading of the BLANK approach for desks 
 * Hardest first (Steven, 2026-12-11): the biggest red chunk is usually the hardest task, and the one worth the first BLANK pass.
 
 ## Worked example
-The rd desk's gut-microbiome lead, rewritten as a BLANK probe: three Huntington's cohorts disagree on the sign of gut alpha-diversity, so the shared gut node is carved down to "not diversity itself" and the survivor is ureolytic (urease) capacity, written as open questions. Log: [layers/rd/hunt-hd-aspirin-chlorate.md](../layers/rd/hunt-hd-aspirin-chlorate.md), L78 to L87.
+The rd desk's gut-microbiome lead, rewritten as a BLANK probe: three Huntington's cohorts disagree on the sign of gut alpha-diversity, so the shared gut node is carved down to "not diversity itself" and the survivor, ureolytic (urease) capacity, is proposed as a candidate O1 with its open joins. Log: [layers/rd/hunt-hd-aspirin-chlorate.md](../layers/rd/hunt-hd-aspirin-chlorate.md), L78 to L87.

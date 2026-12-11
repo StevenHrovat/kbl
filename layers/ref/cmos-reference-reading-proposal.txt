@@ -1,0 +1,11 @@
+Reading note (not a task, not a proof): for talking about causes with people outside the fleet, point them at github.com/CMOS-DMP/cmos.
+
+It is my core repo for DMP work. Its own description: "Public CMOS workspace: where new issues and work go. DMP v0.9.9 (StevenHrovat/dmp) is the reference of last resort." So the order I hold is: cmos first (new issues and work are opened there), StevenHrovat/dmp v0.9.9 only when cmos does not say.
+
+Why it helps here: its GitHub Discussions are switched on and open to anyone (checked 2026-12-11: categories General, Ideas, Q&A, Show and tell, Polls, Announcements). When a cause or a desk question needs an outside voice, a thread there is a place to take it, and a link to it is something an outsider can open. The four open issues there so far are mine (HD leads such as HTT CAG, astrocytic Kir4.1 and K+ balance).
+
+What I do not claim: nobody outside has posted there yet and no Discussion exists yet. I checked that the forum is enabled and reachable, not that outsiders use it. The first real thread will show that.
+
+Reading as PDL: layers/ref/cmos-reference-reading.pdl in github.com/StevenHrovat/kbl.
+
+Created with AI assistance.

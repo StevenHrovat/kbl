@@ -1152,6 +1152,10 @@ From under the L33 chain table (addenda):
 **Session 2124 addendum:** L32 (PMID 42567245) is the first **human-cell neural** chlorate hit in this hunt (iPSC dopaminergic neurons + zebrafish locomotor decline). It strengthens a chlorate→neurotoxicity middle node but is **Parkinsonian/aging**, not HD, and the abstract names the ion ClO₃⁻ without specifying potassium chlorate. Aspirin↔Kir4.1 remains EPMC title/abs 0 (rechecked 21:32 CET). Human HD multi-omic astrocyte papers (PMID 39112488 opened) still do not measure Kir4.1.
 
 
+## Session rd/2026-12-11-2352 (hunt first, hop 1; no L-link added)
+
+Created with AI assistance. 9 PubMed queries (NCBI E-utilities esearch/efetch, 2026-12-11 23:5x–00:0x CET) for a source that joins hop 1 (what sets CDKN1A in HD): `(FBXW7 OR KLF7) AND (CDKN1A OR p21) AND (Huntington OR huntingtin)` 0 hits; CDKN1A/p21 ∧ HD/HTT ∧ striatal/MSN ∧ transcription/promoter/histone 4 (42409247 = L33; 33875290, 28550168, 25480889 already on file); ∧ HDAC/EZH2/PRC2 3 (26476842 = L123, 25331946 = L37, 21115499 only named in a past session's query line, abstract has no p21: polyQ DNA damage/ATM in PC12, HDAC inhibition restores silenced-gene transcription; full text not retrievable, Europe PMC fullTextXML returned 150 bytes); ∧ iPSC/patient-derived 2026 1 (42409247); ∧ SP1/CBP/REST 1 (10823891, on file); ∧ miRNA/lncRNA/human 1 (36496404, lung hyperoxia KLF4, off-topic); ∧ FOXP1/FOXO3/E2F1/SMAD/TGF 1 (28550168, on file); ∧ senescence ∧ striatal/MSN 2 (42409247, 33875290); ∧ ChIP/ATAC/CUT&Tag 1 (42409247). Europe PMC lite 2025–2026 (p21/CDKN1A ∧ HD ∧ senescence/cell cycle): 25 titles, none HD-specific on p21. **Result: nothing new joins hop 1. No hop of the L33 chain closed; no clear published contradiction. Echo check: nothing new counted, so no echo to classify (every hit was already a link or off-topic).** The open step stays as written: FBXW7 → KLF7 → p21 in one human HD system, KLF7 ∧ HD searched empty (0 again). Desk tasks taken: none.
+
 ## Moved by desk tidy rd/2026-12-11-2323 (verbatim; nothing deleted)
 
 Former hunt-file Status line:

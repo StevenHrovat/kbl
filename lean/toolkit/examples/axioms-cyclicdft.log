@@ -1,0 +1,4 @@
+file: CyclicDFTExtract.lean sha256 a50a3dfb65fb2b582be46b16806b010b2a862309a2b3a128c5d7a966627bc495
+image: images.opengoat.com/judge/pnp 0a9d9a8ac3f6 (local podman, --network none), run 2026-12-11 Europe/Berlin afternoon
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'dft_extract' depends on axioms: [propext, Classical.choice, Quot.sound]

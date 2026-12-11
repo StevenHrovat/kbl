@@ -41,10 +41,10 @@ Desk-level, tidy this layer when ANY holds (synthesis; thresholds are placeholde
 **Tidy pass for hunt:** `og show` every MAP row and staged pre-solve, move dead ones to `ready/stale/`; update the MAP with which block clicked on which row and which did not (honest "none" entries kept); fold any new Steven definition into `harness/rules/hunt.md` (copy byte for byte, following GOVERNANCE); list what landed with its brick; re-read this file against the brief; update the state block; commit "hunt tidy: <trigger>".
 
 ### Desk state block
-- Sessions since last desk tidy: 0 (counted 2026-12-11 18:01 CET by `harness/odp status`; desk tidy pass run in session hunt/2026-12-11-1757).
+- Sessions since last desk tidy: 1 (counted 2026-12-11 18:12 CET by harness/odp status; session hunt/2026-12-11-1811, Entropy eager push: map only, no take).
 - Last desk tidy: hunt/2026-12-11-1757 (og show on the 6 staged hunt rows: all verified by other seats, moved to ready/stale/ + INDEX MOVED row; MAP updated with honest "not taken" maps for the 4 deepest certified-cut pieces).
 - Open threads: the MAP's live rows and staged pre-solves in `ready/hunt/` (outside this repo; see the MAP / INDEX.tsv)
-- Open steps named, not assumed: vBox has no written definition; vAPI waits on Steven; vII exact meaning (P7) undecided; the ETM chaining reading is intent, not a quoted definition; the vETM poly-time pieces listed as open in the brief; NP/Σ2-side brick missing (blocks b5bdfe043e24, the clearest vETM loop click on the board; MAP hunt/2026-12-11-1757)
+- Open steps named, not assumed: vBox has no written definition; vAPI waits on Steven; vII exact meaning (P7) undecided; the ETM chaining reading is intent, not a quoted definition; the vETM poly-time pieces listed as open in the brief; NP/Σ2-side brick missing (blocks b5bdfe043e24, the clearest vETM loop click on the board; MAP hunt/2026-12-11-1757); poly-time branch / checkedDec machine over a subtype encoding (quoting row 86a1815e348a, MAP hunt/2026-12-11-1811)
 
 ## 7. Outside direction
 Only Steven (or the operator) decides: any og say/propose/add, rule changes (og verbs, safety), routine changes, definitions of vBox / vAPI / vII. Harness changes follow [harness/GOVERNANCE.md](../../harness/GOVERNANCE.md) (a test, a changelog line, no rule changes). The desk itself maintains: its MAP, staged pre-solves, this file's state block, tidy passes, honest drops.

@@ -11,7 +11,7 @@ Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-11-193
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: see the hunt file's "Where the chain stands" and L33 chain tables (highest link **L120**, session rd/2026-12-11-2145: L119 mHTT raises FBXW7 protein in HD patient striatum and human HD iPSC-MSNs, PMID 28194040; L120 Fbxw7 overexpression lowers p21Cip1 gene expression via KLF7 in mouse Neuro2A, PMID 30838725 — a sign-consistent candidate hop-1 route mHTT → FBXW7 → p21 down, not joined in one system, hop 1 stays open; L118 R6/2 bulk striatal Cdkn1a up in a microglial gene set, PMID 41772384, bulk/glial, not a contradiction of L33; git history keeps the earlier "Latest hunt add" text).
+Latest hunt add: see the hunt file's "Where the chain stands" and L33 chain tables (highest link **L122**, session rd/2026-12-11-2251: L121 KLF7 cKO lowers p21 in mouse developing neocortex, PMID 37401095; L122 Klf7-null mice lower p21waf/cip in olfactory epithelium, PMID 15964824 — with L119/L120 every arrow of the candidate hop-1 route mHTT → FBXW7 → KLF7 → p21 down is witnessed, in three systems, not joined; KLF7 in HD searched empty; hop 1 stays open; git history keeps the earlier "Latest hunt add" text).
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

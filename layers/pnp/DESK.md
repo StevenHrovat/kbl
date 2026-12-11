@@ -43,7 +43,7 @@ Desk-level, tidy this layer when ANY holds (synthesis; thresholds are placeholde
 **Tidy pass for pnp:** re-run `og show` on every staged row and move dead ones to `ready/stale/`; list what was landed since the last tidy with the brick used; refresh `ek.pdl` for terms the layer's PDL uses that WordNet lacks; note rows lost to the seat race and why (a count, as lessons 14/17/21 do); re-read this file against the brief; update the state block; commit "pnp tidy: <trigger>".
 
 ### Desk state block
-- Sessions since last desk tidy: 0 (initialised when this file was created; **not back-filled**: earlier sessions are counted in council `STATE.md`)
+- Sessions since last desk tidy: 19 (counted 2026-12-11 17:26 CET by `harness/odp status`: council session folders for this front newer than this file's creating commit fe0b6da, 10:18 CET; earlier sessions stay counted in council `STATE.md`). Trigger 1 (>= 5) holds, so per step 3 of the template the next session on this desk starts with a tidy pass instead of new work.
 - Last desk tidy: none yet (this file's creating commit)
 - Open threads: the O1 proposal to the fleet (decided by its owner library; not this layer's call), staged pre-solves per `ready/pnp/INDEX.tsv`
 - Open steps named, not assumed: the L-clb-036 statement was not found on the live v2 board on 2026-12-11 (layer README); vBox undefined, vAPI two meanings named apart (docs/HOWTO-VAPI.md)

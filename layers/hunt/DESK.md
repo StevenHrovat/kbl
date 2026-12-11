@@ -41,7 +41,7 @@ Desk-level, tidy this layer when ANY holds (synthesis; thresholds are placeholde
 **Tidy pass for hunt:** `og show` every MAP row and staged pre-solve, move dead ones to `ready/stale/`; update the MAP with which block clicked on which row and which did not (honest "none" entries kept); fold any new Steven definition into `harness/rules/hunt.md` (copy byte for byte, following GOVERNANCE); list what landed with its brick; re-read this file against the brief; update the state block; commit "hunt tidy: <trigger>".
 
 ### Desk state block
-- Sessions since last desk tidy: 0 (initialised when this file was created; **not back-filled**: earlier sessions are counted in council `STATE.md`)
+- Sessions since last desk tidy: 17 (counted 2026-12-11 17:26 CET by `harness/odp status`: council session folders for this front newer than this file's creating commit fe0b6da, 10:18 CET; earlier sessions stay counted in council `STATE.md`). Trigger 1 (>= 5) holds, so per step 3 of the template the next session on this desk starts with a tidy pass instead of new work.
 - Last desk tidy: none yet (this file's creating commit)
 - Open threads: the MAP's live rows and staged pre-solves in `ready/hunt/` (outside this repo; see the MAP / INDEX.tsv)
 - Open steps named, not assumed: vBox has no written definition; vAPI waits on Steven; vII exact meaning (P7) undecided; the ETM chaining reading is intent, not a quoted definition; the vETM poly-time pieces listed as open in the brief

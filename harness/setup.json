@@ -1,0 +1,24 @@
+{
+  "_about": "Registry for harness/odp (the MINTED harness; design: odp-lalg001 DESIGN.md section 6, step S6). One entry per check. Every entry carries the quoted line it comes from ('evidence'); odp refuses an entry without one. odp never runs og. Created with AI assistance.",
+  "desks": ["pnp", "hunt", "rd"],
+  "checks": [
+    {"name": "desk-sections", "scope": "desk", "kind": "sections",
+     "evidence": "docs/DESK-TEMPLATE.md, How to use this file: \"Do not delete a section; if it does not apply yet, write what is missing under it\"",
+     "undo": "read-only"},
+    {"name": "desk-state-count", "scope": "desk", "kind": "state_count",
+     "evidence": "docs/DESK-TEMPLATE.md, How the desks inherit it, step 2: \"It works under sections 2 to 4, logs through the harness, and updates the state block (section 6) as part of its last commit.\"",
+     "undo": "read-only"},
+    {"name": "desk-tidy-trigger-1", "scope": "desk", "kind": "tidy_sessions", "threshold": 5,
+     "evidence": "layers/<desk>/DESK.md section 6, trigger 1: \"sessions on this desk since the last desk tidy >= 5\"; DESK-TEMPLATE step 3: \"When a trigger in section 6 holds, the next session starts with a tidy pass instead of new work\"",
+     "undo": "read-only"},
+    {"name": "desk-read-by-routine", "scope": "desk", "kind": "routine_reads",
+     "evidence": "docs/DESK-TEMPLATE.md, How the desks inherit it, step 1: \"A session reads layers/<desk>/DESK.md first (the one or two lines to add to the routine prompt are proposed in the PR, not wired here).\"",
+     "undo": "read-only"},
+    {"name": "desk-lock-quiet", "scope": "desk", "kind": "lock_quiet",
+     "evidence": "harness/README.md: \"exit 3 BUSY (a lock younger than 3 h)\"; a mint records a still state, so no session may be running on the desk",
+     "undo": "read-only"},
+    {"name": "decisions-log", "scope": "global", "kind": "file_exists", "path": "docs/DECISIONS.md",
+     "evidence": "docs/CHARTER.md section 8: \"Decisions get an id and a dated entry in docs/DECISIONS.md\"",
+     "undo": "read-only"}
+  ]
+}

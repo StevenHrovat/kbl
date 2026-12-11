@@ -69,6 +69,15 @@ cp "$CR/STATE.md" $T/STATE.md
 COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md
 echo; echo "## 7. pace --write twice on the copy is idempotent"
 COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md --write >/dev/null; COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md | tail -1
+echo; echo "## 9. odp (the MINTED harness): never runs og, refuses to mint while pressing"
+ODPT=$T/odp; mkdir -p $ODPT/locks $ODPT/sessions/rd
+for i in 01 02 03 04 05 06; do mkdir -p $ODPT/sessions/rd/2099-01-01-00$i; done
+COUNCIL_SESSIONS=$ODPT/sessions COUNCIL_LOCK_DIR=$ODPT/locks ODP_MINT_FILE=$ODPT/SETUP-MINTED.json $HERE/odp check > $ODPT/check.txt; ok $? 1 "odp check fails while a tidy trigger holds"
+grep -q "^FAIL desk-tidy-trigger-1  rd    6 sessions" $ODPT/check.txt && echo "PASS odp counts session folders" || { echo "FAIL odp session count"; FAILS=$((FAILS+1)); }
+COUNCIL_SESSIONS=$ODPT/sessions COUNCIL_LOCK_DIR=$ODPT/locks ODP_MINT_FILE=$ODPT/SETUP-MINTED.json $HERE/odp mint --write > /dev/null; ok $? 3 "odp mint refused while pressing"
+ok "$(test -e $ODPT/SETUP-MINTED.json && echo 1 || echo 0)" 0 "no mint file written on refusal"
+$HERE/odp og setup > /dev/null; ok $? 3 "odp og prints and exits 3"
+ok "$(grep -cE "\[\"og\"|'og'|og-neon/bin/og" $HERE/odp)" 0 "odp source starts no og process"
 if [ "${1:-}" = "--real" ]; then
   echo; echo "## 8. one tiny real call to each worker"
   echo "Reply with exactly one line: the word OK. Do nothing else, use no tools." > $S/briefs/tiny.md

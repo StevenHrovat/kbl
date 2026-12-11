@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""harness/odp: the MINTED harness (odp setup), minimal build of DESIGN S6.
+
+  odp status [--json]     the pressing view: every registered check, pass/fail; hash = number of failing checks
+  odp check               same as status, exit 0 only when every check passes
+  odp mint [--write]      only if every check passes: write harness/SETUP-MINTED.json (next mint, manifest sha256).
+                          Without --write it prints what it would write. Refuses (exit 3) while any check fails.
+  odp og [args]           prints the og command a human would run. NEVER runs it (exit 3).
+
+Rule (Steven, 2026-12-11, t1443u): the MINTED harness never runs og; it may print or wrap the og command.
+This file starts no subprocess except read-only `git log` / `git ls-files` on the kbl repo.
+Python 3 standard library only. Created with AI assistance.
+"""
+import hashlib, json, os, re, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+KBL = os.path.dirname(HERE)
+COUNCIL_ROOT = os.environ.get("COUNCIL_ROOT", "/workspace/council")
+SESSIONS = os.environ.get("COUNCIL_SESSIONS", os.path.join(COUNCIL_ROOT, "opengoat", "sessions"))
+LOCK_DIR = os.environ.get("COUNCIL_LOCK_DIR", "/workspace/og-neon")
+LOCK_MAX_AGE = 3 * 3600
+MINT_FILE = os.environ.get("ODP_MINT_FILE", os.path.join(HERE, "SETUP-MINTED.json"))
+STAMP = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}$")
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", KBL] + list(args), capture_output=True, text=True).stdout.strip()
+
+
+def registry():
+    reg = json.load(open(os.path.join(HERE, "setup.json")))
+    for c in reg["checks"]:
+        if not c.get("evidence"):
+            sys.exit("REFUSED: registry entry %r has no evidence (untied bricks get parked)" % c.get("name"))
+    return reg
+
+
+def desk_file(d):
+    return os.path.join(KBL, "layers", d, "DESK.md")
+
+
+def state_line(text, key):
+    m = re.search(r"^- " + re.escape(key) + r":\s*(.*)$", text, re.M)
+    return m.group(1).strip() if m else None
+
+
+def last_tidy_stamp(d, text):
+    """The stamp sessions are counted from: a session id or commit named in the state block, else the file's creating commit."""
+    line = state_line(text, "Last desk tidy") or ""
+    m = re.search(r"\d{4}-\d{2}-\d{2}-\d{4}", line)
+    if m:
+        return m.group(0), "session " + m.group(0)
+    m = re.search(r"\b[0-9a-f]{7,40}\b", line)
+    ref = m.group(0) if m else None
+    if not ref:
+        ref = git("log", "--diff-filter=A", "--format=%h", "--", "layers/%s/DESK.md" % d).splitlines()[-1:] or [""]
+        ref = ref[0]
+    st = git("log", "-1", "--format=%ad", "--date=format-local:%Y-%m-%d-%H%M", ref)
+    return st, "commit " + ref
+
+
+def sessions_since(d, stamp):
+    p = os.path.join(SESSIONS, d)
+    if not os.path.isdir(p):
+        return []
+    return sorted(s for s in os.listdir(p) if STAMP.match(s) and s > stamp)
+
+
+def run_check(c, d):
+    k = c["kind"]
+    if k == "file_exists":
+        ok = os.path.exists(os.path.join(KBL, c["path"]))
+        return ok, c["path"] + (" present" if ok else " missing")
+    f = desk_file(d)
+    if not os.path.exists(f):
+        return False, "layers/%s/DESK.md missing" % d
+    text = open(f).read()
+    if k == "sections":
+        miss = [n for n in range(1, 8) if not re.search(r"^## %d\. " % n, text, re.M)]
+        return not miss, "sections 1-7 present" if not miss else "missing sections %s" % miss
+    if k in ("state_count", "tidy_sessions"):
+        stamp, src = last_tidy_stamp(d, text)
+        n = len(sessions_since(d, stamp))
+        if k == "tidy_sessions":
+            t = c.get("threshold", 5)
+            return n < t, "%d sessions since last tidy (%s, %s); trigger fires at >= %d" % (n, src, stamp, t)
+        rec = state_line(text, "Sessions since last desk tidy") or ""
+        m = re.match(r"(\d+)", rec)
+        got = int(m.group(1)) if m else None
+        return got == n, "state block says %s, counted %d" % (got, n)
+    if k == "routine_reads":
+        probe = os.path.join(COUNCIL_ROOT, "opengoat", "ROUTINE.md")
+        if not os.path.exists(probe):
+            return False, "council opengoat/ROUTINE.md not found"
+        hit = ("layers/%s/DESK.md" % d) in open(probe).read()
+        return hit, "council opengoat/ROUTINE.md %s layers/%s/DESK.md" % ("names" if hit else "does not name", d)
+    if k == "lock_quiet":
+        lf = os.path.join(LOCK_DIR, "session-%s.lock" % d)
+        if not os.path.exists(lf):
+            return True, "no lock file"
+        age = time.time() - os.path.getmtime(lf)
+        return age >= LOCK_MAX_AGE, "lock %s, %d min old" % ("stale" if age >= LOCK_MAX_AGE else "LIVE", age // 60)
+    return False, "unknown kind " + k
+
+
+def evaluate():
+    reg = registry()
+    rows = []
+    for c in reg["checks"]:
+        for d in (reg["desks"] if c["scope"] == "desk" else [None]):
+            ok, why = run_check(c, d)
+            rows.append({"check": c["name"], "desk": d or "-", "pass": ok, "detail": why})
+    return reg, rows
+
+
+def show(rows):
+    for r in rows:
+        print("%-4s %-20s %-5s %s" % ("PASS" if r["pass"] else "FAIL", r["check"], r["desk"], r["detail"]))
+    fails = sum(not r["pass"] for r in rows)
+    print("pressing hash (failing checks): %d of %d" % (fails, len(rows)))
+    by = {}
+    for r in rows:
+        by.setdefault(r["desk"], []).append(r["pass"])
+    print("per desk ready: " + ", ".join("%s=%s" % (d, "yes" if all(v) else "no") for d, v in by.items()))
+    return fails
+
+
+def manifest():
+    files = sorted(f for f in git("ls-files").splitlines()
+                   if f.startswith(("layers/", "docs/", "harness/", "e0/")) and not f.endswith("SETUP-MINTED.json"))
+    h = hashlib.sha256()
+    for f in files:
+        h.update(f.encode() + b"\0")
+        h.update(open(os.path.join(KBL, f), "rb").read())
+    return files, h.hexdigest()
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__); return 0
+    sub = argv[0]
+    if sub == "og":
+        print("odp never runs og. A human (with Steven's word where the verb needs it) would run:")
+        print("  og " + " ".join(argv[1:] or ["setup"]))
+        return 3
+    reg, rows = evaluate()
+    if sub == "status" and "--json" in argv:
+        print(json.dumps(rows, indent=1)); return 0
+    fails = show(rows)
+    if sub in ("status",):
+        return 0
+    if sub == "check":
+        return 0 if fails == 0 else 1
+    if sub == "mint":
+        prev = json.load(open(MINT_FILE)) if os.path.exists(MINT_FILE) else None
+        if fails:
+            print("REFUSED: still pressing (%d failing). No mint written. Current mint: %s." %
+                  (fails, prev["id"] if prev else "none (no mint has ever been written)"))
+            return 3
+        files, sha = manifest()
+        n = (prev["mint"] + 1) if prev else 1
+        rec = {"mint": n, "id": "mint-%d-%s" % (n, sha[:12]), "previous": prev["id"] if prev else None,
+               "kbl_commit": git("rev-parse", "HEAD"), "minted_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+               "manifest_sha256": sha, "manifest_files": len(files), "checks": rows}
+        if "--write" not in argv:
+            print("would write %s: %s" % (MINT_FILE, rec["id"])); return 0
+        json.dump(rec, open(MINT_FILE, "w"), indent=1); open(MINT_FILE, "a").write("\n")
+        print("minted " + rec["id"]); return 0
+    print("unknown subcommand " + sub); return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

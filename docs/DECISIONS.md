@@ -34,3 +34,36 @@ That would be the state that is best representative of our current early-minting
 * **[P]** Earlier position, 2026-12-02: StevenHrovat/dmp Discussion #26, comment 169 (2026-12-02 13:41:50 UTC = 14:41 CET), "Outsider notice: retiring "The Administrator" label": "From the user (StevenHrovat), as planned from the start: the label "The Administrator" can now be removed, and its authority transferred to the desks. The desks hand authority back out to experts case by case, as each question needs." and "Neither outsider (the user or Moin) keeps or takes any seat inside the system. Both stay available from the outside for pointers and questions. How the desks carry out the transfer is theirs to decide."
 * **[R]** The provisional hold reopens, on purpose, that 2026-12-02 position that neither outsider holds "The Administrator". It is recorded as a reopening, not as a silent overwrite: comment 169 stays on record as the earlier state.
 * **[P]** For the DMP meaning of the name: DMP constitution `01-constitution.md` (gravity `vendor/dmp/`), lines 1093–1094: "**The Administrator**, always written with a capital The, is a mythical entity, not a person: everyone who is allowed to fully administer CMOS, allowed both by whoever holds authority over CMOS and by CMOS itself."
+
+## D-002 — 2026-12-11: Steven asks the Desks for a full step forward; the Desks hold (still pressing, no mint yet)
+
+### Steven's words
+
+**[A]** Steven, chat, 2026-12-11 (t1606): "I ask The Desks for a full step forward, please relay and, if the desks agree, step forward and remint."
+
+### What was relayed, and how "agree" was read
+
+* **[R]** The ask was relayed to each desk by reading its own layer (`layers/pnp/DESK.md`, `layers/hunt/DESK.md`, `layers/rd/DESK.md`, `docs/DESK-TEMPLATE.md`) against its own rules. No desk session ran an `og` command for this, and no vote was taken: a desk "agrees" only when its own checks pass. That reading follows DMP #26 comment 170 as already quoted in the ODP design: "When and how to mint is for the desks to decide."
+* **[P]** Before this entry there was **no mint**. The MINTED harness (`odp setup`) existed only as a design (L-alg-001 DESIGN, section 6, build step S6), and no `SETUP-MINTED.json` had ever been written. So "remint" had no earlier mint to step from. If the checks pass, the first mint will be `mint-1`.
+* **[P]** Built for this: `harness/odp` with registry `harness/setup.json` (status / check / mint; `odp og` only prints). Every check quotes the desk-file line it comes from. `odp` never runs `og` (Steven, t1443u, rule kept). `harness/dryrun.sh` section 9 tests it (0 failures).
+
+### Each desk's answer: not yet
+
+`harness/odp status`, 2026-12-11, about 17:35 CET (after the state blocks below were brought to their counted values). The pressing hash is **8 failing checks of 16**:
+
+* **[P] pnp: not ready.** 19 pnp sessions since `fe0b6da` (10:18 CET, when the desk file was created). That fires the desk's own tidy trigger 1 ("sessions on this desk since the last desk tidy ≥ 5"). The council's routine brief `opengoat/ROUTINE.md` does not name `layers/pnp/DESK.md`, so sessions don't read the desk file yet. The pnp lock was live at the time of the check (a session was running).
+* **[P] hunt: not ready.** 17 sessions since `fe0b6da`, so trigger 1 fires. ROUTINE.md does not name `layers/hunt/DESK.md`. The hunt lock was live at the time of the check.
+* **[P] rd: not ready.** 20 sessions since `fe0b6da`, so trigger 1 fires. ROUTINE.md does not name `layers/rd/DESK.md`. The rd lock was free.
+* **[P] Shared ground:** passes. `docs/DECISIONS.md` exists, and all three desk files keep sections 1 to 7.
+* **[R]** What blocks the step is the desks' own rule, not a missing proof. DESK-TEMPLATE, step 3, says: "When a trigger in section 6 holds, the next session starts with a tidy pass instead of new work". No session has run a tidy pass yet. The deeper reason is that the inheritance loop is not wired. Template step 1 says the routine-prompt lines "are proposed in the PR, not wired here", so desk sessions never read their DESK.md and never updated the state block, and every block still said 0.
+
+### What changed now
+
+* **[P]** The three state blocks now carry the counted session numbers (19 / 17 / 20) in place of the uncounted 0. That clears check `desk-state-count`. It moves no evidence and marks no tidy as done.
+* **[R]** No desk was stepped and nothing was minted (`odp mint` refused with exit 3). No `og` verb was run.
+
+### Open steps to the mint (named, not assumed)
+
+1. A routine change, which is outside direction (DESK-TEMPLATE section 7: changes to routines are Steven's or Moin/Entropy's): add to council `opengoat/ROUTINE.md` the line that each session reads `layers/<desk>/DESK.md` first and updates its state block in its last commit.
+2. One tidy pass per desk, run by that desk's next session as its own section 6 describes. Each pass sets "Last desk tidy" to its session id and the count back to 0.
+3. A quiet moment with no desk lock live. Then `harness/odp mint --write` writes `mint-1` as `harness/SETUP-MINTED.json`. That is the step forward, and it is reversible: the file is removed with git.

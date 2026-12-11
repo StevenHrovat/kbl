@@ -48,3 +48,7 @@ Note on overlap: `rules/pnp.md`, `rules/hunt.md` and `frame-first.md` each ask f
 ## Proof that it runs
 
 `harness/dryrun.sh` (add `--real` for one tiny real call to each worker) runs every subcommand in a scratch dir on copies of the lock files and of STATE.md. Output from the kbl location is in `harness/DRYRUN.md`.
+
+## odp: the MINTED harness (setup as pressing, then minting)
+
+`harness/odp status` shows every check in `setup.json` (one per desk, each quoting the desk-file line it comes from) and the pressing hash, which is the number of failing checks. `harness/odp mint --write` writes `harness/SETUP-MINTED.json` (the next mint, with a manifest sha256 over `layers/ docs/ harness/ e0/`), and only when every check passes. Otherwise it refuses with exit 3. `harness/odp og ...` prints the og command and exits 3: odp never runs og. See docs/DECISIONS.md D-002.

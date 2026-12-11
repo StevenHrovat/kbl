@@ -1,7 +1,11 @@
 name = "kbl"
 version = "0.1.0"
-defaultTargets = ["ODP"]
+defaultTargets = ["ODP", "ODPSat"]
 
 [[lean_lib]]
 name = "ODP"
+srcDir = "toolkit"
+
+[[lean_lib]]
+name = "ODPSat"
 srcDir = "toolkit"

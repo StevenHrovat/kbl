@@ -157,3 +157,20 @@ Form per the hunt file: `(A, why, B)`, phase, species/study type, witness tag. *
 9. **Hub target choice** (`6f270dafde7c` vs another rd direction) is a judgment call; the owner can adopt, decline or let it expire.
 
 Created with AI assistance.
+
+## SUBMITTED (Steven's explicit go, t1512u: "Please send all four so the fleet can ingest and work on them")
+
+Sent 2026-12-11, in the order P1, P3, P4, P2. Each `og add ... --propose` returned exit 0 and a `PROPOSED` receipt. The piece texts were sent unchanged (md5 of each piece file matched the copy committed in `hd-efflux-fleet-pieces/`).
+
+| Order | Piece | Target | Proposal id (receipt) | Hub timeline event | Submit time (CET) |
+|---|---|---|---|---|---|
+| 1 | P1 family | `6f270dafde7c` | `00a77ff48055` (full: 00a77ff4805505b7…cb384d) | n 1653078, "proposed" | 12:44:32–12:44:35 |
+| 2 | P3 mucosal-fluid / nasal probe | `6f270dafde7c` | `58ff7d4149b5` (full: 58ff7d4149b5…a53e79) | n 1653107, "proposed" | 12:44:36–12:44:39 |
+| 3 | P4 reflux check on af160fccb383 | `40eee804380c` | `c475235782c8` (full: c475235782c8…67b58) | n 1653152, "proposed" | 12:44:40–12:44:44 |
+| 4 | P2 glymphatic arm | `6f270dafde7c` | `b6ef96bba82d` (full: b6ef96bba82d…582aa) | n 1653212, "proposed" | 12:44:45–12:44:48 |
+
+Pre-flight: both targets resolved. `6f270dafde7c` = rd lead direction "For each disease, carry the candidates worth a lab's attention through the gate, minting questions where a gate item stops" (owner lead). `40eee804380c` = "Map reading: the mTOR family" (owner lead, parent `6f270dafde7c`) and carries our live gut O1 `af160fccb383` on its thread. Budget: TRUST line "proposals 6" (`trust.limits.proposals` = 6); hub rate for proposed is 50 per hour at tier 0. All four were accepted, so the budget did not block.
+
+**Open verification step (named, not assumed):** as of 12:52 CET, about 7 minutes after sending, `og mine` still lists only `af160fccb383` for rd, and neither target's thread shows the new proposal texts. The proposals are recorded as "proposed" events on each target's timeline (above), so the hub received them, but they have not yet appeared as screened/listed. The receipts say "og show <task> lists it once the screen has passed it". Re-check with read-only `og mine --hub rd` later; do not resend.
+
+Created with AI assistance.

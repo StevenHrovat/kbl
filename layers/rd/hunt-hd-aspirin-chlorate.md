@@ -425,6 +425,8 @@ Steven's reading (discussion #27; **not** a link): a med-data search suggested a
 | EPMC TITLE_ABS:chlorate AND TITLE_ABS:Huntington | **0** | 21:32 |
 | EPMC (15-deoxy OR 15d-PGJ2) AND (huntingtin OR polyglutamine OR Huntington) | **0** | 2026-12-11 02:55 |
 | EPMC COX-2 AND (huntingtin OR polyglutamine) AND (aggregat* OR proteasome OR chaperone) | 1 (PMID 30853569 gintonin/Nrf2, not COX-2 mechanism; title scan only) | 2026-12-11 02:56 |
+| (CDKN1A OR p21) AND (Huntington* OR huntingtin) AND (aspirin OR salicyl* OR COX-2 OR PTGS2 OR celecoxib OR NSAID* OR ibuprofen) [tiab] — hop 2 re-check | 1 (PMID 33875290 again: an echo of our own 0212 search, already screened, no new witness, no extra r) | 2026-12-11 05:53 (rd/2026-12-11-0545) |
+| (ibuprofen OR celecoxib) AND (p21 OR CDKN1A) AND (neuron* OR neuronal) [tiab] — hop 2, non-aspirin COX inhibitors in neurons | **0** | 2026-12-11 05:53 (rd/2026-12-11-0545) |
 | EPMC TITLE_ABS:(Kir4.1 OR KCNJ10) AND (aspirin OR salicylate) | **0** | 21:32 |
 | (Kir4.1 OR KCNJ10) AND (human OR post-mortem) AND (striatum OR caudate OR putamen) | 4 (Tong mouse + ischemia/MS/epilepsy; **no new human HD striatal Kir4.1**) | 21:31:29 |
 | "potassium chlorate" AND (mutagen* OR genotox* OR DNA) | 9, scan: plant/fungal genetics + bromate comparisons; **no HD** | 21:30:54 |

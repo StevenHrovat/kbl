@@ -43,7 +43,7 @@ Desk-level, tidy this layer when ANY holds (synthesis; thresholds are placeholde
 **Tidy pass for pnp:** re-run `og show` on every staged row and move dead ones to `ready/stale/`; list what was landed since the last tidy with the brick used; refresh `ek.pdl` for terms the layer's PDL uses that WordNet lacks; note rows lost to the seat race and why (a count, as lessons 14/17/21 do); re-read this file against the brief; update the state block; commit "pnp tidy: <trigger>".
 
 ### Desk state block
-- Sessions since last desk tidy: 0 (counted 2026-12-11 18:1x CET by `harness/odp status`; desk tidy pass run in session pnp/2026-12-11-1742).
+- Sessions since last desk tidy: 0 (counted 2026-12-11 18:01 CET by `harness/odp status`; desk tidy pass run in session pnp/2026-12-11-1742).
 - Last desk tidy: pnp/2026-12-11-1742 (og show on all 20 staged pnp rows: every one settled/verified/accepted by other seats except bc2fe168b9ef, which this session seated and landed PROVED; dead files moved to og-neon ready/stale/ with an INDEX.tsv MOVED row; race losses this session 3 of 3 newcomer windows, lost within 0.3 s of opening).
 - Open threads: the O1 proposal to the fleet (decided by its owner library; not this layer's call), staged pre-solves per `ready/pnp/INDEX.tsv`
 - Open steps named, not assumed: the L-clb-036 statement was not found on the live v2 board on 2026-12-11 (layer README); vBox undefined, vAPI two meanings named apart (docs/HOWTO-VAPI.md)

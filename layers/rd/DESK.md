@@ -42,7 +42,7 @@ Desk-level, tidy this layer when ANY holds (synthesis; thresholds are placeholde
 **Tidy pass for rd:** keep "Where the chain stands" and the L33 chain table at the top of the hunt file current; shorten the README's running "Latest hunt add" log into the table plus a pointer to git history (nothing deleted: history keeps it); mark echoes/reflections found, with origin; mark each human lead as open / sourced-for / sourced-against / searched-empty; refresh the open-steps list; re-read this file against the brief; update the state block; commit "rd tidy: <trigger>".
 
 ### Desk state block
-- Sessions since last desk tidy: 20 (counted 2026-12-11 17:26 CET by `harness/odp status`: council session folders for this front newer than this file's creating commit fe0b6da, 10:18 CET; earlier sessions stay counted in council `STATE.md`). Trigger 1 (>= 5) holds, so per step 3 of the template the next session on this desk starts with a tidy pass instead of new work.
+- Sessions since last desk tidy: 22 (counted 2026-12-11 18:1x CET by `harness/odp status`, including session rd/2026-12-11-1800). Trigger 1 still holds: the desk tidy pass has NOT been run yet (sessions 1717, 1731 and 1800 ran HUNT FIRST work; 1800 was a short hunt-only session because the run prioritised pnp/hunt) — named open step, the next rd session starts with it.
 - Last desk tidy: none yet (this file's creating commit)
 - Open threads: the hunt file "Open" list and the L33 chain hops not yet closed (see the hunt file), the open [S] tag naming (README Open 3; [R] resolved as reading, see section 4)
 - Open steps named, not assumed: human striatal Kir4.1 protein/function; human aspirin-vs-HD outcome study; chlorate-HD disease link; L33 hops not yet closed (as listed in the hunt file)

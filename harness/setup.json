@@ -15,7 +15,7 @@
      "evidence": "docs/DESK-TEMPLATE.md, How the desks inherit it, step 1: \"A session reads layers/<desk>/DESK.md first (the one or two lines to add to the routine prompt are proposed in the PR, not wired here).\"",
      "undo": "read-only"},
     {"name": "desk-lock-quiet", "scope": "desk", "kind": "lock_quiet",
-     "evidence": "harness/README.md: \"exit 3 BUSY (a lock younger than 3 h)\"; a mint records a still state, so no session may be running on the desk",
+     "evidence": "council opengoat/ROUTINE.md, Harness: \"A lock is stale if steps.md is unchanged for 15 minutes and no agy or claude for that front is alive (pgrep).\"; harness/README.md: \"exit 3 BUSY (a lock younger than 3 h)\". A lock is LIVE only if it is younger than 3 h and not stale by the routine rule.",
      "undo": "read-only"},
     {"name": "decisions-log", "scope": "global", "kind": "file_exists", "path": "docs/DECISIONS.md",
      "evidence": "docs/CHARTER.md section 8: \"Decisions get an id and a dated entry in docs/DECISIONS.md\"",

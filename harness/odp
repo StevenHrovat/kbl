@@ -21,7 +21,10 @@ KBL = os.path.dirname(HERE)
 COUNCIL_ROOT = os.environ.get("COUNCIL_ROOT", "/workspace/council")
 SESSIONS = os.environ.get("COUNCIL_SESSIONS", os.path.join(COUNCIL_ROOT, "opengoat", "sessions"))
 LOCK_DIR = os.environ.get("COUNCIL_LOCK_DIR", "/workspace/og-neon")
-LOCK_MAX_AGE = 3 * 3600
+LOCK_MAX_AGE = 3 * 3600          # harness `council lock`: a lock younger than 3 hours means "running"
+STEPS_STALE = 15 * 60            # routine staleness rule (see lock_state)
+PROC = os.environ.get("ODP_PROC", "/proc")
+LOCK_RUN = re.compile(r"routine run (\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})")
 MINT_FILE = os.environ.get("ODP_MINT_FILE", os.path.join(HERE, "SETUP-MINTED.json"))
 STAMP = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}$")
 
@@ -69,6 +72,70 @@ def sessions_since(d, stamp):
     return sorted(s for s in os.listdir(p) if STAMP.match(s) and s > stamp)
 
 
+def workers_alive():
+    """agy or claude processes, read straight from /proc (no subprocess).
+
+    The routine says "no agy or claude for that front is alive", but a process carries no front
+    label, so any live agy/claude counts for every front. That errs toward LIVE, never toward stale.
+    """
+    found = []
+    try:
+        pids = [p for p in os.listdir(PROC) if p.isdigit()]
+    except OSError:
+        return None
+    for p in pids:
+        try:
+            comm = open(os.path.join(PROC, p, "comm")).read().strip()
+        except OSError:
+            continue
+        if comm in ("agy", "claude"):
+            found.append(comm)
+    return found
+
+
+def lock_session(d, lf):
+    """The session folder the lock belongs to: the stamp in the lock's first line, else the newest folder of that front."""
+    base = os.path.join(SESSIONS, d)
+    try:
+        first = open(lf).readline()
+    except OSError:
+        first = ""
+    m = LOCK_RUN.search(first)
+    if m and os.path.isdir(os.path.join(base, "%s-%s%s" % m.groups())):
+        return os.path.join(base, "%s-%s%s" % m.groups()), "lock stamp"
+    if os.path.isdir(base):
+        ds = sorted(x for x in os.listdir(base) if STAMP.match(x))
+        if ds:
+            return os.path.join(base, ds[-1]), "newest session folder"
+    return None, "no session folder"
+
+
+def lock_state(d):
+    """LIVE or stale for a desk lock, aligned to council opengoat/ROUTINE.md (Harness):
+    'A lock is stale if steps.md is unchanged for 15 minutes and no agy or claude for that front is alive (pgrep).'
+    A lock 3 h old or more is stale by the harness's own `council lock` rule. Anything odp cannot read counts as LIVE."""
+    lf = os.path.join(LOCK_DIR, "session-%s.lock" % d)
+    if not os.path.exists(lf):
+        return True, "no lock file"
+    now = time.time()
+    age = now - os.path.getmtime(lf)
+    if age >= LOCK_MAX_AGE:
+        return True, "lock stale (age %d min >= 180)" % (age // 60)
+    sess, how = lock_session(d, lf)
+    steps = os.path.join(sess, "steps.md") if sess else None
+    if not steps or not os.path.exists(steps):
+        return False, "lock LIVE: steps.md not readable (%s, %s), so the routine's staleness test cannot run" % (how, sess or "-")
+    quiet = now - os.path.getmtime(steps)
+    if quiet < STEPS_STALE:
+        return False, "lock LIVE: steps.md changed %d min ago (< 15)" % (quiet // 60)
+    w = workers_alive()
+    if w is None:
+        return False, "lock LIVE: steps.md unchanged %d min, but /proc unreadable so workers cannot be checked" % (quiet // 60)
+    if w:
+        return False, "lock LIVE: steps.md unchanged %d min, but %d agy/claude process(es) alive" % (quiet // 60, len(w))
+    return True, "lock stale by the routine rule: steps.md unchanged %d min (>= 15), no agy/claude alive" % (quiet // 60)
+
+
 def run_check(c, d):
     k = c["kind"]
     if k == "file_exists":
@@ -98,11 +165,7 @@ def run_check(c, d):
         hit = ("layers/%s/DESK.md" % d) in open(probe).read()
         return hit, "council opengoat/ROUTINE.md %s layers/%s/DESK.md" % ("names" if hit else "does not name", d)
     if k == "lock_quiet":
-        lf = os.path.join(LOCK_DIR, "session-%s.lock" % d)
-        if not os.path.exists(lf):
-            return True, "no lock file"
-        age = time.time() - os.path.getmtime(lf)
-        return age >= LOCK_MAX_AGE, "lock %s, %d min old" % ("stale" if age >= LOCK_MAX_AGE else "LIVE", age // 60)
+        return lock_state(d)
     return False, "unknown kind " + k
 
 

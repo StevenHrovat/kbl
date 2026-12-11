@@ -136,6 +136,31 @@ sed -i -E 's/^- Open threads:.*$/- Open threads: dryrun changed/' $OT/root/layer
 $OG $OT/root/harness/odp mint --write > $OT/e2.txt
 M4=$(python3 -c "import json;print(json.load(open('$MF'))['id'])")
 case "$M4" in mint-4-*) echo "PASS (e2) open-threads change gives mint-4-<sha>";; *) echo "FAIL (e2) mint id $M4"; FAILS=$((FAILS+1));; esac
+echo; echo "## 9d. desk-lock-quiet follows the routine's stale-lock rule"
+# routine (Harness): "A lock is stale if steps.md is unchanged for 15 minutes and no agy or claude for that front is alive (pgrep)."
+LD=$T/odplock; mkdir -p $LD/locks $LD/proc $LD/sessions/pnp/2099-12-31-2358
+printf 'routine run 2099-12-31T23:58:00+01:00 front A\n' > $LD/locks/session-pnp.lock
+echo "| step |" > $LD/sessions/pnp/2099-12-31-2358/steps.md
+OL="env COUNCIL_ROOT=$OT/council COUNCIL_SESSIONS=$LD/sessions COUNCIL_LOCK_DIR=$LD/locks ODP_PROC=$LD/proc ODP_MINT_FILE=$OT/root/harness/SETUP-MINTED.json"
+cp $MF $OT/m4.json
+# (f) lock recent AND active (steps.md just written, no worker): blocks
+$OL $OT/root/harness/odp mint --write > $OT/f.txt; ok $? 3 "(f) recent + active lock: mint refuses"
+grep -q "^FAIL desk-lock-quiet      pnp   lock LIVE: steps.md changed" $OT/f.txt && echo "PASS (f) pnp lock reported LIVE (steps.md recent)" || { echo "FAIL (f) lock detail"; FAILS=$((FAILS+1)); }
+cmp -s $MF $OT/m4.json && echo "PASS (f) nothing written" || { echo "FAIL (f) mint file changed"; FAILS=$((FAILS+1)); }
+# (g) steps.md unchanged >= 15 min but a worker (agy) is alive: still LIVE, blocks
+touch -d '20 minutes ago' $LD/sessions/pnp/2099-12-31-2358/steps.md
+mkdir -p $LD/proc/4242; echo agy > $LD/proc/4242/comm
+$OL $OT/root/harness/odp mint --write > $OT/g.txt; ok $? 3 "(g) quiet steps but worker alive: mint refuses"
+grep -q "agy/claude process(es) alive" $OT/g.txt && echo "PASS (g) pnp lock reported LIVE (worker alive)" || { echo "FAIL (g) lock detail"; FAILS=$((FAILS+1)); }
+rm -rf $LD/proc/4242
+# (h) steps.md unchanged >= 15 min and no worker: stale by the routine rule, does not block
+$OL $OT/root/harness/odp mint --write > $OT/h.txt; ok $? 0 "(h) stale lock: mint not refused"
+grep -q "^PASS desk-lock-quiet      pnp   lock stale by the routine rule" $OT/h.txt && echo "PASS (h) pnp lock reported stale by the routine rule" || { echo "FAIL (h) lock detail"; FAILS=$((FAILS+1)); }
+# (i) steps.md missing: cannot judge, counts as LIVE
+mv $LD/sessions/pnp/2099-12-31-2358/steps.md $LD/steps.bak
+$OL $OT/root/harness/odp check > $OT/i.txt
+grep -q "steps.md not readable" $OT/i.txt && echo "PASS (i) unreadable steps.md counts as LIVE" || { echo "FAIL (i) missing steps.md"; FAILS=$((FAILS+1)); }
+mv $LD/steps.bak $LD/sessions/pnp/2099-12-31-2358/steps.md
 if [ "${1:-}" = "--real" ]; then
   echo; echo "## 8. one tiny real call to each worker"
   echo "Reply with exactly one line: the word OK. Do nothing else, use no tools." > $S/briefs/tiny.md

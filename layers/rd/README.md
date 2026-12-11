@@ -1,6 +1,6 @@
 # Layer `rd`: KBL's first knowledge layer (rare-disease reading links)
 
-Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-11-1646, highest link **L103**). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
+Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-11-1717, highest link **L104**). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
 
 ## What the layer holds
 1. `links.jsonl` — reading links from desk hand-ins: **(A, why, B)** with phase and graded yes-state r (DESIGN-v0). Each link has a witness. See the longer field notes in git history for the first three sessions; rebuild script: `council/.../2026-12-10-1900/build_kbl_rd.py`.

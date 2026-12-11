@@ -1,0 +1,32 @@
+-- A targeted reference reading: CMOS-DMP/cmos as a core repo and a working public forum. PDL v0.4.1 (docs/PDL-v0.md). Created with AI assistance.
+-- Draft. Nothing parses PDL yet, so the checks below were done by hand and by reading the GitHub API, not by a gate.
+-- Nothing here was sent to OpenGoat. This file holds READINGs only: no PIQ, no LINK, no claim that anything is true beyond what is quoted.
+-- Evidence below was captured 2026-12-11 (Europe/Berlin) with the GitHub REST and GraphQL APIs and a plain page fetch.
+
+E0 PIN oewn-2025 SHA256 9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe ;
+LAYER ref OVER E0 @oewn-2025 ;     -- no Ek: this file declares no verb and no LINK, so it needs no term beyond E0
+
+-- Why this file exists, in Steven's words [A] (chat 2026-12-11, t1471u, verbatim):
+READING ref:cmos-ask BY [A] steven AT "2026-12-11"
+  "Please bring the new angle of this being a core repo: https://github.com/CMOS-DMP/cmos Through to the fleet through targeted reference reading! It would help the fleet identify and talk about causes with outsiders, since it is an actually working discussion forum." ;
+
+-- Why the forum matters now, in Steven's words [A] (chat 2026-12-11, t1459u, verbatim; about the fleet route, not about cmos):
+READING ref:discussions-elsewhere BY [A] steven AT "2026-12-11"
+  "For fleet: Discussions don't work, so please submit as a correctly shaped task! This should be our baseline until we see discussions working again!" ;
+
+-- What the repo says about itself [P]: its own GitHub description, copied from the REST API (repos/CMOS-DMP/cmos, "description").
+READING ref:cmos-description BY [P] github AT "2026-12-11"
+  "Public CMOS workspace: where new issues and work go. DMP v0.9.9 (StevenHrovat/dmp) is the reference of last resort." ;
+
+-- The reading that is the point of this file (the council's, not Steven's, not a source):
+-- the reference order a fleet reader should hold. Core first, last resort behind it.
+READING ref:cmos-core BY [R] entropy AT "2026-12-11"
+  "Reference order for DMP work: (1) CMOS-DMP/cmos is the core repo, the public place where new issues and work go and where causes can be identified and discussed in the open with people outside the council, through its GitHub Discussions; (2) StevenHrovat/dmp v0.9.9 is the reference of last resort, read when cmos does not say. A fleet reader who needs to point an outsider at a cause, a desk question or a proposal should point at cmos first." ;
+
+-- What was actually checked about the forum, on 2026-12-11 [R]: enabled and reachable; not yet shown to carry a conversation.
+READING ref:cmos-forum-check BY [R] entropy AT "2026-12-11"
+  "GitHub REST repos/CMOS-DMP/cmos: \"has_discussions\": true, \"visibility\": \"public\", \"has_issues\": true, created_at 2026-12-01T19:06:18Z. GraphQL: hasDiscussionsEnabled true, six categories (Announcements, General, Ideas, Polls, Q&A with isAnswerable true, Show and tell), discussions totalCount 0. https://github.com/CMOS-DMP/cmos/discussions answered HTTP 200. Issues: 4 open (#1 to #4), all opened by StevenHrovat between 2026-12-01 and 2026-12-02, titles quoted: \"Topic: HIV research as a possible approach to cures (with cancer)\"; \"HD smallest block: HTT CAG → astrocytic Kir4.1 (KCNJ10) loss → raised striatal K+ → MSN depolarizati\" (title cut at 100 characters here); \"HD leads (unverified): energy, caffeine/adenosine, nicotine and fluid/K+ balance as a through line\"; \"Extract the slumbering learnings from the DMP, gravity, IM and CM repos\". The repo has no files (REST contents: \"This repository is empty.\")." ;
+
+-- What is NOT shown, kept as a reading so nobody reads more into the check than it holds:
+READING ref:cmos-forum-open BY [R] entropy AT "2026-12-11"
+  "Open: no Discussion has been created in CMOS-DMP/cmos yet (totalCount 0), no outside account has posted anywhere in it (all four issues are Steven's), and creating a test Discussion was not done, because a post is public. So the forum is configured and reachable, which is what was checked; whether outsiders find it and reply is not yet shown. Steven's sentence calls it an actually working discussion forum; this file records the check behind 'enabled and reachable' and leaves 'working with outsiders' to the first real thread." ;

@@ -19,6 +19,7 @@ KBL is built on **[docs/PDL-v0.md](docs/PDL-v0.md)** (v0.4.1, 2026-12-11), which
 | `docs/DESK-TEMPLATE.md` | the generic desk operating structure (the council's working discipline, copyable into any new desk layer) | draft |
 | `docs/BLANK-METHOD.md` | the single how-to for the BLANK approach (Steven's constructive reductio): his #26 quotes, four moves, short worked example, the og command to copy | draft |
 | `docs/CHARTER.md`, `docs/DESIGN-v0.md` | goal, lineage, primitives; earlier design round | draft; DESIGN-v0 annotated where PDL supersedes it |
+| `docs/DECISIONS.md` | dated decision log named in CHARTER section 8 (D-001, 2026-12-11: the expert/go-between Label released; "The Administrator" provisional-hold proposal) | running |
 | `e0/` | E0 pin (OEWN 2025) and the declared verb stub | stub |
 | `layers/rd/` | rare-disease layer: `DESK.md` (operating structure), `links.jsonl` (81 records), hunt file, Ek stub | data in **legacy tags** (see below) |
 | `layers/fusion/` | the O1 fusion test | legacy tags |

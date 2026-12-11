@@ -27,6 +27,7 @@ KBL is built on **[docs/PDL-v0.md](docs/PDL-v0.md)** (v0.4.1, 2026-12-11), which
 | `layers/council/` | council PDL data (GG ring: SAY, COUNT, ANSWER) | empty, rules only |
 | `harness/` | the council harness (tooling), see GOVERNANCE | unchanged |
 | `lean/toolkit/` | Lean bricks, parked | unchanged |
+| `vapi/` | the vAPI layer: faithful-transfer endpoints over PDL (spec, 11 endpoints, form gate `vapi/check.py`); the parked toolkit bricks re-declared as endpoints | draft v0.1 (branch `moin/vapi-v0.1`, not merged) |
 
 KBL starts from two earlier pieces of work by the same group (Steven Hrovat, the assistant Moin, and the advisors Claude Opus 5.5 and Gemini 4 Neon, "the council"):
 

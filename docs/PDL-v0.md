@@ -1,220 +1,247 @@
-# PDL v0.1: Problem Definition Language, the backbone of KBL (DRAFT)
+# PDL v0.2: Problem Definition Language, the IM language of KBL (DRAFT)
 
-**Status: v0.1 design draft, 2026-12-11. A proposal by Moin, not a decision. Nothing here is built, parsed or scored.** Every design choice below is **[I]** (the group's reading) unless it carries a source. Steven decides; section 7 lists what he needs to decide.
+**Status: v0.2 design draft, 2026-12-11. Still a proposal written by Moin, not a built or scored system.** v0.2 folds in Steven's answers to the v0.1 questions (2026-12-11, morning). Unless quoted verbatim, those answers reached this file **relayed by Moin** and are marked so. Every design detail that is not Steven's answer and not a source is a reading, tagged **[R]**. No parser exists.
 
-Tags as in the repo README: **[S]** Steven's own words, verbatim, with source; **[I]** an interpretation by the group, marked until Steven confirms it; **[R]** a measured result, with commit and file. (CHARTER also uses **[T]**, the task as given. The rd layer uses **[S]** for a paper quote; see section 3.)
+Previous version: v0.1, commit `ffd3bf9`. Changelog at the end (section 10).
 
-Read with: `README.md`, `docs/CHARTER.md`, `docs/DESIGN-v0.md`, `layers/rd/README.md`, `layers/rd/links.jsonl`, `layers/rd/hunt-hd-aspirin-chlorate.md`, `layers/fusion/O1-TEST.md`, `harness/GOVERNANCE.md`. Repo state read: commit `bac7e45`.
+## 0. Tags used in this file (the new set, section 2)
+**[A]** Author's own words (Steven), verbatim, with source. **[P]** from a verifiable, paper-like source (paper, spec file, commit + file). **[R]** a viable reading, not yet verified. **[AI]** raw AI/model output.
+"(relayed)" means Steven's decision as Moin passed it on, not his verbatim words.
 
----
-
-## 1. Why PDL, and the DDL analogy
-
-**[S]** (Steven, 2026-12-11, in chat, about 05:30 CET): "Let's develop PDL as the backbone of KBL, then it's right where it belongs! That means the base E0 and everything up from that will be constructed in a similar way, giving massive compatibility advantages!"
-**[S]** (Steven, same morning, in chat): "That also brings it under control and continued maintenance of the council, so take good care of it, please 😊"
-
-What set this off: Steven shared a Google Cloud post on BigQuery's **DDL** (Data Definition Language). DDL statements (`CREATE`, `ALTER`, `DROP`) declare the structure of data and resources in a language the system parses, so tools act on that structure directly and no human has to wire each step. (The post was read in chat and is not in this repo. Only the general idea of DDL is used here.)
-
-**The analogy [I]:**
-
-| | DDL | PDL (proposed) |
-|---|---|---|
-| Declares | the structure of **data** (tables, columns, types, constraints) | the structure of a **problem**: entities, claimed relations, the evidence each claim is bound to, and the assumptions still open |
-| Unit | a table or column definition | a **sentence**: one (A, why, B) link with its phase, weight, context, witnesses and echo check |
-| Base | the catalog / schema registry | **E0**, the label registry (proposed in section 5, open) |
-| Tools act on it | yes, the engine reads the schema | yes, retrieval, checking and council tooling read the sentences |
-| Unknowns | `NULL`: a missing value | **open assumption**: a proposition whose truth value is fixed today but unknown (section 4). DDL has nothing like it. |
-
-**PDL invents no new grammar [I].** It writes down the grammar KBL already uses by hand. The rd layer records every link as "**(A, why, B)** with phase and graded yes-state r (DESIGN-v0). Each link has a witness" (`layers/rd/README.md`, item 1). The hunt file writes the same thing as prose headings and bullets (`### L41. (A, why, B) — phase yes, r = 0.5 — context`, then `[S]` quote and `[I]` reading lines). `links.jsonl` writes it as JSON. PDL gives both forms one written grammar, so a hand-written link, a JSON record and (later) an OpenGoat row or a GUID claim become the same kind of declared object.
-
-**Grounding of each part in the repo:**
-* The triple and its phase: **[S, confirmed 2026-12-10, relayed by Moin]** "each link is a triple (A, why, B) with phase 0 = yes and pi = no" (CHARTER section 3, primitive 6).
-* Four sectors for the phase: **[S, confirmed 16:39]** (CHARTER 3a): yes 0, turn pi/2, no pi, `?` open 3pi/2.
-* The weight: **[S]** "+0.9 is the yes state of the 0...1 relatedness superposition." and the remainder is "undecided, as well as a measure of how much something can relate" (CHARTER primitives 10 and 11).
-* The "not": **[S]** "We try to map every meaning, not is an important part of that." (CHARTER primitive 5)
-* The card with one open slot: **[S]** "a card with one open slot, `R136a1`; refuted by one failing step" (D6 glossary, quoted in CHARTER section 4).
+Read with: `README.md`, `docs/CHARTER.md`, `docs/DESIGN-v0.md`, `layers/rd/README.md`, `layers/rd/links.jsonl`, `layers/rd/hunt-hd-aspirin-chlorate.md`, `layers/fusion/O1-TEST.md`, `harness/GOVERNANCE.md` (KBL at `bac7e45`). DMP sources: StevenHrovat/dmp at `4400cce` (local `/workspace/repos/dmp`), StevenHrovat/gravity at `e887d8b` (local `/workspace/repos/gravity`), notes `/workspace/dmp-notes/dmp-native.md`.
 
 ---
 
-## 2. The PDL sentence: field spec and grammar
+## 1. The organizing frame: two rings, one gate
 
-### 2.1 Fields of one sentence (`LINK`)
+### 1.1 What DMP says (grounded)
+* **IM, the Interstellar Medium.** [P] DMP `README.md` line 9: "[Gravity] proves DMP; [IM] is its medium." Lines 11–14: "DMP … translates intent through IM, the machine- and audit-readable **Interstellar Medium**, directly into CM … The names of 2026-10-25 (Direct Meaning Protocol, Intermediary Medium) are retired." (dmp-native.md line 23 also lists the retired names.) [P] gravity `docs/existence/existence.tex` line 609–610, the author on 2026-10-29: "IM was always the protocol that allowed fully verifiable internal traffic".
+  * *Correction to the brief:* the README lists the retired names as "Direct Meaning Protocol, Intermediary Medium". "Intermediary Meaning Protocol" does not occur in the files read.
+* **MW, Milky Way, the gate.** [P] DMP `05-milky-way.md` line 3: "Milky Way is the one door into CMOS, out of it and between its parts (constitution C1). It speaks IM ([04](04-im.md)), checks every message". [P] `01-constitution.md` line 815–818, C1 "No act bypasses the gate": "Every act between parts of CMOS, into it and out of it passes a point of use that the dual gate decides and the record covers." [P] `README.md` line 14–15: "Milky Way carries IM and checks every message, it does not define the language."
+* **GG, the outward protocol.** [P] D6 paper I.8 as quoted in dmp-native.md line 164: "the verified protocol between clusters of systems ... (no counterpart; used only in the Outlook)". [A] gravity `existence.tex` line 610: "I designed a protocol for linking CMOS clusters, I called it GG." [A] gravity `docs/mass-gap/weak-coupling/PREP.md` line 1177–1178: "Inward IM can move as just information, since it is in a boundary of binary existence, while outward IM, or GG in CMOS, needs existence/trust attached to it to be a valid act."
+  * **The letters GG are never expanded** in any file read. Only GG's function is given (dmp-native.md line 166 and section 4, open point 2: "GG: what do the letters stand for? Only "protocol for linking CMOS clusters" is given."). This draft does not expand them.
+  * *Physics reading, with its caveat:* "IM=strong+weak" and "GG=EM" occur in gravity `docs/balance/balance.tex` line 626–627 as "a first grouping of the forces … which electroweak unification groups the other way and which the 21:46Z message replaced". `docs/balance/checks.py` [B9] tests it. So it is a **superseded** first grouping. It does not ground anything in this draft.
+* **The inside/outside split.** [P] dmp-native.md line 170–171 (D6 XI.2): "IM change (inside) must stay inside the contracting class; GG change (outside) passes the gate first". That note itself marks the IM/GG identification as a reading.
 
-| Field | Required | Meaning | Today in `links.jsonl` | Today in hunt prose |
-|---|---|---|---|---|
-| `id` | yes | stable id, layer-prefixed (`rd:L41`) | `id` | `### L41.` |
-| `A`, `B` | yes | entity refs: E0 ids, or a quoted label if not yet in E0 | `A`, `B` (`label`, `id`) | first and third slot of the heading |
-| `why` | yes | the relation, a free word for now (closed vocabulary = open step) | `why` | middle slot |
-| `PHASE` | yes | `yes` (0) / `no` (pi) / `open` (3pi/2, `?`); `turn` (pi/2) reserved | `phase` (`yes`/`no`/`undecided`) | "phase **yes**" |
-| `R` | yes | yes-state weight in [0, 1] (CHARTER primitive 10); its formula is open (O11, O13, O16) | `r` | "r = 0.5" |
-| `UNDECIDED` | no | remainder: undecided and headroom, never counted as no (CHARTER primitive 11); default `1 - R` **[I]** | `undecided` | not written |
-| `CONTEXT` | no* | species, system, study type, disease model | `species`, `study` | "Species: … Study: …" bullet |
-| `SCOPE` | no | what the link claims to be (for example "reading: what paper X states, not a claim that the biology is true") | `scope` | status tags such as "**mouse only**" |
-| `WITNESS` | yes, at least 1 | tag + kind + source + optional span + text | `witnesses[]` (`tag`, `kind`, `paper`, `start`, `end`, `quote`, `note`) | `[S]` / `[I]` / `[R]` bullets |
-| `ECHO` | no* | independence check: `independent_of …`, `reflection_of … EXTRA_R 0`, or `unchecked` | `echo` (1 of 81 records) | "Echo check" bullets |
-| `GIVEN` | no | open assumptions this sentence depends on (section 4) | none | none |
-| `BEARS_ON` | no | readings, lenses or chain hops this sentence informs, not proves | partly in `scope` | chain table "Hop 5" |
-| `SESSION` | no | provenance: council session id | `session` | "NEW session …" |
+### 1.2 What Steven decided (relayed)
+"PDL becomes the official IM language for MW" (relayed). Steven's two-ring framing, also relayed: a **truth core** (PDL) inside, an **expressive wrapper** outside, and MW checking in the middle.
 
-\* Required for the rd layer by its own habit: every hunt link carries species/study. Echo is required in practice but often missing (see 2.4).
+### 1.3 The two rings, as KBL would build them [R]
+```
+            ┌──────────────── GG ring (outward, expressive wrapper) ────────────────┐
+            │  provenance, trust/existence attached, opinions, sources, extra data   │
+            │     ┌────────────── MW (the one door: checks every message) ───────┐   │
+            │     │      ┌──────── IM ring: PDL truth core (within a system) ──┐ │   │
+            │     │      │  E0 senses · declared verbs · signed-phase LINKs ·   │ │   │
+            │     │      │  PIQ (the one open ASSUME)  — checkable, Lean-able   │ │   │
+            │     │      └──────────────────────────────────────────────────────┘ │   │
+            │     └──────────────────────────────────────────────────────────────┘   │
+            └─────────────────────────────────────────────────────────────────────────┘
+```
+* **Inner ring, IM / PDL.** PDL statements are the verifiable spine. They are written so that a gate can check form mechanically (section 4.4). Inside a system, a PDL truth "can move as just information" ([A], PREP.md line 1177).
+* **Middle, MW.** The checker. It reads PDL and does not define it ("does not define the language", README line 15). In KBL terms [R]: the check tool, `og check`-style format and byte checks, and later a Lean check.
+* **Outer ring, GG.** A PDL truth crosses to another cluster (another repo, hub, team or the public) only inside a **GG envelope** carrying provenance and trust ("needs existence/trust attached to it to be a valid act", [A] PREP.md line 1178). That envelope is where KBL's expressive content lives: opinions, readings, sources, council talk, extra data (section 6).
 
-**[R]** Field use in the current rd layer (`layers/rd/links.jsonl` at `bac7e45`, 81 records, counted with a one-line Python key count): `id, A, why, B, scope, phase, r, undecided, witnesses` in 81 of 81; `session` 74; `answer, task, map_step` 41 (OpenGoat desk hand-ins); `species, study` 40; `hunt` 14; `note` 9; `echo` 1. Phases: yes 55, no 21, undecided 5. Witness (tag, kind): (S, source_quote) 93, (R, og_check) 41, (R, hub_verdict) 41, (I, interpretation) 21, (S, source_span_of_ask) 19, (I, review) 8, (R, check) 2. So the PDL fields above already cover every key in use. `answer / task / map_step` are desk-task fields, which PDL keeps as an `ANSWER { … }` block (left loose in v0.1).
+**Why this is more than an analogy [R].** DMP already separates an inside medium that is checked at one door from an outward act that needs trust attached. KBL needs the same split: a small checkable core, and a free, sourced wrapper.
 
-### 2.2 Other statements
+**What the frame does not settle (named, section 9).** (a) IM already has its own specification. `04-im.md` is "IM version 0: the encoding, the identities, the token, the envelope, the handshake, one message (the heartbeat), the verify rules and the refusal log", and line 25 reads "A version of IM is accepted at a door only when it carries the composition proof for itself". How PDL relates to IM v0 is open: a payload carried inside IM's envelope, a proposed IM version 1, or a KBL-local IM dialect. Before any version claims to be IM, it would need that composition proof. (b) GG's own specification is not in the files read. Section 6's envelope is a KBL proposal, not GG as specified. (c) Nothing here touches the DMP repo. Any wording that lands in DMP is Steven's act.
 
-PDL v0.1 has six statement kinds. Each exists today as a habit in a repo file:
+---
 
-| Statement | Declares | Grounded in |
+## 2. Claim-source tags (final set)
+
+[A] Steven, verbatim (2026-12-11, chat, message relayed to this executor): "Hmm, [S] would be better as [A] for Author, since it's more general. For AI output, we could just use the descriptive [AI]. Once a system is truly +AI, it can simply switch to [A], so we already have that easily baked in 😊"
+
+| Tag | Meaning (final, relayed except where quoted) | Replaces |
 |---|---|---|
-| `ENTITY` | a label in E0 (label, aliases, external id) | `links.jsonl` `A/B.label`, `A/B.id` (HGNC, ORPHA ids); CHARTER O3 (E0 registry) |
-| `LINK` | one sentence (2.1) | rd README item 1 |
-| `READING` | a reading by Steven or the group that is **not** a link | rd README: "Steven's uncited readings stay tagged as readings, never as links"; chain table: "Steven's COX-2 lens [S] 22:30 (lens, not a link)" |
-| `SEARCHED` | a scoped absence: a pair looked for and not found, with query and count | rd README: "absent pairs are logged with query counts"; "'searched, not found' (scoped), not 'witnessed absent'" |
-| `ASSUME` | an open assumption (section 4) | O1-TEST.md section 1 reason 1; vAPI card (CHARTER section 4) |
-| `LAYER` | a named, pinned set of statements over E0 (section 5) | `layers/rd`, `layers/fusion` |
+| **[A]** | Author's own words, verbatim, with source | old **[S]** (Steven's words) |
+| **[P]** | from a verifiable, paper-like source | old rd-layer **[S] `kind: source_quote`** (paper quotes) |
+| **[R]** | a viable reading, before verification | old **[I]** (interpretation) |
+| **[AI]** | raw AI / model output | the hunt file's ad-hoc **[M, model-only]** |
 
-### 2.3 Grammar (EBNF, v0.1)
+**The +AI rule.** [A] above: "Once a system is truly +AI, it can simply switch to [A]". [P] dmp-native.md line 162–163: +AI is "an intelligence that is DMP-complete: every act it lets out passes the one shared gate with the correct marker" (that note marks this as a reading, with only the edge in Lean). [R] So in PDL, `[AI]` → `[A]` is a change of who counts as an author. It happens once, when the system passes the gate. No single statement carries it.
 
+**Migration hazards (named, not resolved).**
+1. **Old [R] ≠ new [R].** In README, CHARTER, `links.jsonl` (43 witnesses: og_check 41, check 2) and the hunt file, the old [R] means "a measured result, with commit and file". In the new set, [R] means an unverified reading. A mechanical rename would turn verified results into readings. **No old [R] may be copied as new [R].** [R] Proposal: old measured results become **[P]** with `kind: check | og_check | hub_verdict` and a commit + file source. A commit is a verifiable source. This is a proposal, open question 9.4.
+2. **The [S] clash is gone.** The repo-wide [S] and the rd-layer [S] (`layers/rd/README.md`, Tags, and Open item 3) now split into [A] and [P].
+3. The repo README, CHARTER, DESIGN-v0, the rd README, the hunt file and `links.jsonl` all still use the old tags. This draft changes none of them. Migration is an open step.
+
+---
+
+## 3. E0: the base meaning layer, and the declared verbs
+
+### 3.1 Decision (relayed)
+E0 is the **open, WordNet-based base meaning layer: senses / synsets.** An `ENTITY` resolves to a WordNet meaning, not to a flat id. The verbs a statement may use are a **closed, declared set over E0**, not free-form.
+
+### 3.2 Grounding
+* [A] gravity `ROTATION.md` line 46 (CHARTER primitive 3): "…the en/decode needs to have a base E0 meaning embedding to map to."
+* [P] KBL lineage (CHARTER section 2): LIMIT run 10 used "OEWN leakage measure"; run 11's why-route gain sits "on queries whose renamings WordNet links (0.401 vs 0.307); where it is blind it equals the baseline (0.145)". Open English WordNet is already the group's measured lexical base. Its coverage is also the known limit and leak (CHARTER section 6, item 6: "Name the construction leak").
+* [P] The pinned file: OEWN 2025 edition, `english-wordnet-2025.xml.gz`, SHA-256 `9ca6d1dc…74ad3fe` (`limit/results/run10-oewn-fetch.json`, limit `d17025e`; licence CC BY 4.0, notice in `limit/docs/OEWN-NOTICE.md`). The local copy's hash matches (checked 2026-12-11).
+
+### 3.3 Statements [R]
+```
+ENTITY e0:<name> = SENSE oewn-<offset>-<pos> [ AS "<surface label>" ] ;
+ENTITY e0:<name> = UNDER oewn-<offset>-<pos> "<label>" ;      -- not in OEWN: anchored under its nearest sense, flagged
+VERB   v:<name>  = SENSE oewn-<offset>-v ARGS ( <type>, <type> ) [ INVERSE v:<name> ] ;
+E0 PIN oewn-2025 SHA256 9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe ;
+```
+A `LINK` may use only a declared `VERB`. A verb is declared once, pinned to a sense, and typed by its two argument kinds.
+
+### 3.4 What a lookup shows (OEWN 2025 file above, parsed 2026-12-11 with the Python standard library)
+| Label | OEWN 2025 | Gloss (first 70 chars) |
+|---|---|---|
+| glass | `oewn-14905454-n` | "a brittle transparent solid with irregular atomic structure" |
+| brittleness | `oewn-04946724-n` | "firm but easily broken" |
+| bendable | `oewn-01025983-s` | "capable of being bent or flexed or twisted without breaking" |
+| tasty | `oewn-02403682-a` | "pleasing to the sense of taste" |
+| impair (v) | `oewn-00263767-v` | "make worse or less effective" |
+| prostaglandin | `oewn-05422274-n` | "a potent substance that acts like a hormone and is found in many bodil…" |
+| prostaglandin J2 | **not in OEWN** | — |
+| proteasome | **not in OEWN** | — |
+
+So Steven's glass examples resolve fully. The rd layer's domain terms often do not. **WordNet cannot be the whole of E0 for biomedicine** without an extension rule. `UNDER` (anchor below the nearest sense) is a proposal. Others are possible: external ids such as HGNC/ORPHA/ChEBI, already in `links.jsonl`, or an OEWN-style local extension. Open question 9.5.
+
+### 3.5 The closed verb set: starting inventory [R]
+The current rd `why` values are free text (examples in `links.jsonl`: "impairs", "associated_with", "any stated link", "hub (PPI-integrated) of"). [R] Proposed first step: harvest every distinct `why` from the 81 records and the hunt headings, map each to a declared `VERB` with an OEWN verb sense, and park the ones that do not map. Nothing is harvested yet. Until then, v0.2 declares only what the L41 example needs (`v:impair`).
+
+---
+
+## 4. The signed-phase sentence
+
+### 4.1 Decision (relayed)
+A relation is written as a **signed phase. Sign = truth value; magnitude = confidence.** `?` (unsigned) = undecided / open. Steven's examples, relayed: `+0.9 glass brittleness` (true, strongly held); `-0.9 glass is bendable` (false, strongly held); `glass? tasty` (undecided). The +0.9 example goes back to [A] CHARTER primitive 9 (2026-12-10 16:39): "more like "glass is +0.9 entangled with brittle", so how related two or more concepts are!"
+
+### 4.2 The unification
+v0.1 had two fields, `PHASE` (yes 0 / no π / open) and `R` (yes-state weight) plus `UNDECIDED`. v0.2 folds them into one value, `s`:
+
+| v0.1 | v0.2 signed phase `s` | Complex form (CHARTER 3a: r·e^{iφ}) |
+|---|---|---|
+| PHASE yes, R r | `+r` | r·e^{i0} = +r |
+| PHASE no, R r | `−r` | r·e^{iπ} = −r |
+| PHASE open / `links.jsonl` `"undecided"` | `?` | held off the real line (the `?` sector, CHARTER 3a; DESIGN-v0 P4) |
+| UNDECIDED u | `1 − |s|`, implied, not written | — |
+
+[R] Read as a complex number, a signed phase is CHARTER 3a's factor r·e^{iφ} with φ restricted to {0, π}. The sign is the phase and |s| is the modulus. So yes/no and weight were always one number, and v0.1 only stored it in two fields. Double negation still works by multiplication ((−)·(−) = +, DESIGN-v0 item 6), and `?` still must not compose (DESIGN-v0 item 11).
+
+### 4.3 Grammar (EBNF, v0.2)
 ```ebnf
-document   = { statement } ;
-statement  = ( entity | link | reading | searched | assume | layer ) ";" ;
+document  = { statement } ;
+statement = ( entity | verb | e0pin | link | piq | reading | searched | layer | say ) ";" ;
 
-entity     = "ENTITY" eid "=" string [ "ALIAS" string { "," string } ] [ "XID" xid ] ;
-link       = "LINK" id ":" "(" term "," why "," term ")"
-             "PHASE" phase
-             "R" weight [ "UNDECIDED" weight ]
-             [ "CONTEXT" "{" kv { "," kv } "}" ]
-             [ "SCOPE" string ]
-             witness { witness }
-             [ echo ]
-             [ "GIVEN" aid { "," aid } ]
-             [ "BEARS_ON" ref { "," ref } ]
-             [ "SESSION" token ]
-             [ "ANSWER" "{" kv { "," kv } "}" ] ;
-reading    = "READING" id "BY" tag who [ "AT" token ] ( string | "TEXT_NOT_IN_REPO" ) ;
-searched   = "SEARCHED" "(" term "," why "," term ")" "IN" token "QUERY" string "HITS" int
-             [ "SCREENED" int ] [ "SESSION" token ] ;
-assume     = "ASSUME" aid ":" string
-             "FIXED" fixed_why
-             "STATUS" ( "unknown" | "true" | "false" )
-             [ "REFUTED_BY" string ]
-             [ "SOURCE" source ] [ "RESOLVED_BY" source ] ;
-layer      = "LAYER" lname "OVER" "E0" [ "@" hash ] [ "USES" lname { "," lname } ] ;
+entity    = "ENTITY" eid "=" ( "SENSE" synset [ "AS" string ] | "UNDER" synset string ) ;
+verb      = "VERB" vid "=" "SENSE" synset "ARGS" "(" token "," token ")" [ "INVERSE" vid ] ;
+e0pin     = "E0" "PIN" token "SHA256" hex ;
 
-term       = eid | string ;                        (* string = label not yet in E0 *)
-why        = token | string ;
-phase      = "yes" | "no" | "open" | "turn" ;     (* 0, pi, 3pi/2, pi/2; "turn" reserved *)
-weight     = number ;                              (* 0 <= w <= 1 *)
-witness    = "WITNESS" "[" tag "]" kind [ source [ span ] ] string ;
-tag        = "S" | "I" | "R" ;
-kind       = "source_quote" | "steven_words" | "interpretation" | "review"
-           | "og_check" | "hub_verdict" | "check" | "source_span_of_ask" | token ;
-source     = ( "PMID" int ) | ( "PMC" int ) | ( "COMMIT" hex [ path ] ) | ( "HAND_IN" hex ) | string ;
-span       = "@" int ".." int ;                    (* byte offsets, as links.jsonl start/end *)
-echo       = "ECHO" ( "independent_of" ref { "," ref }
-                    | "reflection_of" ref "EXTRA_R" number
-                    | "unchecked" ) [ string ] ;
-fixed_why  = string ;                              (* why the truth value is fixed today *)
-id         = lname ":" token ;   eid = "e0:" token ;   aid = "A:" token ;   ref = id | aid ;
-kv         = token ":" ( token | string | number ) ;
+link      = "LINK" id ":" sphase "(" eid "," vid "," eid ")"
+            [ "CONTEXT" "{" kv { "," kv } "}" ] [ "SCOPE" string ]
+            witness { witness }
+            [ echo ] [ "GIVEN" pid ] [ "BEARS_ON" ref { "," ref } ] [ "SESSION" token ] ;
+sphase    = ( "+" | "-" ) magnitude | "?" ;          (* magnitude in (0, 1]; "?" = unsigned *)
+magnitude = number ;
+compact   = sphase eid [ vid ] eid ;                 (* Steven's short form: "+0.9 glass brittleness" *)
+
+piq       = "PIQ" pid ":" string "FIXED" string "SEEMS" ( "viable" | "unclear" )
+            "CHECK" string [ "SOURCE" source ]
+            [ "COLLAPSED" "TO" id ] ;                (* set once checked, section 5 *)
+
+reading   = "READING" id "BY" tag who [ "AT" token ] ( string | "TEXT_NOT_IN_REPO" ) ;
+searched  = "SEARCHED" "(" eid "," vid "," eid ")" "IN" token "QUERY" string "HITS" int [ "SESSION" token ] ;
+layer     = "LAYER" lname "OVER" "E0" "@" token [ "USES" lname { "," lname } ] ;
+say       = "SAY" who [ "ON" ref { "," ref } ] "[" tag "]" free_text ;   (* council layer, section 6 *)
+
+witness   = "WITNESS" "[" tag "]" kind [ source [ span ] ] string ;
+tag       = "A" | "P" | "R" | "AI" ;
+kind      = "author_words" | "source_quote" | "check" | "og_check" | "hub_verdict"
+          | "reading" | "review" | "model_output" | "source_span_of_ask" | token ;
+source    = "PMID" int | "PMC" int | "COMMIT" hex [ path ] | "HAND_IN" hex | string ;
+span      = "@" int ".." int ;
+echo      = "ECHO" ( "independent_of" ref { "," ref } | "reflection_of" ref "EXTRA_R" number | "unchecked" ) [ string ] ;
+synset    = "oewn-" digits "-" ( "n" | "v" | "a" | "s" | "r" ) ;
+id = lname ":" token ;  eid = "e0:" token ;  vid = "v:" token ;  pid = "PIQ:" token ;  ref = id | pid ;
 ```
+The compact form is sugar. `+0.9 glass brittleness` expands to `LINK _ : +0.9 (e0:glass, v:<declared>, e0:brittleness)`, plus witnesses before it can pass the gate. Which verb the compact form implies when none is written (for glass–brittleness, perhaps the WordNet attribute relation) is open question 9.6.
 
-Write rules **[I]**: one statement per block, keywords in capitals, `--` starts a comment, quotes are byte-exact (as in `links.jsonl`, `offsets_rechecked`). A PDL file and `links.jsonl` should convert into each other with no loss. That round trip is the first test to write; nothing is built yet.
+### 4.4 Gate checks (what MW-style checking can do without judging meaning) [R]
+1. Every `ENTITY` resolves to a sense in the pinned E0, or carries an explicit `UNDER` flag. Every `LINK` uses a declared `VERB`.
+2. `sphase` is `?` or a sign with magnitude in (0, 1].
+3. Every `[P] source_quote` has a source. With a span, the bytes match the fetched text (as `og_check` does today: "PASS (answer format and quote bytes; not meaning)", `links.jsonl`).
+4. A signed (`+`/`−`) LINK needs at least one `[P]` or `[A]` witness. `[R]` and `[AI]` alone can only make `?`.
+5. `ECHO reflection_of` forces `EXTRA_R 0` (as the L50 record: `"extra_r": 0`).
+6. A LINK `GIVEN` an uncollapsed PIQ is held at `?` for voting (section 5), whatever sign it carries.
+7. `SAY` statements are never inputs to checks 1–6 (section 6).
 
-### 2.4 Checks a tool can run on a sentence (no meaning judged) [I]
-1. Every `[S] source_quote` has a `source`. With a `span`, the bytes match the fetched text. (`og_check` does this today: "PASS (answer format and quote bytes; not meaning)", `links.jsonl`.)
-2. `R + UNDECIDED <= 1`, and a `no` never comes from the remainder (CHARTER primitive 11).
-3. A `READING` is never the target of a `WITNESS` and never counted as a link (rd README).
-4. `ECHO reflection_of` forces `EXTRA_R 0` (as L50: `{"reflection_of": "PMID 42409247 (L33) …", "extra_r": 0}`).
-5. A `LINK` with `GIVEN` on an assumption whose status is `unknown` is held open (section 4.3).
-6. Echo coverage is low (1 of 81 JSON records carry `echo`; the hunt prose has more echo checks than the JSON). This is a gap, and PDL makes it countable.
+[R] These are the form checks the DMP texts assign to a gate: hash and TTL "certify integrity and freshness, NOT meaning" (dmp-native.md line 172, D6 XI.3). Whether some of them can be stated in Lean is open (the "Lean-checkable" target is Steven's framing, relayed; nothing is in Lean yet).
+
+### 4.5 [P] What the current data already holds (v0.1 count, unchanged)
+`layers/rd/links.jsonl` at `bac7e45`, 81 records: `id, A, why, B, scope, phase, r, undecided, witnesses` 81/81; `session` 74; `answer, task, map_step` 41; `species, study` 40; `hunt` 14; `note` 9; `echo` 1. Phases: yes 55, no 21, undecided 5. Witness (old tag, kind): (S, source_quote) 93, (R, og_check) 41, (R, hub_verdict) 41, (I, interpretation) 21, (S, source_span_of_ask) 19, (I, review) 8, (R, check) 2. Under v0.2 the 81 records map to: 55 `+r`, 21 `−r`, 5 `?`. That mapping is mechanical and not yet run.
 
 ---
 
-## 3. Evidence and claim sources
+## 5. PIQ: the Problem in Question
 
-PDL reuses the three repo tags with their README meaning, unchanged:
-* **[S]** Steven's own words, quoted verbatim with source.
-* **[I]** an interpretation by the group, marked until Steven confirms it.
-* **[R]** a measured result, with commit and file.
+### 5.1 Decision (relayed)
+**PIQ = the single open assumption in a problem**: the proposition whose truth value is fixed today but unknown, which the whole PDL layer stack exists to resolve. When a PIQ that "seems viable" is checked, it **collapses into its link with a definite truth phase**.
 
-**A clash already in the repo, kept visible and not resolved here.** The rd layer uses **[S]** for a *paper quote* (`kind: source_quote`), "Repo-wide README [S] = Steven's words — kept apart by `kind`" (`layers/rd/README.md`, Tags). Its Open item 3 reads: "Leave the open repo-wide **[S]** clash naming for Steven."
-PDL v0.1 therefore makes `kind` **mandatory** on every witness, so `[S] steven_words` and `[S] source_quote` cannot be confused by a tool. **[I]** Choosing a new letter, or keeping S + kind, is Steven's call (section 7, question vi).
+### 5.2 Grounding
+* [P] `layers/fusion/O1-TEST.md` section 1, reason 1: "A D5 O1 has a truth value that is fixed today and only unknown." The same file says this criterion is Opus's reading with Moin's agreement, not a D5 row. With Steven's PIQ decision it is now his definition for PDL (relayed). The D5 lineage stays a reading.
+* [A] D6 glossary (CHARTER section 4): "a card with one open slot, `R136a1`; refuted by one failing step". [P] `im/arsenal/Arsenal/Problems.lean` line 17, quoted in dmp-native.md line 39: "One DMP-native shape for every problem (`Card`): a name and a statement."
+* [A] dmp discussion #26, comment 49 (2026-11-28 15:39 CET): "…It should also be the default assumption, where a box-like O1 is needed!"
 
-Other rules carried over from the repo:
-* An **[I]** never raises R by itself. R comes from witnesses (DESIGN-v0 section 1, item 2: "r is derived from counts and graph shape").
-* **[R]** witnesses are format/verdict checks (`og_check`, `hub_verdict`) or analyses with commit and file (for example the GSE3790 CDKN1A check in the hunt file). They say nothing about meaning unless the result says so.
-* Model output (the AlphaFold entry in the hunt file is tagged **[M, model-only — not a source link]**) is not one of the three tags. **[I]** PDL v0.1 records it as `WITNESS [I] model …` and never as a link witness. Whether `[M]` becomes a fourth tag is open.
-
----
-
-## 4. The open-assumption primitive
-
-This is the part PDL adds beyond DDL. A database `NULL` says "no value stored". An open assumption says "the value exists and is fixed today, but we do not know it, and we have named what would settle it."
-
-### 4.1 Grounding (what the repo says, and only that)
-* **O1 criterion.** `layers/fusion/O1-TEST.md`, section 1, reason 1: "A D5 O1 has a truth value that is fixed today and only unknown." It contrasts "statements about a mathematically defined object" (D5 II.2.6, III.5.6) with statements that "quantif[y] over machines or plants that do not exist yet", which have "no truth value until something is built". The same file says this criterion "is Opus's reading and Moin's agreement, not a D5 row". So it is **[I]** here too.
-* **The card.** **[S]** D6 glossary: "a card with one open slot, `R136a1`; refuted by one failing step". `READINGS.md`: "the slot a named hypothesis `R136a1`, never an axiom" (both quoted in CHARTER section 4).
-* **Box-like O1.** **[S]** dmp discussion #26, comment 49 (2026-11-28 15:39 CET): "This Type native vAPI approach IS the BLANK Approach! It should also be the default assumption, where a box-like O1 is needed!" (CHARTER section 4).
-* **`?` must not compose.** DESIGN-v0 section 1, item 11 (both council members): "`?` must not compose (a multiplicative `?` would turn two unknowns into a no, since (+-i)^2 = -1)". P4: a held link "is reached and named in the card, but does not vote and does not compose".
-* **Tick.** CHARTER primitive 4: **[S]** "Decay is equal to a step forward in causality, so the uncertainty of this moment decays into certainty and thus a tick happens."
-
-### 4.2 Declaring an assumption [I]
+### 5.3 How it works [R]
 ```
-ASSUME A:<name> : "<one proposition>"
+PIQ PIQ:<name> : "<one proposition>"
   FIXED "<why its truth value is fixed today>"
-  STATUS unknown
-  REFUTED_BY "<the one failing step that would settle it false>"
-  SOURCE <where the proposition is stated> ;
+  SEEMS viable
+  CHECK "<the one step that settles it>" ;
 ```
-Admission rule **[I]** (from the O1-TEST criterion): `FIXED` must name an object that exists today, such as a mathematical definition, a recorded dataset or a published text. A statement over things not yet built is rejected as an assumption and recorded as a milestone `READING`. One assumption has **one** proposition and **one** `REFUTED_BY` step (the card shape). If it needs several open steps, it is several assumptions (O1-TEST reason 2: "Each card has several open steps, not one").
+* **Admission.** `FIXED` must name something that exists today (a definition, a recorded dataset, a published text). A statement over things not yet built is not a PIQ. It is recorded as a milestone `READING` (O1-TEST reason 1, fusion example). One proposition and one `CHECK` (the card shape). If it needs several open steps, it is several problems or several layers, which brings in question 9.1.
+* **Unchecked.** The PIQ is `?`. Links that carry `GIVEN PIQ:x` are held at `?` for voting. They are reached and named, but they do not vote and do not compose (DESIGN-v0 item 11, P4). Their own signs stay written.
+* **Collapse.** The check runs and the PIQ becomes a `LINK` with a definite sign, `+|s|` (true) or `−|s|` (false). |s| is the confidence the check supports. The PIQ gets `COLLAPSED TO <link id>`, so history keeps both. [A] CHARTER primitive 4: "Decay is equal to a step forward in causality, so the uncertainty of this moment decays into certainty and thus a tick happens." [R] A collapse is that tick.
+* **Dependants after collapse.** Collapse to `+` releases the held links with their written signs. Collapse to `−` withdraws them to `?`. It does **not** flip them to `−`, because a false premise removes support without proving the opposite. A `−` link needs its own witness (DESIGN-v0 item 1). This is v0.1's rule, kept [R].
+* A PIQ never collapses on `[R]` or `[AI]` alone, and never by vote.
 
-Example, admitted (text quoted in O1-TEST.md, D5 II.2.6):
+Example (admitted; text as quoted in O1-TEST.md, D5 II.2.6):
 ```
-ASSUME A:d5-II.2.6 : "O1 is c above (mu-1)/(mu+1) for every outside"
+PIQ PIQ:d5-II.2.6 : "O1 is c above (mu-1)/(mu+1) for every outside"
   FIXED "statement about a mathematically defined object (O1-TEST.md reason 1)"
-  STATUS unknown
-  SOURCE "D5 II.2.6, as quoted in layers/fusion/O1-TEST.md" ;
--- REFUTED_BY: not written; the D5 text is not in this repo (open step)
+  SEEMS viable
+  CHECK "TEXT_NOT_IN_REPO: the D5 refuting step is not in KBL (open step)" ;
 ```
-Example, rejected at declaration (O1-TEST.md reason 1):
-```
--- REJECTED as ASSUME: "every shot of a sustained 10 Hz run" quantifies over a machine that does not exist yet
-READING fusion:nif-milestone BY [I] group AT "2026-12-10" "engineering milestone, not an O1 (O1-TEST.md)" ;
-```
-
-### 4.3 How a sentence depends on it, and how it resolves [I]
-* A `LINK … GIVEN A:x` is **conditional**. While `A:x` is `unknown`, the link is held in the open sector: it is reached and named, it does **not** vote in Re Z, and it does **not** compose with other open links (DESIGN-v0 item 11 and P4). Its own `PHASE` and `R` are kept as written, so nothing is lost.
-* **Resolves true** (a `RESOLVED_BY` source with an [R] or [S] witness): the link takes its declared phase and weight. **[I]** This is a tick in the sense of CHARTER primitive 4, uncertainty decaying into certainty, count +1.
-* **Resolves false**: the link is **withdrawn to `open`, not flipped to `no`**. A false premise removes the support for a conclusion. It does not prove the opposite. A `no` needs its own witness (DESIGN-v0 item 1: a yes and a no "stay two links … never averaged").
-* An assumption never resolves by an [I] alone, and never by a vote among readers.
-* Each resolution is a statement change, so it shows in git history. **[I]** That history is the step ledger (`explain`, CHARTER section 5).
-
-What 4.3 does **not** settle: whether "held open" uses Opus's `?` in Im Z or Neon's defer-to-v1 (DESIGN-v0 section 2, "Sector map: adopt?"), and how an rd open step such as an unwitnessed chain hop (empirical, not mathematical) relates to an O1-type assumption. Both are in section 7.
 
 ---
 
-## 5. E0 and the layers in one grammar
+## 6. The council layer: expressive, not a cage
 
-**Not settled. E0 has no formal definition in this repo.** What the repo says:
-* **[S]** "…the en/decode needs to have a base E0 meaning embedding to map to." (gravity `ROTATION.md` line 46, CHARTER primitive 3)
-* CHARTER section 2: "E0 v0 is a default registry, untuned and not Steven's design."
-* CHARTER section 5: replace E0 v0 by "a registry with a documented construction and a version/hash (O3)". O3: "how labels and aliases are built, versioned and pinned."
-* LIMIT run 9 used "E0 + resolver" (CHARTER lineage table). The vETM design attaches spokes to E0 "through a vII typed vAPI" (limit `docs/vETM-E0-CLM-design.md`, CHARTER section 4; there marked [I], format Moin's).
+### 6.1 Decision (relayed)
+The council can speak in PDL, but opinion and creative expression must stay sayable, "or the thing loses its usefulness" (relayed). The council layer is soft and expressive, not restrictive.
 
-**Proposal [I], for Steven to accept, change or reject:**
-1. **E0 is the layer of `ENTITY` statements**: one per label, with aliases and an external id (HGNC, ORPHA, … as `links.jsonl` already uses), pinned by a content hash. E0 holds labels only and makes no claims, which matches "nothing about the content can be said other than it's Existence/Count" (CHARTER primitive 3).
-2. **Every higher layer is a `LAYER … OVER E0 @hash`**: a set of `LINK / READING / SEARCHED / ASSUME` statements whose terms resolve to E0 ids. `rd` and `fusion` are layers today. A layer may `USE` another layer's ids, so a fusion `ASSUME` and an rd `LINK` can sit in one walk.
-3. **Compatibility** (Steven: "massive compatibility advantages") comes from one rule: two layers compose when their terms resolve in the same pinned E0. Links never copy labels across. A term still written as a quoted label is a named open step ("not yet in E0"). Example: L41's A and B have `"id": null` in `links.jsonl`.
-4. **Council layer** (from Steven's "brings it under control and continued maintenance of the council"): the council's own open steps (CHARTER O1–O16), hops and lessons could be `ASSUME / READING / LINK` statements in a `council` layer. Then "what is open" becomes a query and stops being a hand count. Changes would follow `harness/GOVERNANCE.md`: a test in `dryrun.sh`, a changelog line, and no rule changes without Moin and Steven. **[I]**, nothing built.
+### 6.2 Grounding
+[A] (Steven, 2026-12-11, chat): "That also brings it under control and continued maintenance of the council, so take good care of it, please 😊". [A] `harness/GOVERNANCE.md`: "The council harness is also a part of KBL, and should be maintained and upgraded as such, under the purview of the council."
 
-Open inside this proposal: whether E0 is "a meaning embedding" (Steven's word) or a registry (the repo's v0), or a registry that an embedding decodes against. **That is exactly what Steven must say** (section 7, question iv).
+### 6.3 Design [R]: it lives in the GG ring, not the IM core
+* **`SAY`** is free text with a speaker and a tag, optionally pinned `ON` a link, PIQ or reading: `SAY opus ON rd:L41 [R] "I think the lens is two-edged; L55 cuts the other way."` No verb set, no E0 resolution, no sign. **Opinion, doubt, jokes and creative leaps are all valid `SAY`s.**
+* A `SAY` never changes a sign, never collapses a PIQ, and never counts as a witness (gate check 7). It can **propose**: a SAY may carry a draft LINK in quotes, which becomes real only when written as a LINK with its own witnesses.
+* So the council talks freely in the outer ring, and only what passes the gate enters the inner ring. That is the IM/GG split again: an opinion can travel, but always as a sourced, attributed GG act, never as a core truth.
+* Maintenance (open steps, hops, lessons) can be `READING`/`PIQ`/`SAY` statements in a `council` layer. Changes follow `harness/GOVERNANCE.md` (a test in `dryrun.sh`, a changelog line, no rule changes without Moin and Steven). Nothing is built.
+
+### 6.4 The GG envelope (proposal; GG's own spec is not in the files read) [R]
+```
+GG FROM <cluster> TO <cluster> TRUST <signature/identity ref> AT <time> TTL <duration>
+   CARRIES <link or piq id> { SAY … } { SOURCE … } ;
+```
+The fields follow the DMP words "existence/trust attached" ([A] PREP.md line 1178) and "TTL — time to live: how long a certified act stays valid" (D6 I.8, as quoted in dmp-native.md line 167). The concrete shape is Moin's.
 
 ---
 
-## 6. Worked example: L41, prose and PDL side by side
+## 7. E0 and the layers
 
-**Current prose** (`layers/rd/hunt-hd-aspirin-chlorate.md`, lines 524 to 528, verbatim):
+[R], building on the 3.1 decision: E0 is the pinned OEWN sense layer plus declared VERBs and `UNDER` anchors. Every higher layer is `LAYER <name> OVER E0 @oewn-2025 …` (rd, fusion, council). Two layers compose when their terms resolve in the same pinned E0. A term without a sense is a countable open step. Example: in `links.jsonl`, L41's A and B have `"id": null`.
+
+---
+
+## 8. Worked example: L41, prose and PDL v0.2 side by side
+
+**Current prose** (`layers/rd/hunt-hd-aspirin-chlorate.md`, lines 526–530 at `93a7f27` (524–528 at `bac7e45`), verbatim; it still uses the old tags):
 
 > ### L41. (prostaglandin J2, impairs, 26S proteasome assembly and activity) — phase **yes**, r = 0.5 — **human neuroblastoma cells** — NEW session 2026-12-10-2300 (hop 5, Steven's COX-2 lens)
 >
@@ -222,60 +249,69 @@ Open inside this proposal: whether E0 is "a meaning embedding" (Steven's word) o
 > - **[S]** PMID 16737963 (2006) J Biol Chem: "We demonstrate that PGJ2 impairs 26 S proteasome assembly, which is an ATP-dependent process." / "This increase failed to overcome PGJ2 inhibition of 26 S proteasome activity." / "PGJ2 triggered a "repair" response including increased expression of heat shock, protein folding, stress response, detoxification and cysteine metabolism genes."
 > - **[I]** A COX-pathway product (PGJ2, a PGD2 metabolite) acts on an assembly step of the protein-quality machinery. This is a source for the general shape of Steven's 22:30 reading, not for HD: no HTT or polyQ in the paper's abstract. Opus review: the abstract's ubiquitin-aggregation sentence is the lab's own earlier result (self-citation), so it is left out of B; that PGJ2 is a COX-pathway product is not stated in this abstract (L42 supplies the COX sensitivity). Direction matters: L41/L42 show COX products **disrupting** assembly, not COX-2 **verifying** it, so they bear on a different claim than the lens as Steven phrased it.
 
-(The JSON form is `layers/rd/links.jsonl` line 61, id `rd-hunt-L41-PGJ2-impairs-26S-proteasome-assembly`: `r 0.5`, `undecided 0.5`, `scope "hunt: L33 hop 5 COX-2 lens (Steven 22:30 [S])"`, A/B `id: null`.)
-
-**PDL v0.1:**
+**PDL v0.2:**
 ```
-ENTITY e0:pgj2      = "prostaglandin J2 (PGJ2)" ;                 -- XID: none yet (links.jsonl id null)
-ENTITY e0:p26s-asm  = "26S proteasome assembly and activity" ;   -- XID: none yet
+E0 PIN oewn-2025 SHA256 9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe ;
+ENTITY e0:pgj2     = UNDER oewn-05422274-n "prostaglandin J2 (PGJ2)" ;              -- prostaglandin; PGJ2 not in OEWN
+ENTITY e0:p26s-asm = UNDER oewn-00913832-n "26S proteasome assembly and activity" ; -- anchor "assembly" (act of constructing) is a [R] guess; proteasome not in OEWN
+VERB   v:impair    = SENSE oewn-00263767-v ARGS (agent, process) ;                 -- "make worse or less effective"
 
-READING rd:hop5-lens BY [S] steven AT "2026-12-10 22:30" TEXT_NOT_IN_REPO ;
-  -- "Steven's COX-2 lens [S] 22:30 (lens, not a link)", chain table; verbatim words not in this file: open step
+READING rd:hop5-lens BY [A] steven AT "2026-12-10 22:30" TEXT_NOT_IN_REPO ;
 
-LINK rd:L41 : (e0:pgj2, impairs, e0:p26s-asm)
-  PHASE yes
-  R 0.5 UNDECIDED 0.5
+LINK rd:L41 : +0.5 (e0:pgj2, v:impair, e0:p26s-asm)
   CONTEXT { species: human, system: "SK-N-SH neuroblastoma", study: in_vitro,
             disease: "none named (no HTT or polyQ in abstract)" }
   SCOPE "hunt: L33 hop 5 COX-2 lens"
-  WITNESS [S] source_quote PMID 16737963
+  WITNESS [P] source_quote PMID 16737963
     "We demonstrate that PGJ2 impairs 26 S proteasome assembly, which is an ATP-dependent process."
-  WITNESS [S] source_quote PMID 16737963
+  WITNESS [P] source_quote PMID 16737963
     "This increase failed to overcome PGJ2 inhibition of 26 S proteasome activity."
-  WITNESS [S] source_quote PMID 16737963
+  WITNESS [P] source_quote PMID 16737963
     "PGJ2 triggered a \"repair\" response including increased expression of heat shock, protein folding, stress response, detoxification and cysteine metabolism genes."
-  WITNESS [I] interpretation
+  WITNESS [R] reading
     "A COX-pathway product touches an assembly check (26S proteasome assembly). Not HD, not HTT; PubMed PGJ2/15d-PGJ2/cyclopentenone PG AND (huntingtin OR polyglutamine OR huntington) = 0 this session."
-  WITNESS [I] review
+  WITNESS [R] review
     "Opus review: ubiquitin aggregation in this abstract is the lab's own earlier result (self-citation), so it is not in B. That PGJ2 is a COX-pathway product is not stated in this abstract (L42's abstract calls the J2 series PGD2 metabolites and shows COX-inhibitor sensitivity). L41/L42 show COX products disrupting assembly, not COX-2 verifying it."
   ECHO independent_of rd:L42, rd:L49
     "L42 entry: 'Independent lab from L41.'; session 2026-12-11-0001 echo check: L49 'not a reflection of L41/L42'. The L41 entry itself has no echo line."
   BEARS_ON rd:hop5-lens
   SESSION 2026-12-10-2300 ;
-```
-(The two `[I]` witnesses are the `links.jsonl` notes, byte-exact; the three `[S]` quotes match both the hunt file and `links.jsonl`.)
 
-What the encoding makes visible that the prose hides **[I]**:
-* A and B have no E0 id. In PDL that shows as an unresolved term, a countable open step.
-* The quotes have no byte span (`links.jsonl` has no `start/end` for L41, unlike the RUNX1 record). So check 2.4.1 can match text but not offsets.
-* `R 0.5` has no derivation in either form (DESIGN-v0 O13/O16 open).
-* Echo is recorded on L42 and L49, not on L41. PDL puts it on L41, where a tool looks.
-* `BEARS_ON`, not `GIVEN`: the lens is a reading, not an assumption, and L41 informs it without proving it ("disrupting, not verifying").
+SAY opus ON rd:L41 [R] "L41/L42 show COX products disrupting assembly, not COX-2 verifying it." ;  -- example of the soft layer; the words are the review note above
+```
+Checks: the three [P] quotes and both [R] notes are byte-exact against the hunt file and `links.jsonl` line 61 (checked by script in v0.1; v0.2 changes only their tags). The old `phase yes, r 0.5, undecided 0.5` becomes `+0.5`, with the 0.5 remainder implied.
+
+What the encoding shows [R]:
+* Two of the three terms are not in OEWN. Under the WordNet E0 they need `UNDER` anchors, and the anchor for "26S proteasome assembly" is a guess (`oewn-00913832-n` "the act of constructing something (as a piece of machinery)").
+* +0.5 now reads as *confidence*. In v0.1, r 0.5 was a yes-state weight with no derivation (DESIGN-v0 O13/O16). Whether 0.5 is a confidence at all is open (question 9.3).
+* No byte spans on the quotes. The echo is recorded on L42/L49, not on L41.
+* L41 bears on a READING (the lens), not on a PIQ. No PIQ is declared for the hunt yet (question 9.1).
 
 ---
 
-## 7. Open questions for Steven
+## 9. Open questions (named, not decided)
 
-1. **Scope.** Confirm: PDL designed domain-neutral, proved out first on the rd links (81 JSON records; hunt links L1–L63).
-2. **Declarative only, or a verb layer?** Keep PDL purely declarative like DDL (statements only; tools act on them), or add verbs that match the link workflow: `ASSERT` (add a sentence), `BIND` (attach a witness), `OPEN` (declare an assumption or open step), `CLOSE` (resolve one, a tick)? Moin's lean **[I]**: declarative v0.1, with verbs only as the names of git-visible statement changes, so history stays the ledger.
-3. **The open-assumption design (section 4).** (a) Is "truth value fixed today, only unknown" (an Opus/Moin reading in O1-TEST, not a D5 row) the right admission test? (b) Should a false premise withdraw dependent links to `open` rather than flip them to `no`? (c) Is a held link `?` in Im Z (Opus) or deferred (Neon)? (d) Are empirical open steps (an unwitnessed rd chain hop) assumptions, or a separate kind?
-4. **E0.** Is E0 the `ENTITY` registry pinned by hash (proposal in section 5), a meaning embedding (your word in `ROTATION.md` line 46), or a registry that an embedding decodes against? How are aliases built and versioned (CHARTER O3)?
-5. **Relation vocabulary.** Should `why` stay free text (as today: "impairs", "associated_with", "any stated link") or become a closed, versioned list in E0?
-6. **The [S] clash** (`layers/rd/README.md` Open item 3): keep `[S]` + mandatory `kind` (this draft), or give paper quotes their own letter? Also: does model output (`[M]`, AlphaFold entry) become a tag?
-7. **The council layer.** Should the council's open steps, hops and lessons become PDL statements in a `council` layer under `harness/GOVERNANCE.md`?
-8. **Phase `turn` and the `undecided` value.** `links.jsonl` writes `phase: "undecided"` (5 records). This draft maps it to `open` (the `?` sector). Is that the same thing? `turn` (pi/2) stays reserved until the sector question in DESIGN-v0 is decided (O14).
+1. **PIQ: one per problem, or one per layer?** Named and left open by Steven's decision (relayed). It also governs whether a multi-step chain (the L33 hops) is one problem with sub-layers or several problems.
+2. **The letters GG are never expanded** in the DMP corpus read (dmp-native.md line 166; section 4 point 2). Function only. No expansion is used or invented here.
+3. **Magnitude: confidence or degree?** v0.2 says magnitude = confidence (relayed). Steven's earlier words treat the same number as degree and headroom: [A] CHARTER primitive 11, "So 0.9 would mean that glass is very brittle, but there is still stuff that is more brittle, just not much." Are "how sure" and "how much it relates" one number (and if so, how is it set, DESIGN-v0 O13/O16), or two?
+4. **Old measured results under the new tags.** Proposal: old [R] (measured, commit + file) → [P] `kind: check`. Needs Steven's yes. Old [R] must never be renamed to new [R].
+5. **E0 coverage.** OEWN 2025 lacks rd domain terms (`proteasome`, `prostaglandin J2`). Is the extension rule `UNDER` (anchor below the nearest sense), external ids (HGNC/ORPHA/ChEBI, already in `links.jsonl`), or a local OEWN-format extension? "Open" WordNet is read here as Open English WordNet (the edition already pinned in limit). Confirm.
+6. **The closed verb set.** Which verbs are in v1, how they are pinned to OEWN verb senses, and what the compact form implies when no verb is written (`+0.9 glass brittleness`; glass–brittleness may be an attribute relation, not a verb).
+7. **PDL vs IM version 0.** IM already has a spec (`04-im.md`), and "A version of IM is accepted at a door only when it carries the composition proof for itself" (line 25). Is PDL IM's payload language, a proposed IM version, or a KBL-local dialect? Who writes the composition proof?
+8. **The quarter-turn (π/2).** A signed real phase has no place for the confirmed "turn" sector (CHARTER 3a). Is it dropped, kept as a separate marker, or does the signed phase stay complex-valued underneath (O14)?
+9. **GG envelope fields.** GG's own spec is not in the files read. Section 6.4 is Moin's shape from the two DMP phrases.
+10. **"Lean-checkable" truth core.** Which gate checks (4.4) go into Lean first, and against which existing Lean (for example `im/arsenal`)? Nothing is written.
+11. **Migration** of the README, CHARTER, DESIGN-v0, the rd README, the hunt file and `links.jsonl` to the new tags and the signed phase: when, and with which tests (the `links.jsonl ⇄ PDL` round trip on 81 records is still the first one).
+12. **Steven's 22:30 COX-2 lens text** and D5 II.2.6's refuting step are not in this repo.
 
-## Open steps (not decisions, named so they are not assumed)
-* No parser, converter or round-trip test exists. First step after Steven's answers: `links.jsonl ⇄ PDL` round trip on all 81 records, with a pre-registered pass rule (every key preserved, quote bytes equal).
-* Steven's 22:30 COX-2 lens text is not in this repo file. D5 II.2.6's refuting step is not in this repo.
-* r formula (CHARTER O11, O13, O16), E0 construction (O3), MCP/vAPI meaning (O1) all stay open, and PDL does not decide them.
+---
+
+## 10. Changelog v0.1 → v0.2
+* **Frame:** reorganized around the IM / MW / GG two-ring model, grounded in DMP README, constitution C1, `05-milky-way.md`, `04-im.md`, gravity `existence.tex` and `PREP.md`. The GG letters are flagged unexpanded. "IM=strong+weak, GG=EM" is flagged as a superseded first grouping (balance.tex). "Intermediary Meaning Protocol" is corrected to the README's "Direct Meaning Protocol, Intermediary Medium".
+* **Tags:** [S]→[A], rd [S] source_quote→[P], [I]→[R], [M]→[AI]. +AI rule added. The old-[R] collision is named.
+* **E0:** the v0.1 `ENTITY` registry is replaced by OEWN 2025 senses (pinned by SHA-256). Closed `VERB` declarations added. The coverage gap is measured (proteasome and PGJ2 absent) and the `UNDER` anchor proposed.
+* **Sentence:** `PHASE` + `R` + `UNDECIDED` merged into one signed phase `s ∈ {±(0,1]} ∪ {?}`, with a mapping table and the complex reading. Steven's compact form added.
+* **ASSUME → PIQ**, with `SEEMS viable` and collapse into a signed LINK. The dependants rule from v0.1 is kept.
+* **Council:** `SAY` added as the soft, expressive layer in the GG ring, never a witness. GG envelope sketch added.
+* **L41** re-encoded: `+0.5`, OEWN anchors, new tags, same byte-exact quotes.
+* v0.1 questions on scope, declarative vs verbs, open-assumption design, E0, relation vocabulary, the [S] clash and the council layer are answered by Steven (relayed) or folded in. The new open items are listed in section 9.

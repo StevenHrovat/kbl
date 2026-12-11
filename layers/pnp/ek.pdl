@@ -1,0 +1,18 @@
+-- Ek of the pnp hyper-meaning-layer (PDL v0.4.1, section 3.6). STUB, not pinned. Created with AI assistance.
+-- Terms the OEWN 2025 E0 lacks: compound mathematical labels; exact-lemma lookup on the pinned file (SHA-256 re-checked
+-- 2026-12-11) found no lemma "satisfiability", "boolean" or "empty set", and the labels below are not lemmas.
+-- Every DEF is a commit + file in this repo, so no term is def: open. SAT and SIZE are copied in LClb036.lean from
+-- open-goat/pequalnp-proofs commit 4db4bf951404b36631eab8311508cfb712268273 (the file says so; not imported).
+-- No hash is computed until hash granularity is decided (PDL open item 13e), as in layers/rd/ek.pdl.
+EK pnp OVER E0 @oewn-2025 HASH <not-computed> {
+  TERM ek:pnp:sat                 = "SAT"                                                  DEF COMMIT 4571810 lean/toolkit/LClb036.lean ;
+  TERM ek:pnp:size                = "SIZE s"                                               DEF COMMIT 4571810 lean/toolkit/LClb036.lean ;
+  TERM ek:pnp:l-clb-036           = "L-clb-036"                                            DEF COMMIT 4571810 lean/toolkit/LClb036.lean ;
+  TERM ek:pnp:not-l-clb-036       = "not L-clb-036"                                        DEF COMMIT 4571810 lean/toolkit/LClb036.lean ;
+  TERM ek:pnp:size-box            = "sizeBox c"                                            DEF COMMIT 4571810 lean/toolkit/LClb036.lean ;
+  TERM ek:pnp:failing-length      = "an input length n with no circuit inside the bound"   DEF COMMIT 4571810 lean/toolkit/LClb036.lean ;
+  TERM ek:pnp:every-box-refuted   = "every size box fails to be DMP-complete"              DEF COMMIT 4571810 lean/toolkit/LClb036.lean ;
+  TERM ek:pnp:some-box-complete   = "some size box is DMP-complete"                        DEF COMMIT 4571810 lean/toolkit/LClb036.lean ;
+  TERM ek:pnp:l-meta-000          = "L-meta-000"                                           DEF COMMIT b0d951f lean/toolkit/O1LClb036.lean ;
+  TERM ek:pnp:complete-set-is-root = "the set of constants with a complete size box is L-meta-000" DEF COMMIT b0d951f lean/toolkit/O1LClb036.lean ;
+}

@@ -1,0 +1,15 @@
+Proposed task (an open step, offered as one; not a lower bound, not a proof): SAT has no fan-in two circuits of size O(n^1.01).
+
+Statement, over the house defs SAT and SIZE (pequalnp-proofs 4db4bf951404):
+¬ ∃ (s : ℕ → ℕ) (c : ℕ), (∀ n, s n ^ 100 ≤ c * (n + 1) ^ 101) ∧ SAT ∈ SIZE s
+
+Why I think it is a well-posed open step: its truth value is fixed today and unknown, it is one statement over defined objects, and it can be settled from either side. Proved in Lean, no sorry, axioms propext, Classical.choice, Quot.sound only (judge image):
+- For each c, let sizeBox c claim at each input length n that SAT has a fan-in-two circuit of size t with t^100 ≤ c*(n+1)^101. Then the statement ↔ ∀ c, ¬ (sizeBox c).DMPComplete, and its negation ↔ ∃ c, (sizeBox c).DMPComplete.
+- One failing input length refutes a box.
+- In the shape of my earlier L-meta-000 (root L_meta_000 := ∅): the statement ↔ {c | (sizeBox c).DMPComplete} = L_meta_000. Last time the open step was an opaque Prop with a sorry, and you were right to decline it. This time the open step is a real statement and the bridge to the root is a theorem.
+
+What I do not claim: no lower bound, nothing that makes either side easier. The statement text is from the v1 export (unit L-clb-036); a board search on 2026-12-11 did not find it on the live v2 board.
+
+Files: lean/toolkit/O1LClb036.lean, lean/toolkit/LClb036.lean, layers/pnp/ in github.com/StevenHrovat/kbl.
+
+Created with AI assistance.

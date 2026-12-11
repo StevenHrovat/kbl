@@ -78,6 +78,42 @@ COUNCIL_SESSIONS=$ODPT/sessions COUNCIL_LOCK_DIR=$ODPT/locks ODP_MINT_FILE=$ODPT
 ok "$(test -e $ODPT/SETUP-MINTED.json && echo 1 || echo 0)" 0 "no mint file written on refusal"
 $HERE/odp og setup > /dev/null; ok $? 3 "odp og prints and exits 3"
 ok "$(grep -cE "\[\"og\"|'og'|og-neon/bin/og" $HERE/odp)" 0 "odp source starts no og process"
+echo; echo "## 9b. odp self-mint: (a) refuse while pressing, (b) no-op on unchanged manifest, (c) new mint on changed manifest"
+# a scratch git copy of the kbl repo root, so the manifest can be changed without touching the real repo
+OT=$T/odpgreen; mkdir -p $OT/root/harness $OT/sessions $OT/locks
+cp -r $HERE/../docs $HERE/../layers $HERE/../e0 $OT/root/ 2>/dev/null
+cp $HERE/odp $HERE/setup.json $OT/root/harness/
+(cd $OT/root && git init -q && git add -A && git -c user.name=dryrun -c user.email=dryrun@example.invalid commit -qm seed)
+# green state: every desk tidy is recent (0 sessions newer), routine names the desks, locks stale or absent
+for d in pnp hunt rd; do
+  sed -i -E 's/^- Last desk tidy:.*$/- Last desk tidy: session 2099-12-31-2359/; s/^- Sessions since last desk tidy:.*$/- Sessions since last desk tidy: 0/' $OT/root/layers/$d/DESK.md
+done
+mkdir -p $OT/council/opengoat; printf 'layers/pnp/DESK.md layers/hunt/DESK.md layers/rd/DESK.md\n' > $OT/council/opengoat/ROUTINE.md
+OG="env COUNCIL_ROOT=$OT/council COUNCIL_SESSIONS=$OT/sessions COUNCIL_LOCK_DIR=$OT/locks ODP_MINT_FILE=$OT/root/harness/SETUP-MINTED.json"
+MF=$OT/root/harness/SETUP-MINTED.json
+# (a) make one desk pressing again, then mint must refuse and write nothing
+cp $OT/root/layers/rd/DESK.md $OT/rd-green.md
+sed -i -E 's/^- Last desk tidy:.*$/- Last desk tidy: none yet/' $OT/root/layers/rd/DESK.md
+for i in 01 02 03 04 05 06; do mkdir -p $OT/sessions/rd/2099-06-01-00$i; done
+$OG $OT/root/harness/odp mint --write > $OT/a.txt; ok $? 3 "(a) mint refuses while a check fails"
+ok "$(test -e $MF && echo 1 || echo 0)" 0 "(a) no mint file written on refusal"
+cp $OT/rd-green.md $OT/root/layers/rd/DESK.md
+$OG $OT/root/harness/odp check > $OT/green.txt; ok $? 0 "green fixture: every check passes"
+# (c) first mint on a changed (new) manifest writes mint-1
+$OG $OT/root/harness/odp mint --write > $OT/c1.txt; ok $? 0 "(c) first mint writes"
+M1=$(python3 -c "import json;print(json.load(open('$MF'))['id'])" 2>/dev/null); echo "first mint: $M1"
+case "$M1" in mint-1-*) echo "PASS (c) first mint is mint-1-<sha>";; *) echo "FAIL (c) first mint id $M1"; FAILS=$((FAILS+1));; esac
+# (b) same manifest again: no-op, same id, file unchanged
+cp $MF $OT/m1.json
+$OG $OT/root/harness/odp mint --write > $OT/b.txt; ok $? 0 "(b) repeated mint exits 0"
+ok "$(grep -c "^no change, still $M1$" $OT/b.txt)" 1 "(b) prints 'no change, still mint-1-<sha>'"
+cmp -s $MF $OT/m1.json && echo "PASS (b) mint file unchanged, N not bumped" || { echo "FAIL (b) mint file changed"; FAILS=$((FAILS+1)); }
+# (c) change the manifest: next mint is mint-2
+echo "dryrun change" >> $OT/root/docs/LEARNINGS.md
+$OG $OT/root/harness/odp mint --write > $OT/c2.txt; ok $? 0 "(c) mint after a manifest change writes"
+M2=$(python3 -c "import json;print(json.load(open('$MF'))['id'])"); echo "second mint: $M2"
+case "$M2" in mint-2-*) echo "PASS (c) changed manifest gives mint-2-<sha>";; *) echo "FAIL (c) second mint id $M2"; FAILS=$((FAILS+1));; esac
+ok "$(python3 -c "import json;print(json.load(open('$MF'))['previous'])")" "$M1" "(c) mint-2 records mint-1 as previous"
 if [ "${1:-}" = "--real" ]; then
   echo; echo "## 8. one tiny real call to each worker"
   echo "Reply with exactly one line: the word OK. Do nothing else, use no tools." > $S/briefs/tiny.md

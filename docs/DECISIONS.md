@@ -80,3 +80,11 @@ That would be the state that is best representative of our current early-minting
 * **[P]** `docs/DESK-TEMPLATE.md`, "How the desks inherit it" step 1, now says the loop is wired there instead of "proposed in the PR, not wired here".
 * **[P]** `harness/odp status` against that ROUTINE.md: the three `desk-read-by-routine` checks pass (before 8 of 16 failing, after 5 of 16; the `desk-state-count` checks passed already after D-002).
 * **[R]** Still failing, expected: `desk-tidy-trigger-1` for pnp, hunt and rd (clears when each desk's next session runs its tidy pass and sets "Last desk tidy" to its session id), and `desk-lock-quiet` for pnp and hunt (clears when no session holds their lock). No mint was written.
+
+### Note to D-003 — 2026-12-11: self-mint wiring and the idempotency rule
+
+* **[A]** Authority: Steven, t1606: "I ask The Desks for a full step forward, please relay and, if the desks agree, step forward and remint."
+* **[P]** Council `opengoat/ROUTINE.md` Step 0b got one more bullet: at the end of a session, after the final commit, if `harness/odp check` passes and no desk lock is held, the session runs `harness/odp mint --write`. If a new mint is written, it commits and pushes `harness/SETUP-MINTED.json` and reports the mint id via WakeParent. The line saying `odp` never runs og stays.
+* **[P]** `harness/odp mint --write` is idempotent. If the manifest sha256 equals the last mint's, it writes nothing, leaves N as it is, prints "no change, still mint-N-<sha>" and exits 0. N goes up only when the manifest changed. While any check fails it still refuses with exit 3. A mint is one file, `harness/SETUP-MINTED.json`, and git can remove it.
+* **[P]** `harness/dryrun.sh` section 9b tests three cases: (a) a failing check, and mint refuses; (b) all green with the manifest unchanged, a no-op; (c) all green with the manifest changed, a mint with N up by one. The full dryrun passes with 0 failures.
+* **[R]** The idempotency rule does not stop mint spam completely. The manifest covers `layers/`, so a session that updates a desk state block in its final commit changes the manifest. A later green session would then write mint-N+1. Whether a changed state count should count as a new mint, or whether the state blocks should stay out of the manifest, is an open step.

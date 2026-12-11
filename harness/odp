@@ -4,7 +4,10 @@
   odp status [--json]     the pressing view: every registered check, pass/fail; hash = number of failing checks
   odp check               same as status, exit 0 only when every check passes
   odp mint [--write]      only if every check passes: write harness/SETUP-MINTED.json (next mint, manifest sha256).
-                          Without --write it prints what it would write. Refuses (exit 3) while any check fails.
+                          Without --write it prints what it would do. Refuses (exit 3) while any check fails.
+                      Idempotent: if the manifest sha256 equals the last mint's, nothing is written, N is not
+                      bumped, exit 0 ("no change, still mint-N-<sha>"). N goes up only on a changed manifest.
+                      A mint is one file under harness/, removable with git.
   odp og [args]           prints the og command a human would run. NEVER runs it (exit 3).
 
 Rule (Steven, 2026-12-11, t1443u): the MINTED harness never runs og; it may print or wrap the og command.
@@ -158,6 +161,8 @@ def main(argv):
                   (fails, prev["id"] if prev else "none (no mint has ever been written)"))
             return 3
         files, sha = manifest()
+        if prev and prev.get("manifest_sha256") == sha:
+            print("no change, still " + prev["id"]); return 0
         n = (prev["mint"] + 1) if prev else 1
         rec = {"mint": n, "id": "mint-%d-%s" % (n, sha[:12]), "previous": prev["id"] if prev else None,
                "kbl_commit": git("rev-parse", "HEAD"), "minted_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

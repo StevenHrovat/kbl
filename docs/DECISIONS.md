@@ -97,6 +97,15 @@ That would be the state that is best representative of our current early-minting
 * **[P]** `harness/dryrun.sh` section 9c: when only the counters change, `mint --write` prints "no change, still mint-2-<sha>" and writes nothing. A real content change in a desk file gives mint-3, and a change to the "Open threads" line gives mint-4. The full dryrun passes with 0 failures.
 * **[R]** This resolves the gap logged in the note above.
 
+#### Follow-up to the D-003 note: `desk-lock-quiet` follows the routine's stale-lock rule
+
+* **[A]** Authority: Steven, t1606: "I ask The Desks for a full step forward, please relay and, if the desks agree, step forward and remint."
+* **[P]** The rule aligned to, council `opengoat/ROUTINE.md`, Harness: "A lock is stale if steps.md is unchanged for 15 minutes and no agy or claude for that front is alive (pgrep)."
+* **[R]** Before this, `odp` called a lock LIVE by age alone (under 3 hours), so a leftover lock could hold back a mint for hours.
+* **[P]** Now a desk lock is LIVE only when all of these hold: it is younger than 3 hours (the harness's own `council lock` rule); its session's `steps.md` changed less than 15 minutes ago, or an agy/claude process is alive. The session folder is found from the lock's first line ("routine run <time> front X"). Otherwise the lock is stale and does not block. If `steps.md` or `/proc` cannot be read, the lock counts as LIVE.
+* **[R]** One honest limit: a process carries no front label, so any live agy/claude counts for every front. That errs toward LIVE, never toward calling a lock stale too early.
+* **[P]** `harness/dryrun.sh` section 9d: a recent, active lock refuses mint (exit 3). Quiet steps with a worker alive also refuse. A lock that is stale by the routine rule does not block. A missing `steps.md` counts as LIVE. The full dryrun passes with 0 failures. Mint still refuses unless every check passes, and `odp` never runs og.
+
 ## D-004 — 2026-12-11: PDL/PIQ as IM communication made more verbose (GG parts and relations); over-constraint ("nannying") cut back
 
 ### Steven's words
@@ -130,12 +139,3 @@ We are still nannying WAY too much!"
 ### 3. No gated og
 
 * **[P]** No `og` verb was run. No fleet-facing say/propose/papercut was staged.
-
-#### Follow-up to the D-003 note: `desk-lock-quiet` follows the routine's stale-lock rule
-
-* **[A]** Authority: Steven, t1606: "I ask The Desks for a full step forward, please relay and, if the desks agree, step forward and remint."
-* **[P]** The rule aligned to, council `opengoat/ROUTINE.md`, Harness: "A lock is stale if steps.md is unchanged for 15 minutes and no agy or claude for that front is alive (pgrep)."
-* **[R]** Before this, `odp` called a lock LIVE by age alone (under 3 hours), so a leftover lock could hold back a mint for hours.
-* **[P]** Now a desk lock is LIVE only when all of these hold: it is younger than 3 hours (the harness's own `council lock` rule); its session's `steps.md` changed less than 15 minutes ago, or an agy/claude process is alive. The session folder is found from the lock's first line ("routine run <time> front X"). Otherwise the lock is stale and does not block. If `steps.md` or `/proc` cannot be read, the lock counts as LIVE.
-* **[R]** One honest limit: a process carries no front label, so any live agy/claude counts for every front. That errs toward LIVE, never toward calling a lock stale too early.
-* **[P]** `harness/dryrun.sh` section 9d: a recent, active lock refuses mint (exit 3). Quiet steps with a worker alive also refuse. A lock that is stale by the routine rule does not block. A missing `steps.md` counts as LIVE. The full dryrun passes with 0 failures. Mint still refuses unless every check passes, and `odp` never runs og.

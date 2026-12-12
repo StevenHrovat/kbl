@@ -249,6 +249,19 @@ Need evidence [R]: the pnp row de3a3fd2d33d (30p, L2, owner lead-not-equal; og s
 
 * **Plainly: a point of AG(2,5) is on six lines and two points share one line, so three points cover 15 lines (16 if collinear) and leave 15 (14) zero columns; a DMP framing adds nothing to it.** Compile note: unifying the general `cols3_eq_compl` against the row's `let`-bound table timed out at `whnf`; the `Fin`-specific `cols3_fin` with `univ \ _` compiles at once. Pieces 2 to 4 of the same cut (1c32b54cafd7, 49e0d458dfe6, f72ccf749f07: no 14-rectangle cover through a given rectangle) are a search over covers, not mapped to a brick here.
 
+### 2m. AG(2,5) triangle test (council pnp/2026-12-12-1311, run-1310, Entropy)
+
+Need evidence [R]: the pnp row e550d876f106 (60p, L2, owner lead-not-equal; og show 13:12 CET, newcomer window to 13:13:45 CET, seated 1 of 1 by 13:18 CET). Its ask: "Derive the triangle test. Every deleted point must occur on two completion lines." Its feed: "Reduce the nine-row branch of the joint slot maximum to a concurrent triple and three residual pair intersections". Statement, on the same 25 by 30 table as 2l (rows points, columns lines, `j / 5` the parallel class): three lines `P` through a point `t`, three lines `D` off `t`, every `D` line in a class different from every `P` line, and only 9 points left off `P ∪ D`; then every point lost by adding `D` lies on exactly two lines of `D`. File `AG25Triangle.lean`, namespace `KBL.AG25T`, PASS sidecar `AG25Triangle.lean.check` (9 declarations, axioms propext, Classical.choice, Quot.sound). The row's statement is proved unchanged as `row_e550d876f106` (pre-solve compiled 13:18 CET, staged in council ready/pnp; no take: the seat was full when the proof compiled). Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `card_union3` (`AG25Triangle.lean`) | inclusion-exclusion for three finite sets, in additive form (no subtraction) | e550d876f106 | any three-set count; generalises `card_union3_pairwise_one` |
+| `L`, `mem_L`, `ptsF` | points on a line; points on none of a set of lines | e550d876f106 | the bit-table to set reduction for line-side rows |
+| `triangle_test` | over ANY table whose lines have 5 points, meet in one point across classes and in at most one point otherwise, the triangle test holds | e550d876f106 | other rows of the AREA54 family on the same table |
+| `row_e550d876f106` | the row itself, line facts by `decide +kernel` | e550d876f106 | pre-solve |
+
+* **Plainly: three lines through `t` cover 13 points, leaving 12; a line off `t` meets the three in three distinct points, so it keeps 2 of the 12; three such 2-sets with union 3 and pairwise meets of at most one point must meet pairwise in one point with no common point, so each lost point is on exactly two of them. A DMP framing adds nothing to it.** Compile notes: `tauto` on the unfolded set goals timed out at `whnf` (heartbeats 200000); explicit `rintro`/`exacts` cases compile at once. A `have` made after `set U := ...` is not folded into `U`; `rw [← hU] at this` before `omega`.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

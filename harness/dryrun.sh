@@ -129,6 +129,16 @@ printf 'z {Q-demo-001}\n' >> $LT/layers/a.md
 python3 $LT/harness/ledger-ids lint >/dev/null; ok $? 1 "(l2) duplicate token: lint exits 1"
 ok "$(python3 $LT/harness/ledger-ids next demo)" "Q-demo-003" "(l3) next gives the next free id"
 echo "NOTE real tree: $(python3 $HERE/ledger-ids lint | tail -1)"
+echo; echo "## 5e. pin-check on a scratch tree: a matching copy passes, a changed copy fails, an Ek over an undeclared pin fails (Q-rootchain-007)"
+PT=$T/pin; mkdir -p $PT/harness $PT/e0 $PT/layers/x; cp $HERE/pin-check $PT/harness/; printf 'demo bytes\n' > $PT/copy.bin
+printf -- '-- scratch pin\nE0 PIN demo SHA256 %s ;\n' "$(sha256sum $PT/copy.bin | cut -c1-64)" > $PT/e0/pin.pdl
+printf 'EK x OVER E0 @demo HASH <not-computed> {\n}\n' > $PT/layers/x/ek.pdl
+python3 $PT/harness/pin-check --copy demo=$PT/copy.bin >/dev/null; ok $? 0 "(p1) copy matches its pin, Ek over a declared pin: exit 0"
+printf 'changed\n' >> $PT/copy.bin
+python3 $PT/harness/pin-check --copy demo=$PT/copy.bin >/dev/null; ok $? 1 "(p2) changed copy: exit 1"
+printf 'EK y OVER E0 @other HASH <not-computed> {\n}\n' > $PT/layers/x/ek2.pdl
+python3 $PT/harness/pin-check >/dev/null; ok $? 1 "(p3) Ek over an undeclared E0 token: exit 1"
+echo "NOTE real tree: $(python3 $HERE/pin-check | tail -1)"
 echo; echo "## 6. pace from the real logs, onto a COPY of STATE.md (the real STATE.md is not touched)"
 cp "$CR/STATE.md" $T/STATE.md
 COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md

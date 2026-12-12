@@ -34,7 +34,7 @@ The mint manifest (see `harness/odp`, D-005) keeps an open-question / contradict
 | cdkn1a | layers/rd/papers/HD-CDKN1A-APPROACH.md, 5. Open steps ledger (5.1 to 5.6) | 6 |
 | deskrd | layers/rd/DESK.md, state block (Open threads, Open steps named) | 6 |
 | deskhunt | layers/hunt/DESK.md, state block | 11 |
-| deskpnp | layers/pnp/DESK.md, state block | 10 |
+| deskpnp | layers/pnp/DESK.md, state block | 11 |
 
 Not given ids on purpose: headings that only contain the word "open" but are not question lists (for example the hunt file's per-link entries, "BLANK open probe", the PIQ section of HD-CDKN1A-APPROACH, the "does NOT do [open]" list of READING-MINT1-NAKED-DUALITY), the desk template's placeholders, council-side files (LESSONS, toolkit READMEs, ROUTINE: council's files, not touched here), and lines that merely mention a contradiction or a closed step. Those stay in the manifest as text-keyed ledger atoms exactly as before.
 
@@ -53,3 +53,4 @@ Closed by D-012 on 2026-12-12 (Steven, t1689u: RSA defined, and a white hole key
 Closed by verification on 2026-12-12, council session run-0637 (the three D-002 open steps were done by D-003, the desk tidies and mint-1; sources quoted where each item lived in D-002): Q-decisions-001, Q-decisions-002, Q-decisions-003.
 Closed by verification on 2026-12-12, council session run-0655 (hunt/2026-12-12-0700) (D-009 open step 2: mint-8-59bd9f6f1486, kbl e2701b5, is the first mint carrying root G0-b992de3723fa and records the kind ROOT; `odp root --trace` quoted in D-009): Q-decisions-020.
 Closed by verification on 2026-12-12, council session run-0715 (pnp/2026-12-12-0716) (D-008 open step 4: O1LClb036.lean.check rewritten first-hand via check-o1-lclb036.sh on judge image 0a9d9a8ac3f6; 7/7 toolkit PASS logs now first-hand): Q-decisions-018.
+Closed by verification on 2026-12-12, council session run-0755 (pnp/2026-12-12-0757) (pnp DESK open thread "pnp take path ... stays open until a hand-in under 2.3.26 gets a verdict": f0d8d2188a22, handed in 06:42 CET under og 2.3.26, judged proved, og mine 034953431c0a; counted og output in council session pnp/2026-12-12-0757): Q-deskpnp-011.

@@ -94,7 +94,7 @@ File: `docs/HOWTO-ROOT-CHAIN.md`.
 | Q-rootchain-004 | USES vs "never a side door": when a layer may just see another Ek's terms and when an object must make two vAPI moves through E0 | council | design choice | Steven's word only; a worked example from a real layer pair can be offered as [R]. |
 | Q-rootchain-005 | Where Lean/Mathlib sits: part of E0 or an Ek of its own (ek:lean); same question as Q-vapi-007 | council | desk-attemptable (t1689u, D-012; formerly: Steven's word only (reframed by D-010)) | Steven's choice (vapi README Q1). **Answered by reframing, D-010 (Steven, t1685u):** "Lean is just a kernel vAPI and Mathlibs are just extensions with native support that CAN be bundled but don't have to" [A]. E0 vs ek:lean is not picked; how "kernel vAPI" maps onto E0 / Ek stays [open] [R]. |
 | Q-rootchain-006 | Root G0 vs E0: the E0 = DMP.YM direction is [A]; MW0's definition and the x0-layer wiring stay [open] (same item as Q-decisions-011) | council | desk-attemptable (t1689u, D-012; formerly: Steven's word only for the remaining parts (definition given by D-011)) | Steven's definition of MW0; the DMP 04-im.md "MW0" label can be read as a source (see Q-decisions-011). **Partly closed by D-011 (Steven, t1686u):** "MW0 is the main DMP shared meta Meaning Word-Net, so that the E0 labels can have shared relationships." [A] Open: x0-layer wiring, the DMP 04-im.md line 333 "MW0" label, the e0/ pin. |
-| Q-rootchain-007 | Enforcement: neither the repo chain nor the E0/Ek pins (hashes not computed) are checked by a tool yet | council | yes, in the harness | Code plus a dryrun.sh test; no outside source is needed. Rules stay as written (no rule change). |
+| Q-rootchain-007 | Enforcement: neither the repo chain nor the E0/Ek pins (hashes not computed) are checked by a tool yet | council | yes, in the harness | Code plus a dryrun.sh test; no outside source is needed. Rules stay as written (no rule change). **Note, council run-0755 (pnp/2026-12-12-0757):** E0 half done [P] (`harness/pin-check`, dryrun 5e, first-hand PASS on the box OEWN copy); still open: Ek hashes (PDL 13e), the DMP repo chain, odp wiring; see HOWTO-ROOT-CHAIN item 7. |
 
 ## HOWTO-VAPI, section 6
 
@@ -183,7 +183,7 @@ These lists carry ids already and are the natural day-to-day menu of the desks. 
 | rdhunt (Q-rdhunt-nnn) | layers/rd/hunt-hd-aspirin-chlorate.md, Open steps | 28 | rd / hunt | PMID/PMC/DOI + quote; a witnessed "no" is a result |
 | efflux (Q-efflux-nnn) | layers/rd/hd-efflux-paths-fleet-draft.md, section 8 | 9 | rd | PMID/PMC/DOI + quote |
 | cdkn1a (Q-cdkn1a-nnn) | layers/rd/papers/HD-CDKN1A-APPROACH.md, section 5 | 6 | rd | PMID/PMC/DOI + quote |
-| deskrd, deskhunt, deskpnp (Q-desk*-nnn) | the state block of each layers/<desk>/DESK.md | 6 / 11 / 10 | the desk itself | the desk's own counted state (odp status, og show) |
+| deskrd, deskhunt, deskpnp (Q-desk*-nnn) | the state block of each layers/<desk>/DESK.md | 6 / 11 / 11 | the desk itself | the desk's own counted state (odp status, og show) |
 | charter, design0, pdl, hdesign | docs/CHARTER.md section 7, docs/DESIGN-v0.md section 5, docs/PDL-v0.md section 9, harness/DESIGN.md | 16 / 3 / 16 / 5 | council | Steven's sentence or a file read |
 
 ## Notes for whoever keeps this file

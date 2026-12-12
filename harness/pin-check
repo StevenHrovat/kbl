@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""harness/pin-check: read-only check of the E0 and Ek pins in the kbl .pdl files (Q-rootchain-007, E0 part).
+
+  pin-check                          list every E0 PIN and EK header found, check that each EK names a declared E0 pin
+  pin-check --copy TOKEN=PATH ...    also hash a local copy of the pinned file and compare it with its E0 PIN SHA256
+
+What it checks, from the sources as written:
+  * PDL v0.4.1 grammar (docs/PDL-v0.md section 4, grammar block): e0pin = "E0" "PIN" token "SHA256" hex ;
+    ek = "EK" lname "OVER" "E0" "@" token "HASH" hex "{" ... "}" ;
+  * dmp 00-preamble.md, "The root chain" (quoted in docs/HOWTO-ROOT-CHAIN.md 1a): a copy is held "next to a pin ...
+    and a sha256 over its files"; "A copy that no longer matches its pin is refused by the gate".
+What it does not do: it computes no Ek hash (hash granularity is PDL open item 13e, ledger id Q-pdl-013, docs/PDL-v0.md section 9),
+so an EK with HASH <not-computed> is reported OPEN, not FAIL; it does not check the DMP repo chain; it downloads nothing.
+
+Exit: 0 when nothing failed, 1 on a FAIL (a copy whose sha256 differs from its pin, a malformed pin, or an EK over an
+undeclared E0 token), 2 on a usage error. A pin with no --copy given is UNCHECKED (exit unchanged).
+It reads files and prints; it writes nothing, runs no subprocess and never runs og. Python 3 standard library only.
+Created with AI assistance."""
+import hashlib, os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PIN = re.compile(r"^\s*E0\s+PIN\s+(\S+)\s+SHA256\s+(\S+)\s*;")
+EK = re.compile(r"^\s*EK\s+(\S+)\s+OVER\s+E0\s+@(\S+)\s+HASH\s+(\S+)")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def pdl_files(root):
+    for base in ("e0", "layers"):
+        for b, dirs, files in os.walk(os.path.join(root, base)):
+            dirs[:] = sorted(d for d in dirs if d not in (".git", "__pycache__"))
+            for f in sorted(files):
+                if f.endswith(".pdl"): yield os.path.join(b, f)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""): h.update(chunk)
+    return h.hexdigest()
+
+
+def main(argv):
+    root, copies = os.environ.get("KBL_ROOT", ROOT), {}
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in ("-h", "--help"): print(__doc__); return 0
+        if a == "--copy" and i + 1 < len(argv) and "=" in argv[i + 1]:
+            t, p = argv[i + 1].split("=", 1); copies[t] = p; i += 2; continue
+        print("usage: pin-check [--copy TOKEN=PATH ...]", file=sys.stderr); return 2
+    pins, eks, fails = {}, [], 0
+    for p in pdl_files(root):
+        rel = os.path.relpath(p, root)
+        for n, l in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+            if l.lstrip().startswith("--"): continue
+            m = PIN.match(l)
+            if m:
+                tok, hx = m.group(1), m.group(2)
+                if not HEX64.match(hx): print("FAIL     pin %s at %s:%d: SHA256 is not 64 lowercase hex" % (tok, rel, n)); fails += 1; continue
+                if tok in pins and pins[tok][0] != hx: print("FAIL     pin %s declared twice with different SHA256 (%s, %s:%d)" % (tok, pins[tok][1], rel, n)); fails += 1; continue
+                pins.setdefault(tok, (hx, "%s:%d" % (rel, n)))
+            m = EK.match(l)
+            if m: eks.append((m.group(1), m.group(2), m.group(3), "%s:%d" % (rel, n)))
+    for tok, (hx, where) in sorted(pins.items()):
+        if tok not in copies: print("UNCHECKED pin %s (%s): no local copy given (--copy %s=PATH)" % (tok, where, tok)); continue
+        path = copies[tok]
+        if not os.path.isfile(path): print("FAIL     pin %s (%s): copy %s not found" % (tok, where, path)); fails += 1; continue
+        got = sha256(path)
+        if got == hx: print("PASS     pin %s (%s): sha256 of %s matches %s" % (tok, where, os.path.basename(path), hx))
+        else: print("FAIL     pin %s (%s): sha256 of %s is %s, pin says %s" % (tok, where, os.path.basename(path), got, hx)); fails += 1
+    for t in sorted(set(copies) - set(pins)): print("FAIL     --copy %s: no E0 PIN with that token" % t); fails += 1
+    for name, tok, hx, where in eks:
+        if tok not in pins: print("FAIL     ek %s (%s): OVER E0 @%s, but no E0 PIN declares %s" % (name, where, tok, tok)); fails += 1; continue
+        if HEX64.match(hx): print("PASS     ek %s (%s): OVER E0 @%s (declared); HASH %s recorded, not recomputed (PDL 13e)" % (name, where, tok, hx[:12]))
+        else: print("OPEN     ek %s (%s): OVER E0 @%s (declared); HASH %s: no hash until PDL 13e (hash granularity) is decided" % (name, where, tok, hx))
+    print("%d E0 pin(s), %d Ek header(s), %d copy check(s), %d failing" % (len(pins), len(eks), len([t for t in copies if t in pins]), fails))
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

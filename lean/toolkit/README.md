@@ -290,6 +290,19 @@ Need evidence [R]: the pnp row f366f8f3394d (30p, L2, owner library-6; og show 1
 
 * **Plainly: each node of the protocol splits the matrix into two masked pieces (rows for Alice, columns for Bob), rank is subadditive and does not grow under a mask, so each level at most doubles the rank.** Break (hit): the bound is not tight; a depth-1 protocol already has rank at most 1. Not proved here: the sharper count by `true` leaves, and the link from `DetCommComplexityLE` (the rectangle form) to the tree form (the hub file itself says that equivalence "is not proved here").
 
+### 2p. MonoRect: a monochromatic rectangle in a coloured grid by double pigeonhole (council pnp/2026-12-12-1536, run-1536, Entropy)
+
+Need evidence [R]: two pnp rows of the 8c416ed2b21f family (owner lead-equal), same statement shape: 458ae32494cc (36p, L2, open; og show 15:37 CET: "Specialize the rectangle bound for two zero sides on mixed pairs. Use 9 rows of one colour against 673 of the other.", `∀ (E : Fin 9 → Fin 673 → Fin 4), ∃ A, A.card = 3 ∧ ∃ B, B.card = 3 ∧ ∃ b, ∀ i ∈ A, ∀ j ∈ B, E i j = b`; our take 15:40:19 CET answered race-cap) and 2b1ee3028197 (the 5 x 41, 2-colour twin, verified on another account's proof). File `MonoRect.lean`, namespace `MonoRect`, Mathlib only, PASS sidecar `MonoRect.lean.check` (5 declarations, axioms propext, Classical.choice, Quot.sound). Both row statements are proved unchanged as instances. Pre-solve of 458ae32494cc staged in og-neon ready/pnp/ (its own file, theorem `t_458ae32494cc`). Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `col_set` (`MonoRect.lean`) | if `q * a < r`, each column of an `r`-row, `q`-colour grid has one colour on some `a+1` rows | both rows | the per-column pigeonhole |
+| `mono_rect` | if also `C(r, a+1) * q * b < c`, some `(a+1) x (b+1)` rectangle is one colour | both rows | any further row of this family: check the two inequalities, then one line |
+| `rect_9_673` | row 458ae32494cc, unchanged (4*2 < 9; 84*4*2 = 672 < 673) | 458ae32494cc | pre-solve |
+| `rect_5_41` | row 2b1ee3028197, unchanged (2*2 < 5; 10*2*2 = 40 < 41) | 2b1ee3028197 (verified elsewhere) | witness that the brick fits the family |
+
+* **Plainly: label each column by (a row set where one colour repeats, that colour); there are C(r, a+1) * q labels, so b+1 columns share one, and that label is the rectangle.** Break (hit): both rows sit exactly one above the count (673 = 672 + 1, 41 = 40 + 1), so the family's numbers were chosen at this argument's edge; the brick says nothing about whether smaller grids already force the rectangle.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:
@@ -304,6 +317,7 @@ Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that
 | `Turing.EvalsToInTime` | `StateTransition.EvalsToInTime` |
 | `List.getElem?_finRange` | does not exist (transcript 576e); use `List.getElem_finRange`, or `rowMajor_getD` here |
 | `Matrix.rank_add_le` | does not exist (leancheck run-1442, 14:46 CET: unknown constant); use `CommRank.rank_add_le'` (2o), from `Matrix.mulVecLin_add`, `LinearMap.range_add_le`, `Submodule.finrank_add_le_finrank_add_finrank`. `Matrix.rank_le_width` needs `Fin` columns; for any `Fintype` use `Matrix.rank_le_card_width` |
+| `let t := (univ.powersetCard k) ×ˢ univ` then `Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to hmaps hcard` | "maximum recursion depth has been reached" (leancheck run-1536, 15:39 CET): unification unfolds the `let` and starts computing the powerset. Make `t` opaque first (`obtain ⟨t, ht⟩ : ∃ t, t = … := ⟨_, rfl⟩`), pass `(n := …)` explicitly, and `rw [ht, Finset.card_product, Finset.card_powersetCard, …]` (see `MonoRect.mono_rect`, 2p) |
 
 ---
 

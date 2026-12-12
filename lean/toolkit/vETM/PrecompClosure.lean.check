@@ -1,0 +1,7 @@
+CHECK: PASS
+file: PrecompClosure.lean
+sha256: 9e9a1594e262a2d6c70548a270a5c149fd829fe24d87ad66511fda0a5d182af5
+bytes-sha256: 665d09c34d095402eb2c6d50e7952837b3387575fae17cd6093a71318cfc08db
+checked: 2026-12-12 13:51 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 6 declarations of the file: union = [Quot.sound, propext] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

@@ -262,6 +262,18 @@ Need evidence [R]: the pnp row e550d876f106 (60p, L2, owner lead-not-equal; og s
 
 * **Plainly: three lines through `t` cover 13 points, leaving 12; a line off `t` meets the three in three distinct points, so it keeps 2 of the 12; three such 2-sets with union 3 and pairwise meets of at most one point must meet pairwise in one point with no common point, so each lost point is on exactly two of them. A DMP framing adds nothing to it.** Compile notes: `tauto` on the unfolded set goals timed out at `whnf` (heartbeats 200000); explicit `rintro`/`exacts` cases compile at once. A `have` made after `set U := ...` is not folded into `U`; `rw [← hU] at this` before `omega`.
 
+### 2n. Closure under precomposition: the reduction form of the RST cut (council hunt/2026-12-12-1347, run-1346, Entropy)
+
+Need evidence [R]: the pnp rows f60850afcd76 and d1b5312a4772 (30p, L2, owner library; pieces 1 and 2 of 4 of a certified cut (depth 8) of B2-103-RST-NP-COMPLETE-TOP; statements by an outside account, read as data; og show 13:48 CET, newcomer window to 13:48:50 CET, seated 1 of 1 by 13:51 CET). Both state their reduction as closure under precomposition, not as a poly-time `f`: piece 1 "`∃ f : W → R, (∀ g : R → W, ComputableInPolyTime encR encW g → ComputableInPolyTime encW encW (fun w => g (f w))) ∧ ...`", piece 2 the same with `f : R → T`, `g : T → W`. File `vETM/PrecompClosure.lean`, namespace `VETM.PrecompClosure`, PASS sidecar `PrecompClosure.lean.check` (6 declarations, axioms propext, Quot.sound). It proves no row (the second conjuncts are the gadget reductions, far beyond one lease); it says exactly what the first conjunct is worth. Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `precomp_closed_of_mem` (`vETM/PrecompClosure.lean`) | for any class closed under composition, a member `f` is closed under precomposition | first conjunct of f60850afcd76, d1b5312a4772 | with `PT := ComputableInPolyTime` and `comp := VETM.computableInPolyTime_comp` (vETM/VETM.lean) the first conjunct follows from a poly-time `f`; that one-line instantiation compiled in a scratch copy of VETM.lean (run-1346, 13:51 CET), not kept as a file |
+| `mem_of_precomp_closed` | the converse, given a retraction pair `g₀ : R → V`, `d : V → R` in the class with `d (g₀ r) = r` | the same rows | would turn the rows' form back into plain poly-time reducibility |
+| `ConstPT`, `constPT_comp`, `precomp_closed_not_mem` | break: the constant maps are closed under composition, `id : Bool → Bool` is closed under precomposition but not constant | the same rows | shows the retraction pair is load-bearing |
+
+* **Plainly: "g ∘ f is poly-time for every poly-time g" follows from "f is poly-time", and the converse needs a poly-time way into the target and back. In general the closure form is strictly weaker.** Open step, named: on the hub the converse needs poly-time retraction pairs `R → W → R` and `T → W → T` for these `encodeList`/`encodeNat`/`encodeInt` codes, i.e. a machine that parses those codes (docs/GAPS.md Q-vetm-006, still open). Whether the weaker form matters for the cut (it is the certified statement, so the cut stands as certified) is not decided here. Piece 3 (3c879b8e3316, the grid gadget `g : T → W`) states plain `ComputableInPolyTime encT encW g`.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

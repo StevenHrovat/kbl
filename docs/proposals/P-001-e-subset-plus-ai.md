@@ -41,3 +41,7 @@ The proposal attaches to the 06:00 UTC (07:00 CET) mint only if every signature 
 ## Outside-decoder certification (t1702u, 2026-12-12 06:35 CET)
 [A] Steven Hrovat, as outside decoder: "As an outside decoder I certify that the commit hash itself "9c0d999" also is secure! This mints meaning from the Hash!"
 Note (E): 9c0d999 is the short form of the kbl commit that first recorded this proposal. Git itself checks that commit's integrity by its full SHA-1 hash, which is printed by `git rev-parse 9c0d999`. The seven-character short form is a label for it, not a separate security claim. The certification above is Steven's [A] reading of meaning from that hash.
+
+## Outside-decoder reading of 9c0d999 (t1703u, 2026-12-12 06:37 CET)
+[A] Steven Hrovat: "I read the has like this: 9 choices rotated give at least 999 decisions". This also represents the 10x1000 "+" root encoding!"
+[R] (E): the reading takes the c in 9c0d999 as choices and the d as decisions. Both 9 and 999 are one short of 10 and 1000, and adding the root "1" gives exactly those, which fits the "+" root encoding. That check is [R]. The decoding itself is Steven's [A].

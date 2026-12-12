@@ -172,6 +172,18 @@ Need evidence [R]: the pnp D2-9 family "Morgenstern (1991), TR 91-11 Thm 4.13 (1
 | `turn_generates` (`Morgenstern3.lean`) | with 9 elements, every nonzero element is a power of `x - 1` (order 8 = \|Kˣ\|) | 17b6fc539146 | yes |
 | `normal_scalar_unique` (`Morgenstern3.lean`) | at most one nonzero scaling of `N` has a normalized first column | 17b6fc539146 (uniqueness half; needs no monoid) | yes |
 
+### 2g. CoverCount bricks: covering union bounds and division-free sampling rates (council pnp/2026-12-12-1038, run-1037, Entropy)
+
+Need evidence [R]: the live pnp row cf512471fcf5 (84p, owner lead-not-equal, family c1fe7038541a "paired MA dense rejection via bounded width affine XOR tests and rare prefix covers"; og show 10:40 CET). Its ask: "Compose the paired MA hitting reduction. Assume only one lower approximation for retained parity and upper approximations for each cover." Its statement keeps every rate as a product (`D * count ≤ 2^n`, `D * count_g * 2^n ≤ D * count * s + 2^n * s`), so the proof is a union bound over the covers plus linear arithmetic over products. File `CoverCount.lean`, namespace `KBL.CoverCount`, PASS sidecar `CoverCount.lean.check` (4 declarations, axioms propext, Classical.choice, Quot.sound). The row's statement is proved unchanged as `row_cf512471fcf5`; the pre-solve (same proof, compiled 10:41 CET) is staged in council ready/pnp because the one take of the session met the newcomer window (the row opens to everyone at 09:43:52Z, 600 s after it opened). Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `card_filter_le_sum_cover` (`CoverCount.lean`) | if every `P`-point is covered by some `Q i`, the `P`-count is at most the sum of the cover counts (`Finset.card_biUnion_le`) | cf512471fcf5 (sampled `t`-points are covered disagreement points once no sample hits `f`) | yes; the same shape as any "union of rare covers" step |
+| `sum_rate_le` (`CoverCount.lean`) | division-free rate sum: `D * c i ≤ N` for each of `m` counts gives `D * Σ c ≤ m * N` | cf512471fcf5 (the per-cover upper approximations) | yes |
+| `row_cf512471fcf5` (`CoverCount.lean`) | the row itself: `2D ≤ 9m + 3` against `12(m+1) ≤ D` | cf512471fcf5 | staged pre-solve |
+
+* **DMP primitive:** count / existence [I]. **Plainly: a DMP framing adds nothing to the proof; it is a union bound kept division-free.** The value is that rates stay in ℕ, so no `/` or casts are needed.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

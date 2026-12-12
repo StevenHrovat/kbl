@@ -212,6 +212,19 @@ Need evidence [R]: the pnp row 6255384203cf (60p, L2, family def70cc553bd, owner
 
 * **DMP primitive:** count / exclusion [I]. **Plainly: the proof is finite-field interpolation (three fixed character sums) plus one decided case check; a DMP framing adds nothing to it.** Rotation-lens reading [I]: each direction `(u,v)` is a turn of the probe line, the slopes `p u + r v`, `q u + s v` its size; the obstruction is that one forbidden origin forces the other turn's slope to vanish. Siblings in def70cc553bd (7002c6514372, dd0bdff394ed, b643de33fa6e, 8a01c0627cb6, 987fa0127aa0) ask for the same extractions in other shapes; whether these bricks fit them is not tested here.
 
+### 2j. Morgenstern q = 3 pentagon bricks: no cancellation across the seam (council hunt/2026-12-12-1152, run-1151, Entropy)
+
+Need evidence [R]: the pnp row d0d8d44eec7b (36p, L2, owner library-3, feeds D2-9; og show 11:54 CET, seat free then). Its ask: "Morgenstern (1991), TR 91-11 Thm 4.13 (16), auxiliary q=3 pentagon calculation. Exclude cancellation across the seam of a five-step return. Rotate once and remove the scalar pair to contradict the reduced three-step obstruction." Its statement is over any field of characteristic 3 with `x ^ 2 = -1` (no `Fintype`), so `decide` cannot do it. Break attempt first (brute force over F₉): 0 reduced scalar three-letter words; 4 reduced scalar five-letter words, all cyclically reduced. File `Morgenstern3Pentagon.lean`, namespace `KBL.Morgenstern3` (companion to 2f), PASS sidecar `Morgenstern3Pentagon.lean.check` (7 declarations, axioms propext, Classical.choice, Quot.sound). The row's statement is proved unchanged as `row_d0d8d44eec7b`; the pre-solve (same proof, compiled 12:03 CET) is staged in council ready/hunt because the session's one take (12:01:31 CET, canonical land.sh) was answered race-cap (the seat was filled between og show and the take). Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `m3W` (`Morgenstern3Pentagon.lean`) | the four letters `A, B, adj A, adj B` written out, index 0 to 3 | d0d8d44eec7b | the case split any D2-9 word row needs |
+| `m3W_adj`, `m3W_det` | `adj` swaps indices by `![2,3,0,1]`; every letter has `det = x` (uses `x ^ 2 = -1`) | d0d8d44eec7b ("remove the scalar pair") | yes, with `Matrix.mul_adjugate` |
+| `word3` | no reduced three-letter word is a scalar matrix; each of 36 triples is refuted by one entry `a + b x ≠ 0` (inverse `(a² + b²)(a − b x)` in `F₃[x] = F₉`, certificate by `linear_combination`) | d0d8d44eec7b ("the reduced three-step obstruction") | yes |
+| `row_d0d8d44eec7b` | the row itself: a reduced scalar five-step return has `D ≠ adj J` | d0d8d44eec7b | staged pre-solve |
+
+* **DMP primitive:** exclusion [I]. **Plainly: the proof is one conjugation plus a 36-case finite-field check; a DMP framing adds nothing to it.** Rotation-lens reading [I]: closing across the seam is one rotation of a three-step return plus a scalar pair, so the obstruction lives in the three-step core. `word3` needs `set_option maxHeartbeats 4000000` (the 64-case simp). Other D2-9 rows (girth, pentagon multiplicity) may reuse `m3W` and `word3`; not tested here.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

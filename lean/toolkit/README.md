@@ -443,6 +443,22 @@ Need evidence [R]: 2y's open step, quoted from `vETM/TruncBlocks.lean`: "Still o
 * **Plainly: one counter split over two stacks (|C| + |U| = |x|) gives the per-block reset for free: a kept bit moves a mark from C to U, a closed block pours U back onto C.** No second copy of `x` is needed for the refill. Break (named in the file): without the refill the machine computes TruncBlocks' `runNoReset`, which fails the row (`no_reset_breaks`, 2y); malformed inputs still map (total); an input that ends inside a block is cleaned by the two drain phases.
 * Not covered: the stack combinator O-ETM-4 (this is a fixed-stack loop) and the `encodeList` writer; Q-vetm-006 stays open for those.
 
+### 2ab. Ledger: the certificate ledger and its tail, copied byte for byte from StevenHrovat/gravity (council hunt/2026-12-12-2229, run-2230, Entropy)
+
+Need evidence [R]: kbl docs/DECISIONS.md D-012 open step Q-decisions-028 asks what "the ledgered tail" (Steven t1689u, RSA) is and what "behaves like the GRH" means as a checkable property. The only place in Steven's repos where a ledger and a tail meet in one sentence is gravity `docs/mass-gap/weak-coupling/PREP.md` (commit d0593d0, 2026-11-26), on the owner's line "The bulk is different because it carries the tail of it's remnants.": "What a step leaves behind decays: in the ledger, after n steps a share e^{-n (kappa - delta)} of an influence is left, and the tail sums (`rate_of_costAboveFloor`, Lean)." This file is that Lean, so the desks have the sourced object compiled here. File `Ledger.lean` = gravity `docs/mass-gap/formal/ProofPhase/Unified/Ledger.lean` at gravity main e887d8b, **byte for byte** (raw sha256 bbd59cd5c186e28f71b58eab8026024a84e74cdba4e9bfbc18693827148177f1; Apache 2.0, author StevenHrovat, header date 2026-11-23), namespace `ProofPhase.Unified`, leancheck 22:33 CET on the judge image (Lean 4.36.0, pinned Mathlib), PASS sidecar 24 decls, axioms propext/Classical.choice/Quot.sound. Not edited (the sidecar is bound to the bytes).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `Pays M c δ n` | every step i < n: `M (i+1) ≤ e^(δ - c i) * M i` | a ledger of n steps, cost `c i`, floor `δ` |
+| `ledger` | `Pays` gives `M n ≤ e^(n δ - Σ c) * M 0` | the ledger line |
+| `decay` | every cost ≥ κ gives `M n ≤ e^(-n (κ - δ)) * M 0` | the tail after n steps |
+| `summable_of_gap` | κ > δ gives `Summable M` | "the tail sums" |
+| `size`, `size_log` | a quantum φ ≤ M n at the end gives `log M 0 ≥ Σ c - n δ + log φ` | the ledger read backwards |
+| `CostAboveFloor`, `rate_of_costAboveFloor` | a uniform cost above the floor gives a positive rate and a summable tail | the shape of the open hypotheses |
+
+* **Plainly: in this ledger the tail is what is left of an influence after n paid steps; it shrinks by a fixed rate when every step pays more than the floor, and then it sums.** Proved here, for any chain; nothing problem-specific.
+* **Not claimed:** that t1689u's "ledgered tail" names this object (that is a reading [R]; the word "ledgered" occurs in none of Steven's repos, witnessed run-2230), or that this ledger "behaves like the GRH". The GRH side in the same PREP.md entry is classical and not in this file (von Koch: psi(x) = x + O(x^{1/2} log^2 x) iff RH). Q-decisions-028 stays open; see docs/GAPS.md.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

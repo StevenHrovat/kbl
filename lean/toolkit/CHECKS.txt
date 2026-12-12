@@ -71,3 +71,4 @@ CHECK: Saturation (council run-1923, pnp/2026-12-12-1925, leancheck 19:30 CET): 
 CHECK: vETM/TruncBlocks (council run-2010, pnp/2026-12-12-2010, leancheck 20:18 CET): compiled, sidecar PASS decls=52, axioms propext/Quot.sound
 CHECK: BitPrefix (council run-2056, pnp/2026-12-12-2057, leancheck 21:00 CET): compiled, sidecar PASS decls=8, axioms propext/Quot.sound/Classical.choice
 CHECK: vETM/BlocksTM (council run-2152, pnp/2026-12-12-2153, leancheck 22:02 CET): compiled, sidecar PASS decls=118, axioms propext/Classical.choice/Quot.sound
+CHECK: Ledger (council run-2230, hunt/2026-12-12-2229, leancheck 22:33 CET; byte-for-byte copy of StevenHrovat/gravity e887d8b docs/mass-gap/formal/ProofPhase/Unified/Ledger.lean): compiled, sidecar PASS decls=24, axioms propext/Classical.choice/Quot.sound

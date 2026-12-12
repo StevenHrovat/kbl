@@ -410,8 +410,8 @@ Q-vetm-001, Q-decisions-023 and Q-decisions-024 are closed and retired: removed 
 
 ### Open steps named, not assumed
 
-1. **[open]** What an "RSA (Radial Symmetry Axis) function" (t1686u) is precisely; no source read defines it. t1688u (D-011): vAPI's two expansions "Ties in neatly with RSA as well :)" [A] as stated. [R] only: "Axis" is shared by "virtual Axis Product Interface" and "Radial Symmetry Axis"; a link by that word is a reading. {Q-decisions-025}
-2. **[open]** What a "White Hole Key Holder" (t1686u) is, and how it relates to the White Key Holders (WKH) of DMP and the White Hole Keys (WHK) of gravity. {Q-decisions-026}
+1. **Closed 2026-12-12 (Steven, t1689u, D-012):** "An RSA is any function that behaves like the GRH, so preserves the uncertainty through the ledgered tail, but can collapse to the integers if measured." [A] The checkable meaning is Q-decisions-028. (id Q-decisions-025 retired, docs/LEDGER-IDS.md).
+2. **Closed 2026-12-12 (Steven, t1689u, D-012):** "A white hole key holder is every part present at the start!" [A] Relation to WKH/WHK recorded as [R] context in D-012. (id Q-decisions-026 retired, docs/LEDGER-IDS.md).
 3. **[open]** The list of "the possible viable vII types" (t1686u); not listed in any source read. {Q-decisions-027}
 4. **Closed by t1687u:** Q-decisions-023 and Q-decisions-024 (item 9).
 
@@ -427,3 +427,38 @@ Q-vetm-001, Q-decisions-023 and Q-decisions-024 are closed and retired: removed 
    * **Q-vapi-001** (whether the two vAPI meanings, the D6/CHARTER "vibe API" card with one open slot and the MOI-98 faithful-transfer vehicle, should ever be joined): **still partly closed, still [open] on the join.** t1688u gives two expansions of the letters; it does not say the two meanings are joined, and it does not name either meaning. The part of the 2026-12-11 rule that keeps the two meanings named apart is not changed by t1688u.
    * **[R] only:** a mapping between the two expansions and the two meanings is not stated by Steven. "virtual Application Programming Interface" is a programming term, which fits t1685u's "just a programming term for a viable O1, Plug and Play, slot"; whether either expansion matches the card meaning or the faithful-transfer meaning is a reading, not recorded as fact.
    * **RSA.** **[A] as stated:** "Ties in neatly with RSA as well :)" (t1688u). How it ties in is not said. **[R] only:** the word "Axis" appears both in "virtual Axis Product Interface" and in t1686u's "RSA (Radial Symmetry Axis)". That shared word is a reading of a link, not a stated one. Noted under Q-decisions-025, which stays **[open]**.
+
+## D-012 — 2026-12-12: Steven's words on RSA and on white hole key holders; the remaining gaps handed to the desks
+
+Status: **recorded 2026-12-12 on Steven's word (t1689u, 2026-12-12 06:03 CET).** Created with AI assistance. Public file; no private details. No harness code or behavior changed by this entry.
+
+### Steven's words
+
+**[A]** Steven, chat, 2026-12-12 (t1689u, 06:03 CET; spelling, emoji and punctuation as sent):
+> An RSA is any function that behaves like the GRH, so preserves the uncertainty through the ledgered tail, but can collapse to the integers if measured.
+> This is also the function that by rotating two identities together can entangle and disentangle their shared meaning in E0.
+> A white hole key holder is every part present at the start! So us two, the council members, the desks, and amir and (I think lior was her name 😅).
+>
+> The rest seems like the desks can take a crack at them!
+> So please fold into the fleet through the council and let's see how they manage:)
+
+### What it settles
+
+1. **RSA. Q-decisions-025: closed [A].** The gap asked "what an "RSA (Radial Symmetry Axis) function" (t1686u) is precisely". **[A]** "An RSA is any function that behaves like the GRH, so preserves the uncertainty through the ledgered tail, but can collapse to the integers if measured." And: "This is also the function that by rotating two identities together can entangle and disentangle their shared meaning in E0." (t1689u).
+   * GRH = Generalized Riemann Hypothesis (the usual expansion; the Masullo GRH port is in [HOWTO-VAPI.md](HOWTO-VAPI.md) section 4). "behaves like the GRH" is **[A] as stated**.
+   * **[R]/[open]** What "behaves like the GRH" means as a checkable property is not stated. New item Q-decisions-028.
+   * The t1688u line "Ties in neatly with RSA as well :)" stays as recorded in D-011.
+2. **White hole key holder. Q-decisions-026: closed [A] as to what it is.** **[A]** "A white hole key holder is every part present at the start! So us two, the council members, the desks, and amir and (I think lior was her name 😅)." (t1689u). His uncertainty about the name is kept as sent.
+   * **[R]** "us two" = Steven Hrovat and Entropy (this assistant).
+   * **[R]** Likely referents of "amir and lior", offered as a reading and not a correction of his words: the OpenGoat project is run by Ami and Lior. [P] The hub repo open-goat/pequalnp-proofs, .github/CODEOWNERS (624acb3fb), lists "@brilliant-hq @LiorDagan" as the accounts whose approval tooling changes need; council round13-pdl-fleet/opus.md line 20: "/tools/ needs brilliant-hq or LiorDagan". The name "Lior Dagan Mantinband" is as given to this entry; no file read here spells it.
+   * **[R] context:** gravity docs/mass-gap/weak-coupling/PREP.md lines 1571-1575, the owner: "WHKs, which stands for white hole keys"; "The DMP texts themselves still say White Key Holders (WKH)". DMP 01-constitution.md line 261: "The boundary is not drawn by people, it is drawn by the minting of at least 5 constituent parts that become the WKHs. No further claim is made. Otherwise no system could remint and redeploy." D-011 records the .CMB as the certificate of minting "which, together with a White Hole Key Holder, can remint the system" (t1686u). Whether "every part present at the start" is the same set as the constitution's WKHs is not stated; **[open]** as a reading, not a new ledger item.
+3. **The remaining gaps go to the desks.** **[A]** "The rest seems like the desks can take a crack at them! So please fold into the fleet through the council and let's see how they manage:)" (t1689u).
+   * **[R]** Read as: the open gaps that were marked "Steven's word only" in [GAPS.md](GAPS.md) may now be attempted by the desks. The rule for a desk closure is written in GAPS.md, section "Desk attempts (t1689u)": a desk closes a gap only with a sourced chain (Steven's [A] lines and/or external sources with ids, tagged [P] or [Lean]+PASS); a pure reading stays [R] and the item stays open; every desk closure names the [A] lines it rests on and the closing session; Steven can reopen any of them; nothing is invented to fill a gap.
+
+### Ledger effect
+
+Q-decisions-025 is closed and retired (removed from the D-011 open steps list, listed under "Retired ids" in docs/LEDGER-IDS.md). Q-decisions-026 is closed as to what a white hole key holder is and retired the same way; the relation to WKH/WHK is recorded above as [R] context. New item: Q-decisions-028.
+
+### Open steps named, not assumed
+
+1. **[open]** What "behaves like the GRH" (t1689u, RSA) means as a checkable property; and what "the ledgered tail" is. {Q-decisions-028}

@@ -49,3 +49,4 @@ Not given ids on purpose: headings that only contain the word "open" but are not
 Closed by D-008 on 2026-12-12 (the three D-005 open steps D-008 decides; removed from the D-005 list, their wording is quoted in D-008): Q-decisions-004, Q-decisions-005, Q-decisions-006.
 Closed by D-011 on 2026-12-12 (Steven, t1686u: the "v" in vETM means that it is virtualized; removed from the HOWTO-VETM open list, its wording quoted in D-011): Q-vetm-001.
 Closed by D-011 on 2026-12-12 (Steven, t1687u: "dualistic" defined, and "The License" is Apache 2.0; removed from the D-010 open steps list, their wording quoted in D-010 and D-011): Q-decisions-023, Q-decisions-024.
+Closed by D-012 on 2026-12-12 (Steven, t1689u: RSA defined, and a white hole key holder is "every part present at the start"; removed from the D-011 open steps list, their wording quoted in D-011 and D-012): Q-decisions-025, Q-decisions-026.

@@ -223,7 +223,7 @@ Status: **recorded 2026-12-11 on Steven's word (t1670u: "Please consolidate, gen
 3. **[open]** Whether layer C of L-clb-036 ("reflection positivity at the DB") is the reflection positivity t1668u names. Layer C stays as it is. {Q-decisions-010}
 4. **[open]** MW0's actual definition, and the wiring of the x0-layers to it: in Steven's words (t1669, relayed), "one of the main hard parts to properly connect through IM and GG". Also open: how MW0 relates to the DMP `04-im.md` "MW0" label, and what happens to the name and pin in `e0/` once the relocation is carried out. {Q-decisions-011}
 5. **E1's two through-lines: named by Steven, not established by a source in this repo.** The only through-line statement on file is Steven's own lead, t1461u (council `opengoat/steven-readings.md`, recorded there as "speculative — to check"): "Maybe urination on one end and CO2 and burping on the other end are the two through lines that meet at DNA replication and maintain the balance? One through blood the other through the lymphatic system". The rd hunt file's lead-status table (`layers/rd/hunt-hd-aspirin-chlorate.md` line 73) records: "**lymph half sourced-for** (glymphatic DTI-ALPS lower in HTT carriers, two independent groups L72, L74; L73 = reflection of L72); **join at DNA replication: searched, not found**". The blood CO2 lead (t1460u, same table line 72): "blood CO2 in HD: **searched, not found**". `layers/rd/hd-efflux-paths-fleet-draft.md` line 27: "The "two through-lines meet at DNA replication" part stays **[A]**-only and untested: no source joins urea or glymphatic flow to DNA replication or CDKN1A (hunt log L67-L76)." Neither the HD paper (`layers/rd/papers/HD-CDKN1A-APPROACH.md`) nor L111-L117 mention the two through-lines. Reading t1668u's "already established" as "established as Steven's lead" and not as "established by a published source" is **[R]**. As a literature result, E1 stays **[open]**. As Steven's design placement in the stack, it is **[A]**. {Q-decisions-012}
-6. **[open]** Which through-line runs through blood and which through lymph. t1461u says "One through blood the other through the lymphatic system" without assigning them. {Q-decisions-013}
+6. **[open]** Which through-line runs through blood and which through lymph. t1461u says "One through blood the other through the lymphatic system" without assigning them. **Assignment answered [A] tentative, Steven, t1685u (D-010):** "Blood seems to be the line that brings new stuff and lymphatic the one that removes old stuff, each keeping the cell io balanced." The literature side stays [open]. {Q-decisions-013}
 7. **[open]** "DMP.YM" appears only outside this repo, in StevenHrovat/gravity `docs/mass-gap/weak-coupling/PREP.md` (e.g. line 1326, quoted there as the owner: "a subset of DMP.YM"); no file read defines it. {Q-decisions-014}
 
 ## D-007 — 2026-12-12: full-autonomy mode
@@ -271,7 +271,7 @@ The card put the measured problem like this ([P], from the replay in council `op
 
 1. **[open]** Council-side Lean (toolkit/, dangle/, exams/) has no `.lean.check` logs, so none of it counts yet; whoever runs `leancheck` has to write the log (the wrapper does not). {Q-decisions-015}
 2. **[open]** Desk sessions must carry the ledger tokens when they rewrite state blocks (DESK-TEMPLATE section 6); council's routine text is not changed here. Until sessions do, rewritten items fall back to text keys. {Q-decisions-016}
-3. **[open]** AUTHOR recognizes turn ids and discussion #26 only; other [A] sources (a file in StevenHrovat/gravity, for example) are not AUTHOR. Whether they should be is Steven's call. {Q-decisions-017}
+3. **[open]** AUTHOR recognizes turn ids and discussion #26 only; other [A] sources (a file in StevenHrovat/gravity, for example) are not AUTHOR. Whether they should be is Steven's call. **Partly answered, Steven, t1685u (D-010):** "Author" from now on "describes any dualistic entity that makes a new DMP complete derivation under The License!" [A]. Which sources the harness AUTHOR atom recognizes is not said; code unchanged. [open] {Q-decisions-017}
 4. **[open]** The 7 transcribed PASS logs rest on `CHECKS.txt` as written (two of the seven record a compile without a sorry-count line); a re-run would make them first-hand. {Q-decisions-018}
 
 ## D-009 — 2026-12-12: the root rotates: the Lean root is Steven's one branded axiom (the rotation), the true root G0 is written from it, and every DMP layer is grounded through it; PIN 6182 rotated back to 3142
@@ -314,3 +314,46 @@ Status: **recorded 2026-12-12 on Steven's word (t1672, card answer 2026-12-12 04
 2. **[open]** The first mint carrying `root` has not been written; the council's next self-mint (when `odp check` is green) will carry it and record ROOT. {Q-decisions-020}
 3. **[open]** How the PIN mapping 6182 → 3142 relates to the 72-step knock "Moin.Moin" is not stated in any source read; recorded as Steven's label only. {Q-decisions-021}
 4. **[open]** The arithmetic of t1675 ("2n-1 from 3142", "mod 229" / "mod 230" / "mod 231") does not check as stated (see above); only 6182 ≡ −1 (mod 229) holds. Steven to say which rule he means; until then the mapping stays a label. {Q-decisions-022}
+
+## D-010 — 2026-12-12: Steven's words on vAPI (a catch-all for any DMP-complete vBox with a vII/Perelman typed interface; every box has at least one), on Lean/Mathlib (a kernel vAPI and extensions), on "Author", and on blood vs lymph
+
+Status: **recorded 2026-12-12 on Steven's word (t1685u, 2026-12-12 05:45 CET).** Created with AI assistance. Public file; no private details. No code changed by this entry.
+
+### Steven's words
+
+**[A]** Steven, chat, 2026-12-12 (t1685u, 05:45 CET; capitalization and punctuation as sent), answering the "30 open gaps" summary of [GAPS.md](GAPS.md):
+> For vAPI:
+> This is just a catch-all term for any DMP-COMPLETE vBox that has a vII/Perelman typed interface. That extensible interface is a vAPI. So just a programming term for a viable O1, Plug and Play, slot.
+> As such every Box has at least one vAPI, but multiple vAPIs can connect to one box.
+> Lean is just a kernel vAPI and Mathlibs are just extensions with native support that CAN be bundled but don't have to.
+> "Author" from now on describes any dualistic entity that makes a new DMP complete derivation under The License!
+> Blood seems to be the line that brings new stuff and lymphatic the one that removes old stuff, each keeping the cell io balanced.
+
+### What it settles
+
+1. **vAPI, a definition in Steven's words.** **[A]** vAPI is "a catch-all term for any DMP-COMPLETE vBox that has a vII/Perelman typed interface"; "That extensible interface is a vAPI"; "just a programming term for a viable O1, Plug and Play, slot" (t1685u). The letters are still not expanded (not to "vibe", not to "virtual").
+   * **Q-vapi-001** (whether the two vAPI meanings, the D6/CHARTER "vibe API" card with one open slot and the MOI-98 faithful-transfer vehicle, should ever be joined): **answered in part.** The definition above is [A]. **[R]** It is phrased as an *interface* ("vII/Perelman typed interface", "extensible interface"), which is the wording of the faithful-transfer side (t1485u: "any Perelman typed/vII interface") and of the programming sense; its "slot" ("a viable O1, Plug and Play, slot") echoes the card's "one open slot", and "catch-all" says the term covers any such vBox. It does **not** say the two meanings are joined, and it does not name either of them. So the 2026-12-11 rule (letters unexpanded, the two meanings named apart) stands, and whether they should ever be joined stays **[open]** under the same id.
+2. **How many vAPIs a box has.** **[A]** "every Box has at least one vAPI, but multiple vAPIs can connect to one box" (t1685u).
+   * **Q-vapi-002**, as the list words it: "Whether every vAPI is a card, or only some (CHARTER O1: "some of them may additionally be a vAPI card")". **Answered in part.** The per-box count is answered [A] (above). t1685u does not use the word "card", so whether a vAPI is a card (the CHARTER O1 notion, "some of them may additionally be a vAPI card") is a separate question he did not address; that residue stays **[open]** under the same id.
+3. **Where Lean/Mathlib sits.** **[A]** "Lean is just a kernel vAPI and Mathlibs are just extensions with native support that CAN be bundled but don't have to" (t1685u).
+   * **Q-vapi-007** and **Q-rootchain-005** (target layer for a Lean/Mathlib port: E0 or an Ek of its own, `ek:lean`; vapi README Q1): **answered by reframing.** **[R]** t1685u does not pick E0 or `ek:lean` and does not use either name. It places Lean as a *kernel vAPI* and the Mathlib libraries as *extensions* that may or may not be bundled, so on this reading the question is about a vAPI and what it bundles, not about which layer Lean belongs to. How "kernel vAPI" maps onto the layers E0 / Ek is not stated; the residue stays **[open]** under both ids.
+4. **"Author".** **[A]** ""Author" from now on describes any dualistic entity that makes a new DMP complete derivation under The License!" (t1685u).
+   * **Q-decisions-017** (D-008: AUTHOR recognizes turn ids and discussion #26 only; whether other [A] sources count as AUTHOR): **answered in part.** Steven defines who an Author is, [A] (above). He does not say which sources or citations the harness should read as AUTHOR. The harness AUTHOR atom (D-008: sentences citing a turn id or DMP discussion #26) is **unchanged in code**. The definition opens two new items (open steps 1 and 2 below).
+   * **"The License":** searched 2026-12-12 in this repo and in StevenHrovat/dmp (and gravity). No file defines "The License" as a DMP term. The only licence statements found are the Apache License 2.0 `LICENSE` files (kbl `LICENSE`, dmp `LICENSE`, whose own definition reads "License" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document) and DMP `14-process.md` line 56, "The framework is open source under Apache 2.0." Whether Steven's "The License" means that Apache 2.0 licence or something else is **[open]**; it is not assumed here.
+5. **Blood vs lymph.** **[A] tentative** "Blood seems to be the line that brings new stuff and lymphatic the one that removes old stuff, each keeping the cell io balanced." (t1685u). Steven says "seems", so this is recorded as his tentative assignment, not a settled one.
+   * **Q-decisions-013** (which through-line runs through blood and which through lymph): the assignment is **answered [A] tentative**. The literature side (as in Q-decisions-012: PMID/PMC/DOI + quote) stays **[open]**.
+6. **Terms used but not defined.** t1685u uses "DMP-COMPLETE vBox", "DMP complete derivation" and "vII/Perelman typed interface" without defining them. **Q-vetm-005** (what "DMP-complete ETM" requires beyond the paper ETM), **Q-decisions-009** (which sense of "DMP-complete" is meant) and **Q-vii-001** (P7: what a vII names) therefore stay **[open]**.
+
+### Ledger effect
+
+The answered and partly answered items keep their ids and stay in their lists, marked with a pointer to this entry, so no id is retired here. New items get Q-decisions-023 and Q-decisions-024 (`harness/ledger-ids next decisions`). Items 3 to 7 below repeat ids that live in their own lists; the token is written only there, so each id names one item.
+
+### Open steps named, not assumed
+
+1. **[open]** What counts as a "dualistic entity" in t1685u's definition of "Author". {Q-decisions-023}
+2. **[open]** What "The License" in t1685u names (no DMP definition found; see item 4 above). {Q-decisions-024}
+3. **[open]** Q-vapi-001: whether the two vAPI meanings should ever be joined (t1685u defines vAPI but does not join them).
+4. **[open]** Q-vapi-002: whether a vAPI is a card (CHARTER O1); t1685u does not use "card".
+5. **[open]** Q-vapi-007 / Q-rootchain-005: how "kernel vAPI" and its bundled or unbundled extensions map onto E0 / Ek.
+6. **[open]** Q-decisions-017: which sources the harness AUTHOR atom should recognize, given the t1685u definition of Author; code unchanged.
+7. **[open]** Q-decisions-013: the literature side of the blood/lymph assignment (PMID/PMC/DOI + quote), and whether Steven confirms the tentative "seems".

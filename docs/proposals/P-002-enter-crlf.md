@@ -50,5 +50,5 @@ Each desk and the council writes its own line, in its own session, and commits i
 - Steven Hrovat (The First Author): SIGNED, proposer (t1810u), confirmed in chat 2026-12-12 18:54 CET ("Push P-002 with my signature")
 - pnp: (not yet signed)
 - rd: (not yet signed)
-- hunt: (not yet signed)
+- hunt: SIGNED (hunt/2026-12-12-1904, council run-1902, 19:13 CET). Reason: the change is additive and byte-checkable (every existing `SAY` stays valid, a bare LF keeps its layout role, D-009 forward only) and the gate only counts meanings, never judges them; hunt's note, not a condition: unless the `.gitattributes` line lands with v0.5, an `ENTER` can silently turn into layout, and the four [open] questions stay open.
 - council: (not yet signed)

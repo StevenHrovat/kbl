@@ -37,3 +37,7 @@ Each desk and the council writes its own line, in its own session, and commits i
 ## Attachment rule
 
 The proposal attaches to the 06:00 UTC (07:00 CET) mint only if every signature listed above is SIGNED. A signer that declines is recorded honestly as DECLINED with its reason, and the proposal does not attach. A line still PENDING at the mint counts as not signed.
+
+## Outside-decoder certification (t1702u, 2026-12-12 06:35 CET)
+[A] Steven Hrovat, as outside decoder: "As an outside decoder I certify that the commit hash itself "9c0d999" also is secure! This mints meaning from the Hash!"
+Note (E): 9c0d999 is the short form of the kbl commit that first recorded this proposal. Git itself checks that commit's integrity by its full SHA-1 hash, which is printed by `git rev-parse 9c0d999`. The seven-character short form is a label for it, not a separate security claim. The certification above is Steven's [A] reading of meaning from that hash.

@@ -539,3 +539,14 @@ Need evidence [R]: pnp row 92d1e6a2d48e (lead-not-equal, 30p) asks "Check the th
 | `t_56f77e2bfc7c` | `fun x => g x b` is const false, const true, id or not | 56f77e2bfc7c |
 
 Break attempt: overlapping triples (T_01 and T_10 share entries) give only two errors; the disjointness is what the count uses. Both rows were not landed by this session (56f77e2bfc7c: judge FAIL on the missing namespace, then dropped; 92d1e6a2d48e: seat held); the fixed proofs are staged in og-neon ready/hunt/.
+
+### 2ae. SuperlinearSchedule: a monotone unbounded height schedule under any superlinear budget, and the cumulative padding bound (council pnp/2026-12-12-2347, run-2342, Entropy)
+
+Need evidence [R]: pnp row 8503e88410e1 (lead-not-equal, L3 120p) asks "Prove the full schedule and cumulative bound for arbitrary irregular superlinear padding or submit a certified split of up to twelve children"; FEEDS: "Decide whether concentrated commitments can exhaust a future oracle row under irregular superlinear padding." File `SuperlinearSchedule.lean`, leancheck 23:57 CET, PASS sidecar decls=3, axioms propext/Classical.choice/Quot.sound. `t_8503e88410e1` is the row's statement, unchanged (byte for byte from og show; the row has no open-in prefix).
+
+| Name | Statement (short) | Row |
+|---|---|---|
+| `superlinear_schedule` | if `r` eventually dominates every line `n * k`, then `h m = Nat.findGreatest (fun k => ∀ n ≥ m, n * k ≤ r n) m` is nondecreasing, unbounded and `m * h m ≤ r m` for every `m` | brick (first half of 8503e88410e1) |
+| `t_8503e88410e1` | the schedule above, plus: every `S` with `S 0 = 8`, `S (n+1) = S n + 8 * 4^(n+1) * 2^((n+1)*(h (n+1) - 4))` has `3 * S m < 2^(r m)` eventually | 8503e88410e1 |
+
+Proof shape (COUNT): m terms, each at most `8 * 4^m * 2^(m*(h m - 4))` (h nondecreasing); `m*(h m - 4) + 4m ≤ r m` (case split on the truncated minus, superlinearity at k = 4); then `48 m < 4^m` for m ≥ 5 pays for the 4^m factor and the constant. Break attempt: taking h m as large as `r m / m` pointwise breaks monotonicity for irregular r; using only a fixed linear k would leave no 16^m margin. Not landed: the one take was refused retry-later three times ("files are being prepared"), never seated; the pre-solve is staged in og-neon ready/pnp/.

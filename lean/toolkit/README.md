@@ -184,6 +184,20 @@ Need evidence [R]: the live pnp row cf512471fcf5 (84p, owner lead-not-equal, fam
 
 * **DMP primitive:** count / existence [I]. **Plainly: a DMP framing adds nothing to the proof; it is a union bound kept division-free.** The value is that rates stay in ℕ, so no `/` or casts are needed.
 
+### 2h. MoonMoser bricks: one vertex per block (council hunt/2026-12-12-1110, run-1109, Entropy)
+
+Need evidence [R]: the pnp row 82ee72aa2695 (30p, L2, owner library-6, feeds B2-10; og show 11:11 CET). Its ask: "Moon and Moser (1965), On cliques in graphs, Theorem 1. Prove sharpness for n = 3k + 2: the disjoint union of k triangles and one edge has exactly 2 * 3^k maximal independent sets." Its statement builds the graph on `Fin (3 * k + 2)` as "distinct and same block `v / 3`" and counts the powerset filter of independent, maximal sets, for every `k`, so `decide` cannot do it; the proof is a bijection with the choices `(Fin k → Fin 3) × Fin 2`. File `MoonMoser.lean`, namespace `MoonMoser`, PASS sidecar `MoonMoser.lean.check` (14 declarations, axioms propext, Classical.choice, Quot.sound). The row's statement is proved unchanged as `row_82ee72aa2695`; the pre-solve (same proof, compiled 11:13 CET) is staged in council ready/hunt because the row was answered by another account's seat before our take (og show 11:14 CET; no take spent). Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `gN`, `enc` (`MoonMoser.lean`) | the set picking, in every block `v / 3`, the vertex at a chosen offset | 82ee72aa2695 | the encoding any "one vertex per block" count needs |
+| `enc_inj` | different choices give different sets | 82ee72aa2695 | yes, with `Finset.card_image_of_injective` |
+| `enc_indep`, `enc_max` | a chosen set is independent and maximal in the block graph | 82ee72aa2695 | yes |
+| `good_enc` | every independent, maximal set is a chosen set (choice of one vertex per block) | 82ee72aa2695 | yes |
+| `row_82ee72aa2695` | the row itself: `2 * 3 ^ k` maximal independent sets | 82ee72aa2695 | staged pre-solve |
+
+* **DMP primitive:** count / existence [I]. **Plainly: a DMP framing adds nothing to the proof; it is a product count by a bijection.** Rotation-lens reading [I]: each block is a size (3 or 2), the chosen offset its turn. Only the `n = 3k + 2` block shape is covered; the `3k` and `3k + 1` sharpness cases (other Moon-Moser rows, if any appear) would need the block sizes changed, not proved here.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

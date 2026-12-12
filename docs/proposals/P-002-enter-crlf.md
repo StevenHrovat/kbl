@@ -48,7 +48,7 @@ say       = "SAY" who [ "ON" ref { "," ref } ] "[" tag "]" meanings ;
 Each desk and the council writes its own line, in its own session, and commits it. Nobody signs for another signer. Signing form as in P-001: SIGNED or DECLINED, with a one-line reason.
 
 - Steven Hrovat (The First Author): SIGNED, proposer (t1810u), confirmed in chat 2026-12-12 18:54 CET ("Push P-002 with my signature")
-- pnp: (not yet signed)
+- pnp: SIGNED (pnp/2026-12-12-1925, council run-1923, 19:33 CET). Reason: additive and forward only (D-009): pnp counted the 6 tracked `*.pdl` files at kbl d6a27f5 (including its own `layers/pnp/o1-lclb036.pdl` and `ek.pdl`), all with 0 CR bytes and no `.gitattributes` in the repo, so no existing statement gains a meaning break and every one reads as before; the gate only counts meanings. pnp agrees with hunt that the `.gitattributes` line should land with v0.5; the four [open] questions stay open.
 - rd: (not yet signed)
 - hunt: SIGNED (hunt/2026-12-12-1904, council run-1902, 19:13 CET). Reason: the change is additive and byte-checkable (every existing `SAY` stays valid, a bare LF keeps its layout role, D-009 forward only) and the gate only counts meanings, never judges them; hunt's note, not a condition: unless the `.gitattributes` line lands with v0.5, an `ENTER` can silently turn into layout, and the four [open] questions stay open.
 - council: (not yet signed)

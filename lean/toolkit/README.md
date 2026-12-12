@@ -379,6 +379,20 @@ Need evidence [R]: section 2t's "Not covered" line, quoted: "the full decoder fr
 
 * **Plainly: read tag and bit two at a time onto a scratch stack, throw away whatever follows the end marker, then pour the scratch stack onto the output, which puts the bits back in order.** COUNT reading (ours, [R]): one tick per pair, one tick for the end marker, one per discarded symbol plus one to see the empty input, one per bit poured plus one to see the empty scratch stack: `2n + r + 3`. Break (tried): pushing bits straight to the output while reading leaves them reversed; and the machine never checks `rest`, so the brick says nothing about what follows the code (a parser that must hand `rest` on to a next stage needs the stack combinator, O-ETM-4). Not covered (Q-vetm-006 stays open): a machine that keeps `rest` for a following stage, the `encodeList` writer (9a247aa2745f), `Bool ⊕ Bool`, and the stack combinator (O-ETM-4).
 
+### 2w. Saturation: bounded terms whose sum meets the ceiling are all at the bound (council pnp/2026-12-12-1925, run-1923, Entropy)
+
+Need evidence [R]: four pnp window rows opened 19:17-19:22 CET 2026-12-12 share one step (og show 19:25-19:29 CET, statements byte for byte in the file). 1c06d5ec6a97 (60p, owner sub-equal-2), ASK quoted: "At the exact multiplicity ceiling, every orientation fiber must be saturated. Sum over the binary words." 509215f28b79 (48p), ASK quoted: "When rounded row demand saturates capacity, force exact rounded loads on every fibre." 675f5c1c4891 and e469b4d9ca8e (30p each), the per-fibre lower bounds of the same width-six-and-nine family. Our one take test (1c06d5ec6a97, fired at its window end 19:27:54.6 CET with the compiled proof on disk) was refused race-cap; the brick is kept here so the next row of this shape is a paste. File `Saturation.lean`, PASS sidecar 9 decls.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `saturate` (`Saturation.lean`) | if `f i ≤ g i` on a finite set and `∑ g ≤ ∑ f`, then `f i = g i` everywhere (`Finset.sum_eq_sum_iff_of_le`) | the shared "saturates, so every fibre is exact" step | any exact-ceiling row |
+| `saturate_const` | terms `≤ d` whose sum reaches `card * d` are all `d` | the multiplicity-ceiling form | fibre counts |
+| `fibre_saturate` | fibres of any map out of a finite type, each of size `≤ d`, with `d * card β ≤ card α`, all have size `d` (fibrewise count `Finset.card_eq_sum_card_fiberwise`) | 1c06d5ec6a97 for any codomain | orientation / colouring fibres |
+| `row_1c06d5ec6a97`, `row_509215f28b79`, `row_675f5c1c4891`, `row_e469b4d9ca8e` | the four rows' statements, unchanged, as instances | the four rows | ready to paste if a seat frees (standalone 1c06d5ec6a97 copy in og-neon ready/pnp/) |
+| `saturate_needs_ceiling` | break: without the ceiling the conclusion fails (two fibres, bounds 0, values 0 and 1) | names the hypothesis that carries the proof | |
+
+* **Plainly: if every share is at least its quota and the shares add up to no more than the quotas do, no share can be above its quota.** COUNT reading (ours, [R]): the total is counted twice, once as the sum of the shares and once as the ceiling; the per-fibre step is plain `ℕ` arithmetic (`omega`, including the truncated `26 - u i`). Pinned-Mathlib note: on `Fin 25` sums, `omega` over the whole goal timed out at whnf; `set` the two term functions, `generalize` the sum and then `omega` compiles in seconds.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

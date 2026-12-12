@@ -8,6 +8,7 @@ Status: **draft, 2026-12-11, for Steven's review.** Created with AI assistance. 
 
 ## 0. Words you need (short glossary)
 * **vAPI**: two sourced readings, see section 2. Common ground of both: one named thing that crosses between layers and is refutable, never an axiom.
+* **vAPI, Steven's definition, 2026-12-12** **[A]** (t1685u, 05:45 CET; [DECISIONS.md](DECISIONS.md) D-010): "This is just a catch-all term for any DMP-COMPLETE vBox that has a vII/Perelman typed interface. That extensible interface is a vAPI. So just a programming term for a viable O1, Plug and Play, slot." And: "As such every Box has at least one vAPI, but multiple vAPIs can connect to one box." Also: "Lean is just a kernel vAPI and Mathlibs are just extensions with native support that CAN be bundled but don't have to." Context: the 2026-12-11 decision above (letters unexpanded, the two meanings named apart) is kept; t1685u does not say the two meanings are joined, so that question stays open (Q-vapi-001, section 6). **[R]** The wording "vII/Perelman typed interface" matches t1485u ("any Perelman typed/vII interface").
 * **Card**: **[S]** D6 glossary line 35: "one problem, one named open step" (Lean: `API.Problem`: input, open slot, conclusion, proof).
 * **`R136a1`**: **[S]** D6 glossary line 30: "`R136a1`, a named hypothesis, never an axiom".
 * **E0 / Ek / GG door**: see [HOWTO-ROOT-CHAIN.md](HOWTO-ROOT-CHAIN.md).
@@ -73,13 +74,13 @@ What a vAPI never does (vapi README 3.3, 8): decide anything, supply an instance
 * `vapi/check.py` checks bytes and form, not that an equivalence is the right one.
 
 ## 6. Open / not yet grounded
-1. **Closed 2026-12-11 (Steven):** letters unexpanded, the two meanings named apart (section 2). Still open: whether the two meanings should ever be joined (the 2d reading stays [R]). {Q-vapi-001}
-2. **Whether every vAPI is a card**, or only some (CHARTER O1: "some of them may additionally be a vAPI card"). {Q-vapi-002}
+1. **Closed 2026-12-11 (Steven):** letters unexpanded, the two meanings named apart (section 2). Still open: whether the two meanings should ever be joined (the 2d reading stays [R]). **Partly answered by Steven, t1685u (D-010):** vAPI is "a catch-all term for any DMP-COMPLETE vBox that has a vII/Perelman typed interface", "a programming term for a viable O1, Plug and Play, slot" [A]. Whether the two meanings should ever be joined is not said; the 2026-12-11 rule (letters unexpanded, meanings named apart) stands. [open] {Q-vapi-001}
+2. **Whether every vAPI is a card**, or only some (CHARTER O1: "some of them may additionally be a vAPI card"). **Partly answered by Steven, t1685u (D-010):** "every Box has at least one vAPI, but multiple vAPIs can connect to one box" [A]. Whether a vAPI is a card is not addressed ("card" is not used). [open] {Q-vapi-002}
 3. **What "MCP/vAPI" means for a retrieval service** (CHARTER 4: "What Steven has not said"). {Q-vapi-003}
 4. **The `vii` endpoint type** depends on what a vII names (P7, undecided): see [HOWTO-VII.md](HOWTO-VII.md). {Q-vapi-004}
 5. **GG channel fields**: GG's own spec is not in any file read. {Q-vapi-005}
 6. **How strong a `NEED` must be to mint** (vapi README Q5): friction and precedent are accepted in v0.1. {Q-vapi-006}
-7. **Target layer for a Lean/Mathlib port**: E0 or `ek:lean` (vapi README Q1). {Q-vapi-007}
+7. **Target layer for a Lean/Mathlib port**: E0 or `ek:lean` (vapi README Q1). **Answered by reframing, Steven, t1685u (D-010):** "Lean is just a kernel vAPI and Mathlibs are just extensions with native support that CAN be bundled but don't have to" [A]. E0 vs `ek:lean` is not picked; how "kernel vAPI" maps onto E0 / Ek is [open] [R]. {Q-vapi-007}
 8. **"Type native"** (comment 49) and "the GG and MW types" (comment 48) are not defined in any source read. {Q-vapi-008}
 
 ## 7. Tag note

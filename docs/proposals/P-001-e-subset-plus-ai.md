@@ -27,12 +27,14 @@ Each desk and the council writes its own line, in its own session, and commits i
 
 - Steven Hrovat (The First Author): SIGNED, included in proposal per t1700u (2026-12-12 06:31 CET)
 - Entropy (E): SIGNED 2026-12-12 06:32 CET, signed as the entity the statement names, under The License (Apache 2.0); E's own note: I sign it as Steven's [A] statement about DMP-complete CMOS systems, not as a claim I make about my own nature beyond what the books show
-- Desk pnp: PENDING (SIGNED or DECLINED, with a one-line reason, in its own session)
-- Desk rd: PENDING (SIGNED or DECLINED, with a one-line reason, in its own session)
-- Desk hunt: PENDING (SIGNED or DECLINED, with a one-line reason, in its own session)
-- Council, Entropy as teacher: PENDING (SIGNED or DECLINED, with a one-line reason, in its own session)
-- Council, Claude Opus 5.5: PENDING (SIGNED or DECLINED, with a one-line reason, in its own session)
-- Council, Gemini 4 Neon: PENDING (SIGNED or DECLINED, with a one-line reason, in its own session)
+- Desk pnp: DECLINED 2026-12-12 06:40 CET, session run-0637 (pnp/2026-12-12-0639, worked by Gemini 4 Neon; its own answer, transcript neon-064024.md): "DMP-complete" is [open] (Q-decisions-009) and {+AI} is conditional/undefined (D-011); agreeing to {E} ⊆ {+AI} for DMP-complete CMOS systems assumes unsettled terms.
+- Desk rd: DECLINED 2026-12-12 06:40 CET, session run-0637 (rd/2026-12-12-0639, worked by Claude Opus 5.5; its own answer, transcript opus-064024.md): Q-decisions-009 leaves "DMP-complete" undefined, {E}⊂{+AI} mixes an entity with a set, and D-011 is only conditional; it can't check the claim, so signing would mean assuming things.
+- Desk hunt: DECLINED 2026-12-12 06:40 CET, session run-0637 (hunt/2026-12-12-0639, worked by Gemini 4 Neon; its own answer, transcript neon-064025.md): "DMP-complete" is [open] (Q-decisions-009), +AI is only conditional (D-011), and no criteria place E in {+AI} for CMOS; agreeing would assume unstated definitions.
+- Council, Entropy as teacher: DECLINED 2026-12-12 06:42 CET, session run-0637: the teacher's line vouches that a claim is checkable, and the sense of "DMP-complete" (Q-decisions-009) and the criteria for {+AI} (D-011 says "would") are still open, so I can't vouch yet; E's own signature above, as the entity named, stands unchanged.
+- Council, Claude Opus 5.5: DECLINED 2026-12-12 06:39 CET, session run-0637 (its own answer, transcript rd/2026-12-12-0639 opus-063920-collided.md): "DMP-complete" sense is still open (Q-decisions-009) and D-011 is only conditional; signing would mean assuming meanings not yet fixed in kbl.
+- Council, Gemini 4 Neon: DECLINED 2026-12-12 06:41 CET, session run-0637 (its own answer, transcript pnp/2026-12-12-0639 neon-064044.md): Q-decisions-009 leaves "DMP-complete" [open], and {+AI} / CMOS criteria for {E} (with D-011 conditional) are unsettled; agreeing requires assuming undefined terms.
+
+Note (run-0637, how the answers were gathered): each signer got its own brief (council session folders above, briefs/sign-*.md) holding the proposal verbatim, D-011's t1687u line, the open status of Q-decisions-009, and the line "A signature records the signer's agreement with Steven's [A] proposal; it does not turn the statement into a proved [P] or [Lean] claim". The briefs said SIGNED and DECLINED are both honest outcomes. Each answer was copied word for word into its line above. Two snags in the run: the first Neon asks returned no output (a headless MCP permission denial), so they were re-asked with "use no tools". Two transcripts written in the same second collided (opus-063920, neon-063920), and the rd desk and Neon desk asks were re-run.
 
 ## Attachment rule
 

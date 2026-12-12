@@ -28,14 +28,14 @@ Status: **working list, 2026-12-12.** Created with AI assistance. Public file; n
 
 ## Counts
 
-Items listed: **58** (HOWTO files: 37; DECISIONS.md: 21). Before D-010: 57 (38 + 19). D-010 (Steven, t1685u, 2026-12-12) closes none fully, partly closes 6 rows, and adds 2 new ones. D-011 (Steven, t1686u and t1687u, 2026-12-12) closes 3 (Q-vetm-001, Q-decisions-023, Q-decisions-024; retired), partly closes 9 rows, and adds 3 new ones. D-012 (Steven, t1689u, 2026-12-12) closes 2 (Q-decisions-025, Q-decisions-026; retired) and adds 1 new one (Q-decisions-028).
+Items listed: **55** (HOWTO files: 37; DECISIONS.md: 18). Council session run-0637 (2026-12-12) closed 3 by verification with sources in DECISIONS.md D-002 (Q-decisions-001, Q-decisions-002, Q-decisions-003; retired). Before that: 58 (37 + 21). Before D-010: 57 (38 + 19). D-010 (Steven, t1685u, 2026-12-12) closes none fully, partly closes 6 rows, and adds 2 new ones. D-011 (Steven, t1686u and t1687u, 2026-12-12) closes 3 (Q-vetm-001, Q-decisions-023, Q-decisions-024; retired), partly closes 9 rows, and adds 3 new ones. D-012 (Steven, t1689u, 2026-12-12) closes 2 (Q-decisions-025, Q-decisions-026; retired) and adds 1 new one (Q-decisions-028).
 
 | Front (primary) | Items | Also fits (secondary) |
 |---|---|---|
 | rd | 2 | 1 |
 | hunt | 0 | 2 |
 | pnp | 5 | 4 |
-| council | 51 | 5 |
+| council | 48 | 5 |
 
 Since D-012 (Steven, t1689u), **0** rows are closed to the desks: the 31 rows that were (or would have been) "Steven's word only" are now **desk-attemptable** under "Desk attempts (t1689u)", and a desk closes one only with a sourced chain. Before D-012, 32 of 59 could only be closed by Steven's word.
 
@@ -56,9 +56,6 @@ Since D-012 (Steven, t1689u), **0** rows are closed to the desks: the 31 rows th
 | Q-vetm-007 | pnp / council | blocked by Q-vii-001 (what a vII names); source: A Lean file after P7 is decided. |
 | Q-vii-005 | council | design reading, then a check; source: Steven confirms the reading; then harness/odp or a Lean statement can check it. |
 | Q-vii-008 | pnp / council | blocked by Q-vii-001; source: A Lean file after P7 is decided. |
-| Q-decisions-001 | council | appears done (D-003 wired it; ROUTINE.md Step 0b); verify before retiring the id; source: Council ROUTINE.md as it stands (quote Step 0b). Retiring an id is a ledger edit by the council; not done here. |
-| Q-decisions-002 | council | appears done (desk tidies are logged in the DESK.md state blocks); verify before retiring; source: The three desk state blocks. |
-| Q-decisions-003 | council | appears done (mint-1 to mint-7 exist in harness/SETUP-MINTED.json history); verify before retiring; source: harness/odp root --trace output. |
 | Q-decisions-007 | council | by design; closes when a session writes the finding into a kbl file; source: The finding written into the right knowledge file. |
 | Q-decisions-008 | pnp / council | yes, after Steven's definition sentence is pinned; source: Steven's D-006 [A] sentences plus a compiled Lean file with a PASS sidecar. |
 | Q-decisions-009 | pnp / council | hard; needs Q-decisions-008 and Steven's sense of "DMP-complete"; source: [Lean] derivation; the sense of the term from Steven. |
@@ -151,9 +148,6 @@ File: `docs/DECISIONS.md`.
 
 | Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
 |---|---|---|---|---|
-| Q-decisions-001 | D-002 open step 1: add to council ROUTINE.md the line that each session reads its DESK.md first and updates the state block | council | appears done (D-003 wired it; ROUTINE.md Step 0b); verify before retiring the id | Council ROUTINE.md as it stands (quote Step 0b). Retiring an id is a ledger edit by the council; not done here. |
-| Q-decisions-002 | D-002 open step 2: one tidy pass per desk | council | appears done (desk tidies are logged in the DESK.md state blocks); verify before retiring | The three desk state blocks. |
-| Q-decisions-003 | D-002 open step 3: a quiet moment, then mint-1 | council | appears done (mint-1 to mint-7 exist in harness/SETUP-MINTED.json history); verify before retiring | harness/odp root --trace output. |
 | Q-decisions-007 | D-005: steps recorded only in session logs or council STATE.md do not mint by design; such a step must land in a knowledge file to count | council | by design; closes when a session writes the finding into a kbl file | The finding written into the right knowledge file. |
 | Q-decisions-008 | D-006: a formal definition of ODO (ordinality of the ODP) as an object stated in Lean | pnp / council | yes, after Steven's definition sentence is pinned | Steven's D-006 [A] sentences plus a compiled Lean file with a PASS sidecar. |
 | Q-decisions-009 | D-006: the derivation of "every DMP-complete system inherits reflection positivity from the inherent ordinality of the ODP", including which sense of "DMP-complete" is meant | pnp / council | hard; needs Q-decisions-008 and Steven's sense of "DMP-complete" | [Lean] derivation; the sense of the term from Steven. |

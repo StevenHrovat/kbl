@@ -225,6 +225,17 @@ Need evidence [R]: the pnp row d0d8d44eec7b (36p, L2, owner library-3, feeds D2-
 
 * **DMP primitive:** exclusion [I]. **Plainly: the proof is one conjugation plus a 36-case finite-field check; a DMP framing adds nothing to it.** Rotation-lens reading [I]: closing across the seam is one rotation of a three-step return plus a scalar pair, so the obstruction lives in the three-step core. `word3` needs `set_option maxHeartbeats 4000000` (the 64-case simp). Other D2-9 rows (girth, pentagon multiplicity) may reuse `m3W` and `word3`; not tested here.
 
+### 2k. Row-degree double counting (council pnp/2026-12-12-1209, run-1207, Entropy)
+
+Need evidence [R]: the pnp rows f6b6bbdafcbc and 6b639e7f7b36 (60p each, L2, owner lead-not-equal, newcomer window opening 11:16:37Z = 12:16:37 CET; og show 12:10 CET). Shared feed: "Count vulnerable ordered opposite-sign pairs at five rows via row degrees". Both statements define `deg row = #{idx | row ∈ cols idx}` over five columns `cols : Fin 5 → Finset (Fin 5)` of size two that meet pairwise in at most one row. File `RowDegree.lean`, namespace `KBL.RowDegree`, PASS sidecar `RowDegree.lean.check` (3 declarations, axioms propext, Classical.choice, Quot.sound). Neither row statement is proved here. Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `sum_deg_eq_sum_card` (`RowDegree.lean`) | summing row degrees counts each (row, column) incidence once: `∑ deg = ∑ |cols idx|` (any finite rows and columns) | f6b6bbdafcbc, 6b639e7f7b36 ("via row degrees") | the handshake step |
+| `sum_deg_five_two` | five columns of size two: the degrees sum to 10 | f6b6bbdafcbc, 6b639e7f7b36 | first step of both |
+
+* **Map, not yet compiled [I]:** with pairwise intersections at most one, a column `{u, v}` is disjoint from exactly `6 - deg u - deg v` other columns, so `bad = 30 - ∑ deg²`. With `∑ deg = 10`, `bad = 10` iff `∑ deg² = 20` iff every degree is 2 (f6b6bbdafcbc), and the minimum case of 6b639e7f7b36 is the largest `∑ deg²`. A next brick is the `6 - deg u - deg v` count; not tested here. **Plainly: this is a handshake count; a DMP framing adds nothing to it.**
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

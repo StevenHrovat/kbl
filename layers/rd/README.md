@@ -11,7 +11,7 @@ Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-11-225
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: see the hunt file's "Where the chain stands" and L33 chain tables (highest link **L129**). Desk tidy rd/2026-12-12-0210 folded the per-session adds L124–L129 (sessions rd/2026-12-12-0028 to rd/2026-12-12-0120) into those tables and the hunt file's "Desk tidy rd/2026-12-12-0210" section; the earlier running text of this paragraph is in git (kbl main 330d841). No L33 hop closed.
+Latest hunt add: see the hunt file's "Where the chain stands" and L33 chain tables (highest link **L131**; L130 rd/2026-12-12-0324 RRM2B/p53R2 side-witness PMID 41092345; L131 rd/2026-12-12-0347 HD-LINC/LINC01139 knockdown in symptomatic HD-MSNs, bioRxiv preprint Europe PMC PPR1351667, same Yoo platform as L33, CDKN1A not named, no extra r to L33). Desk tidy rd/2026-12-12-0210 folded the per-session adds L124–L129 (sessions rd/2026-12-12-0028 to rd/2026-12-12-0120) into those tables and the hunt file's "Desk tidy rd/2026-12-12-0210" section; the earlier running text of this paragraph is in git (kbl main 330d841). No L33 hop closed.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -198,6 +198,20 @@ Need evidence [R]: the pnp row 82ee72aa2695 (30p, L2, owner library-6, feeds B2-
 
 * **DMP primitive:** count / existence [I]. **Plainly: a DMP framing adds nothing to the proof; it is a product count by a bijection.** Rotation-lens reading [I]: each block is a size (3 or 2), the chosen offset its turn. Only the `n = 3k + 2` block shape is covered; the `3k` and `3k + 1` sharpness cases (other Moon-Moser rows, if any appear) would need the block sizes changed, not proved here.
 
+### 2i. F3Probe bricks: reading a quadratic's coefficients off its values on `ZMod 3` (council pnp/2026-12-12-1120, run-1119, Entropy)
+
+Need evidence [R]: the pnp row 6255384203cf (60p, L2, family def70cc553bd, owner lead-equal; og show 11:21 CET). Its ask: "Prove the obstruction from normalized equations for arbitrary g and affine h removed. L, D and E even allow arbitrary dependence on y. Extract mixed and unit square constraints, then contradict rejection at the two forbidden origins." Its statement quantifies over an index type `I`, `ZMod 3` slopes `p q r s` and arbitrary `g L D E F` per direction `(u,v)`, so `decide` cannot do it whole. A finite brute force (all `p q r s`, two indices, every `g L D E F`) found 0 counterexamples first; then the proof: inside one direction `(u,v)` the free unknowns sit only in the constant and linear parts, and three fixed sums over `ZMod 3` read off the parts that matter. File `F3Probe.lean`, namespace `F3Probe`, PASS sidecar `F3Probe.lean.check` (6 declarations, axioms propext, Classical.choice, Quot.sound). The row's statement is proved unchanged as `row_6255384203cf`; the pre-solve (same proof, compiled 11:25 CET) is staged in council ready/pnp because the session's one take, fired at opened_at + 600 s (council Lesson 59), was answered race-cap (seated inside the newcomer window). Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `f3_mixed` (`F3Probe.lean`) | `Q(1,1) + 2Q(1,2) + 2Q(2,1) + Q(2,2)` is the mixed `xt` coefficient of a two-variable quadratic over `ZMod 3` | 6255384203cf ("extract mixed ... constraints") | yes: uses only points with both probes nonzero, so it is allowed at every direction |
+| `f3_square` | `2(Q(0) + Q(1) + Q(2))` is the `x²` coefficient | 6255384203cf ("unit square constraints") | yes, where the coordinate is free (`u = 0`) |
+| `f3_origin` | `2(Q(1) + Q(2)) = Q(0) + A`: the forbidden origin's value from the two allowed values and the square coefficient | 6255384203cf ("rejection at the two forbidden origins") | yes: origin `(1,0)` rejected only where `a p² + b p ≠ 0`, origin `(0,1)` only where `a s² + c s ≠ 0` |
+| `zmod3_core` | mixed coefficients at `(1,0)`, `(2,0)`, `(0,1)`, `(1,1)` and the square coefficient at `(0,1)` vanish and `s ≠ 0` force `a p² + b p = 0` (decided, 3^7 cases) | 6255384203cf | the contradiction step |
+| `row_6255384203cf` | the row itself | 6255384203cf | staged pre-solve |
+
+* **DMP primitive:** count / exclusion [I]. **Plainly: the proof is finite-field interpolation (three fixed character sums) plus one decided case check; a DMP framing adds nothing to it.** Rotation-lens reading [I]: each direction `(u,v)` is a turn of the probe line, the slopes `p u + r v`, `q u + s v` its size; the obstruction is that one forbidden origin forces the other turn's slope to vanish. Siblings in def70cc553bd (7002c6514372, dd0bdff394ed, b643de33fa6e, 8a01c0627cb6, 987fa0127aa0) ask for the same extractions in other shapes; whether these bricks fit them is not tested here.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

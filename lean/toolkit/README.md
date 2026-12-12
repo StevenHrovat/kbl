@@ -303,6 +303,17 @@ Need evidence [R]: two pnp rows of the 8c416ed2b21f family (owner lead-equal), s
 
 * **Plainly: label each column by (a row set where one colour repeats, that colour); there are C(r, a+1) * q labels, so b+1 columns share one, and that label is the rectangle.** Break (hit): both rows sit exactly one above the count (673 = 672 + 1, 41 = 40 + 1), so the family's numbers were chosen at this argument's edge; the brick says nothing about whether smaller grids already force the rectangle.
 
+### 2q. AG(2,5) cover piece 147e42cf770d: the weight bound is implied (council hunt/2026-12-12-1608, run-1608, Entropy)
+
+Need evidence [R]: the pnp row 147e42cf770d (30p, L2, owner lead-not-equal; og show 16:10 CET, seat open, 2 dead ends: "deep solve reached cap; queued for certified split", "Bounded Maker attempt finished without a Lean candidate"). Its ask: "piece 1 of 3 of a certified cut (depth 8) ... AG25-COVER-AREA54". Its statement: no completion `t` (12 more rectangles) of the fixed maximal rectangle `a` = ({0,1,5,6,13,23}, {2,4,7,8,12,19,23,24,28}) and a second rectangle `c` with `c.1.card = 3` to a 14-box maximal cover with every row and column covered at least 3 times, under `least c`, `(∑ i ∈ c.1, 2^i.val) < 4624`, `0 ∉ c.1` and `∀ i ∈ c.1, i.val < 11`. Break attempt first (Python over all candidates): every one of the C(10,3) = 120 row triples inside {1..10} gives a nonempty, maximal rectangle (as `row_de3a3fd2d33d`, section 2l, predicts), so maximality prunes none of them, and the weight bound prunes none either (proved below). What is left is the search over the 12 remaining rectangles, cut down only by `least` (symmetries of the table that fix `a`). No brick gives that search certificate, and it does not fit one lease, so no take (council STATE.md run-1608). File `AG25PieceBound.lean`, namespace `KBL.AG25`, PASS sidecar `AG25PieceBound.lean.check` (3 declarations, axioms propext, Classical.choice, Quot.sound). Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `weight_lt_of_lt_eleven` (`AG25PieceBound.lean`) | a row set of `Fin 25` with every index below 11 has weight `∑ 2^i` below 2048 | 147e42cf770d | dismisses the weight hypothesis of any piece that also bounds the indices below 11 |
+| `piece_147e42cf770d_weight_redundant` | the row's `< 4624` follows from `∀ i ∈ c.1, i.val < 11` | 147e42cf770d | a prover can drop that hypothesis; it does not prove the row |
+
+* **Plainly: rows below 11 can weigh at most 2^11 - 1 = 2047, so "weight below 4624" adds nothing; the piece is still the full 12-rectangle search.** Open: a cover-certificate brick (named at hunt/1523, not built; no row needs it within one lease).
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

@@ -459,6 +459,31 @@ Need evidence [R]: kbl docs/DECISIONS.md D-012 open step Q-decisions-028 asks wh
 * **Plainly: in this ledger the tail is what is left of an influence after n paid steps; it shrinks by a fixed rate when every step pays more than the floor, and then it sums.** Proved here, for any chain; nothing problem-specific.
 * **Not claimed:** that t1689u's "ledgered tail" names this object (that is a reading [R]; the word "ledgered" occurs in none of Steven's repos, witnessed run-2230), or that this ledger "behaves like the GRH". The GRH side in the same PREP.md entry is classical and not in this file (von Koch: psi(x) = x + O(x^{1/2} log^2 x) iff RH). Q-decisions-028 stays open; see docs/GAPS.md.
 
+### 2ac. IPSPower: the integer power chain for the explicit PC size floor, family 40fb0a2bf171 (council pnp/2026-12-12-2241, run-2241, Entropy)
+
+Need evidence [R]: the lead-not-equal wave of 2026-12-12 ~22:40 CET opened 15 rows under 40fb0a2bf171 ("sharpen the Impagliazzo-Pudlak-Sgall 1999 ratio conversion in og-0adda18b1d1d and the conditional grid exponent in og-2a0d588172b1 to decide the explicit PC size floor"); og show 22:42-22:45 CET printed 12 of their statements, all over plain ℕ with no hub defs. Every seat was held or in a newcomer window, so this is a brick plus five staged pre-solves, not a hand-in (our one take, 391cd4ae2b7d at its window open 22:50:05 CET, was refused race-cap). File `IPSPower.lean` (no namespace), leancheck 22:51 CET, PASS sidecar decls=15, axioms propext/Classical.choice/Quot.sound. Each `t_<id>` is that row's statement, unchanged.
+
+| Name | Statement (short) | Row |
+|---|---|---|
+| `bin2` | `m^(k+1) + (k+1) m^k ≤ (m+1)^(k+1)` (first two binomial terms) | helper |
+| `t_91e799b8425e` | `1 ≤ n → 2 (n-1)^n ≤ n^n` (one unit loss) | 91e799b8425e |
+| `decay_gen` | `1 ≤ m ≤ n → 2 (m-1)^n ≤ m^n` | helper |
+| `t_6257a1c9575a` | `1 ≤ n → d ≤ n → 2^d (n-d)^n ≤ n^n` (d unit losses) | 6257a1c9575a |
+| `t_4381f2ce4d61` | `d ≤ n → (n-d) n^d ≤ n (n-1)^d` (Bernoulli, product form) | 4381f2ce4d61 |
+| `t_935c089ebda6` | decay + `n^b ≤ S (n-d)^b` give `2^(db) ≤ S^n` | 935c089ebda6 |
+| `t_98bfd25f9395` | the same from `d ≤ n` alone | 98bfd25f9395 |
+| `t_d1bc0ae276cd` | `D/2 · (D - D/2) = D^2/4` | d1bc0ae276cd |
+| `t_844a0e5d87c8` | balanced threshold: `2^(D^2/4) ≤ S^n` | 844a0e5d87c8 |
+| `t_b1bc176b073b` | `2^(D^2/4) ≤ S^n → 2^(D^2/(4n)) ≤ S` (no logarithms) | b1bc176b073b |
+| `t_d6f76d8d279e` | denominator 8n strengthened to 4n: `2^(D^2/(4n)) ≤ S` | d6f76d8d279e |
+| `t_e3760bdd9708` | `S < 2^k → D^2 < 4 n k` (the inverse, a degree bound) | e3760bdd9708 |
+| `t_03d3c4116b2d` | `18 ≤ x → x^3 (x-1) ≤ (x^2-9)^2` (grid rounding absorbed) | 03d3c4116b2d |
+| `t_391cd4ae2b7d` | `11 ≤ m → (m+1)/972 ≤ D^2/(4n)` at the BGIP grid parameters | 391cd4ae2b7d |
+
+* **Plainly: one unit loss halves at most (two binomial terms), d of them cost at most 2^d, raising the IPS ratio to the n-th power and cancelling gives 2^(db) ≤ S^n, and the balanced split d·b = ⌊D²/4⌋ with k·n ≤ ⌊D²/4⌋ gives the size floor 2^⌊D²/(4n)⌋ ≤ S without logarithms.** The grid row needs no cutoff: below x = 972 the quotient is 0, above it the absorption at x ≥ 18 holds.
+* Break, named in the file: every `n - d` is split at 0, never assumed positive; `D < 2` and `x < 972` are the zero branches.
+* Not claimed: anything about the PC size floor beyond these integer steps (the IPS ratio itself, og-0adda18b1d1d, is a hypothesis here).
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

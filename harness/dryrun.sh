@@ -144,6 +144,12 @@ cp "$CR/STATE.md" $T/STATE.md
 COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md
 echo; echo "## 7. pace --write twice on the copy is idempotent"
 COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md --write >/dev/null; COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md | tail -1
+echo; echo "## 7b. pace counts take/submit/drop when the label carries --hub (run-1709: rd steps 'og --hub rd take' counted 0)"
+PS=$T/pacesess/rd/2099-01-02-0000; mkdir -p $PS
+printf '| start | end | step | rc | note |\n|---|---|---|---|---|\n| 10:00:00.000 | 10:00:05.000 | og --hub rd take abc | 0 |  |\n| 10:00:06.000 | 10:00:09.000 | og --hub rd submit abc | 0 |  |\n| 10:00:10.000 | 10:00:12.000 | og take def | 2 |  |\n| 10:00:13.000 | 10:00:14.000 | og --hub pnp drop def | 0 |  |\n' > $PS/steps.md
+printf '## Pace\n\n| session | window | steps | outcome |\n|---|---|---|---|\n' > $T/STATE-pace.md
+COUNCIL_SESSIONS=$T/pacesess $C pace --state $T/STATE-pace.md --write > /dev/null
+ok "$(grep -c 'take attempts 2, refused 1; worker calls 0) | submit steps 1, drops 1' $T/STATE-pace.md)" 1 "(7b) pace counts --hub labelled take/submit/drop"
 echo; echo "## 9. odp (the MINTED harness): never runs og, refuses to mint while pressing"
 ODPT=$T/odp; mkdir -p $ODPT/locks $ODPT/sessions/rd
 for i in 01 02 03 04 05 06; do mkdir -p $ODPT/sessions/rd/2099-01-01-00$i; done

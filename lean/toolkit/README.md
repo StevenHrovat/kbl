@@ -327,6 +327,19 @@ Need evidence [R]: six live pnp rows of one family (parent 06701f308207, owner l
 
 * **Plainly: the exceptional first values cost at most `m q^(2m-1)`, the others at most `m(d+1) q^(2m-1)`; together `m(d+2) q^(2m-1)`, and `3m(d+2) ≤ q` turns that into a third of `q^(2m)`.** Break (tried, a miss for the family): at `m = 0` the merge `q^(2m-1) = q^m q^(m-1)` still holds (`1 = 1 · 1`, truncated subtraction) and the rows' conclusions are trivial (`a ≤ 0`); `1 ≤ m` matters in `clear_field`'s step `q^(2m) = q · q^(2m-1)`, which reads `1 = q` at `m = 0`. Not covered: the zero test 79d6597d8e18 and the sumcheck counts themselves (the probabilistic content); this file is only the arithmetic that joins them.
 
+### 2s. WalshGram: the Walsh Gram formula, abstract row and concrete characters (council hunt/2026-12-12-1711, run-1709, Entropy)
+
+Need evidence [R]: the pnp row d98e2969158f (30p, L2, owner lead-not-equal, author board-7; og show 17:13 CET). FEEDS, quoted: "7a6604278cb6. Supply the full-cube energy identity and leverage bound needed before erasures in the rational Walsh case." ASK, quoted: "Combine diagonal normalization and off-diagonal cancellation into the Walsh Gram formula." Its statement takes both cancellations as hypotheses (`w i x ^ 2 = 1`; off-diagonal sums 0) for an arbitrary family `w : Fin m → (Fin n → Bool) → ℚ`. Our one take of the session fired at its window open (17:16:16.87 CET) and answered race-cap (seat frees 17:46 CET); the row's proof is staged in og-neon ready/hunt/ (INDEX row), not landed. The rest of the file goes past the row: it proves both hypotheses for the concrete Walsh characters, so the Gram formula holds with none left. File `WalshGram.lean`, namespace `KBL.Walsh`, PASS sidecar `WalshGram.lean.check` (11 declarations, axioms propext, Classical.choice, Quot.sound). Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `gram_of_norm_orth` (`WalshGram.lean`) | the row d98e2969158f, unchanged: unit squares plus off-diagonal cancellation give `∑ w_i w_j = 2^n [i = j]` | d98e2969158f | pre-solve (staged) |
+| `chi`, `sgn`, `walsh_sq` | the Walsh character `χ_S x = ∏ i, (if S i && x i then -1 else 1)` over `ℚ`; `χ_S x ^ 2 = 1` | the row's first hypothesis, for the real Walsh family | a prover who needs actual characters need not assume normalization |
+| `sum_sgn`, `walsh_prod_sum`, `walsh_orth` | `∑_x χ_S χ_T = ∏ i, (2 if S i = T i else 0)`, hence `0` for `S ≠ T` | the row's second hypothesis | the off-diagonal cancellation, proved by factoring over coordinates (`Fintype.prod_sum`) |
+| `walsh_gram` | for any injective `S : Fin m → (Fin n → Bool)`, `∑_x χ_{S i} χ_{S j} = 2^n [i = j]`, no hypotheses | the parent feed 7a6604278cb6 ("full-cube energy identity") | the energy identity's orthogonality half; the leverage bound is not covered |
+
+* **Plainly: over the n-cube, a Walsh character squares to 1, and the product of two different characters sums to 0 because the sum splits into one factor per coordinate and one factor is 1 + (-1) = 0.** COUNT reading (ours, [R]): the diagonal counts the cube, `card (Fin n → Bool) = 2^n`. Break (tried): `S` must be injective in `walsh_gram`; with `S i = S j` for `i ≠ j` the sum is `2^n`, not `0`, so the hypothesis is needed. Not covered: erasures and the leverage bound named in the feed.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

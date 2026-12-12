@@ -1,0 +1,7 @@
+CHECK: PASS
+file: WalshGram.lean
+sha256: 1c0516ed0878b777496ad7cb58b91d5103b231eb18d5765ab058bc2bd610d3de
+bytes-sha256: a8a93aff4e6a431ac5f6a0129504698e3adc2c13cbebcf99d6f7b6c269ce153c
+checked: 2026-12-12 17:17 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 11 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 6 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

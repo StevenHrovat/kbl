@@ -431,14 +431,15 @@ def summarize(rows):
         fixed.append((s, e, r))
     s0, e1 = min(x[0] for x in fixed), max(x[1] for x in fixed)
     lab = lambda r: r["label"].lower()
-    takes = [r for _, _, r in fixed if re.search(r"og take", lab(r))]
+    ogverb = lambda v: r"\bog(?:\s+--hub\s+\S+)?\s+" + v   # "og take" and "og --hub rd take" (run-1709)
+    takes = [r for _, _, r in fixed if re.search(ogverb("take"), lab(r))]
     refused = [r for r in takes if (r["rc"] not in (None, 0)) or re.search(r"refus|race-cap|window", r["note"].lower())]
     return {
         "first": s0, "last": e1, "steps": len(fixed),
         "takes": len(takes), "refused": len(refused),
         "workers": sum(1 for _, _, r in fixed if re.search(r"\b(neon|opus)\b", lab(r))),
-        "submits": sum(1 for _, _, r in fixed if re.search(r"og submit", lab(r))),
-        "drops": sum(1 for _, _, r in fixed if re.search(r"og drop", lab(r))),
+        "submits": sum(1 for _, _, r in fixed if re.search(ogverb("submit"), lab(r))),
+        "drops": sum(1 for _, _, r in fixed if re.search(ogverb("drop"), lab(r))),
     }
 
 def clock(sec):

@@ -28,14 +28,14 @@ Status: **working list, 2026-12-12.** Created with AI assistance. Public file; n
 
 ## Counts
 
-Items listed: **55** (HOWTO files: 37; DECISIONS.md: 18). Council session run-0637 (2026-12-12) closed 3 by verification with sources in DECISIONS.md D-002 (Q-decisions-001, Q-decisions-002, Q-decisions-003; retired). Before that: 58 (37 + 21). Before D-010: 57 (38 + 19). D-010 (Steven, t1685u, 2026-12-12) closes none fully, partly closes 6 rows, and adds 2 new ones. D-011 (Steven, t1686u and t1687u, 2026-12-12) closes 3 (Q-vetm-001, Q-decisions-023, Q-decisions-024; retired), partly closes 9 rows, and adds 3 new ones. D-012 (Steven, t1689u, 2026-12-12) closes 2 (Q-decisions-025, Q-decisions-026; retired) and adds 1 new one (Q-decisions-028).
+Items listed: **54** (HOWTO files: 37; DECISIONS.md: 17). Council session run-0655 (2026-12-12, hunt/2026-12-12-0700) closed 1 by verification with counted data in DECISIONS.md D-009 (Q-decisions-020: mint-8-59bd9f6f1486 is the first mint carrying root G0-b992de3723fa and records ROOT; retired). Before that: 55 (37 + 18). Council session run-0637 (2026-12-12) closed 3 by verification with sources in DECISIONS.md D-002 (Q-decisions-001, Q-decisions-002, Q-decisions-003; retired). Before that: 58 (37 + 21). Before D-010: 57 (38 + 19). D-010 (Steven, t1685u, 2026-12-12) closes none fully, partly closes 6 rows, and adds 2 new ones. D-011 (Steven, t1686u and t1687u, 2026-12-12) closes 3 (Q-vetm-001, Q-decisions-023, Q-decisions-024; retired), partly closes 9 rows, and adds 3 new ones. D-012 (Steven, t1689u, 2026-12-12) closes 2 (Q-decisions-025, Q-decisions-026; retired) and adds 1 new one (Q-decisions-028).
 
 | Front (primary) | Items | Also fits (secondary) |
 |---|---|---|
 | rd | 2 | 1 |
 | hunt | 0 | 2 |
 | pnp | 5 | 4 |
-| council | 48 | 5 |
+| council | 47 | 5 |
 
 Since D-012 (Steven, t1689u), **0** rows are closed to the desks: the 31 rows that were (or would have been) "Steven's word only" are now **desk-attemptable** under "Desk attempts (t1689u)", and a desk closes one only with a sourced chain. Before D-012, 32 of 59 could only be closed by Steven's word.
 
@@ -66,7 +66,6 @@ Since D-012 (Steven, t1689u), **0** rows are closed to the desks: the 31 rows th
 | Q-decisions-016 | council | in progress (ROUTINE.md harmony section, DESK-TEMPLATE); closes when sessions do so (harness/ledger-ids lint stays at 0 problems and tokens survive a rewrite); source: Countable: lint output and the state blocks after the next sessions. |
 | Q-decisions-018 | council / pnp | yes (a build task on this box if the judge image is available); source: harness/lean-sidecar runs on lean/toolkit files; it writes a log only if the file really compiles clean. |
 | Q-decisions-019 | council | by design; only Steven or the council can decide it should change; source: A real dependency, if one is ever wanted; not invented. |
-| Q-decisions-020 | council | closes by itself at the next green self-mint; source: harness/odp check green, then odp mint --write (routine Step 0b). |
 
 (All rows are repeated in full below, grouped by the file they come from.)
 
@@ -161,7 +160,6 @@ File: `docs/DECISIONS.md`.
 | Q-decisions-017 | D-008: AUTHOR recognizes turn ids and discussion #26 only; whether other [A] sources count as AUTHOR is Steven's call | council | desk-attemptable (t1689u, D-012; formerly: Steven's word only (harness sources; partly closed by D-010)) | Steven's decision. **Partly closed by D-010 (Steven, t1685u):** "Author" = "any dualistic entity that makes a new DMP complete derivation under The License!" [A]. Which sources the harness AUTHOR atom recognizes is not said; code unchanged. Opens Q-decisions-023 and Q-decisions-024. |
 | Q-decisions-018 | D-008: the 7 transcribed kbl PASS logs rest on CHECKS.txt as written; a re-run would make them first-hand (hunt/2026-12-12-0620: 6 of 7 now first-hand PASS via lean-sidecar; O1LClb036 left, sibling import not supported by lean-sidecar) | council / pnp | yes (a build task on this box if the judge image is available) | harness/lean-sidecar runs on lean/toolkit files; it writes a log only if the file really compiles clean. |
 | Q-decisions-019 | D-009: no existing toolkit Lean file depends on the root yet (left as is on purpose; making one use it would be cosmetic) | council | by design; only Steven or the council can decide it should change | A real dependency, if one is ever wanted; not invented. |
-| Q-decisions-020 | D-009: the first mint carrying root has not been written; the next green self-mint will carry it and record ROOT | council | closes by itself at the next green self-mint | harness/odp check green, then odp mint --write (routine Step 0b). |
 | Q-decisions-021 | D-009: how the PIN mapping 6182 -> 3142 relates to the 72-step knock "Moin.Moin" is not stated in any source read | council | desk-attemptable (t1689u, D-012; formerly: Steven's word only) | Steven's sentence. |
 | Q-decisions-022 | D-009: the arithmetic of t1675 ("2n-1 from 3142", "mod 229/230/231") does not check as stated; only 6182 = -1 (mod 229) holds | council / rd | desk-attemptable (t1689u, D-012; formerly: Steven's word only) | Steven spells out one step in full (for example "3142 -> ? -> 6182"); then the rule can be made exact. |
 

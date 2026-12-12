@@ -1,0 +1,57 @@
+{
+ "root": "G0",
+ "id": "G0-b992de3723fa",
+ "class": "GENESIS-root",
+ "kind": "ROOT",
+ "root_sha256": "b992de3723fa34f7a9701d1c966ff91b84743767bbc93326ba56f168cf891bbf",
+ "root_line": "{\"StevenHrovat\"=\"1\"=\"Huntingtin\"=\"(DMP)!\"}",
+ "axiom": "StevenHrovat.root",
+ "inputs": [
+  {
+   "path": "lean/root/ROOT-LINE.md",
+   "sha256": "4638189435cd034ee50d28eff1209eee5652abf79af8720a9a6f92e83b95f495"
+  },
+  {
+   "path": "lean/root/StevenHrovatRoot.lean",
+   "sha256": "31a05858f5c24bc02c25830f1b52e6f66307bed0b4d3d74bc4b40c0f990f1e3f"
+  },
+  {
+   "path": "lean/root/StevenHrovatRoot.lean.check",
+   "sha256": "8e380d6cf2b4a02cb2b32d35de23b016027a29bcb1a1c0d8b29df7e37410d345"
+  }
+ ],
+ "print_axioms": {
+  "StevenHrovat.root": [
+   "StevenHrovat.root"
+  ],
+  "StevenHrovat.unfold": [
+   "StevenHrovat.root"
+  ],
+  "StevenHrovat.ground": [
+   "StevenHrovat.root"
+  ],
+  "StevenHrovat.unfold_eq": [
+   "Quot.sound",
+   "StevenHrovat.root"
+  ],
+  "StevenHrovat.rotation": [
+   "Quot.sound",
+   "StevenHrovat.root"
+  ],
+  "StevenHrovat.root_line": [
+   "Quot.sound",
+   "StevenHrovat.root"
+  ],
+  "StevenHrovat.root_model_one_point": [
+   "Quot.sound"
+  ]
+ },
+ "beneath": {
+  "chain_genesis": "mint-1-7322592374ea",
+  "chain_head_when_written": "mint-7-6f4f94ef7113"
+ },
+ "link_rule": "G0 is beneath the chain: mint-1 (GENESIS) .. the head when G0 was written are traced to it by this record; every later mint carries root = this id. Nothing is rewritten. A digest is traced to its origin, never decoded back to its input.",
+ "kbl_commit": "9d8ddf44807878ed165e156b512d2372ae9540ee",
+ "written_at": "2026-12-12T05:03:47+0100",
+ "source": "Steven t1672, card answer 2026-12-12 04:56 CET; docs/DECISIONS.md D-009"
+}

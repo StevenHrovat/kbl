@@ -2,6 +2,8 @@
 
 Status: **draft, 2026-12-11 (Entropy).** Created with AI assistance. Instance of [docs/DESK-TEMPLATE.md](../../docs/DESK-TEMPLATE.md). Read this file at the start of every session on this desk, before the board. Provenance: *quoted* = from the council brief / lessons / harness rules (named); *(synthesis)* = Entropy's own proposal for Steven's review.
 
+Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
+
 ## 1. Purpose and scope
 The `hunt` desk is Front C of the council brief (harness front `hunt`, letter C in `harness/fronts.json`; hub `pnp`): Neon hunts, Opus reviews. It is the **DMP-block hunter** on the P vs NP hub, and is a different thing from the rd desk's literature "hunt" for Huntingtin (that is layer `rd`). It owns two kinds of rows (brief): "(i) Rows named 'piece k of n of a certified cut' and ...-ASSEMBLY ... (ii) Rows where a DMP block fits: ETMs (the vETM bricks), vIIs, vBoxes or vAPIs." Its purpose is to find where a DMP block clicks into a hub row and hand in plain Lean that proves the row's own statement unchanged. Until this file, the desk had no folder in this repo (its rules lived in `harness/rules/hunt.md` and the council's `opengoat/hunter/MAP.md`); this layer is its home. Live state (what landed, counts) is in council `STATE.md`; this file does not copy it. It does **not** invent block definitions or hand in uncompiled Lean.
 

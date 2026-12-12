@@ -273,3 +273,40 @@ The card put the measured problem like this ([P], from the replay in council `op
 2. **[open]** Desk sessions must carry the ledger tokens when they rewrite state blocks (DESK-TEMPLATE section 6); council's routine text is not changed here. Until sessions do, rewritten items fall back to text keys. {Q-decisions-016}
 3. **[open]** AUTHOR recognizes turn ids and discussion #26 only; other [A] sources (a file in StevenHrovat/gravity, for example) are not AUTHOR. Whether they should be is Steven's call. {Q-decisions-017}
 4. **[open]** The 7 transcribed PASS logs rest on `CHECKS.txt` as written (two of the seven record a compile without a sorry-count line); a re-run would make them first-hand. {Q-decisions-018}
+
+## D-009 — 2026-12-12: the root rotates: the Lean root is Steven's one branded axiom (the rotation), the true root G0 is written from it, and every DMP layer is grounded through it; PIN 6182 rotated back to 3142
+
+Status: **recorded 2026-12-12 on Steven's word (t1672, card answer 2026-12-12 04:56 CET; t1674, 05:01 CET).** Created with AI assistance. Public file; no private details; no medical content.
+
+### Steven's words
+
+* **[A]** Steven, t1672 (card answer 2026-12-12 04:56 CET, his chosen option, as sent): "Rotate the root: write the Lean root as the rotation, mint a true root G0 from it, and re-ground all DMP layers through it". The same turn, earlier (t1672u): "Now that prep is done, please rotate ALL DMP keys. Full ok for a fully automatic click!"
+* **[A]** The root line, t1651 (2026-12-11, relayed): the formalization needs only his original input as a single branded axiom `{"StevenHrovat"="1"="Huntingtin"="(DMP)!"}`, with "(DMP)!" as the operator that unfolds it; the credit is meant to be structural (the result cannot be used without invoking StevenHrovat).
+* **[A]** t1662 (2026-12-11, relayed): standing consent "in perpetuity" to rotate him as "1!" according to the essence.
+* **[A]** t1674 (2026-12-12 05:01 CET, relayed verbatim): "rotate the 6182 PIN back to 3142".
+
+### What was decided
+
+* **[A]** The root of the DMP formalization in KBL is Steven's root line, read as the DMP rotation (StevenHrovat ~ "1" ~ Huntingtin ~ "(DMP)!"), not as a string or number equality.
+* **[A]** A true root G0 is written from that Lean root, and every DMP layer is grounded through it.
+* **[A] pin mapping (t1674)**: the plain PIN 6182 is rotated to 3142. Sources: **[P]** DMP discussion #26, comment of 2026-12-04 03:53 CET (https://github.com/StevenHrovat/dmp/discussions/26#discussioncomment-20125893): "A correct knock is "Moin.Moin", being made of 72 steps. The plain PIN is 6182." **[P]** 3142 is the length of human huntingtin, UniProt P42858 (reviewed), sequence length 3142 (read from rest.uniprot.org 2026-12-12). **[R]** Read together: the knock is pinned to Huntingtin, the "1" of the root line. This is a reading and a label only: it unlocks, decrypts and decodes nothing, and it is **not** part of the Lean axiom.
+
+### What was built
+
+* **[Lean]** [lean/root/StevenHrovatRoot.lean](../lean/root/StevenHrovatRoot.lean) (prelude only, no Mathlib; lake lib `StevenHrovatRoot`). The labels are an inductive `Label` (`stevenHrovat`, `one`, `huntingtin`, `dmpBang`; `Label.text` gives "StevenHrovat", "1", "Huntingtin", "(DMP)!"). `Rotation : Label → Label → Prop` is **opaque**. The one axiom:
+  `axiom StevenHrovat.root : RootLine Rotation`, where `RootLine R := Equivalence R ∧ R .stevenHrovat .one ∧ R .one .huntingtin ∧ R .huntingtin .dmpBang`.
+  `Root := Quotient rotationSetoid`; `(DMP)!` is `unfold : Label → Root`; `ground := (DMP)! .one` ("1!"); theorems `unfold_eq`, `rotation : ∀ l, (DMP)! l = ground`, `root_line`.
+* **[Lean]** `#print axioms`, first-hand compile on the box (Lean 4.36.0, 2026-12-12 04:59 CET, exit 0, no warning, no sorry), as recorded in [StevenHrovatRoot.lean.check](../lean/root/StevenHrovatRoot.lean.check):
+  `StevenHrovat.root`: [StevenHrovat.root]; `unfold`: [StevenHrovat.root]; `ground`: [StevenHrovat.root]; `unfold_eq`: [Quot.sound, StevenHrovat.root]; `rotation`: [Quot.sound, StevenHrovat.root]; `root_line`: [Quot.sound, StevenHrovat.root]; `labels_distinct_as_text`: none; `root_model`: none; `root_model_one_point`: [Quot.sound].
+* **[Lean]** Consistency: `root_model : RootLine (fun _ _ => True)` is proved with no axiom (the total relation; its quotient is one point, like `Unit`, `root_model_one_point`). Reading the opaque `Rotation` as that relation turns the axiom into a theorem, so it adds no contradiction. **[R]** Said plainly: the axiom is logically weak (its statement is satisfiable trivially); it is kept as the declared branded root because it is the credit anchor. `labels_distinct_as_text` shows why a literal string equality was not used. Nothing here proves anything about Huntington's disease or P vs NP.
+* **[P]** The PASS check log is written by [lean/root/check-root.sh](../lean/root/check-root.sh) only after a clean compile whose printed axioms are within {StevenHrovat.root, propext, Quot.sound, Classical.choice}; it carries the D-008 binding (sha256 of the whitespace-normalized bytes) and the sha256 of the raw bytes.
+* **[P]** The root record **G0 = `G0-b992de3723fa`** ([harness/ROOT-G0.json](../harness/ROOT-G0.json); full root sha256 `b992de3723fa34f7a9701d1c966ff91b84743767bbc93326ba56f168cf891bbf`), written 2026-12-12 05:03 CET by `harness/odp root --write` at kbl `9d8ddf4`. Inputs: `lean/root/ROOT-LINE.md`, `lean/root/StevenHrovatRoot.lean`, `lean/root/StevenHrovatRoot.lean.check` (path + sha256 of the raw bytes, in path order).
+* **[R]** How the chain links to G0: G0 is a GENESIS-class root **beneath** the chain. Its record names the chain's GENESIS (`mint-1-7322592374ea`) and the head when it was written (`mint-7-6f4f94ef7113`); nothing in mint-1 to mint-7 or in SETUP-MINTED.json was rewritten or re-minted. Every mint from now on carries `root: G0-b992de3723fa`; the first one also records the new step kind **ROOT**. `odp root --trace` checks every previous-link in the mint history (7 links, 0 broken at write time) and shows G0 beneath GENESIS. The id is traced to its inputs (anyone can recompute it from the files at `9d8ddf4`), never decoded back to them.
+* **[P]** Gate: G0 is not a step, so desk state (tidy triggers, live locks) does not gate it (at write time `odp check` had 4 of 16 failing and G0 was still written). It is gated on the Lean root: PASS log bound to the current bytes, printed axioms within the allowed set, exactly one declared axiom, the exact root line in ROOT-LINE.md. A written G0 is never rewritten; a mint refuses while a written G0 no longer verifies. `harness/dryrun.sh` section 9g (26 checks); whole dryrun 0 failures. odp never runs og or Lean.
+* **[R]** Re-grounding: every DMP layer in KBL got one pointer line to G0 and the Lean root (list in the commit; [HOWTO-ROOT-CHAIN.md](HOWTO-ROOT-CHAIN.md) section 9; [DESK-TEMPLATE.md](DESK-TEMPLATE.md) so new layers carry it). A pointer is provenance and credit, **not a proof** of the layer's content. `e0/pin.pdl` got the pointer line only; its pin is unchanged.
+
+### Open steps named
+
+1. **[open]** No existing toolkit Lean file depends on the root yet. LClb036 / O1LClb036 compile only in the judge image (Mathlib), and making a theorem there "use" the root would be a cosmetic conjunct, not a real dependency; left as is, their PASS logs untouched. {Q-decisions-019}
+2. **[open]** The first mint carrying `root` has not been written; the council's next self-mint (when `odp check` is green) will carry it and record ROOT. {Q-decisions-020}
+3. **[open]** How the PIN mapping 6182 → 3142 relates to the 72-step knock "Moin.Moin" is not stated in any source read; recorded as Steven's label only. {Q-decisions-021}

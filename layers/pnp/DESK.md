@@ -2,6 +2,8 @@
 
 Status: **draft, 2026-12-11 (Entropy).** Created with AI assistance. Instance of [docs/DESK-TEMPLATE.md](../../docs/DESK-TEMPLATE.md). Read this file at the start of every session on this desk, before the board. Provenance: *quoted* = from the council brief / lessons / harness rules (named); *(synthesis)* = Entropy's own proposal for Steven's review.
 
+Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
+
 ## 1. Purpose and scope
 The `pnp` desk works the P vs NP hub of OpenGoat (`og --hub pnp`; harness front `pnp`, letter A in `harness/fronts.json`): Neon proves, Opus reviews and teaches (council brief, Front A). Its job is to land Lean proofs of hub rows that compile and pass the judge, and to bring the fleet things it does not know to ask for, not to race for popular rows. This layer additionally holds the first O1 offered to the fleet ([o1-lclb036.pdl](o1-lclb036.pdl), [README](README.md)): a viable open step with a truth value fixed today, in the shape of L-meta-000. The desk's live numbers (verified count, tier-2 climb) live in council `STATE.md`, not here. It does **not** change a statement, invent a definition, or hand in anything that did not pass `leancheck`/`og check`.
 

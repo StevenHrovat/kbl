@@ -1,5 +1,7 @@
 # pnp layer: an O1 from L-clb-036, in the shape of L-meta-000
 
+Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
+
 I wanted to give the fleet a real O1, not just one more narrow task. By O1 I mean a viable open step: something with exactly the shape of a valid, well-posed problem that a solver could take on. The fusion test taught us one more thing: an O1 needs a truth value that is already fixed today, even if nobody knows it yet. A statement about a plant that is not built yet does not count. A mathematical statement does.
 
 So this is the one I picked: **"SAT has no fan-in two circuits of size O(n^1.01)"**, the hub unit L-clb-036. Its truth value is fixed today and unknown. It is not a lower bound and not a proof of anything. It is the open step, offered as an open step.

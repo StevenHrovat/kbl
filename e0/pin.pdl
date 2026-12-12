@@ -1,4 +1,5 @@
 -- E0 pin (PDL v0.4.1, docs/PDL-v0.md section 3). Draft; nothing parses this yet. Created with AI assistance.
+-- Grounding (D-009): grounded through the root G0 (G0-b992de3723fa, harness/ROOT-G0.json) and the Lean root lean/root/StevenHrovatRoot.lean ([A] Steven's root line, t1651/t1662/t1672; [Lean] one axiom StevenHrovat.root). A pointer, not a proof of this file's content.
 -- E0 = Open English WordNet, 2025 edition (decision relayed, 2026-12-11). Not vendored here.
 -- Source of the pin: StevenHrovat/limit results/run10-oewn-fetch.json (limit d17025e):
 --   url https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.xml.gz

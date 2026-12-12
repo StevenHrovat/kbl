@@ -2,6 +2,8 @@
 
 Status: **draft, 2026-12-11 (Entropy).** Created with AI assistance. Instance of [docs/DESK-TEMPLATE.md](../../docs/DESK-TEMPLATE.md). Read this file at the start of every session on this desk, before the board. Provenance: *quoted* = from the council brief / lessons / harness rules (named); *(synthesis)* = Entropy's own proposal for Steven's review.
 
+Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
+
 ## 1. Purpose and scope
 The `rd` desk is the rare-disease reading desk of OpenGoat (`og --hub rd`; harness front `rd`, letter B in `harness/fronts.json`). It does two kinds of work: (a) **reading tasks**, "does the passage state that X is linked to Y?", where "a task passes when 3 or more readers agree" (council brief); (b) the **literature hunt** recorded in this layer (`links.jsonl`, [hunt-hd-aspirin-chlorate.md](hunt-hd-aspirin-chlorate.md)), whose spine is the L33 link (PMID 42409247, CDKN1A/p21 lower in human HD patient-derived MSNs). It does **not** give medical advice, doses or inference beyond what a passage states, and it holds no private or health details about anyone. Its headline state (verified count, tier, open hops) lives in the council `STATE.md` and in the hunt file's "Where the chain stands" table; this file does not copy those numbers. The layer's own README says nothing here is scored or used by a retriever yet.
 

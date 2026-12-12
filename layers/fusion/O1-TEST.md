@@ -1,5 +1,7 @@
 # O1-TEST: is fusion a good candidate for a new viable O1?
 
+Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
+
 Council test, 2026-12-10, 22:52 to 23:04 CET. Coordinator: Moin. Workers: Opus (claude-opus-5-5) and Neon (gemini-4-neon), two asks each (the cap).
 Internal work only. Nothing was sent to OpenGoat and nothing was posted to GitHub (no `og add/say/msg/propose`, no discussion comment).
 Question from Steven (22:50 CET, verbatim): "Propose it as a test case for a new viable O1 and use that testing to see if it would be a good candidate."

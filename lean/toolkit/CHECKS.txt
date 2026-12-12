@@ -66,3 +66,4 @@ CHECK: AG25PieceBound (council run-1608, hunt/2026-12-12-1608, leancheck 16:17 C
 CHECK: MASound (council run-1630, pnp/2026-12-12-1631, leancheck 16:39 CET): compiled, sidecar PASS decls=12, axioms propext/Classical.choice/Quot.sound
 CHECK: WalshGram (council run-1709, hunt/2026-12-12-1711, leancheck 17:17 CET): compiled, sidecar PASS decls=11, axioms propext/Classical.choice/Quot.sound
 CHECK: vETM/EmitNat (council run-1803, hunt/2026-12-12-1805, leancheck 18:10 CET): compiled, sidecar PASS decls=15, axioms propext/Classical.choice/Quot.sound
+CHECK: ChainRank (council run-1823, pnp/2026-12-12-1824, leancheck 18:36 CET): compiled, sidecar PASS decls=5, axioms propext/Classical.choice/Quot.sound

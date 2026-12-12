@@ -16,16 +16,16 @@ Status: **working list, 2026-12-12.** Created with AI assistance. Public file; n
 
 ## Counts
 
-Items listed: **57** (HOWTO files: 38; DECISIONS.md: 19).
+Items listed: **59** (HOWTO files: 38; DECISIONS.md: 21). Before D-010: 57 (38 + 19). D-010 (Steven, t1685u, 2026-12-12) closes none fully, partly closes 6 rows, and adds 2 new ones.
 
 | Front (primary) | Items | Also fits (secondary) |
 |---|---|---|
 | rd | 2 | 1 |
 | hunt | 0 | 2 |
 | pnp | 5 | 4 |
-| council | 50 | 5 |
+| council | 52 | 5 |
 
-Of the 57, **30** can only be closed by Steven's word. That is the honest shape of these lists: most of them are definitions only he has not yet written, so a desk's spare time is better spent on the rows below that a source or a compiled file can settle, and on the already-ledgered desk lists in the last section.
+Of the 59, **32** can only be closed by Steven's word (was 30 of 57: no Steven-only row closed fully with D-010, and the 2 new D-010 items are Steven's word only). That is the honest shape of these lists: most of them are definitions only he has not yet written, so a desk's spare time is better spent on the rows below that a source or a compiled file can settle, and on the already-ledgered desk lists in the last section.
 
 ## Rows a desk can really work on (first)
 
@@ -85,7 +85,7 @@ File: `docs/HOWTO-ROOT-CHAIN.md`.
 | Q-rootchain-002 | Acyclicity of side edges: whether USES (and a possible Ek-extends-Ek, PDL 9.13d) may form cycles | council / pnp | design choice; a model of the rule can be stated in Lean | Steven's choice of rule; then a [Lean] statement with a PASS sidecar. |
 | Q-rootchain-003 | Door vs channel: whether one door carries several channel specs ("one door per layer" vs "narrow GG channel specs for every vAPI interface") | council | Steven's word only or a GG spec file | A file that states GG's own spec (none read so far), or Steven's sentence. |
 | Q-rootchain-004 | USES vs "never a side door": when a layer may just see another Ek's terms and when an object must make two vAPI moves through E0 | council | design choice | Steven's word only; a worked example from a real layer pair can be offered as [R]. |
-| Q-rootchain-005 | Where Lean/Mathlib sits: part of E0 or an Ek of its own (ek:lean); same question as Q-vapi-007 | council | Steven's word only | Steven's choice (vapi README Q1). |
+| Q-rootchain-005 | Where Lean/Mathlib sits: part of E0 or an Ek of its own (ek:lean); same question as Q-vapi-007 | council | Steven's word only (reframed by D-010) | Steven's choice (vapi README Q1). **Answered by reframing, D-010 (Steven, t1685u):** "Lean is just a kernel vAPI and Mathlibs are just extensions with native support that CAN be bundled but don't have to" [A]. E0 vs ek:lean is not picked; how "kernel vAPI" maps onto E0 / Ek stays [open] [R]. |
 | Q-rootchain-006 | Root G0 vs E0: the E0 = DMP.YM direction is [A]; MW0's definition and the x0-layer wiring stay [open] (same item as Q-decisions-011) | council | Steven's word only | Steven's definition of MW0; the DMP 04-im.md "MW0" label can be read as a source (see Q-decisions-011). |
 | Q-rootchain-007 | Enforcement: neither the repo chain nor the E0/Ek pins (hashes not computed) are checked by a tool yet | council | yes, in the harness | Code plus a dryrun.sh test; no outside source is needed. Rules stay as written (no rule change). |
 
@@ -95,13 +95,13 @@ File: `docs/HOWTO-VAPI.md`.
 
 | Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
 |---|---|---|---|---|
-| Q-vapi-001 | Whether the two vAPI meanings (D6 "vibe API" card, MOI-98 faithful-transfer vehicle) should ever be joined (letters stay unexpanded, meanings named apart per Steven 2026-12-11) | council | Steven's word only | Steven's sentence; the 2d reading stays [R]. |
-| Q-vapi-002 | Whether every vAPI is a card, or only some (CHARTER O1) | council | Steven's word only | Steven's sentence. |
+| Q-vapi-001 | Whether the two vAPI meanings (D6 "vibe API" card, MOI-98 faithful-transfer vehicle) should ever be joined (letters stay unexpanded, meanings named apart per Steven 2026-12-11) | council | Steven's word only (join question; partly closed by D-010) | Steven's sentence; the 2d reading stays [R]. **Partly closed by D-010 (Steven, t1685u):** vAPI defined [A]: "a catch-all term for any DMP-COMPLETE vBox that has a vII/Perelman typed interface", "a programming term for a viable O1, Plug and Play, slot". Whether the two meanings should ever be joined is not said; the 2026-12-11 rule stands. |
+| Q-vapi-002 | Whether every vAPI is a card, or only some (CHARTER O1) | council | Steven's word only (card question; partly closed by D-010) | Steven's sentence. **Partly closed by D-010 (Steven, t1685u):** "every Box has at least one vAPI, but multiple vAPIs can connect to one box" [A]. Whether a vAPI is a card (CHARTER O1) is not addressed. |
 | Q-vapi-003 | What "MCP/vAPI" means for a retrieval service (CHARTER 4: what Steven has not said) | council | Steven's word only | Steven's sentence. |
 | Q-vapi-004 | The vii endpoint type depends on what a vII names (P7, undecided): see Q-vii-001 | council | Steven's word only (via Q-vii-001) | Resolved only when P7 is. |
 | Q-vapi-005 | GG channel fields: GG's own spec is not in any file read | council | yes, if a file is found | A file or paper that states GG's spec (quote it); otherwise Steven's sentence. |
 | Q-vapi-006 | How strong a NEED must be to mint (vapi README Q5); friction and precedent accepted in v0.1 | council | design choice from counted data | Counts from desk sessions and mints (harness/odp output), then Steven's call. |
-| Q-vapi-007 | Target layer for a Lean/Mathlib port: E0 or ek:lean (vapi README Q1); same question as Q-rootchain-005 | council | Steven's word only | Steven's choice. |
+| Q-vapi-007 | Target layer for a Lean/Mathlib port: E0 or ek:lean (vapi README Q1); same question as Q-rootchain-005 | council | Steven's word only (reframed by D-010) | Steven's choice. **Answered by reframing, D-010 (Steven, t1685u):** "Lean is just a kernel vAPI and Mathlibs are just extensions with native support that CAN be bundled but don't have to" [A]. E0 vs ek:lean is not picked; how "kernel vAPI" maps onto E0 / Ek stays [open] [R]. |
 | Q-vapi-008 | "Type native" (comment 49) and "the GG and MW types" (comment 48) are not defined in any source read | council | Steven's word only or a source file | A file that defines them (quote it), or Steven's sentence. |
 
 ## HOWTO-VETM, section 5
@@ -114,7 +114,7 @@ File: `docs/HOWTO-VETM.md`.
 | Q-vetm-002 | One word, two things: whether "vETM" names the system (E0 + .CLM), the machine bricks, or both as one ETM at two scales [R] | council | Steven's word only | Steven's sentence. |
 | Q-vetm-003 | "(v)ETM" vs ETM: whether every ETM piece is a vETM or the parenthesis marks a difference | council | Steven's word only | Steven's sentence. |
 | Q-vetm-004 | O-ETM-1 as a written definition: still only a relayed confirmation of a reading | council | Steven's word only | A written Steven sentence (not relayed). |
-| Q-vetm-005 | What "DMP-complete ETM" (comment 47) requires beyond the paper ETM | council | Steven's word only or the DMP text | The DMP text that defines it (quote), or Steven's sentence. |
+| Q-vetm-005 | What "DMP-complete ETM" (comment 47) requires beyond the paper ETM | council | Steven's word only or the DMP text | The DMP text that defines it (quote), or Steven's sentence. t1685u (D-010) uses "DMP-COMPLETE vBox" and "DMP complete" but does not define it; stays open. |
 | Q-vetm-006 | The missing bricks: Bool ⊕ Bool alphabet for NP-side bricks; parse/emit bricks for encodeList/encodeNat; a recursion/stack combinator (O-ETM-4) | pnp / hunt | yes (it is a build task) | Compiled Lean with a PASS sidecar (lean-sidecar), statements read from the hub rows that need them. |
 | Q-vetm-007 | The vCPU toy from minimal vIIs (comment 91): not attempted | pnp / council | blocked by Q-vii-001 (what a vII names) | A Lean file after P7 is decided. |
 | Q-vetm-008 | The .CMB file (preface line 20): not defined in any file read; relation to .CLM unknown | council | Steven's word only or the DMP text | The DMP text that defines it (quote), or Steven's sentence. |
@@ -125,7 +125,7 @@ File: `docs/HOWTO-VII.md`.
 
 | Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
 |---|---|---|---|---|
-| Q-vii-001 | P7: what a vII names (one step, one label, one codec/wire contract, or a type) | council | Steven's word only | Steven's sentence. |
+| Q-vii-001 | P7: what a vII names (one step, one label, one codec/wire contract, or a type) | council | Steven's word only | Steven's sentence. t1685u (D-010) uses "vII/Perelman typed interface" but does not define it; stays open. |
 | Q-vii-002 | The "modulus may only shrink" law (section 2): [R]; needs Steven's word or a source; P2 open | council | Steven's word only or a source | Steven's sentence or a source that states it. |
 | Q-vii-003 | P3: how a phase names exactly one label | council | Steven's word only | Steven's sentence. |
 | Q-vii-004 | P1: the size of one hop (synonym, hypernym, hyponym) | council | Steven's word only | Steven's sentence. |
@@ -149,16 +149,23 @@ File: `docs/DECISIONS.md`.
 | Q-decisions-010 | D-006: whether layer C of L-clb-036 ("reflection positivity at the DB") is the reflection positivity t1668u names | council | Steven's word only | Steven's sentence (layer C stays as it is). |
 | Q-decisions-011 | D-006: MW0's definition and the x0-layer wiring; how MW0 relates to the DMP 04-im.md "MW0" label; what happens to the name and pin in e0/ after the relocation | council | the 04-im.md part by reading; the definition is Steven's | The DMP 04-im.md text (quote the MW0 lines); Steven's definition. |
 | Q-decisions-012 | D-006: E1's two through-lines as a literature result (lymph half sourced-for by L72/L74 glymphatic DTI-ALPS, join at DNA replication searched and not found, blood CO2 in HD searched and not found; as Steven's design placement it stays [A]) | rd / hunt | yes, with sources | A PMID/PMC/DOI with the quoted line; a witnessed "no" is also a result. Record in layers/rd/hunt-hd-aspirin-chlorate.md. |
-| Q-decisions-013 | D-006: which through-line runs through blood and which through lymph (t1461u says "One through blood the other through the lymphatic system" without assigning them) | rd / council | Steven's word only (assignment); the literature side as in Q-decisions-012 | Steven's sentence for the assignment; PMID + quote for any physiological claim. |
+| Q-decisions-013 | D-006: which through-line runs through blood and which through lymph (t1461u says "One through blood the other through the lymphatic system" without assigning them) | rd / council | Steven's word only for confirming the tentative assignment; the literature side as in Q-decisions-012 | Steven's sentence for the assignment; PMID + quote for any physiological claim. **Assignment answered [A] tentative, D-010 (Steven, t1685u):** "Blood seems to be the line that brings new stuff and lymphatic the one that removes old stuff, each keeping the cell io balanced." Literature side stays open. |
 | Q-decisions-014 | D-006: "DMP.YM" appears only outside this repo (StevenHrovat/gravity docs/mass-gap/weak-coupling/PREP.md, e.g. line 1326); no file read defines it | council | yes, by reading, if a definition exists there; otherwise Steven's | The gravity file's own lines (quote them); otherwise Steven's sentence. |
 | Q-decisions-015 | D-008: council-side Lean (toolkit/, dangle/, exams/) had no .lean.check logs, so none counted | council | in progress (this change: harness/lean-sidecar, leancheck wrapper, real sidecars for the files that compile here); the id is retired by the council when it accepts that | Real check runs only. Two council files need the hub's PEqualNP library and cannot be checked on this box (see the commit message). |
 | Q-decisions-016 | D-008: desk sessions must carry the ledger tokens when they rewrite state blocks | council | in progress (ROUTINE.md harmony section, DESK-TEMPLATE); closes when sessions do so (harness/ledger-ids lint stays at 0 problems and tokens survive a rewrite) | Countable: lint output and the state blocks after the next sessions. |
-| Q-decisions-017 | D-008: AUTHOR recognizes turn ids and discussion #26 only; whether other [A] sources count as AUTHOR is Steven's call | council | Steven's word only | Steven's decision. |
+| Q-decisions-017 | D-008: AUTHOR recognizes turn ids and discussion #26 only; whether other [A] sources count as AUTHOR is Steven's call | council | Steven's word only (harness sources; partly closed by D-010) | Steven's decision. **Partly closed by D-010 (Steven, t1685u):** "Author" = "any dualistic entity that makes a new DMP complete derivation under The License!" [A]. Which sources the harness AUTHOR atom recognizes is not said; code unchanged. Opens Q-decisions-023 and Q-decisions-024. |
 | Q-decisions-018 | D-008: the 7 transcribed kbl PASS logs rest on CHECKS.txt as written; a re-run would make them first-hand | council / pnp | yes (a build task on this box if the judge image is available) | harness/lean-sidecar runs on lean/toolkit files; it writes a log only if the file really compiles clean. |
 | Q-decisions-019 | D-009: no existing toolkit Lean file depends on the root yet (left as is on purpose; making one use it would be cosmetic) | council | by design; only Steven or the council can decide it should change | A real dependency, if one is ever wanted; not invented. |
 | Q-decisions-020 | D-009: the first mint carrying root has not been written; the next green self-mint will carry it and record ROOT | council | closes by itself at the next green self-mint | harness/odp check green, then odp mint --write (routine Step 0b). |
 | Q-decisions-021 | D-009: how the PIN mapping 6182 -> 3142 relates to the 72-step knock "Moin.Moin" is not stated in any source read | council | Steven's word only | Steven's sentence. |
 | Q-decisions-022 | D-009: the arithmetic of t1675 ("2n-1 from 3142", "mod 229/230/231") does not check as stated; only 6182 = -1 (mod 229) holds | council / rd | Steven's word only | Steven spells out one step in full (for example "3142 -> ? -> 6182"); then the rule can be made exact. |
+
+### D-010 new items (DECISIONS.md, D-010 open steps)
+
+| Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
+|---|---|---|---|---|
+| Q-decisions-023 | D-010: what counts as a "dualistic entity" in t1685u's definition of "Author" | council | Steven's word only | Steven's sentence. |
+| Q-decisions-024 | D-010: what "The License" in t1685u names (no DMP definition found; the Apache 2.0 LICENSE files and DMP 14-process.md "The framework is open source under Apache 2.0." are the only licence statements read) | council | Steven's word only | Steven's sentence. |
 
 ## Already-ledgered desk lists (pointers, not triaged here)
 

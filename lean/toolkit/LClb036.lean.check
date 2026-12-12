@@ -1,5 +1,7 @@
 CHECK: PASS
 file: LClb036.lean
-sha256: 75a990d219fecc28
-evidence: transcribed from lean/toolkit/CHECKS.txt: the same 09:45 CET run of lean/toolkit/check-o1-lclb036.sh, whose header says "LClb036 compiled to .olean first" (the script exits before the O1LClb036 check if that compile fails); CHECKS.txt has no section of its own for this file
-note: written 2026-12-12 under D-008 by transcribing the log above; harness/odp only reads this file, it never runs Lean, and this transcription did not re-run the check
+sha256: 75a990d219fecc285381e8cc172cfbb8132ff03b2f685386310363f315a7ad41
+bytes-sha256: 893e61c66064eb70074eecd894b3702513a3dd8f18201f1a36eed5ebb3a24b08
+checked: 2026-12-12 06:21 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 103 declarations of the file: union = [propext, Quot.sound, Classical.choice] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

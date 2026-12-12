@@ -1,5 +1,7 @@
 CHECK: PASS
 file: Dedup.lean
-sha256: 6c430cfff05b7a9e
-evidence: transcribed from lean/toolkit/CHECKS.txt: line "CHECK: Dedup compiled" under "2026-12-11 hunt/2026-12-11-1125 (leancheck, judge image)" (written in commit 5408b09 together with this file); CHECKS.txt gives no sorry-count line for this file
-note: written 2026-12-12 under D-008 by transcribing the log above; harness/odp only reads this file, it never runs Lean, and this transcription did not re-run the check
+sha256: 6c430cfff05b7a9e19465680eb24c3554bc4666cd9c1a1498493e2b4594532fb
+bytes-sha256: a15d3eff5c375bfb7c3374cc6134688468f17fdae4945d69940869b2587340db
+checked: 2026-12-12 06:21 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 3 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

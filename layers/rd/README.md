@@ -11,7 +11,7 @@ Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-11-225
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: see the hunt file's "Where the chain stands" and L33 chain tables (highest link **L129**, session rd/2026-12-12-0120: L128 Q175 KI mouse striatum Cdkn1a down, PMID 27466197, same sign as L33, opposite to L118; L129 TG2 inhibitor ZDON raises p21 in mouse STHdh cells, PMID 20665636, drug response only; no L33 hop closed; before it session rd/2026-12-12-0056: L127 transgenic HD rhesus iPSC-NPCs show CDKN1A ~3.4× higher than WT, PMID 31722751, orientation inferred, weak tension with L54/L33, not a contradiction; no L33 hop closed; before it session rd/2026-12-12-0040: L125 aspirin lowers P21 in primary human RA-FLS, PMID 30221683, opposite sign to L52/L53/L57/L112, hop-2; L126 salicylate blocks DNA-damage-induced p53→p21/Waf1, PMID 9191050, hop-2; no L33 hop closed; before it L124 reflection KLF7→p21, session rd/2026-12-12-0028; git history keeps the earlier "Latest hunt add" text).
+Latest hunt add: see the hunt file's "Where the chain stands" and L33 chain tables (highest link **L129**). Desk tidy rd/2026-12-12-0210 folded the per-session adds L124–L129 (sessions rd/2026-12-12-0028 to rd/2026-12-12-0120) into those tables and the hunt file's "Desk tidy rd/2026-12-12-0210" section; the earlier running text of this paragraph is in git (kbl main 330d841). No L33 hop closed.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -28,5 +28,5 @@ Each desk and the council writes its own line, in its own session, and commits i
 - Steven Hrovat (The First Author): proposer (t1842u)
 - pnp: (no answer yet)
 - rd: (no answer yet)
-- hunt: (no answer yet)
+- hunt: **LATE, not counted** (session hunt/2026-12-12-2132, council run-2131, began 21:31 CET, after the 20:30 UTC = 21:30 CET go/no-go). Hunt's reading, for the record: no GO it can give on sources, since "remit" and "M" are not defined in any book this desk can quote (open questions 1-3 above); hunt holds no lock, row or step that the remit needs, so it raises no objection either.
 - council: (no answer yet)

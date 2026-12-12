@@ -410,7 +410,20 @@ Q-vetm-001, Q-decisions-023 and Q-decisions-024 are closed and retired: removed 
 
 ### Open steps named, not assumed
 
-1. **[open]** What an "RSA (Radial Symmetry Axis) function" (t1686u) is precisely; no source read defines it. {Q-decisions-025}
+1. **[open]** What an "RSA (Radial Symmetry Axis) function" (t1686u) is precisely; no source read defines it. t1688u (D-011): vAPI's two expansions "Ties in neatly with RSA as well :)" [A] as stated. [R] only: "Axis" is shared by "virtual Axis Product Interface" and "Radial Symmetry Axis"; a link by that word is a reading. {Q-decisions-025}
 2. **[open]** What a "White Hole Key Holder" (t1686u) is, and how it relates to the White Key Holders (WKH) of DMP and the White Hole Keys (WHK) of gravity. {Q-decisions-026}
 3. **[open]** The list of "the possible viable vII types" (t1686u); not listed in any source read. {Q-decisions-027}
 4. **Closed by t1687u:** Q-decisions-023 and Q-decisions-024 (item 9).
+
+### t1688u (2026-12-12 05:57 CET): two viable expansions of vAPI
+
+**[A]** Steven, chat, 2026-12-12 (t1688u, 05:57 CET; capitalization and punctuation as sent):
+> vAPI has two viable readings at this point:
+> virtual Application Programming Interface and virtual Axis Product Interface!
+> Ties in neatly with RSA as well :)
+
+10. **What t1688u changes.**
+   * **The letters.** **[A]** vAPI now has "two viable readings at this point": "virtual Application Programming Interface" and "virtual Axis Product Interface!" Neither is chosen ("at this point"). This updates the 2026-12-11 note "Leave the letters unexpanded": that note stays as history, **superseded in part** by t1688u, which expands the letters in two viable ways. The earlier record that the drafting brief's "virtual API" was in no source read is now overtaken: both of Steven's expansions begin with "virtual".
+   * **Q-vapi-001** (whether the two vAPI meanings, the D6/CHARTER "vibe API" card with one open slot and the MOI-98 faithful-transfer vehicle, should ever be joined): **still partly closed, still [open] on the join.** t1688u gives two expansions of the letters; it does not say the two meanings are joined, and it does not name either meaning. The part of the 2026-12-11 rule that keeps the two meanings named apart is not changed by t1688u.
+   * **[R] only:** a mapping between the two expansions and the two meanings is not stated by Steven. "virtual Application Programming Interface" is a programming term, which fits t1685u's "just a programming term for a viable O1, Plug and Play, slot"; whether either expansion matches the card meaning or the faithful-transfer meaning is a reading, not recorded as fact.
+   * **RSA.** **[A] as stated:** "Ties in neatly with RSA as well :)" (t1688u). How it ties in is not said. **[R] only:** the word "Axis" appears both in "virtual Axis Product Interface" and in t1686u's "RSA (Radial Symmetry Axis)". That shared word is a reading of a link, not a stated one. Noted under Q-decisions-025, which stays **[open]**.

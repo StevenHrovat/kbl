@@ -95,7 +95,7 @@ File: `docs/HOWTO-VAPI.md`.
 
 | Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
 |---|---|---|---|---|
-| Q-vapi-001 | Whether the two vAPI meanings (D6 "vibe API" card, MOI-98 faithful-transfer vehicle) should ever be joined (letters stay unexpanded, meanings named apart per Steven 2026-12-11) | council | Steven's word only (join question; partly closed by D-010) | Steven's sentence; the 2d reading stays [R]. **Partly closed by D-010 (Steven, t1685u):** vAPI defined [A]: "a catch-all term for any DMP-COMPLETE vBox that has a vII/Perelman typed interface", "a programming term for a viable O1, Plug and Play, slot". Whether the two meanings should ever be joined is not said; the 2026-12-11 rule stands. |
+| Q-vapi-001 | Whether the two vAPI meanings (D6 "vibe API" card, MOI-98 faithful-transfer vehicle) should ever be joined (letters stay unexpanded, meanings named apart per Steven 2026-12-11) | council | Steven's word only (join question; partly closed by D-010) | Steven's sentence; the 2d reading stays [R]. **Partly closed by D-010 (Steven, t1685u):** vAPI defined [A]: "a catch-all term for any DMP-COMPLETE vBox that has a vII/Perelman typed interface", "a programming term for a viable O1, Plug and Play, slot". Whether the two meanings should ever be joined is not said; the 2026-12-11 rule stands. **Update, D-011 (Steven, t1688u):** two viable expansions [A], "virtual Application Programming Interface" and "virtual Axis Product Interface!"; neither chosen. Not a statement that the two meanings are joined; the join stays open. |
 | Q-vapi-002 | Whether every vAPI is a card, or only some (CHARTER O1) | council | Steven's word only (card question; partly closed by D-010) | Steven's sentence. **Partly closed by D-010 (Steven, t1685u):** "every Box has at least one vAPI, but multiple vAPIs can connect to one box" [A]. Whether a vAPI is a card (CHARTER O1) is not addressed. |
 | Q-vapi-003 | What "MCP/vAPI" means for a retrieval service (CHARTER 4: what Steven has not said) | council | Steven's word only | Steven's sentence. |
 | Q-vapi-004 | The vii endpoint type depends on what a vII names (P7, undecided): see Q-vii-001 | council | Steven's word only (via Q-vii-001) | Resolved only when P7 is. Partly answered only as far as Q-vii-001 is (D-011); open. |
@@ -167,7 +167,7 @@ Both closed by D-011 (Steven, t1687u, 2026-12-12) and retired: Q-decisions-023 (
 
 | Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
 |---|---|---|---|---|
-| Q-decisions-025 | D-011: what an "RSA (Radial Symmetry Axis) function" (t1686u) is precisely; no source read defines it | council | Steven's word only | Steven's sentence. |
+| Q-decisions-025 | D-011: what an "RSA (Radial Symmetry Axis) function" (t1686u) is precisely; no source read defines it | council | Steven's word only | Steven's sentence. t1688u: vAPI's expansions "Ties in neatly with RSA as well :)" [A] as stated; the shared "Axis" is an [R] link only. |
 | Q-decisions-026 | D-011: what a "White Hole Key Holder" (t1686u) is, and how it relates to DMP's White Key Holders (WKH) and gravity's White Hole Keys (WHK) | council | Steven's word only | Steven's sentence. |
 | Q-decisions-027 | D-011: the list of "the possible viable vII types" (t1686u); not listed in any source read | council | Steven's word only | Steven's sentence listing them. |
 

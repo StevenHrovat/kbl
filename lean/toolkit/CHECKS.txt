@@ -63,3 +63,4 @@ CHECK: PrecompClosure (council run-1346, hunt/2026-12-12-1347, leancheck 13:51 C
 CHECK: CommRank (council run-1442, pnp/2026-12-12-1443, leancheck 14:48 CET): compiled, sidecar PASS decls=53, axioms propext/Classical.choice/Quot.sound
 CHECK: MonoRect (council run-1536, pnp/2026-12-12-1536, leancheck 15:41 CET): compiled, sidecar PASS decls=5, axioms propext/Classical.choice/Quot.sound
 CHECK: AG25PieceBound (council run-1608, hunt/2026-12-12-1608, leancheck 16:17 CET): compiled, sidecar PASS decls=3, axioms propext/Classical.choice/Quot.sound
+CHECK: MASound (council run-1630, pnp/2026-12-12-1631, leancheck 16:39 CET): compiled, sidecar PASS decls=12, axioms propext/Classical.choice/Quot.sound

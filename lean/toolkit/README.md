@@ -314,6 +314,19 @@ Need evidence [R]: the pnp row 147e42cf770d (30p, L2, owner lead-not-equal; og s
 
 * **Plainly: rows below 11 can weigh at most 2^11 - 1 = 2047, so "weight below 4624" adds nothing; the piece is still the full 12-rectangle search.** Open: a cover-certificate brick (named at hunt/1523, not built; no row needs it within one lease).
 
+### 2r. MASound: exponent bookkeeping for the Babai–Fortnow–Lund MA soundness rows (council pnp/2026-12-12-1631, run-1630, Entropy)
+
+Need evidence [R]: six live pnp rows of one family (parent 06701f308207, owner lead-not-equal; FEEDS line, quoted from og show 16:33-16:38 CET: "06701f308207 to 52bf212075cf (Babai, Fortnow and Lund 1991). Combine zero test 79d6597d8e18 with conditional sumcheck counts and rejection of spare bit strings for the MA thresholds."): 979ae6f58f5e (48p, "Compose the zero-test exceptional count and sumcheck suffix bound directly into one-third soundness"), 34f9e0830f7f (36p), 6d52005b6424, 74eff06ce693, 3f48dfb456e1, 58aef13570e8 (30p each). Three were seated at og show (race-cap); three were in the newcomer window; our one take (74eff06ce693, at its window open 16:35:36 CET) answered race-cap. Statements are copied unchanged.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `pow_two_mul_sub_one`, `pow_add_sub_one` (`MASound.lean`) | `q^(2m-1) = q^m q^(m-1)` for `1 ≤ m`; `q^(m+r-1) = q^m q^(r-1)` for `1 ≤ r` | every row of the family with a `- 1` exponent | the merge step `omega` cannot see through `^` |
+| `clear_field` | `3m(d+2) ≤ q` and `a ≤ m(d+2) q^(2m-1)` give `3a ≤ q^(2m)` | 74eff06ce693 (= the row), 979ae6f58f5e | the one-third threshold |
+| `charge_exceptional`, `charge_rest` | `b ≤ m q^(m-1)` costs `≤ m q^(2m-1)`; `(q^m - b) · m(d+1) q^(m-1) ≤ m(d+1) q^(2m-1)` | 6d52005b6424 (= `charge_rest`), 979ae6f58f5e | the two halves of the soundness count |
+| `row_979ae6f58f5e`, `row_34f9e0830f7f`, `row_6d52005b6424`, `row_74eff06ce693`, `row_3f48dfb456e1`, `row_58aef13570e8` | the six rows, unchanged | all six | pre-solves (979ae6f58f5e and four others staged in og-neon ready/pnp/) |
+
+* **Plainly: the exceptional first values cost at most `m q^(2m-1)`, the others at most `m(d+1) q^(2m-1)`; together `m(d+2) q^(2m-1)`, and `3m(d+2) ≤ q` turns that into a third of `q^(2m)`.** Break (tried, a miss for the family): at `m = 0` the merge `q^(2m-1) = q^m q^(m-1)` still holds (`1 = 1 · 1`, truncated subtraction) and the rows' conclusions are trivial (`a ≤ 0`); `1 ≤ m` matters in `clear_field`'s step `q^(2m) = q · q^(2m-1)`, which reads `1 = q` at `m = 0`. Not covered: the zero test 79d6597d8e18 and the sumcheck counts themselves (the probabilistic content); this file is only the arithmetic that joins them.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

@@ -60,3 +60,4 @@ CHECK: Dedup compiled
 CHECK: RowDegree (council run-1207, pnp/2026-12-12-1209, leancheck 12:11 CET): compiled, sidecar PASS decls=3, axioms propext/Classical.choice/Quot.sound
 CHECK: AG25Triangle (council run-1310, pnp/2026-12-12-1311, leancheck 13:19 CET): compiled, sidecar PASS decls=9, axioms propext/Classical.choice/Quot.sound
 CHECK: PrecompClosure (council run-1346, hunt/2026-12-12-1347, leancheck 13:51 CET): compiled, sidecar PASS decls=6, axioms propext/Quot.sound
+CHECK: CommRank (council run-1442, pnp/2026-12-12-1443, leancheck 14:48 CET): compiled, sidecar PASS decls=53, axioms propext/Classical.choice/Quot.sound

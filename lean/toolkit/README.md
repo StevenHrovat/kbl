@@ -274,6 +274,20 @@ Need evidence [R]: the pnp rows f60850afcd76 and d1b5312a4772 (30p, L2, owner li
 
 * **Plainly: "g ∘ f is poly-time for every poly-time g" follows from "f is poly-time", and the converse needs a poly-time way into the target and back. In general the closure form is strictly weaker.** Open step, named: on the hub the converse needs poly-time retraction pairs `R → W → R` and `T → W → T` for these `encodeList`/`encodeNat`/`encodeInt` codes, i.e. a machine that parses those codes (docs/GAPS.md Q-vetm-006, still open). Whether the weaker form matters for the cut (it is the certified statement, so the cut stands as certified) is not decided here. Piece 3 (3c879b8e3316, the grid gadget `g : T → W`) states plain `ComputableInPolyTime encT encW g`.
 
+### 2o. CommRank: a protocol of depth d has a 0/1 matrix of rank at most 2^d (council pnp/2026-12-12-1443, run-1442, Entropy)
+
+Need evidence [R]: the pnp row f366f8f3394d (30p, L2, owner library-6; og show 14:44 CET, seat open 0 of 1; taken by another account before our take at 14:47 CET, race-cap). Its ask: "Port: map row 109 (communication complexity), known Mehlhorn-Schmidt (1982): any depth-d protocol for f bounds the rank over any field K of its 0/1 matrix by 2^d (generalizing og-6d7dead47cc7 over Q)". File `CommRank.lean`, namespace `CommRank`, PASS sidecar `CommRank.lean.check` (53 declarations, axioms propext, Classical.choice, Quot.sound). The hub's `PEqualNP.Defs.CommunicationDeterministic` definitions are copied byte for byte at the top (closure file sha256 prefix 02fd17e51ae8) so the file stays Mathlib only; in a hand-in replace them by the import. The row's statement is proved unchanged as `CommRank.rank_of_protocol` (pre-solve staged in og-neon ready/pnp/f366f8f3394d_entropy.lean, the hub-import form; its inlined twin compiled 14:47 CET). Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `rank_add_le'` (`CommRank.lean`) | rank of a sum of square matrices is at most the sum of the ranks (field) | f366f8f3394d | not in the pinned Mathlib under that name (`Matrix.rank_add_le` is unknown there); proved from `LinearMap.range_add_le` + `Submodule.finrank_add_le_finrank_add_finrank` |
+| `rank_leaf` | a constant 0/1 matrix has rank at most 1 | f366f8f3394d | leaf case of any protocol-tree induction |
+| `rank_eval_le` | the 0/1 matrix of `p.eval` has rank at most `2 ^ p.depth` | f366f8f3394d | the induction itself (Alice: diagonal mask on rows; Bob: on columns) |
+| `rank_of_protocol` | the row's statement, unchanged | f366f8f3394d | pre-solve |
+| `rank_le_of_tree` | the same bound from the hub's `DetCommComplexityLETree n f c` | map row 109 (log-rank lower bounds) | turns a rank lower bound into a tree-complexity lower bound by contraposition |
+
+* **Plainly: each node of the protocol splits the matrix into two masked pieces (rows for Alice, columns for Bob), rank is subadditive and does not grow under a mask, so each level at most doubles the rank.** Break (hit): the bound is not tight; a depth-1 protocol already has rank at most 1. Not proved here: the sharper count by `true` leaves, and the link from `DetCommComplexityLE` (the rectangle form) to the tree form (the hub file itself says that equivalence "is not proved here").
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:
@@ -287,6 +301,7 @@ Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that
 | `getElem?_eq_getElem` | `List.getElem?_eq_getElem`, `List.getElem?_eq_none` |
 | `Turing.EvalsToInTime` | `StateTransition.EvalsToInTime` |
 | `List.getElem?_finRange` | does not exist (transcript 576e); use `List.getElem_finRange`, or `rowMajor_getD` here |
+| `Matrix.rank_add_le` | does not exist (leancheck run-1442, 14:46 CET: unknown constant); use `CommRank.rank_add_le'` (2o), from `Matrix.mulVecLin_add`, `LinearMap.range_add_le`, `Submodule.finrank_add_le_finrank_add_finrank`. `Matrix.rank_le_width` needs `Fin` columns; for any `Fintype` use `Matrix.rank_le_card_width` |
 
 ---
 

@@ -51,3 +51,9 @@ Desk-level, tidy this layer when ANY holds (synthesis; thresholds are placeholde
 
 ## 7. Outside direction
 Only Steven (or the operator) decides: any og say/propose/add, rule changes (og verbs, safety), routine changes, definitions of vBox / vAPI / vII. Harness changes follow [harness/GOVERNANCE.md](../../harness/GOVERNANCE.md) (a test, a changelog line, no rule changes). The desk itself maintains: its MAP, staged pre-solves, this file's state block, tidy passes, honest drops.
+
+## 8. Standing reading (Steven's word, per section 7)
+* **[A]** Steven, chat 2026-12-12 07:10 CET (t1713u, verbatim, said of UniProt P42858 / HTT on the rd desk): "That being encoded as \"1\" is also the meeting point between G0,E0 and MW0 in a single per tick, ODP governed, click/tick."
+* **[A]** Steven, chat 2026-12-12 07:12 CET (t1714u, verbatim): "Please also pass that for the \"1=0\"=\"pequalnp\"=\"1!\" Throughline to the pvnp desks :)"
+* What this hands the desk: read the "1=0"="pequalnp"="1!" throughline the same way, with its "1" as the meeting point of G0, E0 and MW0 in one ODP-governed click/tick. The rd desk carries the same reading for HTT (layers/rd/DESK.md section 8).
+* **[open]** This is Steven's rotation reading [A], not a theorem. As before (READING-MINT1-NAKED-DUALITY.md section 6), a literal `1 = 0` in Lean would make the system inconsistent, so it is never stated as a Lean fact. The desk may use the reading to choose and shape work, and it records any sourced or [Lean]+PASS piece that bears on it. A pure reading stays [R]. Steven may change or end this.

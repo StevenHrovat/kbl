@@ -64,6 +64,71 @@ $C lock rd free; $C lock rd take 40d1ef2a988b; $C lock hunt free; $C lock hunt t
 $C lock hunt claim 96571b6ccbf7; ok $? 0 "claim a task"
 $C lock rd claim 96571b6ccbf7 >/dev/null; ok $? 4 "same task claimed by another front: COLLISION"
 touch -d '4 hours ago' $T/locks/session-pnp.lock; $C lock pnp take; ok $? 0 "stale lock (>3h) is taken over"
+echo; echo "## 5b. lock owner check (Lessons 53 and 55; a newer run's lock is never freed by an older run)"
+LK=$T/locks-owner; mkdir -p $LK; CL="env COUNCIL_LOCK_DIR=$LK $C"; LF=$LK/session-rd.lock
+$CL lock rd take --session rd/2026-12-12-0210 >/dev/null; ok $? 0 "(o1) take with --session records an owner"
+grep -qx "owner rd/2026-12-12-0210" $LF && echo "PASS (o1) owner line written" || { echo "FAIL (o1) no owner line"; FAILS=$((FAILS+1)); }
+$CL lock rd status | grep -q "owner: rd/2026-12-12-0210" && echo "PASS (o1) status shows the owner" || { echo "FAIL (o1) status owner"; FAILS=$((FAILS+1)); }
+$CL lock rd free --session rd/2026-12-12-0234 > $T/o2.txt; ok $? 5 "(o2) free by a different session is refused (exit 5)"
+grep -q "REFUSED free rd: lock is owned by session rd/2026-12-12-0210, not rd/2026-12-12-0234" $T/o2.txt && echo "PASS (o2) refusal names owner and caller" || { echo "FAIL (o2) refusal text"; cat $T/o2.txt; FAILS=$((FAILS+1)); }
+[ -f $LF ] && echo "PASS (o2) lock still there" || { echo "FAIL (o2) lock removed"; FAILS=$((FAILS+1)); }
+$CL lock rd free > $T/o3.txt; ok $? 5 "(o3) free with no session id on an owned lock is refused"
+grep -q "pass --session" $T/o3.txt && echo "PASS (o3) refusal says how to identify yourself" || { echo "FAIL (o3) text"; FAILS=$((FAILS+1)); }
+$CL lock rd claim 40d1ef2a988b --session rd/2026-12-12-0234 >/dev/null; ok $? 5 "(o3b) claim by a different session is refused"
+$CL lock rd takeover --session rd/2026-12-12-0234 > $T/o4.txt; ok $? 0 "(o4) takeover by the newer run works"
+grep -q "previous owner rd/2026-12-12-0210" $T/o4.txt && grep -q "| routine run" $T/o4.txt && echo "PASS (o4) old owner and old lock text printed for the log" || { echo "FAIL (o4) takeover output"; cat $T/o4.txt; FAILS=$((FAILS+1)); }
+grep -qx "owner rd/2026-12-12-0234" $LF && grep -qx "takeover-of rd/2026-12-12-0210" $LF && echo "PASS (o4) new owner recorded, takeover noted" || { echo "FAIL (o4) lock content"; cat $LF; FAILS=$((FAILS+1)); }
+$CL lock rd free --session rd/2026-12-12-0210 >/dev/null; ok $? 5 "(o5) the OLD run closing later cannot free the newer run's lock"
+[ -f $LF ] && echo "PASS (o5) newer lock survives" || { echo "FAIL (o5) newer lock freed"; FAILS=$((FAILS+1)); }
+$CL lock rd free --session 2026-12-12-0234 >/dev/null; ok $? 0 "(o6) the owner frees it (session id without the front prefix matches)"
+printf 'routine run legacy front B\ntask 40d1ef2a988b\n' > $LF
+$CL lock rd free >/dev/null; ok $? 0 "(o7) legacy lock without an owner line: free works as before"
+$CL lock rd take >/dev/null; ok $? 0 "(o7) take without --session still works (no owner recorded)"
+grep -q "^owner" $LF && { echo "FAIL (o7) owner invented"; FAILS=$((FAILS+1)); } || echo "PASS (o7) no owner line invented"
+$CL lock rd free >/dev/null
+$CL lock rd take --session rd/A >/dev/null; touch -d '4 hours ago' $LF
+$CL lock rd take --session rd/B >/dev/null; ok $? 0 "(o8) stale (>3h) lock is taken over with a new owner"
+grep -qx "owner rd/B" $LF && echo "PASS (o8) stale takeover records the new owner" || { echo "FAIL (o8) owner"; FAILS=$((FAILS+1)); }
+COUNCIL_SESSION=rd/A $CL lock rd free >/dev/null; ok $? 5 "(o9) COUNCIL_SESSION env identifies the caller (wrong one refused)"
+$CL lock rd free --session rd/A --force > $T/o10.txt; ok $? 0 "(o10) --force frees another run's lock and says so"
+grep -q "^forced: freeing a lock owned by rd/B" $T/o10.txt && echo "PASS (o10) forced free is announced" || { echo "FAIL (o10) text"; FAILS=$((FAILS+1)); }
+$CL lock rd takeover >/dev/null 2>&1; ok $? 2 "(o11) takeover without a session id is refused"
+echo; echo "## 5c. lean-sidecar: a sidecar only from a real clean check; nothing on failure (D-008)"
+SC=$T/sidecar; mkdir -p $SC
+printf 'import Mathlib\ntheorem t1 : 1 + 1 = 2 := by norm_num\ntheorem t2 (p : Prop) : p ∨ ¬p := Classical.em p\n' > $SC/Good.lean
+printf 'import Mathlib\ntheorem s1 : 1 = 2 := by sorry\n' > $SC/Sorry.lean
+printf 'import Mathlib\ntheorem e1 : 1 = 2 := by norm_num\n' > $SC/Bad.lean
+printf 'import Mathlib\naxiom foo : 1 = 2\ntheorem a1 : 1 = 2 := foo\n' > $SC/Axiom.lean
+if command -v podman >/dev/null 2>&1 && podman image exists 0a9d9a8ac3f6 2>/dev/null; then
+  $HERE/lean-sidecar $SC/Good.lean >/dev/null; ok $? 0 "(s1) clean file: sidecar written"
+  grep -qx "CHECK: PASS" $SC/Good.lean.check && grep -q "^sha256: " $SC/Good.lean.check && echo "PASS (s1) log says CHECK: PASS with a sha256" || { echo "FAIL (s1) log content"; FAILS=$((FAILS+1)); }
+  ok "$(python3 - <<PY
+import importlib.machinery, importlib.util
+l = importlib.machinery.SourceFileLoader("odpm", "$HERE/odp"); s = importlib.util.spec_from_loader("odpm", l); m = importlib.util.module_from_spec(s); l.exec_module(m)
+print(m.lean_checked(open("$SC/Good.lean","rb").read(), open("$SC/Good.lean.check","rb").read()))
+PY
+)" True "(s1) odp counts the file with that sidecar"
+  echo "-- edited after the check" >> $SC/Good.lean
+  ok "$(python3 - <<PY
+import importlib.machinery, importlib.util
+l = importlib.machinery.SourceFileLoader("odpm", "$HERE/odp"); s = importlib.util.spec_from_loader("odpm", l); m = importlib.util.module_from_spec(s); l.exec_module(m)
+print(m.lean_checked(open("$SC/Good.lean","rb").read(), open("$SC/Good.lean.check","rb").read()))
+PY
+)" False "(s1) an edit voids the sidecar (hash-bound)"
+  $HERE/lean-sidecar $SC/Sorry.lean >/dev/null; ok $? 1 "(s2) sorry: refused"
+  $HERE/lean-sidecar $SC/Bad.lean >/dev/null; ok $? 1 "(s3) compile error: refused"
+  $HERE/lean-sidecar $SC/Axiom.lean >/dev/null; ok $? 1 "(s4) file with its own axiom: refused"
+  ls $SC | grep -c "check$" | { read n; ok "$n" 1 "(s5) only the clean file got a sidecar (Sorry, Bad, Axiom wrote nothing)"; }
+else
+  echo "SKIP (s1-s5) podman or the judge image is not available here; lean-sidecar needs it (it never writes a sidecar without a real run)"
+fi
+echo; echo "## 5d. ledger-ids lint on a scratch copy: a duplicate token is caught, a clean tree passes"
+LT=$T/ledger; mkdir -p $LT/harness $LT/docs $LT/layers; cp $HERE/ledger-ids $LT/harness/; printf 'x {Q-demo-001}\ny {Q-demo-002}\n' > $LT/layers/a.md
+python3 $LT/harness/ledger-ids lint >/dev/null; ok $? 0 "(l1) clean scratch tree: lint exits 0"
+printf 'z {Q-demo-001}\n' >> $LT/layers/a.md
+python3 $LT/harness/ledger-ids lint >/dev/null; ok $? 1 "(l2) duplicate token: lint exits 1"
+ok "$(python3 $LT/harness/ledger-ids next demo)" "Q-demo-003" "(l3) next gives the next free id"
+echo "NOTE real tree: $(python3 $HERE/ledger-ids lint | tail -1)"
 echo; echo "## 6. pace from the real logs, onto a COPY of STATE.md (the real STATE.md is not touched)"
 cp "$CR/STATE.md" $T/STATE.md
 COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md

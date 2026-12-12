@@ -224,14 +224,15 @@ def lock_info(front):
     age = time.time() - os.path.getmtime(p)
     lines = open(p).read().splitlines()
     tasks = [m.group(1) for l in lines for m in [re.match(r"^tasks?:?\s+([0-9a-f]{12})\b", l)] if m]
-    return {"front": front, "state": "running" if age < LOCK_MAX_AGE else "stale", "age": age,
+    owner = next((m.group(1) for l in lines for m in [re.match(r"^owner\s+(\S+)\s*$", l)] if m), None)
+    return {"front": front, "state": "running" if age < LOCK_MAX_AGE else "stale", "age": age, "owner": owner,
             "mtime": datetime.datetime.fromtimestamp(os.path.getmtime(p)).astimezone(), "first": lines[0] if lines else "", "tasks": tasks}
 
 def fmt_info(i):
     if i["state"] == "free":
         return "%-5s free" % i["front"]
-    return "%-5s %-8s age %dm, since %s %s | %s | tasks: %s" % (i["front"], i["state"], i["age"] // 60, hms(i["mtime"]), tzname(i["mtime"]),
-                                                              i["first"][:70], " ".join(i["tasks"]) or "-")
+    return "%-5s %-8s age %dm, since %s %s | %s | owner: %s | tasks: %s" % (i["front"], i["state"], i["age"] // 60, hms(i["mtime"]), tzname(i["mtime"]),
+                                                              i["first"][:70], i.get("owner") or "-", " ".join(i["tasks"]) or "-")
 
 class Guard:
     def __enter__(self):
@@ -247,6 +248,24 @@ def tid(s):
         die("task id must be hex, at least 12 chars: %r" % s)
     return s[:12]
 
+def sess_key(s):
+    """Compare session ids by their last path part: 'rd/2026-12-12-0234' and '2026-12-12-0234' are the same session."""
+    return (s or "").strip().rstrip("/").split("/")[-1]
+
+def lock_session_arg(a):
+    s = getattr(a, "session", None) or os.environ.get("COUNCIL_SESSION") or ""
+    return s.strip() or None
+
+def owner_refusal(f, info, mine, verb):
+    """None if the caller may act on this lock; else the refusal text. A lock without an owner line is legacy: anyone may act.
+    A lock with an owner needs the caller's --session (or COUNCIL_SESSION) to match it."""
+    owner = info.get("owner")
+    if not owner or (mine and sess_key(mine) == sess_key(owner)):
+        return None
+    if not mine:
+        return "REFUSED %s %s: lock is owned by session %s; pass --session <your session id> (or --force if you are sure)" % (verb, f, owner)
+    return "REFUSED %s %s: lock is owned by session %s, not %s (a newer run took it over, or this is another run's lock; leave it, or --force if you are sure)" % (verb, f, owner, mine)
+
 def cmd_lock(a):
     fronts = list(FRONTS) if a.front == "all" else [a.front]
     if a.front != "all" and a.front not in FRONTS:
@@ -258,6 +277,7 @@ def cmd_lock(a):
     if a.front == "all":
         die("take/free/claim/release need one front")
     f, p = a.front, lock_file(a.front)
+    mine = lock_session_arg(a)
     with Guard():
         info = lock_info(f)
         if a.action == "take":
@@ -273,17 +293,54 @@ def cmd_lock(a):
             fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
             with os.fdopen(fd, "w") as fh:
                 fh.write("routine run %s front %s\n" % (now().isoformat(timespec="seconds"), FRONTS[f]["letter"]))
+                if mine:
+                    fh.write("owner %s\n" % mine)
                 for x in ids:
                     fh.write("task %s\n" % x)
-            print("took " + f)
+            print("took " + f + (" (owner %s)" % mine if mine else " (no owner recorded: pass --session to record one)"))
+        elif a.action == "takeover":
+            # the caller asserts the lock is stale by the routine's 15-minute rule (the routine checks that, not this tool):
+            # the old lock text is printed so it can be logged, then the new owner is recorded
+            if not mine:
+                die("takeover needs --session <your session id> (or COUNCIL_SESSION), so the new owner can be recorded")
+            ids = [tid(x) for x in a.ids]
+            for x in ids:
+                for g in FRONTS:
+                    if g != f and x in lock_info(g)["tasks"] and lock_info(g)["state"] == "running":
+                        print("COLLISION task %s held by running front %s" % (x, g)); sys.exit(4)
+            old = ""
+            if info["state"] != "free":
+                if info.get("owner") and sess_key(info["owner"]) == sess_key(mine):
+                    print("already yours (owner %s)" % mine); sys.exit(0)
+                old = open(p).read()
+                print("old lock text (previous owner %s):" % (info.get("owner") or "none recorded"))
+                print("".join("  | " + l + "\n" for l in old.splitlines()), end="")
+                os.unlink(p)
+            fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+            with os.fdopen(fd, "w") as fh:
+                fh.write("routine run %s front %s\n" % (now().isoformat(timespec="seconds"), FRONTS[f]["letter"]))
+                fh.write("owner %s\n" % mine)
+                if old:
+                    fh.write("takeover-of %s\n" % (info.get("owner") or "unrecorded-owner"))
+                for x in ids:
+                    fh.write("task %s\n" % x)
+            print("took over " + f + " (owner %s)" % mine)
         elif a.action == "free":
             if info["state"] == "free":
                 print("already free")
             else:
+                why = None if a.force else owner_refusal(f, info, mine, "free")
+                if why:
+                    print(why); sys.exit(5)
+                if a.force and info.get("owner") and sess_key(info["owner"]) != sess_key(mine):
+                    print("forced: freeing a lock owned by %s" % info["owner"])
                 os.unlink(p); print("freed " + f)
         elif a.action in ("claim", "release"):
             if info["state"] != "running":
                 die("front %s holds no running lock; `lock %s take` first" % (f, f), 3)
+            why = None if a.force else owner_refusal(f, info, mine, a.action)
+            if why:
+                print(why); sys.exit(5)
             for x in [tid(i) for i in a.ids]:
                 if a.action == "claim":
                     for g in FRONTS:
@@ -451,8 +508,11 @@ def main():
     s = sp.add_parser("ask", help="run a worker one-shot, capture transcript"); s.add_argument("worker", choices=list(WORKERS)); s.add_argument("brief_file")
     s.add_argument("--session"); s.add_argument("--out"); s.add_argument("--timeout", type=int); s.add_argument("--dry-run", action="store_true")
     s.add_argument("--show", action="store_true", help="also print the (scrubbed) output"); s.set_defaults(f=cmd_ask)
-    s = sp.add_parser("lock", help="lock registry"); s.add_argument("front"); s.add_argument("action", choices=["take", "free", "status", "claim", "release"])
-    s.add_argument("ids", nargs="*"); s.set_defaults(f=cmd_lock)
+    s = sp.add_parser("lock", help="lock registry"); s.add_argument("front"); s.add_argument("action", choices=["take", "takeover", "free", "status", "claim", "release"])
+    s.add_argument("ids", nargs="*")
+    s.add_argument("--session", help="your session id (or COUNCIL_SESSION): recorded as the lock's owner on take/takeover; free/claim/release are refused (exit 5) if the lock has another owner")
+    s.add_argument("--force", action="store_true", help="free/claim/release a lock owned by another session (prints that it was forced)")
+    s.set_defaults(f=cmd_lock)
     s = sp.add_parser("pace", help="rebuild Pace rows from session logs"); s.add_argument("--state"); s.add_argument("--write", action="store_true")
     s.add_argument("--adopt", action="store_true"); s.set_defaults(f=cmd_pace)
     s = sp.add_parser("session", help="session new <front>"); s.add_argument("sub", choices=["new"]); s.add_argument("front"); s.set_defaults(f=cmd_session)

@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""harness/lean-sidecar: write the D-008 check log (<File>.lean.check) from a REAL Lean check run, or nothing.
+
+  lean-sidecar <file.lean> [--out <sidecar>] [--dry]
+
+It compiles a COPY of the file with the judge image's pinned Lean + Mathlib (the same podman command as
+/workspace/og-neon/bin/leancheck), with one extra command appended to the copy that collects the axioms every
+declaration of the file depends on. It writes the sidecar only if ALL hold: Lean exits 0, no error line, no 'sorry'
+warning, and the axioms are within Lean's standard three (propext, Quot.sound, Classical.choice). On any other
+outcome it writes nothing and exits 1 (a stale sidecar from an earlier version of the file stays, but it is void
+anyway: the log is bound to the file's bytes by sha256, see harness/odp lean_checked).
+Exit: 0 sidecar written (or --dry: would pass), 1 check failed / not clean, nothing written, 2 cannot run here.
+
+The sidecar format is the one harness/odp reads (CHECK: PASS, sha256 of the whitespace-normalized bytes). The root's
+own check (lean/root/check-root.sh) is separate: that file declares its own axiom on purpose, so this tool refuses it.
+It never runs og. Python 3 standard library only. Created with AI assistance."""
+import datetime, hashlib, os, re, shutil, subprocess, sys, tempfile
+
+IMAGE = os.environ.get("LEAN_SIDECAR_IMAGE", "0a9d9a8ac3f6")      # the judge image leancheck uses
+TIMEOUT = int(os.environ.get("LEAN_SIDECAR_TIMEOUT", "900"))
+STD = {"propext", "Quot.sound", "Classical.choice"}
+# no leading "#" on the probe command: under "open Finset" the scoped "#s" (card) notation swallows it as a term
+PROBE = """
+open Lean Elab Command in
+elab "council_axioms_report" : command => do
+  let env ← getEnv
+  let mut councilUnion : Array Name := #[]
+  let mut councilCount : Nat := 0
+  for (councilName, _) in env.constants.map₂.toList do
+    if councilName.isInternal then continue
+    councilCount := councilCount + 1
+    let councilAxs ← collectAxioms councilName
+    for councilAx in councilAxs do
+      if !councilUnion.contains councilAx then councilUnion := councilUnion.push councilAx
+  Lean.logInfo m!"COUNCIL_AXIOMS decls={councilCount} union={councilUnion}"
+
+council_axioms_report
+"""
+SETUP = 'P=/opt/og/lib/.lake/packages; LP=""; for d in $P/*/.lake/build/lib/lean; do LP="$LP:$d"; done; export LEAN_PATH="${LP#:}"; '
+RUN = SETUP + 'cd /w && lean Probe.lean'
+
+
+def norm_hash(raw):
+    return hashlib.sha256(re.sub(rb"\s+", b" ", raw)).hexdigest()
+
+
+def fail(msg, code=1):
+    print("lean-sidecar: " + msg)
+    return code
+
+
+def main(argv):
+    args = [a for a in argv if not a.startswith("--")]
+    dry = "--dry" in argv
+    out = None
+    if "--out" in argv:
+        i = argv.index("--out"); out = argv[i + 1]; args = [a for a in args if a != out]
+    if len(args) != 1 or not args[0].endswith(".lean"):
+        print(__doc__); return 2
+    src = os.path.abspath(args[0]); out = os.path.abspath(out) if out else src + ".check"
+    if not os.path.isfile(src):
+        return fail("no such file: " + src, 2)
+    if not shutil.which("podman"):
+        return fail("podman not found: cannot run the judge image here, nothing written", 2)
+    raw = open(src, "rb").read()
+    text = raw.decode("utf-8", "replace")
+    if re.search(r"^\s*axiom\s", text, re.M):
+        return fail("%s declares an axiom itself; this tool only passes files that use Lean's standard axioms. Nothing written." % os.path.basename(src))
+    d = tempfile.mkdtemp(prefix="lean-sidecar-")
+    try:
+        open(os.path.join(d, "Probe.lean"), "w", encoding="utf-8").write(text.rstrip("\n") + "\n" + PROBE)
+        os.chmod(d, 0o755); os.chmod(os.path.join(d, "Probe.lean"), 0o644)
+        cmd = ["podman", "run", "--rm", "--network", "none", "--memory", os.environ.get("LEAN_SIDECAR_MEM", "12g"), "-v", d + ":/w:Z",
+               "--entrypoint", "/bin/sh", IMAGE, "-c", RUN]
+        t0 = datetime.datetime.now().astimezone()
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT + 60)
+        except subprocess.TimeoutExpired:
+            return fail("timed out after %ds; nothing written" % TIMEOUT)
+        log = (r.stdout or "") + (r.stderr or "")
+        if os.environ.get("LEAN_SIDECAR_VERBOSE"):
+            print(log)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    if r.returncode != 0:
+        errs = [l for l in log.splitlines() if re.search(r":\d+:\d+: error", l)]
+        shown = errs[:6] or log.splitlines()[:6]
+        return fail("Lean exited %d (not clean); nothing written. %s:\n%s" % (r.returncode, "first error lines" if errs else "first lines", "\n".join(shown)))
+    if re.search(r":\d+:\d+: error", log):
+        return fail("Lean printed an error; nothing written")
+    if re.search(r"sorry", log, re.I):
+        return fail("Lean reports sorry; nothing written")
+    m = re.search(r"COUNCIL_AXIOMS decls=(\d+) union=\[([^\]]*)\]", log)
+    if not m:
+        return fail("the axiom probe printed nothing (cannot confirm the axioms); nothing written")
+    ndecl, union = int(m.group(1)), [x.strip() for x in m.group(2).split(",") if x.strip()]
+    extra = [a for a in union if a not in STD]
+    if extra:
+        return fail("axioms beyond the standard three: %s; nothing written" % ", ".join(extra))
+    ver = subprocess.run(["podman", "run", "--rm", "--network", "none", "--entrypoint", "/bin/sh", IMAGE, "-c", SETUP + "lean --version"],
+                         capture_output=True, text=True).stdout.strip()
+    warns = len(re.findall(r": warning:", log))
+    body = (
+        "CHECK: PASS\n"
+        "file: %s\n"
+        "sha256: %s\n"
+        "bytes-sha256: %s\n"
+        "checked: %s by harness/lean-sidecar on the box (%s)\n"
+        "evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; "
+        "axiom probe over %d declarations of the file: union = [%s] (standard axioms only); %d warning line(s) not counted as failure\n"
+        "note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.\n"
+    ) % (os.path.basename(src), norm_hash(raw), hashlib.sha256(raw).hexdigest(), t0.strftime("%Y-%m-%d %H:%M %Z"), ver.splitlines()[0] if ver else "Lean version unknown",
+         ndecl, ", ".join(union) or "none", warns)
+    if dry:
+        print("lean-sidecar: would write %s (decls=%d, axioms=[%s])" % (out, ndecl, ", ".join(union))); return 0
+    open(out, "w", encoding="utf-8").write(body)
+    print("lean-sidecar: PASS written %s (decls=%d, axioms=[%s])" % (out, ndecl, ", ".join(union)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

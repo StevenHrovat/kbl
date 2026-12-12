@@ -1,0 +1,179 @@
+# GAPS: the menu of what is still missing (and what kind of source would close it)
+
+Status: **working list, 2026-12-12.** Created with AI assistance. Public file; no private details.
+
+**What this is.** One place that lists the "Open / not yet grounded" items of the five `docs/HOWTO-*.md` how-tos and the open items of `docs/DECISIONS.md` (D-002 to D-009), each with its ledger id (docs/LEDGER-IDS.md), the desk front it fits, and what kind of source would close it. Steven's standing job for the council (2026-12-11, t1503u): fill these in over time, **a gap closes only when a definition is genuinely sourced, never invented to fill it.**
+
+**What this is not.** It closes nothing, invents no source, and changes no wording of the lists it points to; the lists in the HOWTO files and in DECISIONS.md stay the record. It is the menu a desk picks from when the hub door is broken or no seat is free (council ROUTINE.md, "Harmony and relevance").
+
+**How to use it.**
+1. Pick a row whose "closable by desks?" column is not "Steven's word only". Prefer the hardest one that a source or a compiled file can really settle (standing rule: hardest first).
+2. Do the work in the right place: literature goes into `layers/rd/hunt-hd-aspirin-chlorate.md` (PMID or PMC id plus the quoted line), Lean goes to a file with a PASS sidecar (`harness/lean-sidecar`), a reading goes into the right kbl knowledge file tagged [R] with its quote.
+3. Closing an item is a ledger edit in the list it lives in (the id is then retired, never reused). Do it only when the source is in the file. Otherwise leave it, and add what you found as a note under the item.
+4. A row marked "Steven's word only" is not closable by any desk. A desk may offer a candidate reading tagged [R] with quotes; the item stays open until Steven answers (a turn id or a discussion #26 quote counts as AUTHOR for the mint, D-008).
+
+**Source kinds used below.** *Steven's sentence* = his own words with a turn id or discussion #26 reference. *PMID/PMC/DOI + quote* = a literature id with the quoted line. *A file read* = a named file of ours or of StevenHrovat/gravity or /dmp, quoted line by line. *[Lean] + PASS sidecar* = a compiled file whose `<File>.lean.check` came from a real run. *Counted data* = harness output (odp, ledger-ids, dryrun).
+
+## Counts
+
+Items listed: **57** (HOWTO files: 38; DECISIONS.md: 19).
+
+| Front (primary) | Items | Also fits (secondary) |
+|---|---|---|
+| rd | 2 | 1 |
+| hunt | 0 | 2 |
+| pnp | 5 | 4 |
+| council | 50 | 5 |
+
+Of the 57, **30** can only be closed by Steven's word. That is the honest shape of these lists: most of them are definitions only he has not yet written, so a desk's spare time is better spent on the rows below that a source or a compiled file can settle, and on the already-ledgered desk lists in the last section.
+
+## Rows a desk can really work on (first)
+
+| Id | Front | What closes it |
+|---|---|---|
+| Q-endecodedb-003 | council | design reading ([R]), then Steven confirms; source: CHARTER O5 and the Adhara notes as written; a design note that quotes both. |
+| Q-endecodedb-004 | council | needs a definition; source: PDL-v0 9.12 text plus Steven's definition; once defined, harness/odp or a Lean statement can check it. |
+| Q-endecodedb-006 | council / pnp | design choice; a concrete codec's injectivity can be proved in Lean, the general choice is Steven's; source: A [Lean] file with a PASS sidecar for one concrete codec, plus Steven's choice for the rule. |
+| Q-endecodedb-007 | council | yes, by reading; source: The ENCODER.md text itself (quote the lines); the result is an [R] reading with the quote. |
+| Q-rootchain-002 | council / pnp | design choice; a model of the rule can be stated in Lean; source: Steven's choice of rule; then a [Lean] statement with a PASS sidecar. |
+| Q-rootchain-004 | council | design choice; source: Steven's word only; a worked example from a real layer pair can be offered as [R]. |
+| Q-rootchain-007 | council | yes, in the harness; source: Code plus a dryrun.sh test; no outside source is needed. Rules stay as written (no rule change). |
+| Q-vapi-005 | council | yes, if a file is found; source: A file or paper that states GG's spec (quote it); otherwise Steven's sentence. |
+| Q-vapi-006 | council | design choice from counted data; source: Counts from desk sessions and mints (harness/odp output), then Steven's call. |
+| Q-vetm-006 | pnp / hunt | yes (it is a build task); source: Compiled Lean with a PASS sidecar (lean-sidecar), statements read from the hub rows that need them. |
+| Q-vetm-007 | pnp / council | blocked by Q-vii-001 (what a vII names); source: A Lean file after P7 is decided. |
+| Q-vii-005 | council | design reading, then a check; source: Steven confirms the reading; then harness/odp or a Lean statement can check it. |
+| Q-vii-008 | pnp / council | blocked by Q-vii-001; source: A Lean file after P7 is decided. |
+| Q-decisions-001 | council | appears done (D-003 wired it; ROUTINE.md Step 0b); verify before retiring the id; source: Council ROUTINE.md as it stands (quote Step 0b). Retiring an id is a ledger edit by the council; not done here. |
+| Q-decisions-002 | council | appears done (desk tidies are logged in the DESK.md state blocks); verify before retiring; source: The three desk state blocks. |
+| Q-decisions-003 | council | appears done (mint-1 to mint-7 exist in harness/SETUP-MINTED.json history); verify before retiring; source: harness/odp root --trace output. |
+| Q-decisions-007 | council | by design; closes when a session writes the finding into a kbl file; source: The finding written into the right knowledge file. |
+| Q-decisions-008 | pnp / council | yes, after Steven's definition sentence is pinned; source: Steven's D-006 [A] sentences plus a compiled Lean file with a PASS sidecar. |
+| Q-decisions-009 | pnp / council | hard; needs Q-decisions-008 and Steven's sense of "DMP-complete"; source: [Lean] derivation; the sense of the term from Steven. |
+| Q-decisions-011 | council | the 04-im.md part by reading; the definition is Steven's; source: The DMP 04-im.md text (quote the MW0 lines); Steven's definition. |
+| Q-decisions-012 | rd / hunt | yes, with sources; source: A PMID/PMC/DOI with the quoted line; a witnessed "no" is also a result. Record in layers/rd/hunt-hd-aspirin-chlorate.md. |
+| Q-decisions-014 | council | yes, by reading, if a definition exists there; otherwise Steven's; source: The gravity file's own lines (quote them); otherwise Steven's sentence. |
+| Q-decisions-015 | council | in progress (this change: harness/lean-sidecar, leancheck wrapper, real sidecars for the files that compile here); the id is retired by the council when it accepts that; source: Real check runs only. Two council files need the hub's PEqualNP library and cannot be checked on this box (see the commit message). |
+| Q-decisions-016 | council | in progress (ROUTINE.md harmony section, DESK-TEMPLATE); closes when sessions do so (harness/ledger-ids lint stays at 0 problems and tokens survive a rewrite); source: Countable: lint output and the state blocks after the next sessions. |
+| Q-decisions-018 | council / pnp | yes (a build task on this box if the judge image is available); source: harness/lean-sidecar runs on lean/toolkit files; it writes a log only if the file really compiles clean. |
+| Q-decisions-019 | council | by design; only Steven or the council can decide it should change; source: A real dependency, if one is ever wanted; not invented. |
+| Q-decisions-020 | council | closes by itself at the next green self-mint; source: harness/odp check green, then odp mint --write (routine Step 0b). |
+
+(All rows are repeated in full below, grouped by the file they come from.)
+
+## HOWTO-ENDECODE-DB, section 6
+
+File: `docs/HOWTO-ENDECODE-DB.md`.
+
+| Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
+|---|---|---|---|---|
+| Q-endecodedb-001 | What "the de/encoder mechanism at a DB" names (codec of a layer, chain-like autoencoder, ask-then-verify, Adhara "count first, decode later", or one mechanism behind all) | council | Steven's word only | Steven's own sentence (a turn id or discussion #26 quote). Desks may offer candidate readings tagged [R]; the gap stays open. |
+| Q-endecodedb-002 | Which DB: Adhara, a KBL layer shelf (links.jsonl), the E0 store of verified claim units, or any DB "containing DMP" (comment 5) | council | Steven's word only | Steven's own sentence naming the DB. |
+| Q-endecodedb-003 | Body-text negation (CHARTER O5): how content reaches the walk without breaking "count first, decode later" | council | design reading ([R]), then Steven confirms | CHARTER O5 and the Adhara notes as written; a design note that quotes both. |
+| Q-endecodedb-004 | Count content keys (PDL 9.12): how holders are counted and who produces a COUNT | council | needs a definition | PDL-v0 9.12 text plus Steven's definition; once defined, harness/odp or a Lean statement can check it. |
+| Q-endecodedb-005 | Comment 15's "THAT G0s COUNT": what the G0 count is in a KBL store | council | Steven's word only | Steven's sentence on what is counted. |
+| Q-endecodedb-006 | Whether the codec must be injective (clean) or may be lossy with a declared smelly rate | council / pnp | design choice; a concrete codec's injectivity can be proved in Lean, the general choice is Steven's | A [Lean] file with a PASS sidecar for one concrete codec, plus Steven's choice for the rule. |
+| Q-endecodedb-007 | Relation to the ENCODER.md boundary encoder (reflection coefficient c): none stated | council | yes, by reading | The ENCODER.md text itself (quote the lines); the result is an [R] reading with the quote. |
+
+## HOWTO-ROOT-CHAIN, section 5
+
+File: `docs/HOWTO-ROOT-CHAIN.md`.
+
+| Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
+|---|---|---|---|---|
+| Q-rootchain-001 | What "DAG-like root chain" names: the repo chain of DMP 00, the E0/Ek/GG layering, or both as one rule | council | Steven's word only | Steven's own sentence. |
+| Q-rootchain-002 | Acyclicity of side edges: whether USES (and a possible Ek-extends-Ek, PDL 9.13d) may form cycles | council / pnp | design choice; a model of the rule can be stated in Lean | Steven's choice of rule; then a [Lean] statement with a PASS sidecar. |
+| Q-rootchain-003 | Door vs channel: whether one door carries several channel specs ("one door per layer" vs "narrow GG channel specs for every vAPI interface") | council | Steven's word only or a GG spec file | A file that states GG's own spec (none read so far), or Steven's sentence. |
+| Q-rootchain-004 | USES vs "never a side door": when a layer may just see another Ek's terms and when an object must make two vAPI moves through E0 | council | design choice | Steven's word only; a worked example from a real layer pair can be offered as [R]. |
+| Q-rootchain-005 | Where Lean/Mathlib sits: part of E0 or an Ek of its own (ek:lean); same question as Q-vapi-007 | council | Steven's word only | Steven's choice (vapi README Q1). |
+| Q-rootchain-006 | Root G0 vs E0: the E0 = DMP.YM direction is [A]; MW0's definition and the x0-layer wiring stay [open] (same item as Q-decisions-011) | council | Steven's word only | Steven's definition of MW0; the DMP 04-im.md "MW0" label can be read as a source (see Q-decisions-011). |
+| Q-rootchain-007 | Enforcement: neither the repo chain nor the E0/Ek pins (hashes not computed) are checked by a tool yet | council | yes, in the harness | Code plus a dryrun.sh test; no outside source is needed. Rules stay as written (no rule change). |
+
+## HOWTO-VAPI, section 6
+
+File: `docs/HOWTO-VAPI.md`.
+
+| Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
+|---|---|---|---|---|
+| Q-vapi-001 | Whether the two vAPI meanings (D6 "vibe API" card, MOI-98 faithful-transfer vehicle) should ever be joined (letters stay unexpanded, meanings named apart per Steven 2026-12-11) | council | Steven's word only | Steven's sentence; the 2d reading stays [R]. |
+| Q-vapi-002 | Whether every vAPI is a card, or only some (CHARTER O1) | council | Steven's word only | Steven's sentence. |
+| Q-vapi-003 | What "MCP/vAPI" means for a retrieval service (CHARTER 4: what Steven has not said) | council | Steven's word only | Steven's sentence. |
+| Q-vapi-004 | The vii endpoint type depends on what a vII names (P7, undecided): see Q-vii-001 | council | Steven's word only (via Q-vii-001) | Resolved only when P7 is. |
+| Q-vapi-005 | GG channel fields: GG's own spec is not in any file read | council | yes, if a file is found | A file or paper that states GG's spec (quote it); otherwise Steven's sentence. |
+| Q-vapi-006 | How strong a NEED must be to mint (vapi README Q5); friction and precedent accepted in v0.1 | council | design choice from counted data | Counts from desk sessions and mints (harness/odp output), then Steven's call. |
+| Q-vapi-007 | Target layer for a Lean/Mathlib port: E0 or ek:lean (vapi README Q1); same question as Q-rootchain-005 | council | Steven's word only | Steven's choice. |
+| Q-vapi-008 | "Type native" (comment 49) and "the GG and MW types" (comment 48) are not defined in any source read | council | Steven's word only or a source file | A file that defines them (quote it), or Steven's sentence. |
+
+## HOWTO-VETM, section 5
+
+File: `docs/HOWTO-VETM.md`.
+
+| Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
+|---|---|---|---|---|
+| Q-vetm-001 | The "v" in vETM: not expanded in any source; "extended"/"virtual" is unsourced | council | Steven's word only | Steven's sentence; do not guess an expansion. |
+| Q-vetm-002 | One word, two things: whether "vETM" names the system (E0 + .CLM), the machine bricks, or both as one ETM at two scales [R] | council | Steven's word only | Steven's sentence. |
+| Q-vetm-003 | "(v)ETM" vs ETM: whether every ETM piece is a vETM or the parenthesis marks a difference | council | Steven's word only | Steven's sentence. |
+| Q-vetm-004 | O-ETM-1 as a written definition: still only a relayed confirmation of a reading | council | Steven's word only | A written Steven sentence (not relayed). |
+| Q-vetm-005 | What "DMP-complete ETM" (comment 47) requires beyond the paper ETM | council | Steven's word only or the DMP text | The DMP text that defines it (quote), or Steven's sentence. |
+| Q-vetm-006 | The missing bricks: Bool ⊕ Bool alphabet for NP-side bricks; parse/emit bricks for encodeList/encodeNat; a recursion/stack combinator (O-ETM-4) | pnp / hunt | yes (it is a build task) | Compiled Lean with a PASS sidecar (lean-sidecar), statements read from the hub rows that need them. |
+| Q-vetm-007 | The vCPU toy from minimal vIIs (comment 91): not attempted | pnp / council | blocked by Q-vii-001 (what a vII names) | A Lean file after P7 is decided. |
+| Q-vetm-008 | The .CMB file (preface line 20): not defined in any file read; relation to .CLM unknown | council | Steven's word only or the DMP text | The DMP text that defines it (quote), or Steven's sentence. |
+
+## HOWTO-VII, section 5
+
+File: `docs/HOWTO-VII.md`.
+
+| Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
+|---|---|---|---|---|
+| Q-vii-001 | P7: what a vII names (one step, one label, one codec/wire contract, or a type) | council | Steven's word only | Steven's sentence. |
+| Q-vii-002 | The "modulus may only shrink" law (section 2): [R]; needs Steven's word or a source; P2 open | council | Steven's word only or a source | Steven's sentence or a source that states it. |
+| Q-vii-003 | P3: how a phase names exactly one label | council | Steven's word only | Steven's sentence. |
+| Q-vii-004 | P1: the size of one hop (synonym, hypernym, hyponym) | council | Steven's word only | Steven's sentence. |
+| Q-vii-005 | Comment 77's rule ("a count difference, even if just a shared 0, for every vII"): not implemented or read into any design yet | council | design reading, then a check | Steven confirms the reading; then harness/odp or a Lean statement can check it. |
+| Q-vii-006 | "Strongly typed Character" and "native v type collection": no type system is written for them | council / pnp | Steven's word only first | A written type definition from Steven; then Lean. |
+| Q-vii-007 | SU(5) typing: no source | council | Steven's word only or a source | A source that states it (quote it). |
+| Q-vii-008 | The vCPU toy (comment 91): not attempted (same item as Q-vetm-007) | pnp / council | blocked by Q-vii-001 | A Lean file after P7 is decided. |
+
+## DECISIONS.md, the lists of D-002 to D-009
+
+File: `docs/DECISIONS.md`.
+
+| Id | Gap (as the list states it) | Front | Closable by desks? | What kind of source closes it |
+|---|---|---|---|---|
+| Q-decisions-001 | D-002 open step 1: add to council ROUTINE.md the line that each session reads its DESK.md first and updates the state block | council | appears done (D-003 wired it; ROUTINE.md Step 0b); verify before retiring the id | Council ROUTINE.md as it stands (quote Step 0b). Retiring an id is a ledger edit by the council; not done here. |
+| Q-decisions-002 | D-002 open step 2: one tidy pass per desk | council | appears done (desk tidies are logged in the DESK.md state blocks); verify before retiring | The three desk state blocks. |
+| Q-decisions-003 | D-002 open step 3: a quiet moment, then mint-1 | council | appears done (mint-1 to mint-7 exist in harness/SETUP-MINTED.json history); verify before retiring | harness/odp root --trace output. |
+| Q-decisions-007 | D-005: steps recorded only in session logs or council STATE.md do not mint by design; such a step must land in a knowledge file to count | council | by design; closes when a session writes the finding into a kbl file | The finding written into the right knowledge file. |
+| Q-decisions-008 | D-006: a formal definition of ODO (ordinality of the ODP) as an object stated in Lean | pnp / council | yes, after Steven's definition sentence is pinned | Steven's D-006 [A] sentences plus a compiled Lean file with a PASS sidecar. |
+| Q-decisions-009 | D-006: the derivation of "every DMP-complete system inherits reflection positivity from the inherent ordinality of the ODP", including which sense of "DMP-complete" is meant | pnp / council | hard; needs Q-decisions-008 and Steven's sense of "DMP-complete" | [Lean] derivation; the sense of the term from Steven. |
+| Q-decisions-010 | D-006: whether layer C of L-clb-036 ("reflection positivity at the DB") is the reflection positivity t1668u names | council | Steven's word only | Steven's sentence (layer C stays as it is). |
+| Q-decisions-011 | D-006: MW0's definition and the x0-layer wiring; how MW0 relates to the DMP 04-im.md "MW0" label; what happens to the name and pin in e0/ after the relocation | council | the 04-im.md part by reading; the definition is Steven's | The DMP 04-im.md text (quote the MW0 lines); Steven's definition. |
+| Q-decisions-012 | D-006: E1's two through-lines as a literature result (lymph half sourced-for by L72/L74 glymphatic DTI-ALPS, join at DNA replication searched and not found, blood CO2 in HD searched and not found; as Steven's design placement it stays [A]) | rd / hunt | yes, with sources | A PMID/PMC/DOI with the quoted line; a witnessed "no" is also a result. Record in layers/rd/hunt-hd-aspirin-chlorate.md. |
+| Q-decisions-013 | D-006: which through-line runs through blood and which through lymph (t1461u says "One through blood the other through the lymphatic system" without assigning them) | rd / council | Steven's word only (assignment); the literature side as in Q-decisions-012 | Steven's sentence for the assignment; PMID + quote for any physiological claim. |
+| Q-decisions-014 | D-006: "DMP.YM" appears only outside this repo (StevenHrovat/gravity docs/mass-gap/weak-coupling/PREP.md, e.g. line 1326); no file read defines it | council | yes, by reading, if a definition exists there; otherwise Steven's | The gravity file's own lines (quote them); otherwise Steven's sentence. |
+| Q-decisions-015 | D-008: council-side Lean (toolkit/, dangle/, exams/) had no .lean.check logs, so none counted | council | in progress (this change: harness/lean-sidecar, leancheck wrapper, real sidecars for the files that compile here); the id is retired by the council when it accepts that | Real check runs only. Two council files need the hub's PEqualNP library and cannot be checked on this box (see the commit message). |
+| Q-decisions-016 | D-008: desk sessions must carry the ledger tokens when they rewrite state blocks | council | in progress (ROUTINE.md harmony section, DESK-TEMPLATE); closes when sessions do so (harness/ledger-ids lint stays at 0 problems and tokens survive a rewrite) | Countable: lint output and the state blocks after the next sessions. |
+| Q-decisions-017 | D-008: AUTHOR recognizes turn ids and discussion #26 only; whether other [A] sources count as AUTHOR is Steven's call | council | Steven's word only | Steven's decision. |
+| Q-decisions-018 | D-008: the 7 transcribed kbl PASS logs rest on CHECKS.txt as written; a re-run would make them first-hand | council / pnp | yes (a build task on this box if the judge image is available) | harness/lean-sidecar runs on lean/toolkit files; it writes a log only if the file really compiles clean. |
+| Q-decisions-019 | D-009: no existing toolkit Lean file depends on the root yet (left as is on purpose; making one use it would be cosmetic) | council | by design; only Steven or the council can decide it should change | A real dependency, if one is ever wanted; not invented. |
+| Q-decisions-020 | D-009: the first mint carrying root has not been written; the next green self-mint will carry it and record ROOT | council | closes by itself at the next green self-mint | harness/odp check green, then odp mint --write (routine Step 0b). |
+| Q-decisions-021 | D-009: how the PIN mapping 6182 -> 3142 relates to the 72-step knock "Moin.Moin" is not stated in any source read | council | Steven's word only | Steven's sentence. |
+| Q-decisions-022 | D-009: the arithmetic of t1675 ("2n-1 from 3142", "mod 229/230/231") does not check as stated; only 6182 = -1 (mod 229) holds | council / rd | Steven's word only | Steven spells out one step in full (for example "3142 -> ? -> 6182"); then the rule can be made exact. |
+
+## Already-ledgered desk lists (pointers, not triaged here)
+
+These lists carry ids already and are the natural day-to-day menu of the desks. They are listed by pointer only; this file does not re-triage them.
+
+| Scope | Where | Items | Front | Kind of source |
+|---|---|---|---|---|
+| rdhunt (Q-rdhunt-nnn) | layers/rd/hunt-hd-aspirin-chlorate.md, Open steps | 28 | rd / hunt | PMID/PMC/DOI + quote; a witnessed "no" is a result |
+| efflux (Q-efflux-nnn) | layers/rd/hd-efflux-paths-fleet-draft.md, section 8 | 9 | rd | PMID/PMC/DOI + quote |
+| cdkn1a (Q-cdkn1a-nnn) | layers/rd/papers/HD-CDKN1A-APPROACH.md, section 5 | 6 | rd | PMID/PMC/DOI + quote |
+| deskrd, deskhunt, deskpnp (Q-desk*-nnn) | the state block of each layers/<desk>/DESK.md | 6 / 11 / 10 | the desk itself | the desk's own counted state (odp status, og show) |
+| charter, design0, pdl, hdesign | docs/CHARTER.md section 7, docs/DESIGN-v0.md section 5, docs/PDL-v0.md section 9, harness/DESIGN.md | 16 / 3 / 16 / 5 | council | Steven's sentence or a file read |
+
+## Notes for whoever keeps this file
+
+* Ids are copied from the lists; if a list changes (an item closed, an id retired), update the row or remove it in the same commit as the list change. `harness/ledger-ids lint` stays at 0 problems.
+* A row's "closable" wording is a triage judgement from what the list text says, not a source. If a row is wrong, fix the row; do not close the item because of it.
+* Where one gap appears in two lists (Q-rootchain-005 and Q-vapi-007; Q-rootchain-006 and Q-decisions-011; Q-vetm-007 and Q-vii-008), both rows say so; it is one gap and it closes once.

@@ -1,5 +1,7 @@
 CHECK: PASS
 file: O1LClb036.lean
-sha256: af8467b4e9e4b629
-evidence: transcribed from lean/toolkit/CHECKS.txt: section "== O1LClb036.lean" under "checked 2026-12-11 09:45 CET with lean/toolkit/check-o1-lclb036.sh (judge image 0a9d9a8ac3f6, Lean 4.36.0, pinned Mathlib)"; line "CHECK: O1LClb036 compiled", "sorryAx in #print axioms: none; no warnings"
-note: written 2026-12-12 under D-008 by transcribing the log above; harness/odp only reads this file, it never runs Lean, and this transcription did not re-run the check
+sha256: af8467b4e9e4b62939ab4929b2c83b3c128b28f415238933d1c9c866924b2ae8
+bytes-sha256: c387ac988d843495bc9e3413178c96e775589001d097949996d9ab5f1497f692
+checked: 2026-12-12 07:23 CET by lean/toolkit/check-o1-lclb036.sh on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of O1LClb036.lean with its sibling LClb036.olean on the judge image's pinned Lean + Mathlib (check-o1-lclb036.sh, image 0a9d9a8ac3f6), exit 0, no error; #print axioms over the file's declarations: union = [propext, Classical.choice, Quot.sound] (standard axioms only); the word 'sorry' appears only in the docstring (sorry count 3, no sorryAx); harness/lean-sidecar cannot import a sibling .olean, so this sidecar is written from the dedicated check script that does (session rd/pnp council run-0715, 2026-12-12)
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

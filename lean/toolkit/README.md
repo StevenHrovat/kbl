@@ -420,6 +420,14 @@ Need evidence [R]: pnp row 7bb77780910c (90p), statement as quoted in 2x; 2x's "
 
 * **Plainly: read the block code once; at each block start refill the budget to `|x|`; copy a bit (with its marker) while the budget lasts, skip it after; copy every block end and the list end.** Break (tried): `ys = []` and `n = 0` hold; dropping the per-block reset breaks the equation (`no_reset_breaks`, [Lean]+PASS). COUNT reading (ours, [R], not proved): one tick per input letter plus at most `n` ticks per block to refill a counter stack from an `x`-copy stack, so quadratic steps in the input length. **Not covered (open step, Q-vetm-006):** the TM2 machine that computes `g` on `encodePair` (the per-block refill loop: stack combinator O-ETM-4, or a fixed-stack loop extending `truncTM` of 2x), and the hub-shaped `ComputableInPolyTime` statement.
 
+### 2z. BitPrefix: binary digits under a shared prefix (council pnp/2026-12-12-2057, run-2056, Entropy)
+
+Need evidence [R]: pnp row 53ca4315b7b0 (36p), ASK "Show a positive answer at a fixed prefix is never lost when that same prefix is visited later, even with a global witness cache", statement `∀ k l i : ℕ, k ≤ l → k / 2^(i+1) = l / 2^(i+1) → k / 2^i % 2 = 1 → l / 2^i % 2 = 1` (og show 20:59 CET); its FEEDS line asks "what witness retention must enforce". File `BitPrefix.lean`, namespace `BitPrefix`, PASS sidecar `BitPrefix.lean.check` (8 declarations, axioms propext, Quot.sound, Classical.choice; compiled 2026-12-12 21:00 CET on the judge image). No worker ask. Created with AI assistance.
+
+* `prefix_eq_half` (the prefix above bit `i` is the bit-`i` quotient halved), `bit_one_stable` (the row's claim), `bit_zero_stable_back` (contrapositive), `first_diff_bit` (the first differing bit of two ordered numbers with a shared prefix goes 0 → 1), `row_53ca4315b7b0` (the statement unchanged, from the brick).
+* **Plainly: among numbers with the same prefix above bit `i`, bit `i` only goes up as the number goes up.** Proof move: rewrite both prefixes with `prefix_eq_half`, add `Nat.div_le_div_right`, close with `omega` (it treats `k / 2^i` as an atom). Break (tried, [Lean]+PASS): `break_order` (drop `k ≤ l`: k = 3, l = 2, i = 0) and `break_prefix` (drop the shared prefix: k = 1, l = 2, i = 0).
+* Fits: the witness-retention family under feed "one query per round ... tautology indexed by the higher bits". Not covered: the global-cache half of the FEEDS question (the row itself is only the bit fact).
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:
@@ -433,6 +441,7 @@ Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that
 | `getElem?_eq_getElem` | `List.getElem?_eq_getElem`, `List.getElem?_eq_none` |
 | `Turing.EvalsToInTime` | `StateTransition.EvalsToInTime` |
 | `List.getElem?_finRange` | does not exist (transcript 576e); use `List.getElem_finRange`, or `rowMajor_getD` here |
+| `Nat.pos_pow_of_pos` | does not exist (leancheck run-2056, 21:00 CET: unknown constant); use `pow_pos (by norm_num) i` for `0 < 2^i` |
 | `Matrix.rank_add_le` | does not exist (leancheck run-1442, 14:46 CET: unknown constant); use `CommRank.rank_add_le'` (2o), from `Matrix.mulVecLin_add`, `LinearMap.range_add_le`, `Submodule.finrank_add_le_finrank_add_finrank`. `Matrix.rank_le_width` needs `Fin` columns; for any `Fintype` use `Matrix.rank_le_card_width` |
 | `let t := (univ.powersetCard k) ×ˢ univ` then `Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to hmaps hcard` | "maximum recursion depth has been reached" (leancheck run-1536, 15:39 CET): unification unfolds the `let` and starts computing the powerset. Make `t` opaque first (`obtain ⟨t, ht⟩ : ∃ t, t = … := ⟨_, rfl⟩`), pass `(n := …)` explicitly, and `rw [ht, Finset.card_product, Finset.card_powersetCard, …]` (see `MonoRect.mono_rect`, 2p) |
 

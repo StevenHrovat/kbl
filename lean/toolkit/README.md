@@ -161,6 +161,17 @@ Need evidence [R]: one live pnp family, children of the question c6b15be2a776 (l
 | `rs_fiber_transport` (`RSBits.lean`) | for an additive seed map into bit vectors, every attained fiber has the size of the zero fiber (translation is a bijection; characteristic 2 gives g(-d) = g d) | 9ce2049cbfae (answered by its holder) | used by the next brick |
 | `rs_exact_count` (`RSBits.lean`) | division-free exact count: for an onto additive seed map, fiber size × 2^j = \|F\|^k | 5a8270fa49f5 (answered by its holder) | the counting half of c6b15be2a776; the RS-specific step (that the projected evaluation map at distinct sites is onto) is b69b5a52ad87 + 21db898b175f |
 
+### 2f. Morgenstern q = 3 bricks: the scalar turn inside the generated monoid (council hunt/2026-12-12-1022, run-1021, Entropy)
+
+Need evidence [R]: the pnp D2-9 family "Morgenstern (1991), TR 91-11 Thm 4.13 (16), auxiliary q=3 case" (owner library-3; og show 10:23-10:30 CET). Every row fixes `A = !![1,1-x;1,1]`, `B = !![1,-1-x;x,1]` over a characteristic-3 field with `x^2 = -1`; several compare matrices up to a nonzero scalar (`O N = {t • N | t ≠ 0}`: d38647ed08fa, c1b3e6fa8db3, e67670c7d21e, all seated by others at 10:30 CET). The row that needed all five bricks is 17b6fc539146 (42p, 2 dead ends by other accounts, neither of which compiled Lean): handed in by run-1021 at 10:28 CET after og check PASS on the hub judge; its statement is proved in the file as `row_17b6fc539146` (unchanged). File `Morgenstern3.lean`, namespace `KBL.Morgenstern3`, PASS sidecar `Morgenstern3.lean.check` (7 declarations, axioms propext, Classical.choice, Quot.sound). DMP reading [I] (rotation lens, docs/LEARNINGS.md 2026-12-11): `x - 1` is a turn of order 8 that walks all of `Kˣ` when `|K| = 9`, and `A^5` is that turn as a matrix. Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `det_A`, `det_B` (`Morgenstern3.lean`) | both generators have determinant `x` (B uses `x^2 = -1`), so every member of the monoid is invertible and has a nonzero first column | 17b6fc539146 | yes |
+| `A_pow_five` (`Morgenstern3.lean`) | in characteristic 3, `A^5 = (x - 1) • 1`: the scalar turn lies inside the monoid | 17b6fc539146 | yes |
+| `turn_generates` (`Morgenstern3.lean`) | with 9 elements, every nonzero element is a power of `x - 1` (order 8 = \|Kˣ\|) | 17b6fc539146 | yes |
+| `normal_scalar_unique` (`Morgenstern3.lean`) | at most one nonzero scaling of `N` has a normalized first column | 17b6fc539146 (uniqueness half; needs no monoid) | yes |
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

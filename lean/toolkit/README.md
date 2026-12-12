@@ -187,3 +187,5 @@ cp lean/toolkit/<File>.lean /workspace/og-neon/lean/toolkit/ && HOME=/home/box /
 ## Check logs (D-008)
 
 For the mint manifest a .lean file counts only once its sidecar <File>.lean.check says PASS: lines CHECK: PASS and sha256: <16 to 64 hex of the whitespace-normalized file bytes>, and no other CHECK: line. The sidecars here transcribe the records in CHECKS.txt; they were not re-run. After editing a Lean file, re-run the check and update its log. harness/odp reads the logs and never runs Lean.
+
+vETM/VETM.lean and vETM/Codes.lean had no sidecar until council run-0828 (hunt/2026-12-12-0829, 2026-12-12 08:31 CET): both were compiled first-hand with /workspace/og-neon/bin/leancheck (judge image, Lean 4.36.0, pinned Mathlib) and harness/lean-sidecar wrote PASS logs (VETM.lean: 326 declarations; Codes.lean: 68 declarations; axioms union = propext, Quot.sound, Classical.choice). They now count for the manifest. vETM/examples/ and vETM/parked/ still have no logs.

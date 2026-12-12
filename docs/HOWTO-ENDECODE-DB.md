@@ -76,7 +76,7 @@ Status: **draft, 2026-12-11, for Steven's review.** Created with AI assistance. 
 3. **Body-text negation** (CHARTER O5): how content reaches the walk "without breaking 'count first, decode later'". {Q-endecodedb-003}
 4. **Count content keys** (PDL 9.12): how holders are counted and who produces a COUNT. {Q-endecodedb-004}
 5. **Comment 15's "THAT G0s COUNT"**: what the G0 count is in a KBL store; not defined. **Partly answered, Steven, t1686u (D-011):** "The true root G0 just counts that the DMP-complete state has, as long as it has Existed, been faithfully TRUE." [A] What the G0 count is in a KBL store stays [open]. {Q-endecodedb-005}
-6. **Whether the codec must be injective** (clean) or may be lossy with a declared smelly rate. {Q-endecodedb-006}
+6. **Whether the codec must be injective** (clean) or may be lossy with a declared smelly rate. **Lean half done for one concrete codec, council run-0828 (hunt/2026-12-12-0829):** the hub's own self-delimiting codes are injective, [Lean]+PASS: `VETM.Codes.encodeNat_injective`, `encodeInt_injective`, `encodeList_injective` and `encodeCNF_injective` in `lean/toolkit/vETM/Codes.lean` (sidecar `Codes.lean.check`, first-hand PASS 2026-12-12 08:31 CET); `never_smelly_iff` there states "never smelly" as a left inverse. This shows a clean codec exists for those encodings; it does not say the rule must be injective. The general rule (clean vs lossy with a declared smelly rate) rests on no [A] line found in D-006 to D-012, so it stays [open]. {Q-endecodedb-006}
 7. **Relation to the ENCODER.md boundary encoder** (reflection coefficient c): none stated. {Q-endecodedb-007}
 
 ## 7. Tag note

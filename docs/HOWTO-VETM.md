@@ -56,14 +56,14 @@ Status: **draft, 2026-12-11, for Steven's review.** Created with AI assistance. 
 * limit's system-level vETM ran on one CPU box in Python; "nothing here tests the CMOS claim" (vETM design line 34-35).
 
 ## 5. Open / not yet grounded
-1. **The "v" in vETM**: not expanded in any source; "extended"/"virtual" is unsourced. *Steven.*
-2. **One word, two things**: whether "vETM" should name the system (E0 + .CLM) or the machine bricks, or both as one ETM at two scales [R].
-3. **"(v)ETM" vs ETM**: whether every ETM piece is a vETM or the parenthesis marks a difference.
-4. **O-ETM-1 as a written definition**: still only a relayed confirmation of a reading.
-5. **What "DMP-complete ETM" (comment 47) requires** beyond the paper ETM.
-6. **The missing bricks** (README 2c open steps): `Bool ⊕ Bool` alphabet for NP-side bricks; parse/emit bricks for `encodeList`/`encodeNat`; a recursion/stack combinator (O-ETM-4).
-7. **The vCPU toy** from minimal vIIs (comment 91): not attempted.
-8. **.CMB file** (preface line 20: "DMP CAN host Quantum gravity from its ETM and a .CMB file"): not defined in any file read; its relation to .CLM is unknown.
+1. **The "v" in vETM**: not expanded in any source; "extended"/"virtual" is unsourced. *Steven.* {Q-vetm-001}
+2. **One word, two things**: whether "vETM" should name the system (E0 + .CLM) or the machine bricks, or both as one ETM at two scales [R]. {Q-vetm-002}
+3. **"(v)ETM" vs ETM**: whether every ETM piece is a vETM or the parenthesis marks a difference. {Q-vetm-003}
+4. **O-ETM-1 as a written definition**: still only a relayed confirmation of a reading. {Q-vetm-004}
+5. **What "DMP-complete ETM" (comment 47) requires** beyond the paper ETM. {Q-vetm-005}
+6. **The missing bricks** (README 2c open steps): `Bool ⊕ Bool` alphabet for NP-side bricks; parse/emit bricks for `encodeList`/`encodeNat`; a recursion/stack combinator (O-ETM-4). {Q-vetm-006}
+7. **The vCPU toy** from minimal vIIs (comment 91): not attempted. {Q-vetm-007}
+8. **.CMB file** (preface line 20: "DMP CAN host Quantum gravity from its ETM and a .CMB file"): not defined in any file read; its relation to .CLM is unknown. {Q-vetm-008}
 
 ## 6. Rules that stay in force
 * A brick is shipped only with quoted evidence of need (Steven, 2026-12-10 22:46 CET: "Please make sure we always deliver the tools that are needed not just those thought are needed"); untied bricks stay in `vETM/parked/`.

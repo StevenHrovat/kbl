@@ -71,13 +71,13 @@ Status: **draft, 2026-12-11, for Steven's review.** Created with AI assistance. 
 * Content leaves the store only through E0 (or a declared Ek), never through a private codebook.
 
 ## 6. Open / not yet grounded
-1. **What exactly "the de/encoder mechanism at a DB" names**: the codec of a layer (vII codec reading), the chain-like autoencoder, the ask-then-verify pipeline, the Adhara "count first, decode later" rule, or one mechanism behind all of them. *Steven.*
-2. **Which DB**: Adhara, a KBL layer shelf (`links.jsonl`), the E0 store of verified claim units, or any DB "containing DMP" (comment 5).
-3. **Body-text negation** (CHARTER O5): how content reaches the walk "without breaking 'count first, decode later'".
-4. **Count content keys** (PDL 9.12): how holders are counted and who produces a COUNT.
-5. **Comment 15's "THAT G0s COUNT"**: what the G0 count is in a KBL store; not defined.
-6. **Whether the codec must be injective** (clean) or may be lossy with a declared smelly rate.
-7. **Relation to the ENCODER.md boundary encoder** (reflection coefficient c): none stated.
+1. **What exactly "the de/encoder mechanism at a DB" names**: the codec of a layer (vII codec reading), the chain-like autoencoder, the ask-then-verify pipeline, the Adhara "count first, decode later" rule, or one mechanism behind all of them. *Steven.* {Q-endecodedb-001}
+2. **Which DB**: Adhara, a KBL layer shelf (`links.jsonl`), the E0 store of verified claim units, or any DB "containing DMP" (comment 5). {Q-endecodedb-002}
+3. **Body-text negation** (CHARTER O5): how content reaches the walk "without breaking 'count first, decode later'". {Q-endecodedb-003}
+4. **Count content keys** (PDL 9.12): how holders are counted and who produces a COUNT. {Q-endecodedb-004}
+5. **Comment 15's "THAT G0s COUNT"**: what the G0 count is in a KBL store; not defined. {Q-endecodedb-005}
+6. **Whether the codec must be injective** (clean) or may be lossy with a declared smelly rate. {Q-endecodedb-006}
+7. **Relation to the ENCODER.md boundary encoder** (reflection coefficient c): none stated. {Q-endecodedb-007}
 
 ## 7. Tag note
 Opened on 2026-12-11: gravity `e887d8b`; im `d8c6351` (fresh clone; earlier docs cite the same file at `6b37eb2`); limit `57321ca` (branch `dmp-layered`); dmp #26 via the council copy (complete; discussion last updated 2026-12-04); kbl main.

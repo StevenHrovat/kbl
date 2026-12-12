@@ -73,14 +73,14 @@ What a vAPI never does (vapi README 3.3, 8): decide anything, supply an instance
 * `vapi/check.py` checks bytes and form, not that an equivalence is the right one.
 
 ## 6. Open / not yet grounded
-1. **Closed 2026-12-11 (Steven):** letters unexpanded, the two meanings named apart (section 2). Still open: whether the two meanings should ever be joined (the 2d reading stays [R]).
-2. **Whether every vAPI is a card**, or only some (CHARTER O1: "some of them may additionally be a vAPI card").
-3. **What "MCP/vAPI" means for a retrieval service** (CHARTER 4: "What Steven has not said").
-4. **The `vii` endpoint type** depends on what a vII names (P7, undecided): see [HOWTO-VII.md](HOWTO-VII.md).
-5. **GG channel fields**: GG's own spec is not in any file read.
-6. **How strong a `NEED` must be to mint** (vapi README Q5): friction and precedent are accepted in v0.1.
-7. **Target layer for a Lean/Mathlib port**: E0 or `ek:lean` (vapi README Q1).
-8. **"Type native"** (comment 49) and "the GG and MW types" (comment 48) are not defined in any source read.
+1. **Closed 2026-12-11 (Steven):** letters unexpanded, the two meanings named apart (section 2). Still open: whether the two meanings should ever be joined (the 2d reading stays [R]). {Q-vapi-001}
+2. **Whether every vAPI is a card**, or only some (CHARTER O1: "some of them may additionally be a vAPI card"). {Q-vapi-002}
+3. **What "MCP/vAPI" means for a retrieval service** (CHARTER 4: "What Steven has not said"). {Q-vapi-003}
+4. **The `vii` endpoint type** depends on what a vII names (P7, undecided): see [HOWTO-VII.md](HOWTO-VII.md). {Q-vapi-004}
+5. **GG channel fields**: GG's own spec is not in any file read. {Q-vapi-005}
+6. **How strong a `NEED` must be to mint** (vapi README Q5): friction and precedent are accepted in v0.1. {Q-vapi-006}
+7. **Target layer for a Lean/Mathlib port**: E0 or `ek:lean` (vapi README Q1). {Q-vapi-007}
+8. **"Type native"** (comment 49) and "the GG and MW types" (comment 48) are not defined in any source read. {Q-vapi-008}
 
 ## 7. Tag note
 Every quote was opened at the cited commit on 2026-12-11: dmp #26 via the council copy `round2/discussion-26-ordered.md` (fetched read-only 2026-12-10; the discussion was last updated 2026-12-04, so the copy is complete); gravity at `e887d8b`; im at `6b37eb2` as cited by the endpoint (not re-read here); `vapi/` on branch `moin/vapi-v0.1` at `0ada104`, read in a separate clone and not modified.

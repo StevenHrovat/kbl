@@ -196,6 +196,49 @@ $OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "WITNESS" "(k9)
 sed -i '/dryrun contradiction between X and Y/d' $AT/root/layers/hunt/DESK.md
 $OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "RESOLVE" "(k10) closing a ledger item mints RESOLVE"
 ok "$(mintid | cut -d- -f2)" "7" "(k11) seven mints: GENESIS, the k2 seed sentence, VERIFY, GROUND, SHAPE, WITNESS, RESOLVE (churn k1-k5 never counted)"
+# ---- 9f. D-008 manifest format 2: AUTHOR kind, Lean PASS gate, stable ledger ids, format-change mint ----
+echo; echo "## 9f. D-008: AUTHOR kind, .lean needs a PASS check log, stable ledger ids, format change"
+$OA $AT/root/harness/odp mint --write > /dev/null   # settle any difference left by 9e
+# AUTHOR: a sentence grounded in Steven's own word (turn id) is AUTHOR, never GROUND; a reworded one is SHAPE
+echo "- Dryrun author sentence: the desk keeps its own books (Steven, t9999u)." >> $AT/root/docs/LEARNINGS.md
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "AUTHOR" "(k12) a sentence grounded in a turn-id [A] citation mints AUTHOR, not GROUND or SHAPE"
+sed -i 's/Dryrun author sentence: the desk keeps its own books/Dryrun author sentence: the desk keeps its OWN books, reworded/' $AT/root/docs/LEARNINGS.md
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "SHAPE" "(k12b) rewording an author-grounded sentence (same anchor) is SHAPE, not a second AUTHOR"
+echo "- Dryrun outside source (PMID 99999998) with Steven's word (t9998u)." >> $AT/root/docs/LEARNINGS.md
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "GROUND" "(k12c) a line with an outside source id stays GROUND (the turn id does not make it AUTHOR)"
+# Lean: a .lean draft does not count; with a PASS log bound to its bytes it does; an edit after PASS voids it
+mkdir -p $AT/root/lean/toolkit; LF=$AT/root/lean/toolkit/DryrunBrick.lean
+leansha() { python3 -c "import hashlib,re;print(hashlib.sha256(re.sub(rb'\s+',b' ',open('$LF','rb').read())).hexdigest()[:16])"; }
+printf 'theorem dryrun_k13 : True := trivial\n' > $LF; git -C $AT/root add -A   # the fixture is a git repo: odp reads git ls-files
+nochange "(k13) a .lean draft with no check log is not a mint piece"
+printf 'CHECK: FAIL\nfile: DryrunBrick.lean\nsha256: %s\n' "$(leansha)" > $LF.check
+nochange "(k13b) a check log that says FAIL does not count"
+printf 'CHECK: PASS\nfile: DryrunBrick.lean\nsha256: %s\nevidence: dryrun fixture\n' "$(leansha)" > $LF.check; git -C $AT/root add -A
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "SHAPE" "(k13c) the same .lean with a PASS log bound to its bytes mints SHAPE"
+printf 'theorem dryrun_k13 : True := trivial\ntheorem dryrun_k13b : True := trivial\n' > $LF
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "SHAPE" "(k13d) editing the file voids the PASS (its atom leaves): SHAPE, never a silent keep"
+# Ledger ids: an item with an id is one atom keyed by the id
+echo "- Open steps named, not assumed: dryrun item one {Q-dryrun-001}; dryrun item two {Q-dryrun-002}" >> $AT/root/layers/hunt/DESK.md
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "WITNESS" "(k14) two new id'd open items mint WITNESS"
+sed -i 's/dryrun item one {Q-dryrun-001}/dryrun item ONE, reworded and longer {Q-dryrun-001}/' $AT/root/layers/hunt/DESK.md
+nochange "(k14b) rewording an id'd item is NOT a step (no false RESOLVE + WITNESS)"
+sed -i 's/; dryrun item two {Q-dryrun-002}//' $AT/root/layers/hunt/DESK.md
+$OA $AT/root/harness/odp mint --write > /dev/null; ok "$(kinds)" "RESOLVE" "(k14c) the id leaving the ledger is an exact RESOLVE"
+ok "$(python3 -c "import json;d=json.load(open('$AM'));print(d['delta'].get('-L'),d['delta'].get('+L'))")" "1 None" "(k14d) RESOLVE removed exactly one ledger atom and added none"
+# format change: a previous mint in format 1 (no manifest_format) is read in format 1; one SHAPE for the format; chain kept
+$OA python3 - $AT/root/harness/odp $AM <<'PY'
+import importlib.machinery, importlib.util, json, sys
+L = importlib.machinery.SourceFileLoader("odpx", sys.argv[1]); sp = importlib.util.spec_from_loader("odpx", L); m = importlib.util.module_from_spec(sp); L.exec_module(m)
+A, keys, h = m.manifest(1)
+rec = json.load(open(sys.argv[2])); rec.pop("manifest_format", None); rec["atoms"] = keys; rec["manifest_sha256"] = h; rec["id"] = "mint-%d-%s" % (rec["mint"], h[:12])
+json.dump(rec, open(sys.argv[2], "w"))
+PY
+PREV=$(mintid); $OA $AT/root/harness/odp mint --write > /dev/null
+ok "$(kinds)" "SHAPE" "(k15) first mint after a format change carries one SHAPE for the format and no invented steps"
+ok "$(python3 -c "import json;d=json.load(open('$AM'));print(d['previous']==('$PREV'),d['manifest_format'],d['format_change']['from'],d['format_change']['to'])")" "True 2 1 2" "(k15b) chain kept (previous = the old id), manifest_format 2, format_change 1 to 2 recorded"
+nochange "(k15c) then format 2 is compared with format 2: no change, no mint"
+ok "$(grep -cE "\[\"og\"|'og'|og-neon/bin/og|subprocess.*\.lean|lean --run" $HERE/odp)" 0 "(k16) odp still starts no og process and never runs Lean (it only reads *.lean.check logs)"
+
 if [ "${1:-}" = "--real" ]; then
   echo; echo "## 8. one tiny real call to each worker"
   echo "Reply with exactly one line: the word OK. Do nothing else, use no tools." > $S/briefs/tiny.md

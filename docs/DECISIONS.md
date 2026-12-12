@@ -64,9 +64,9 @@ That would be the state that is best representative of our current early-minting
 
 ### Open steps to the mint (named, not assumed)
 
-1. A routine change, which is outside direction (DESK-TEMPLATE section 7: changes to routines are Steven's or Moin/Entropy's): add to council `opengoat/ROUTINE.md` the line that each session reads `layers/<desk>/DESK.md` first and updates its state block in its last commit.
-2. One tidy pass per desk, run by that desk's next session as its own section 6 describes. Each pass sets "Last desk tidy" to its session id and the count back to 0.
-3. A quiet moment with no desk lock live. Then `harness/odp mint --write` writes `mint-1` as `harness/SETUP-MINTED.json`. That is the step forward, and it is reversible: the file is removed with git.
+1. A routine change, which is outside direction (DESK-TEMPLATE section 7: changes to routines are Steven's or Moin/Entropy's): add to council `opengoat/ROUTINE.md` the line that each session reads `layers/<desk>/DESK.md` first and updates its state block in its last commit. {Q-decisions-001}
+2. One tidy pass per desk, run by that desk's next session as its own section 6 describes. Each pass sets "Last desk tidy" to its session id and the count back to 0. {Q-decisions-002}
+3. A quiet moment with no desk lock live. Then `harness/odp mint --write` writes `mint-1` as `harness/SETUP-MINTED.json`. That is the step forward, and it is reversible: the file is removed with git. {Q-decisions-003}
 
 ## D-003 — 2026-12-11: the desk loop is wired into the council routine (D-002 open step 1 done)
 
@@ -165,10 +165,9 @@ We are still nannying WAY too much!"
 
 ### Open steps named (from the replay, for the polish phase)
 
-* **[open]** Whether Steven's own words ([A], turn ids) count as a source for GROUND; today HOWTO and decision entries grounded only in his words mint as SHAPE.
-* **[open]** Ledger items have no stable id, so a reworded open item reads as RESOLVE + WITNESS.
-* **[open]** A `.lean` draft counts as SHAPE whether or not it compiles.
-* **[open]** Steps recorded only in session logs or council `STATE.md` do not mint by design; such a step must land in a knowledge file to count.
+**Closed 2026-12-12 by D-008** (Steven, card answer t1671s5621; ids Q-decisions-004 to 006 retired, see LEDGER-IDS.md): whether Steven's own words count as GROUND (they are the new kind AUTHOR); stable ledger item ids; Lean drafts counted as SHAPE (a .lean file counts only once its check log says PASS). Still open:
+
+* **[open]** Steps recorded only in session logs or council `STATE.md` do not mint by design; such a step must land in a knowledge file to count. {Q-decisions-007}
 
 ## D-006 — 2026-12-11: ODO = the inherent ordinality of the ODP; every DMP-complete system inherits reflection positivity from it (general principle); the ordinal stack G0 = DMP, E0 = DMP.YM, E1 = HD's two blood/lymphatic through-lines; the old E0 gloss (OEWN 2025) relocates to MW0
 
@@ -219,15 +218,58 @@ Status: **recorded 2026-12-11 on Steven's word (t1670u: "Please consolidate, gen
 
 ### Open steps named, not assumed
 
-1. **[open]** A formal definition of ODO (the ordinality of the ODP) as an object that can be stated in Lean.
-2. **[open]/[Lean]** The derivation of the general principle: "every DMP-complete system inherits reflection positivity from the inherent ordinality of the ODP", including which sense of "DMP-complete" is meant.
-3. **[open]** Whether layer C of L-clb-036 ("reflection positivity at the DB") is the reflection positivity t1668u names. Layer C stays as it is.
-4. **[open]** MW0's actual definition, and the wiring of the x0-layers to it: in Steven's words (t1669, relayed), "one of the main hard parts to properly connect through IM and GG". Also open: how MW0 relates to the DMP `04-im.md` "MW0" label, and what happens to the name and pin in `e0/` once the relocation is carried out.
-5. **E1's two through-lines: named by Steven, not established by a source in this repo.** The only through-line statement on file is Steven's own lead, t1461u (council `opengoat/steven-readings.md`, recorded there as "speculative — to check"): "Maybe urination on one end and CO2 and burping on the other end are the two through lines that meet at DNA replication and maintain the balance? One through blood the other through the lymphatic system". The rd hunt file's lead-status table (`layers/rd/hunt-hd-aspirin-chlorate.md` line 73) records: "**lymph half sourced-for** (glymphatic DTI-ALPS lower in HTT carriers, two independent groups L72, L74; L73 = reflection of L72); **join at DNA replication: searched, not found**". The blood CO2 lead (t1460u, same table line 72): "blood CO2 in HD: **searched, not found**". `layers/rd/hd-efflux-paths-fleet-draft.md` line 27: "The "two through-lines meet at DNA replication" part stays **[A]**-only and untested: no source joins urea or glymphatic flow to DNA replication or CDKN1A (hunt log L67-L76)." Neither the HD paper (`layers/rd/papers/HD-CDKN1A-APPROACH.md`) nor L111-L117 mention the two through-lines. Reading t1668u's "already established" as "established as Steven's lead" and not as "established by a published source" is **[R]**. As a literature result, E1 stays **[open]**. As Steven's design placement in the stack, it is **[A]**.
-6. **[open]** Which through-line runs through blood and which through lymph. t1461u says "One through blood the other through the lymphatic system" without assigning them.
-7. **[open]** "DMP.YM" appears only outside this repo, in StevenHrovat/gravity `docs/mass-gap/weak-coupling/PREP.md` (e.g. line 1326, quoted there as the owner: "a subset of DMP.YM"); no file read defines it.
+1. **[open]** A formal definition of ODO (the ordinality of the ODP) as an object that can be stated in Lean. {Q-decisions-008}
+2. **[open]/[Lean]** The derivation of the general principle: "every DMP-complete system inherits reflection positivity from the inherent ordinality of the ODP", including which sense of "DMP-complete" is meant. {Q-decisions-009}
+3. **[open]** Whether layer C of L-clb-036 ("reflection positivity at the DB") is the reflection positivity t1668u names. Layer C stays as it is. {Q-decisions-010}
+4. **[open]** MW0's actual definition, and the wiring of the x0-layers to it: in Steven's words (t1669, relayed), "one of the main hard parts to properly connect through IM and GG". Also open: how MW0 relates to the DMP `04-im.md` "MW0" label, and what happens to the name and pin in `e0/` once the relocation is carried out. {Q-decisions-011}
+5. **E1's two through-lines: named by Steven, not established by a source in this repo.** The only through-line statement on file is Steven's own lead, t1461u (council `opengoat/steven-readings.md`, recorded there as "speculative — to check"): "Maybe urination on one end and CO2 and burping on the other end are the two through lines that meet at DNA replication and maintain the balance? One through blood the other through the lymphatic system". The rd hunt file's lead-status table (`layers/rd/hunt-hd-aspirin-chlorate.md` line 73) records: "**lymph half sourced-for** (glymphatic DTI-ALPS lower in HTT carriers, two independent groups L72, L74; L73 = reflection of L72); **join at DNA replication: searched, not found**". The blood CO2 lead (t1460u, same table line 72): "blood CO2 in HD: **searched, not found**". `layers/rd/hd-efflux-paths-fleet-draft.md` line 27: "The "two through-lines meet at DNA replication" part stays **[A]**-only and untested: no source joins urea or glymphatic flow to DNA replication or CDKN1A (hunt log L67-L76)." Neither the HD paper (`layers/rd/papers/HD-CDKN1A-APPROACH.md`) nor L111-L117 mention the two through-lines. Reading t1668u's "already established" as "established as Steven's lead" and not as "established by a published source" is **[R]**. As a literature result, E1 stays **[open]**. As Steven's design placement in the stack, it is **[A]**. {Q-decisions-012}
+6. **[open]** Which through-line runs through blood and which through lymph. t1461u says "One through blood the other through the lymphatic system" without assigning them. {Q-decisions-013}
+7. **[open]** "DMP.YM" appears only outside this repo, in StevenHrovat/gravity `docs/mass-gap/weak-coupling/PREP.md` (e.g. line 1326, quoted there as the owner: "a subset of DMP.YM"); no file read defines it. {Q-decisions-014}
 
 ## D-007 — 2026-12-12: full-autonomy mode
 
 * **[R]** Full-autonomy mode. The bounded eager fleet-assist push ended at 23:59 UTC 2026-12-11 as Steven set (t1612). The standing 10-minute council OpenGoat proof session is now the sole loop; the desks run themselves — take/prove/hand-in/verify/tidy/self-mint — keeping their own books in the repo, with Steven reached only for a decision only he can make, a blocker only he can clear, or a real milestone. Target: build the systems up to a clean self-remint under autonomy.
 * **[P]** Check at 00:04 UTC 2026-12-12: the eager fleet-assist routine was still **enabled**, every 5 minutes. Its last recorded run started at 00:53:51 CET (23:53:51 UTC), before the 23:59:59Z bound, and that run was still listed as running. No new eager-labeled session folder appeared after the bound through 00:04 UTC. The routine itself was not paused or edited by this handover.
+
+## D-008 — 2026-12-12: the mint shape locks: Steven's own word is its own step kind (AUTHOR); a .lean file counts only once its check log says PASS; ledger items get stable ids
+
+Status: **recorded 2026-12-12 on Steven's word (card answer t1671s5621, 2026-12-12 02:34 CET).** Created with AI assistance. Public file; no private details.
+
+### Steven's words
+
+**[A]** Steven, answering the three-question card "Three calls before the mint shape locks" (card answer t1671s5621, 2026-12-12 02:34 CET; his chosen options, as sent):
+> 1. (Does your own word count as grounding?) "Give my own word its own kind, AUTHOR"
+> 2. (Should a .lean file count as a mint piece only once its check log says PASS?) "A .lean file counts only once its check log says PASS"
+> 3. (Should ledger items get stable ids like the L-ids?) "Yes, give ledger items stable ids so RESOLVE is exact"
+
+The card put the measured problem like this ([P], from the replay in council `opengoat/MINT-SHAPE-EXPERIMENT.md`): how-tos and decisions grounded in Steven's own turn ids or discussion #26 counted as SHAPE, not GROUND, which caused 5 of the 10 wrong step kinds; a draft `.lean` made a false mint; a reworded open item read as one closed and one opened.
+
+### What was decided
+
+* **[A]** **AUTHOR is a new step kind.** An entry grounded in Steven's own word is AUTHOR, not SHAPE and not GROUND. GROUND stays for genuinely outside sources (PMID, DOI, PMC, arXiv, GSE).
+* **[A]** **A `.lean` file counts as a mint piece only once its check log says PASS.** A draft or a failed file does not count, wherever it sits.
+* **[A]** **Ledger items get stable ids**, so a reworded item is the same item and RESOLVE is exact.
+
+### What was built (how the three calls were read)
+
+* **[R]** AUTHOR: a **sentence** that cites a turn id (`t1669`, `t1669u`, `t1671s5621`: a `t` and four digits, with an optional `u` or `s<digits>`) or DMP discussion #26, and carries no outside source id, becomes an **A atom** in the manifest (its own atom class: `(A, L-ids, author ids, sentence)`), so the kind is recorded apart from G and S. A line that has both an outside source id and a turn id stays G (GROUND needs the outside source). A new A atom is AUTHOR; an A atom reworded in the same step (same anchor: L-ids + author ids) is SHAPE; a removed one is SHAPE. Other sentences of the same line stay S. Only turn ids and discussion #26 count as Steven's word here; an [A]-tagged line that cites something else (for example a file in StevenHrovat/gravity) is not AUTHOR (named below).
+* **[R]** Lean: `odp` counts a `.lean` file only if a sidecar `<File>.lean.check` says PASS: a line `CHECK: PASS`, no other `CHECK:` line (so a `CHECK: FAIL` voids it), and a line `sha256: <16 to 64 hex>` that is the prefix of the sha256 of the whitespace-normalized bytes of the file. The hash binds the PASS to those bytes: after an edit the PASS no longer holds and the file's atom leaves until it is checked again. This binding is my reading of "once its check log says PASS" (a PASS must be for this file as it is). `odp` only reads the log; it never runs Lean (and never og). The `.lean.check` files are bookkeeping, not atoms.
+* **[R]** Ledger ids: a token Q-<scope>-<nnn> in curly braces at the end of an item; an item with a token is one atom keyed by the id. Scheme, scopes, rules and the list of the 162 items that got ids: [LEDGER-IDS.md](LEDGER-IDS.md). Ids were added in place and nothing else changed (removing all tokens restores each file byte for byte).
+* **[P]** The 7 kbl Lean files whose compile is recorded in `lean/toolkit/CHECKS.txt` (DmpBridge, PairIndex, TickBudget, BlockLookup, Dedup, O1LClb036, LClb036) got a `.lean.check` that **transcribes** that record (each says what it was copied from); Lean was not re-run for this. The other kbl Lean files (ODP, ODPSat, the vETM files, proposals/LMeta000_rework) have no check log and so do not count until they get one.
+* **[P]** `harness/odp`: `MANIFEST_FORMAT = 2`, `STEP_KINDS` and `KIND_ORDER` gain AUTHOR (VERIFY, GROUND, AUTHOR, RESOLVE, SHAPE, WITNESS, GENESIS), `text_atoms`/`artifact_atoms` take a `fmt` (1 reproduces the D-005 atoms exactly: verified equal to the previous `odp` on the live tree, 7,561 atoms both), `classify`/`classify_keys` emit AUTHOR. New: `harness/ledger-ids` (read-only list / lint / next). `harness/dryrun.sh` section 9f (k12 to k16, 15 checks); whole dryrun 0 failures; sections 9 to 9e unchanged.
+
+### The chain (nothing rewritten, nothing re-minted)
+
+* **[P]** `SETUP-MINTED.json` still holds `mint-4-e7701e18b60e` (format 1) and was not touched; mint-1 to mint-4 stay as minted. No mint was written for D-008.
+* **[R]** The manifest format changed, so mint-4's atom keys cannot be compared with format-2 keys (that would read as a huge false step). The first mint after this change therefore reads the real change since mint-4 **through format 1** (the same atoms mint-4 was made from), adds **one SHAPE for the format itself**, and records `manifest_format: 2` and a `format_change` block (from 1 to 2, atom counts, a note). It stores the format-2 keys, so every later mint compares format 2 with format 2. This is checked in dryrun k15 to k15c.
+
+### Replay (council `opengoat/MINT-SHAPE-EXPERIMENT.md` section 5)
+
+* **[P]** Same 141 commits, same labels, same scoring. Old C5 (audited): 73 mints, 2 false (56, 136), 4 missed (32, 53, 86, 87), 10 wrong kinds. With D-008: **69 mints, 1 false (136), 7 missed (7, 13, 14, 32, 53, 86, 87), 5 wrong kinds** (16, 17, 39, 89, 119) when the five how-to commits (3, 4, 6, 8, 9) take AUTHOR as their true kind; 10 if they are left labelled G. The Lean rule removes false mint 56 (a draft) and also hides 7, 13, 14 (compiled Lean bricks that had no check log in the history), so those three are now missed. Ledger ids cannot be scored on this window (no item had an id then); they are tested in dryrun k14 to k14d.
+
+### Open steps named
+
+1. **[open]** Council-side Lean (toolkit/, dangle/, exams/) has no `.lean.check` logs, so none of it counts yet; whoever runs `leancheck` has to write the log (the wrapper does not). {Q-decisions-015}
+2. **[open]** Desk sessions must carry the ledger tokens when they rewrite state blocks (DESK-TEMPLATE section 6); council's routine text is not changed here. Until sessions do, rewritten items fall back to text keys. {Q-decisions-016}
+3. **[open]** AUTHOR recognizes turn ids and discussion #26 only; other [A] sources (a file in StevenHrovat/gravity, for example) are not AUTHOR. Whether they should be is Steven's call. {Q-decisions-017}
+4. **[open]** The 7 transcribed PASS logs rest on `CHECKS.txt` as written (two of the seven record a compile without a sorry-count line); a re-run would make them first-hand. {Q-decisions-018}

@@ -79,13 +79,13 @@ No source read uses "DAG" for either chain. The DAG hits in the corpus are other
 * **Update 2026-12-11 (t1668u, t1669).** **[A]** Steven, chat: "We have already established HDs own two through lines, so we have a fully viable G0 as DMP, E0 as DMP.YM in PDL in KBL and E1 as the two blood/ lymphatic throughlines for HD." G0 and E0 are now related by Steven's authorial statement, recorded in [DECISIONS.md](DECISIONS.md) D-006. **[A]** t1669 (relayed): E0 = DMP.YM; the old E0 gloss (OEWN 2025, the "Net" meaning layer) relocates to a new layer MW0, "Milky Way" and "Meaning Web" (section 0). **[open]** MW0's definition and the x0-layer wiring. **[open]** E1's two through-lines: on file only as Steven's lead t1461u; the join at DNA replication is "searched, not found" (rd hunt file, lead-status table).
 
 ## 5. Open / not yet grounded
-1. **What "DAG-like root chain" names.** The repo chain of DMP 00, the E0/Ek/GG layering, or both as one rule. No source uses "DAG" for either (1c). *Steven to say.*
-2. **Acyclicity of side edges.** Whether `USES` (and a possible Ek-extends-Ek, PDL open item 9.13d) may form cycles. Not stated.
-3. **Door vs channel.** "one door per layer" (run3 prereg line 10) and "Narrow GG channel specs for every vAPI interface" (t1199u) are both [S]; whether one door carries several channel specs is a reading. GG's own spec is not in any file read; channel field lists are Entropy's (vapi README 3.2).
-4. **USES vs "never a side door".** When a layer may just *see* another Ek's terms (`USES`) and when an object must make two vAPI moves through E0.
-5. **Where Lean/Mathlib sits.** Part of E0 (the shared checker vocabulary) or an Ek of its own (`ek:lean`): vapi README Q1, open.
-6. **Root G0 vs E0.** Was "Not related in any source read." Now related **[A]** by Steven, chat, 2026-12-11 (t1668u): "fully viable G0 as DMP, E0 as DMP.YM in PDL in KBL"; t1669 (relayed) reaffirms E0 = DMP.YM (D-006). The old E0 gloss (OEWN 2025, pinned in `e0/pin.pdl`) relocates to **MW0** (t1669, [A] direction). Still **[open]**: MW0's definition and the x0-layer wiring; the pin is unchanged.
-7. **Enforcement.** Neither the repo chain ("Enforced by: none yet") nor E0/Ek pins (hashes not computed) are checked by a tool yet.
+1. **What "DAG-like root chain" names.** The repo chain of DMP 00, the E0/Ek/GG layering, or both as one rule. No source uses "DAG" for either (1c). *Steven to say.* {Q-rootchain-001}
+2. **Acyclicity of side edges.** Whether `USES` (and a possible Ek-extends-Ek, PDL open item 9.13d) may form cycles. Not stated. {Q-rootchain-002}
+3. **Door vs channel.** "one door per layer" (run3 prereg line 10) and "Narrow GG channel specs for every vAPI interface" (t1199u) are both [S]; whether one door carries several channel specs is a reading. GG's own spec is not in any file read; channel field lists are Entropy's (vapi README 3.2). {Q-rootchain-003}
+4. **USES vs "never a side door".** When a layer may just *see* another Ek's terms (`USES`) and when an object must make two vAPI moves through E0. {Q-rootchain-004}
+5. **Where Lean/Mathlib sits.** Part of E0 (the shared checker vocabulary) or an Ek of its own (`ek:lean`): vapi README Q1, open. {Q-rootchain-005}
+6. **Root G0 vs E0.** Was "Not related in any source read." Now related **[A]** by Steven, chat, 2026-12-11 (t1668u): "fully viable G0 as DMP, E0 as DMP.YM in PDL in KBL"; t1669 (relayed) reaffirms E0 = DMP.YM (D-006). The old E0 gloss (OEWN 2025, pinned in `e0/pin.pdl`) relocates to **MW0** (t1669, [A] direction). Still **[open]**: MW0's definition and the x0-layer wiring; the pin is unchanged. {Q-rootchain-006}
+7. **Enforcement.** Neither the repo chain ("Enforced by: none yet") nor E0/Ek pins (hashes not computed) are checked by a tool yet. {Q-rootchain-007}
 
 ## 6. Rules that stay in force
 * A layer never edits the root; a change to E0 is a new pin, not a patch.

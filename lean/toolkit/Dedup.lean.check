@@ -1,0 +1,5 @@
+CHECK: PASS
+file: Dedup.lean
+sha256: 6c430cfff05b7a9e
+evidence: transcribed from lean/toolkit/CHECKS.txt: line "CHECK: Dedup compiled" under "2026-12-11 hunt/2026-12-11-1125 (leancheck, judge image)" (written in commit 5408b09 together with this file); CHECKS.txt gives no sorry-count line for this file
+note: written 2026-12-12 under D-008 by transcribing the log above; harness/odp only reads this file, it never runs Lean, and this transcription did not re-run the check

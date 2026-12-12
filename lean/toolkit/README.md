@@ -181,3 +181,9 @@ Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that
 cp lean/toolkit/<File>.lean /workspace/og-neon/lean/toolkit/ && HOME=/home/box /workspace/og-neon/bin/leancheck /workspace/og-neon/lean/toolkit/<File>.lean
 ```
 (`og` runs with another `HOME`; `leancheck` needs the normal one for podman.) Expect no `error`, no `sorry`, and axioms ⊆ {propext, Classical.choice, Quot.sound}.
+
+---
+
+## Check logs (D-008)
+
+For the mint manifest a .lean file counts only once its sidecar <File>.lean.check says PASS: lines CHECK: PASS and sha256: <16 to 64 hex of the whitespace-normalized file bytes>, and no other CHECK: line. The sidecars here transcribe the records in CHECKS.txt; they were not re-run. After editing a Lean file, re-run the check and update its log. harness/odp reads the logs and never runs Lean.

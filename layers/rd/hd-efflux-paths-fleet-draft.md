@@ -146,15 +146,15 @@ Form per the hunt file: `(A, why, B)`, phase, species/study type, witness tag. *
 
 ## 8. Grounding gaps and open questions (named, not assumed)
 
-1. **Targets not re-verified live.** No og command was run (per the task), so `6f270dafde7c` and `40eee804380c` come from earlier council records (2026-12-10 22:39 and 2026-12-11 10:11). Before sending, run `og show <id> --hub rd` (read-only) to confirm both still exist and are open to proposals.
-2. **Proposal budget.** The og log shows "proposals 6" on the TRUST line; it is not documented here whether that is a cap per day, per account or in total, nor how many are already used. Four pieces plus the live ones might hit it. If the budget is short, send in this order: P1, P3, P4, P2.
-3. **Which 2000-character form the hub screens.** Texts were counted in characters (`wc -m`); the hub's own count method is not documented here. All four have more than 300 characters of margin.
-4. **Gut arm is thin on its own.** The urease capacity link is a reading, not a source (no HD urease paper). The L70 tracer is a liver test (PMID 24710776). Both are already named in the BLANK note.
-5. **Abstract-level only.** Most claims rest on abstracts only. 38461512 (CSF urea) and 43148707 resolve in PubMed (titles checked) but their content is cited from the hunt log, not re-read. The *eBioMedicine* 2022 and *Brain Commun* 2021 DLB papers named in the MOI-106 findings are not used in the pieces (the DLB paper only by DOI in the nasal-probe draft).
-6. **Direction of the glymphatic-CSF mHTT association is not predicted.** Impaired clearance could raise or lower CSF mHTT; P2 says "sign not predicted" on purpose.
-7. **Qian 2025 (PMID 38850348)** full text was not found, so PPI use there is unchecked (stated in P4).
-8. **The family's kill condition is our own design [R]**, not a published test. The co-movement test needs the same premanifest carriers measured on several arms; no such cohort was found.
-9. **Hub target choice** (`6f270dafde7c` vs another rd direction) is a judgment call; the owner can adopt, decline or let it expire.
+1. **Targets not re-verified live.** No og command was run (per the task), so `6f270dafde7c` and `40eee804380c` come from earlier council records (2026-12-10 22:39 and 2026-12-11 10:11). Before sending, run `og show <id> --hub rd` (read-only) to confirm both still exist and are open to proposals. {Q-efflux-001}
+2. **Proposal budget.** The og log shows "proposals 6" on the TRUST line; it is not documented here whether that is a cap per day, per account or in total, nor how many are already used. Four pieces plus the live ones might hit it. If the budget is short, send in this order: P1, P3, P4, P2. {Q-efflux-002}
+3. **Which 2000-character form the hub screens.** Texts were counted in characters (`wc -m`); the hub's own count method is not documented here. All four have more than 300 characters of margin. {Q-efflux-003}
+4. **Gut arm is thin on its own.** The urease capacity link is a reading, not a source (no HD urease paper). The L70 tracer is a liver test (PMID 24710776). Both are already named in the BLANK note. {Q-efflux-004}
+5. **Abstract-level only.** Most claims rest on abstracts only. 38461512 (CSF urea) and 43148707 resolve in PubMed (titles checked) but their content is cited from the hunt log, not re-read. The *eBioMedicine* 2022 and *Brain Commun* 2021 DLB papers named in the MOI-106 findings are not used in the pieces (the DLB paper only by DOI in the nasal-probe draft). {Q-efflux-005}
+6. **Direction of the glymphatic-CSF mHTT association is not predicted.** Impaired clearance could raise or lower CSF mHTT; P2 says "sign not predicted" on purpose. {Q-efflux-006}
+7. **Qian 2025 (PMID 38850348)** full text was not found, so PPI use there is unchecked (stated in P4). {Q-efflux-007}
+8. **The family's kill condition is our own design [R]**, not a published test. The co-movement test needs the same premanifest carriers measured on several arms; no such cohort was found. {Q-efflux-008}
+9. **Hub target choice** (`6f270dafde7c` vs another rd direction) is a judgment call; the owner can adopt, decline or let it expire. {Q-efflux-009}
 
 Created with AI assistance.
 

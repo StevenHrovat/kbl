@@ -1,0 +1,5 @@
+CHECK: PASS
+file: O1LClb036.lean
+sha256: af8467b4e9e4b629
+evidence: transcribed from lean/toolkit/CHECKS.txt: section "== O1LClb036.lean" under "checked 2026-12-11 09:45 CET with lean/toolkit/check-o1-lclb036.sh (judge image 0a9d9a8ac3f6, Lean 4.36.0, pinned Mathlib)"; line "CHECK: O1LClb036 compiled", "sorryAx in #print axioms: none; no warnings"
+note: written 2026-12-12 under D-008 by transcribing the log above; harness/odp only reads this file, it never runs Lean, and this transcription did not re-run the check

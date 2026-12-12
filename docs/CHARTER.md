@@ -96,22 +96,22 @@ Changes (each is a proposal until DESIGN-v0 is decided):
 7. No result is a claim about DMP; it is a result about this implementation on this data.
 
 ## 7. Open steps (named)
-* **O1** What "MCP/vAPI" means for KBL (Steven). Until then: MCP tools, some possibly vAPI cards.
-* **O2** Steven's confirmation of the rest of the why-link reading: "not" as a why-link answered no, and phase independent of step type. (Triple with phase 0 = yes, pi = no: confirmed, relayed by Moin.)
-* **O3** E0 design: how labels and aliases are built, versioned and pinned.
-* **O4** Source of explicit "no" relations in the knowledge (curation, extraction from text, ...).
-* **O5** Body-text negation: how content reaches the walk without breaking "count first, decode later".
-* **O6** The role of the tick (stopping rule, count) in retrieval; run 11 found no effect for commitment ticks.
-* **O7** Scope and boundary against Adhara (shared core or separate server; language: C# like Adhara, or other).
-* **O8** First eval: choose and pre-register (candidates are in DESIGN-v0.md).
-* **O9** Licence: closed 2026-12-10, Apache 2.0 (Steven: "As with everything I put out, it will be Apache 2.0 from the start and in perpetuity!"). Contribution rules still open.
-* **O11** How the link weight r is set or learned (curated, structural, from E0 decoding, from usage), kept separate from the phase.
-* **O12** How the pull propagates and decays over neighbouring labels, and how flooding is prevented (a rule, not a wish).
-* **O13** Steven's confirmation that r should be read as the pull weight (section 3a).
-* **O14** The four-sector phase is CONFIRMED (Steven 16:39). Still open: whether it beats binary 0/pi in retrieval, and how a 1D chain of links maps to the sector map.
-* **O15 (closed, answered by Steven 16:40, primitive 10).** **[I] Moin's reading, not Steven's words:** a link is a superposition on a 0..1 relatedness scale between not-related (0) and related (1); the graded value (+0.9) is its yes-state weight, closest to option (c), the yes-projection Re(r*e^{i*phi}). This connects to the confirmed tick reading (decay = uncertainty decaying into certainty, count +1) as the moment a check settles a link.
-* **O16 (closed, answered by Steven 16:41, primitive 11).** The remainder is **undecided** (not "no"), and also, in Moin's word **[I]**, **headroom**: "a measure of how much something can relate" [S]. **[I] Moin's reading, not Steven's words:** the yes-state value is relative to the strongest holder of that relation (glass 0.9 brittle because a few things are more brittle), so it is graded against the other holders of the same (why, B), which also orders them.
-* **O10** Whether Adhara's frozen 40-query set can be reused or only as a regression set (n = 40 is too small to decide anything).
+* **O1** What "MCP/vAPI" means for KBL (Steven). Until then: MCP tools, some possibly vAPI cards. {Q-charter-001}
+* **O2** Steven's confirmation of the rest of the why-link reading: "not" as a why-link answered no, and phase independent of step type. (Triple with phase 0 = yes, pi = no: confirmed, relayed by Moin.) {Q-charter-002}
+* **O3** E0 design: how labels and aliases are built, versioned and pinned. {Q-charter-003}
+* **O4** Source of explicit "no" relations in the knowledge (curation, extraction from text, ...). {Q-charter-004}
+* **O5** Body-text negation: how content reaches the walk without breaking "count first, decode later". {Q-charter-005}
+* **O6** The role of the tick (stopping rule, count) in retrieval; run 11 found no effect for commitment ticks. {Q-charter-006}
+* **O7** Scope and boundary against Adhara (shared core or separate server; language: C# like Adhara, or other). {Q-charter-007}
+* **O8** First eval: choose and pre-register (candidates are in DESIGN-v0.md). {Q-charter-008}
+* **O9** Licence: closed 2026-12-10, Apache 2.0 (Steven: "As with everything I put out, it will be Apache 2.0 from the start and in perpetuity!"). Contribution rules still open. {Q-charter-009}
+* **O11** How the link weight r is set or learned (curated, structural, from E0 decoding, from usage), kept separate from the phase. {Q-charter-010}
+* **O12** How the pull propagates and decays over neighbouring labels, and how flooding is prevented (a rule, not a wish). {Q-charter-011}
+* **O13** Steven's confirmation that r should be read as the pull weight (section 3a). {Q-charter-012}
+* **O14** The four-sector phase is CONFIRMED (Steven 16:39). Still open: whether it beats binary 0/pi in retrieval, and how a 1D chain of links maps to the sector map. {Q-charter-013}
+* **O15 (closed, answered by Steven 16:40, primitive 10).** **[I] Moin's reading, not Steven's words:** a link is a superposition on a 0..1 relatedness scale between not-related (0) and related (1); the graded value (+0.9) is its yes-state weight, closest to option (c), the yes-projection Re(r*e^{i*phi}). This connects to the confirmed tick reading (decay = uncertainty decaying into certainty, count +1) as the moment a check settles a link. {Q-charter-014}
+* **O16 (closed, answered by Steven 16:41, primitive 11).** The remainder is **undecided** (not "no"), and also, in Moin's word **[I]**, **headroom**: "a measure of how much something can relate" [S]. **[I] Moin's reading, not Steven's words:** the yes-state value is relative to the strongest holder of that relation (glass 0.9 brittle because a few things are more brittle), so it is graded against the other holders of the same (why, B), which also orders them. {Q-charter-015}
+* **O10** Whether Adhara's frozen 40-query set can be reused or only as a regression set (n = 40 is too small to decide anything). {Q-charter-016}
 
 ## 8. Process
 The council (Moin, Claude Opus 5.5, Gemini 4 Neon) advises; Steven decides. Each design round starts from the council's lessons file (private repo). Decisions get an id and a dated entry in `docs/DECISIONS.md` (to be created with the first decision).

@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""harness/ledger-ids: read-only helper for the stable ledger item ids of the mint manifest (D-008, docs/LEDGER-IDS.md).
+
+  ledger-ids list            every {Q-<scope>-<nnn>} token in the kbl repo with file:line
+  ledger-ids lint            exit 1 on a duplicate id or a malformed token (an id must name ONE item)
+  ledger-ids next <scope>    the next free id for a scope, e.g. Q-deskrd-007 (retired ids are never reused: see docs/LEDGER-IDS.md)
+
+It reads files and prints; it writes nothing, runs no subprocess and never runs og. Python 3 standard library only.
+Created with AI assistance."""
+import os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOK = re.compile(r"\{(Q-[a-z0-9]+-\d{3,})\}")
+BAD = re.compile(r"\{Q-[^}]*\}")
+RETIRED = os.path.join(ROOT, "docs", "LEDGER-IDS.md")   # retired ids are listed there, so 'next' never reuses them
+
+
+def tokens():
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
+        for f in files:
+            if not f.endswith((".md", ".txt", ".pdl")): continue
+            p = os.path.join(base, f); rel = os.path.relpath(p, ROOT)
+            for n, l in enumerate(open(p, encoding="utf-8", errors="replace"), 1):
+                for m in BAD.finditer(l):
+                    yield rel, n, m.group(0), bool(TOK.fullmatch(m.group(0)))
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__); return 0
+    toks = [(r, n, t, ok) for r, n, t, ok in tokens() if not r.endswith("LEDGER-IDS.md")]
+    if argv[0] == "list":
+        for r, n, t, ok in toks: print("%s:%d %s%s" % (r, n, t, "" if ok else "  MALFORMED"))
+        print("%d tokens" % len(toks)); return 0
+    if argv[0] == "lint":
+        seen, bad = {}, 0
+        for r, n, t, ok in toks:
+            if not ok: print("MALFORMED %s:%d %s" % (r, n, t)); bad += 1; continue
+            if t in seen: print("DUPLICATE %s at %s and %s:%d" % (t, seen[t], r, n)); bad += 1
+            seen.setdefault(t, "%s:%d" % (r, n))
+        print("%d distinct ids, %d problems" % (len(seen), bad)); return 1 if bad else 0
+    if argv[0] == "next" and len(argv) == 2:
+        sc = argv[1]; nums = [int(t[3 + len(sc) + 1:-1]) for r, n, t, ok in toks if ok and t.startswith("{Q-%s-" % sc)]
+        txt = open(RETIRED, encoding="utf-8").read() if os.path.exists(RETIRED) else ""
+        txt = txt.split("## Retired ids", 1)[1] if "## Retired ids" in txt else ""
+        retired = [int(x) for x in re.findall(r"Q-%s-(\d{3,})" % re.escape(sc), txt)]
+        print("Q-%s-%03d" % (sc, max(nums + retired + [0]) + 1)); return 0
+    print(__doc__); return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

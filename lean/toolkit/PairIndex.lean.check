@@ -1,0 +1,5 @@
+CHECK: PASS
+file: PairIndex.lean
+sha256: a4466f49917669db
+evidence: transcribed from lean/toolkit/CHECKS.txt: section "== PairIndex.lean" of checked 2026-12-10 21:01 CET with /workspace/og-neon/bin/leancheck (judge image, Lean 4.36.0, pinned Mathlib); closing line "LEANCHECK: compiled", sorry count 0
+note: written 2026-12-12 under D-008 by transcribing the log above; harness/odp only reads this file, it never runs Lean, and this transcription did not re-run the check

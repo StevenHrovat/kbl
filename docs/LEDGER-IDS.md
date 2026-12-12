@@ -1,0 +1,49 @@
+# Stable ids for ledger items (D-008)
+
+Status: **recorded 2026-12-12 on Steven's word** (card answer t1671s5621, 2026-12-12 02:34 CET: "Yes, give them stable ids"). Created with AI assistance. Public file; no private details.
+
+## Why
+
+The mint manifest (see `harness/odp`, D-005) keeps an open-question / contradiction **ledger**. Until D-008 an item in it was identified by its text, so rewording an open item read as one item closed (RESOLVE) and one opened (WITNESS), and a real close could hide behind a reword. With a stable id the item is the same item however it is worded, and RESOLVE means exactly one thing: the id left the ledger.
+
+## The scheme
+
+* **Token:** `{Q-<scope>-<nnn>}`, written at the **end of the item**: a bullet or numbered entry, or one `;`-separated item of a desk state-block line ("Open threads", "Open steps named"), placed just before the `;` or at the end of the line. `scope` is lower-case letters and digits (the file or desk the item lives in); `nnn` is a zero-padded counter per scope, in order of first assignment. Example: `Q-deskrd-003`. The `Q` is for question/open step; the L-ids (L33, L118, ...) stay what they were, ids of links in the hunt file.
+* **Items:** the entries of the real open-question lists (the sections listed below) and the items of the three desk state blocks. Text of every item was left exactly as it was; only the token was added (checked: removing all tokens gives back the previous file byte for byte).
+* **Never reused.** A closed item's id is retired (listed under "Retired ids" below), not given to a new item. A new item takes the next free number (`harness/ledger-ids next <scope>`).
+* **Rewording keeps the token.** Splitting an item: the old id stays with the part that continues the question, the other part gets a new id. Merging: keep one id, retire the other.
+* **How odp reads it** (manifest format 2): an item carrying a token is ONE ledger atom keyed `L:Q-<scope>-<nnn>` (not by a hash of its text). New id = WITNESS; id gone from the ledger = RESOLVE; reworded = no step. An item without a token keeps the format-1 reading (its sentences, keyed by text hash), so nothing breaks; a reword of such an item still reads as RESOLVE + WITNESS. A token on a line that also carries a PMID/DOI/PMC/arXiv/GSE id still yields the G atom.
+* **Tool:** `harness/ledger-ids list | lint | next <scope>` (read-only). `lint` exits 1 on a duplicate or malformed token.
+
+## Assigned on 2026-12-12 (162 items)
+
+| scope | where | items |
+|---|---|---|
+| charter | docs/CHARTER.md, 7. Open steps (named) | 16 |
+| decisions | docs/DECISIONS.md, the three "Open steps" lists (D-002, D-005, D-006) | 14 |
+| design0 | docs/DESIGN-v0.md, 5. Open questions for Steven | 3 |
+| endecodedb | docs/HOWTO-ENDECODE-DB.md, 6. Open / not yet grounded | 7 |
+| rootchain | docs/HOWTO-ROOT-CHAIN.md, 5. Open / not yet grounded | 7 |
+| vapi | docs/HOWTO-VAPI.md, 6. Open / not yet grounded | 8 |
+| vetm | docs/HOWTO-VETM.md, 5. Open / not yet grounded | 8 |
+| vii | docs/HOWTO-VII.md, 5. Open / not yet grounded | 8 |
+| pdl | docs/PDL-v0.md, 9. Open questions | 16 |
+| hdesign | harness/DESIGN.md, Open steps | 5 |
+| efflux | layers/rd/hd-efflux-paths-fleet-draft.md, 8. Grounding gaps and open questions | 9 |
+| rdhunt | layers/rd/hunt-hd-aspirin-chlorate.md, Open steps | 28 |
+| cdkn1a | layers/rd/papers/HD-CDKN1A-APPROACH.md, 5. Open steps ledger (5.1 to 5.6) | 6 |
+| deskrd | layers/rd/DESK.md, state block (Open threads, Open steps named) | 6 |
+| deskhunt | layers/hunt/DESK.md, state block | 11 |
+| deskpnp | layers/pnp/DESK.md, state block | 10 |
+
+Not given ids on purpose: headings that only contain the word "open" but are not question lists (for example the hunt file's per-link entries, "BLANK open probe", the PIQ section of HD-CDKN1A-APPROACH, the "does NOT do [open]" list of READING-MINT1-NAKED-DUALITY), the desk template's placeholders, council-side files (LESSONS, toolkit READMEs, ROUTINE: council's files, not touched here), and lines that merely mention a contradiction or a closed step. Those stay in the manifest as text-keyed ledger atoms exactly as before.
+
+## Known fragility (named, not hidden)
+
+* **The desk state blocks are rewritten by the desks' own sessions** (every tidy). A session that rewrites an "Open threads" line and drops the tokens turns those items back into text-keyed atoms, and the next mint then reads one RESOLVE + WITNESS for them. A desk session should carry the tokens over and give a new item the next id. DESK-TEMPLATE section 6 says so. Council's routine text (ROUTINE.md) is not changed by this decision; adding the same sentence there is a routine change for Steven or Entropy to make (DESK-TEMPLATE section 7).
+* An item given an id later (a token added to an existing text-keyed item) reads once as RESOLVE + WITNESS. Give ids when an item is created.
+* Ids identify items, not their truth: a token never says whether the question is still really open.
+
+## Retired ids
+
+Closed by D-008 on 2026-12-12 (the three D-005 open steps D-008 decides; removed from the D-005 list, their wording is quoted in D-008): Q-decisions-004, Q-decisions-005, Q-decisions-006.

@@ -1,0 +1,5 @@
+CHECK: PASS
+file: BlockLookup.lean
+sha256: c0db907130cc266a
+evidence: transcribed from lean/toolkit/CHECKS.txt: line "CHECK: BlockLookup compiled" under "2026-12-11 hunt/2026-12-11-1125 (leancheck, judge image)" (written in commit 5408b09 together with this file version)
+note: written 2026-12-12 under D-008 by transcribing the log above; harness/odp only reads this file, it never runs Lean, and this transcription did not re-run the check

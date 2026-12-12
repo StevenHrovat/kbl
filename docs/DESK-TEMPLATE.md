@@ -60,6 +60,7 @@ Do not plan in wall time unless the relation to wall time is measured; counts sc
 - Last desk tidy: `<commit or session id>`
 - Open threads (list or pointer): `<...>`
 - Open steps named, not assumed: `<...>`
+- Ledger ids (D-008): each item of the two Open lines ends with its token in curly braces (Q-scope-nnn, scope deskrd/deskhunt/deskpnp). When you rewrite these lines, carry the tokens over unchanged, give a new item the next free id (harness/ledger-ids next <scope>), and drop the token only when the item is closed (its id is then retired, see docs/LEDGER-IDS.md). Rewording an item keeps its token.
 
 ## 7. Outside direction (what only Steven or the operator decides)
 List the decisions this desk must not take itself, and where to ask: rule changes (og verbs, safety), new routines, anything sent outside (fleet notes, proposals, posts), definitions that have no written source. Everything else the desk does and maintains by itself, and says so in its log.

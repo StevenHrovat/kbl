@@ -1,0 +1,5 @@
+CHECK: PASS
+file: LClb036.lean
+sha256: 75a990d219fecc28
+evidence: transcribed from lean/toolkit/CHECKS.txt: the same 09:45 CET run of lean/toolkit/check-o1-lclb036.sh, whose header says "LClb036 compiled to .olean first" (the script exits before the O1LClb036 check if that compile fails); CHECKS.txt has no section of its own for this file
+note: written 2026-12-12 under D-008 by transcribing the log above; harness/odp only reads this file, it never runs Lean, and this transcription did not re-run the check

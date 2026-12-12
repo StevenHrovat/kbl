@@ -61,14 +61,14 @@ So the law is a **reading** that fits the sources; no source states it as a law.
 * "SU(5) typed" is not formalized anywhere.
 
 ## 5. Open / not yet grounded
-1. **P7: what a vII names** (one step, one label, one codec / wire contract, or a type). *Steven.*
-2. **The "modulus may only shrink" law** (section 2): [R]; needs Steven's word or a source; P2 open.
-3. **P3: how a phase names exactly one label.**
-4. **P1: the size of one hop** (synonym, hypernym, hyponym).
-5. **Comment 77's rule** ("a count difference, even if just a shared 0, for every vII"): not implemented or read into any design yet.
-6. **"Strongly typed Character" and "native v type collection"**: no type system is written for them.
-7. **SU(5) typing**: no source.
-8. **The vCPU toy (comment 91)**: not attempted.
+1. **P7: what a vII names** (one step, one label, one codec / wire contract, or a type). *Steven.* {Q-vii-001}
+2. **The "modulus may only shrink" law** (section 2): [R]; needs Steven's word or a source; P2 open. {Q-vii-002}
+3. **P3: how a phase names exactly one label.** {Q-vii-003}
+4. **P1: the size of one hop** (synonym, hypernym, hyponym). {Q-vii-004}
+5. **Comment 77's rule** ("a count difference, even if just a shared 0, for every vII"): not implemented or read into any design yet. {Q-vii-005}
+6. **"Strongly typed Character" and "native v type collection"**: no type system is written for them. {Q-vii-006}
+7. **SU(5) typing**: no source. {Q-vii-007}
+8. **The vCPU toy (comment 91)**: not attempted. {Q-vii-008}
 
 ## 6. Rules that stay in force
 * Never write a vII definition into a hand-in; quote one of the lines above and name it.

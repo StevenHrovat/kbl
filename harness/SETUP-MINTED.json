@@ -1,26 +1,18 @@
 {
- "mint": 49,
- "id": "mint-49-28971b63b084",
- "previous": "mint-48-edda68a6c384",
+ "mint": 50,
+ "id": "mint-50-990a56db3748",
+ "previous": "mint-49-28971b63b084",
  "kinds": [
-  "GROUND",
-  "AUTHOR",
-  "RESOLVE",
-  "SHAPE",
-  "WITNESS"
+  "SHAPE"
  ],
- "step": "GROUND",
+ "step": "SHAPE",
  "delta": {
-  "+L": 7,
-  "+S": 13,
-  "+G": 4,
-  "+A": 1,
-  "-L": 4
+  "+S": 5
  },
- "kbl_commit": "0181d4d6e3f7b53fd0ea6c8218a55cffde07e508",
- "minted_at": "2026-12-12T18:00:06+0100",
- "manifest_sha256": "28971b63b084654488da960a58e275ae07d8bf405c4f878ffb626d60e99f0cdf",
- "manifest_atoms": 10086,
+ "kbl_commit": "83433cc6d7d9d57e616f83c391d79d1a1fbde565",
+ "minted_at": "2026-12-12T18:02:08+0100",
+ "manifest_sha256": "990a56db3748c2b165477f555c3076d6b655a381704997848f2f039d4dbb59ca",
+ "manifest_atoms": 10091,
  "manifest_format": 2,
  "checks": [
   {
@@ -5419,6 +5411,7 @@
   "S:6119a6121c23",
   "S:611f71d0725c",
   "S:6126af5eb0ea",
+  "S:612af1661b7c",
   "S:612f0ad51ed1",
   "S:614231b15647",
   "S:6146b6fdf020",
@@ -5611,6 +5604,7 @@
   "S:6745102aa0a9",
   "S:6755fff662ee",
   "S:675b9406bd95",
+  "S:677d7c97b22b",
   "S:6783424dff82",
   "S:678cf7f232f6",
   "S:6790c49b7822",
@@ -5739,6 +5733,7 @@
   "S:6bb463cb8af1",
   "S:6bb4a49bf25d",
   "S:6bb87565a9d5",
+  "S:6bba374096e7",
   "S:6bbf1c1d2d58",
   "S:6bd311b6fe9a",
   "S:6bd6a4f8e2e8",
@@ -8642,6 +8637,7 @@
   "S:cfd8ac04d567",
   "S:cfda2d5e51fd",
   "S:cfe0c50dbbe5",
+  "S:cfe2b65fb6f6",
   "S:cfe940caf371",
   "S:d0008b0c3d5f",
   "S:d003acdc553e",
@@ -9781,6 +9777,7 @@
   "S:f6211a77845d",
   "S:f624934b7108",
   "S:f652536c68dc",
+  "S:f65fdde1b9c6",
   "S:f679b3731892",
   "S:f67ebb26a5b7",
   "S:f68789546467",

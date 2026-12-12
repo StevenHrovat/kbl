@@ -71,11 +71,11 @@ Status: **draft, 2026-12-11, for Steven's review.** Created with AI assistance. 
 * Content leaves the store only through E0 (or a declared Ek), never through a private codebook.
 
 ## 6. Open / not yet grounded
-1. **What exactly "the de/encoder mechanism at a DB" names**: the codec of a layer (vII codec reading), the chain-like autoencoder, the ask-then-verify pipeline, the Adhara "count first, decode later" rule, or one mechanism behind all of them. *Steven.* {Q-endecodedb-001}
-2. **Which DB**: Adhara, a KBL layer shelf (`links.jsonl`), the E0 store of verified claim units, or any DB "containing DMP" (comment 5). {Q-endecodedb-002}
+1. **What exactly "the de/encoder mechanism at a DB" names**: the codec of a layer (vII codec reading), the chain-like autoencoder, the ask-then-verify pipeline, the Adhara "count first, decode later" rule, or one mechanism behind all of them. *Steven.* **Partly answered, Steven, t1686u (D-011):** "The De/Encoder is any RSA (Radial Symmetry Axis) function that preserves count and GG information while collapsing uncertainty during the DB crossing." [A] Which listed candidate this is, and what an RSA function is precisely (Q-decisions-025), stay [open]. {Q-endecodedb-001}
+2. **Which DB**: Adhara, a KBL layer shelf (`links.jsonl`), the E0 store of verified claim units, or any DB "containing DMP" (comment 5). **Answered by reframing, Steven, t1686u (D-011):** "The DB is always the one IO channel at the confinement boundary of that system." [A] None of the listed candidates is picked; [open]. {Q-endecodedb-002}
 3. **Body-text negation** (CHARTER O5): how content reaches the walk "without breaking 'count first, decode later'". {Q-endecodedb-003}
 4. **Count content keys** (PDL 9.12): how holders are counted and who produces a COUNT. {Q-endecodedb-004}
-5. **Comment 15's "THAT G0s COUNT"**: what the G0 count is in a KBL store; not defined. {Q-endecodedb-005}
+5. **Comment 15's "THAT G0s COUNT"**: what the G0 count is in a KBL store; not defined. **Partly answered, Steven, t1686u (D-011):** "The true root G0 just counts that the DMP-complete state has, as long as it has Existed, been faithfully TRUE." [A] What the G0 count is in a KBL store stays [open]. {Q-endecodedb-005}
 6. **Whether the codec must be injective** (clean) or may be lossy with a declared smelly rate. {Q-endecodedb-006}
 7. **Relation to the ENCODER.md boundary encoder** (reflection coefficient c): none stated. {Q-endecodedb-007}
 

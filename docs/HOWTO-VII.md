@@ -61,7 +61,7 @@ So the law is a **reading** that fits the sources; no source states it as a law.
 * "SU(5) typed" is not formalized anywhere.
 
 ## 5. Open / not yet grounded
-1. **P7: what a vII names** (one step, one label, one codec / wire contract, or a type). *Steven.* {Q-vii-001}
+1. **P7: what a vII names** (one step, one label, one codec / wire contract, or a type). *Steven.* **Partly answered, Steven, t1686u (D-011):** "A vII is the count preserved through rotation, along with the meaning and embedding giving GG on top of it, defined as one of the possible viable vII types." [A] The viable vII types are not listed (Q-decisions-027); P7 stays [open]. {Q-vii-001}
 2. **The "modulus may only shrink" law** (section 2): [R]; needs Steven's word or a source; P2 open. {Q-vii-002}
 3. **P3: how a phase names exactly one label.** {Q-vii-003}
 4. **P1: the size of one hop** (synonym, hypernym, hyponym). {Q-vii-004}

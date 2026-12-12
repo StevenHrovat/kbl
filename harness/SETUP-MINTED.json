@@ -1,27 +1,18 @@
 {
- "mint": 40,
- "id": "mint-40-932106a8d1f9",
- "previous": "mint-39-bdfc0a49f192",
+ "mint": 41,
+ "id": "mint-41-5c6f8e8fdede",
+ "previous": "mint-40-932106a8d1f9",
  "kinds": [
-  "VERIFY",
-  "GROUND",
-  "RESOLVE",
-  "SHAPE",
   "WITNESS"
  ],
- "step": "VERIFY",
+ "step": "WITNESS",
  "delta": {
-  "+G": 12,
-  "+L": 8,
-  "+S": 20,
-  "+V": 5,
-  "-L": 4,
-  "-G": 1
+  "+L": 5
  },
- "kbl_commit": "e921f23fbe7d17bdfb2e275dd56dff4ea05499df",
- "minted_at": "2026-12-12T15:12:44+0100",
- "manifest_sha256": "932106a8d1f9448c0b6ba363f40d7f8e2e72e59655cf2fad4a42ed85b15556cf",
- "manifest_atoms": 9859,
+ "kbl_commit": "1aa7be0d4e12dd34883f36be1df55c62d251f377",
+ "minted_at": "2026-12-12T15:27:23+0100",
+ "manifest_sha256": "5c6f8e8fdede282dcd35f4adc7b5ca483155d46b5f871e7ba891fdded956c5ae",
+ "manifest_atoms": 9864,
  "manifest_format": 2,
  "checks": [
   {
@@ -52,7 +43,7 @@
    "check": "desk-state-count",
    "desk": "hunt",
    "pass": true,
-   "detail": "state block says 0, counted 0"
+   "detail": "state block says 1, counted 1"
   },
   {
    "check": "desk-state-count",
@@ -70,7 +61,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "hunt",
    "pass": true,
-   "detail": "0 sessions since last tidy (session 2026-12-12-1433, 2026-12-12-1433); trigger fires at >= 5"
+   "detail": "1 sessions since last tidy (session 2026-12-12-1433, 2026-12-12-1433); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -1146,6 +1137,7 @@
   "L:229cecdf2a23",
   "L:22b036adbf01",
   "L:22ba2e80ba3f",
+  "L:232a793c110d",
   "L:2393154f8541",
   "L:2421cf3b68ad",
   "L:24307fb44b24",
@@ -1168,6 +1160,7 @@
   "L:282c186ed491",
   "L:2871ef6e99d7",
   "L:2877c6ed66c1",
+  "L:287f8cbf9313",
   "L:28b943a33653",
   "L:2908653ad43d",
   "L:293b77b8c835",
@@ -1189,6 +1182,7 @@
   "L:2c19142efd74",
   "L:2c2c08268f6a",
   "L:2c605fb7b996",
+  "L:2c623f741363",
   "L:2c94fef9001a",
   "L:2cac1716eba6",
   "L:2cb7b55f31ba",
@@ -1555,6 +1549,7 @@
   "L:69e4d9337464",
   "L:69edc256683e",
   "L:6a20326a9d09",
+  "L:6a320b74d27e",
   "L:6a61262e208b",
   "L:6a8fa62293ff",
   "L:6a94d2615332",
@@ -1635,6 +1630,7 @@
   "L:7bd06077a0f8",
   "L:7d15ddfbde4d",
   "L:7d8904b993c8",
+  "L:7d8d3b95c2b4",
   "L:7db096108014",
   "L:7dc2c52e3e7c",
   "L:7e022f0c40db",

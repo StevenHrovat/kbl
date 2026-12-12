@@ -150,6 +150,17 @@ Parked: no demonstrated need (compiled, kept in `vETM/parked/`, not merged): Neo
 
 Open steps (where it breaks): (1) a machine that OUTPUTS the decoded value (not only skips): needs a write stage that re-encodes the read bits on a second stack and an output alphabet other than `Bool` for `Option R` codes; (2) a poly-time machine for `checkedDec` (decode, re-encode, compare, run the row's checks), the remaining conjunct of f6a0939b4171; `f6a0_decoder_spec` decides the checks classically, a machine needs them decidable; (3) the writer side for 9a247aa2745f (`ComputableInPolyTime (fun x => x) enc p` with output `encodeList (encodeList encodeInt)`), not started; (4) `skipList` is quadratic because it copies the rest after each element (Neon's own objection), a linear in-place version is open; (5) the `Bool ⊕ Bool` NP-side bridge: not built (no open row asked for it).
 
+### 2e. RS-to-bits bricks: Reed–Solomon evaluations projected onto bits (council pnp/2026-12-12-0954, run-0952, Entropy)
+
+Need evidence [R]: one live pnp family, children of the question c6b15be2a776 (lead-not-equal; og show 09:55-10:05 CET, 16 children). The question asks whether projecting Reed–Solomon evaluations onto bits keeps exact k-wise independence after translation, with "precisely Q^k/2^j preimages per pattern". The bricks below are each read from one child row whose statement they prove (same content; the row's leading binders are arguments here). File `RSBits.lean`, namespace `KBL.RSBits`, PASS sidecar `RSBits.lean.check` (5 declarations, axioms propext, Classical.choice, Quot.sound). Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `rs_coeff_interpolate` (`RSBits.lean`) | at j ≤ k distinct sites any targets are met by a length-k coefficient vector (Lagrange interpolant, read back in coefficient form) | b69b5a52ad87 (90p, seat taken at 10:02 CET; pre-solve staged in council ready/pnp) | yes for b69b5a52ad87; also the shape of d61494b0232b |
+| `rs_translated_lift` (`RSBits.lean`) | a surjective bit projection lifts every target vector through a translation, site by site; additivity is not used | 21db898b175f (handed in run-0952, og check PASS, queued for the judge) | yes |
+| `rs_fiber_transport` (`RSBits.lean`) | for an additive seed map into bit vectors, every attained fiber has the size of the zero fiber (translation is a bijection; characteristic 2 gives g(-d) = g d) | 9ce2049cbfae (answered by its holder) | used by the next brick |
+| `rs_exact_count` (`RSBits.lean`) | division-free exact count: for an onto additive seed map, fiber size × 2^j = \|F\|^k | 5a8270fa49f5 (answered by its holder) | the counting half of c6b15be2a776; the RS-specific step (that the projected evaluation map at distinct sites is onto) is b69b5a52ad87 + 21db898b175f |
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

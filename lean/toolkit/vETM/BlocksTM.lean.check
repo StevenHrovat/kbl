@@ -1,0 +1,7 @@
+CHECK: PASS
+file: BlocksTM.lean
+sha256: ee8dc0d6b3d45c12dae1b6481b53b84a19b32f33249e64061a10642b951d653c
+bytes-sha256: 72763942c9810263ae8a9d9d4a2fce1f12ae4edec22908f2cd04f7319fbf70ed
+checked: 2026-12-12 22:02 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 118 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

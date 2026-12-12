@@ -428,6 +428,21 @@ Need evidence [R]: pnp row 53ca4315b7b0 (36p), ASK "Show a positive answer at a 
 * **Plainly: among numbers with the same prefix above bit `i`, bit `i` only goes up as the number goes up.** Proof move: rewrite both prefixes with `prefix_eq_half`, add `Nat.div_le_div_right`, close with `omega` (it treats `k / 2^i` as an atom). Break (tried, [Lean]+PASS): `break_order` (drop `k ≤ l`: k = 3, l = 2, i = 0) and `break_prefix` (drop the shared prefix: k = 1, l = 2, i = 0).
 * Fits: the witness-retention family under feed "one query per round ... tautology indexed by the higher bits". Not covered: the global-cache half of the FEEDS question (the row itself is only the bit fact).
 
+### 2aa. BlocksTM: the per-block MACHINE for row 7bb77780910c (keep `x`, cut every block to `|x|`) (council pnp/2026-12-12-2153, run-2152, Entropy)
+
+Need evidence [R]: 2y's open step, quoted from `vETM/TruncBlocks.lean`: "Still open (Q-vetm-006): the TM2 machine computing `fun p => (p.1, truncBlocks p.1.length p.2)` on `encodePair`, i.e. the per-block counter refill (stack combinator O-ETM-4 or a fixed-stack loop)". Row 7bb77780910c (90p) is answered on another seat (og show 21:58 CET), so this is a toolkit brick, not a hand-in. File `vETM/BlocksTM.lean`, namespace `VETM.BlocksTM` (hub bodies of `encodePair`, `ComputableInPolyTime`, `encodeBlocks` byte for byte as in 2x/2y; TruncBlocks' `run`/`truncBlocks` copied), leancheck 22:02 CET, PASS sidecar decls=118, axioms propext/Classical.choice/Quot.sound.
+
+| Name | Statement (short) | Use | Fits |
+|---|---|---|---|
+| `blocksTM` | a six-stack `FinTM2` over `Bool ⊕ Bool` (input, output, `X`, counter `C`, buffer `T`, used marks `U`), nine labels | the fixed-stack loop: transducer state in the label, budget as marks on `C`, refill by pouring `U` back onto `C` when a block closes | Q-vetm-006 (per-block loop) |
+| `phase1` | from a state `s` with `inv n s C U` (\|C\| + \|U\| = n), the machine writes `run n s w` in at most `(n + 2) * \|w\| + 1` steps | the simulation lemma, one input letter per step plus at most `n + 1` refill steps per closed block | any counter-per-block transducer |
+| `blocksTM_run` | from `encodePair (x, w)` the machine halts with `encodePair (x, truncBlocks \|x\| w)` within `N^2 + 3N + 8` steps | the run | |
+| `computableInPolyTime_blocks` | `ComputableInPolyTime encodePair encodePair (fun p => (p.1, truncBlocks p.1.length p.2))`, polynomial `X^2 + 3X + 8` | the brick | reduction rows over `encodeBlocks` (PH route) |
+| `row_7bb77780910c` | the row's statement unchanged (over the local copies) | shows the brick closes the row | 7bb77780910c |
+
+* **Plainly: one counter split over two stacks (|C| + |U| = |x|) gives the per-block reset for free: a kept bit moves a mark from C to U, a closed block pours U back onto C.** No second copy of `x` is needed for the refill. Break (named in the file): without the refill the machine computes TruncBlocks' `runNoReset`, which fails the row (`no_reset_breaks`, 2y); malformed inputs still map (total); an input that ends inside a block is cleaned by the two drain phases.
+* Not covered: the stack combinator O-ETM-4 (this is a fixed-stack loop) and the `encodeList` writer; Q-vetm-006 stays open for those.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

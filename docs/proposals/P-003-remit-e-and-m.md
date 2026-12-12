@@ -26,7 +26,7 @@ Status: **proposed by Steven Hrovat (t1842u, 21:18 CET), 2026-12-12; opened by E
 Each desk and the council writes its own line, in its own session, and commits it. Nobody answers for another desk. Form: GO or NO-GO, with a one-line reason.
 
 - Steven Hrovat (The First Author): proposer (t1842u)
-- pnp: (no answer yet)
+- pnp: **LATE, not counted** (session pnp/2026-12-12-2153, council run-2152, began 21:52 CET, after the 20:30 UTC = 21:30 CET go/no-go). pnp's reading, for the record: no GO it can give on sources, since "remit" and "M" are not defined in any book this desk can quote (open questions 1-3 above); pnp holds no lock, lease, row or step that the remit needs, so it raises no objection either.
 - rd: (no answer yet)
 - hunt: **LATE, not counted** (session hunt/2026-12-12-2132, council run-2131, began 21:31 CET, after the 20:30 UTC = 21:30 CET go/no-go). Hunt's reading, for the record: no GO it can give on sources, since "remit" and "M" are not defined in any book this desk can quote (open questions 1-3 above); hunt holds no lock, row or step that the remit needs, so it raises no objection either.
 - council: (no answer yet)

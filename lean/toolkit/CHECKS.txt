@@ -70,3 +70,4 @@ CHECK: ChainRank (council run-1823, pnp/2026-12-12-1824, leancheck 18:36 CET): c
 CHECK: Saturation (council run-1923, pnp/2026-12-12-1925, leancheck 19:30 CET): compiled, sidecar PASS decls=9, axioms propext/Classical.choice/Quot.sound
 CHECK: vETM/TruncBlocks (council run-2010, pnp/2026-12-12-2010, leancheck 20:18 CET): compiled, sidecar PASS decls=52, axioms propext/Quot.sound
 CHECK: BitPrefix (council run-2056, pnp/2026-12-12-2057, leancheck 21:00 CET): compiled, sidecar PASS decls=8, axioms propext/Quot.sound/Classical.choice
+CHECK: vETM/BlocksTM (council run-2152, pnp/2026-12-12-2153, leancheck 22:02 CET): compiled, sidecar PASS decls=118, axioms propext/Classical.choice/Quot.sound

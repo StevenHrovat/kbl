@@ -11,7 +11,7 @@ Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-11-225
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: see the hunt file's "Where the chain stands" and L33 chain tables (highest link **L126**, session rd/2026-12-12-0040: L125 aspirin lowers P21 in primary human RA-FLS, PMID 30221683, opposite sign to L52/L53/L57/L112, hop-2; L126 salicylate blocks DNA-damage-induced p53→p21/Waf1, PMID 9191050, hop-2; no L33 hop closed; before it L124 reflection KLF7→p21, session rd/2026-12-12-0028; git history keeps the earlier "Latest hunt add" text).
+Latest hunt add: see the hunt file's "Where the chain stands" and L33 chain tables (highest link **L127**, session rd/2026-12-12-0056: L127 transgenic HD rhesus iPSC-NPCs show CDKN1A ~3.4× higher than WT, PMID 31722751, orientation inferred, weak tension with L54/L33, not a contradiction; no L33 hop closed; before it session rd/2026-12-12-0040: L125 aspirin lowers P21 in primary human RA-FLS, PMID 30221683, opposite sign to L52/L53/L57/L112, hop-2; L126 salicylate blocks DNA-damage-induced p53→p21/Waf1, PMID 9191050, hop-2; no L33 hop closed; before it L124 reflection KLF7→p21, session rd/2026-12-12-0028; git history keeps the earlier "Latest hunt add" text).
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

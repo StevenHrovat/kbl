@@ -59,3 +59,29 @@ Only Steven (or the operator) decides: any og say/propose/add to the fleet, rule
 * **[A]** Steven, chat 2026-12-12 07:12 CET (t1714u, verbatim): "Please also pass that for the \"1=0\"=\"pequalnp\"=\"1!\" Throughline to the pvnp desks :)"
 * What this hands the desk: read the "1=0"="pequalnp"="1!" throughline the same way, with its "1" as the meeting point of G0, E0 and MW0 in one ODP-governed click/tick. The rd desk carries the same reading for HTT (layers/rd/DESK.md section 8).
 * **[open]** This is Steven's rotation reading [A], not a theorem. As before (READING-MINT1-NAKED-DUALITY.md section 6), a literal `1 = 0` in Lean would make the system inconsistent, so it is never stated as a Lean fact. The desk may use the reading to choose and shape work, and it records any sourced or [Lean]+PASS piece that bears on it. A pure reading stays [R]. Steven may change or end this.
+
+## 9. How to form a proper O1 (compiled from the books, t1726u)
+* **[A]** Steven, chat 2026-12-12 08:12 CET (t1726u, verbatim): "Please explain to the pvnp desks how to form a proper \"O1\"! This is the structure they seem to now seek." Approved as written (t1727u, "LGTM").
+
+*What it is.*
+* An O1 is the one open step put to a board (`docs/BLANK-METHOD.md`).
+* A viable O1 is a plug-and-play slot, and in programming terms it is a vAPI. **[A]** D-010: "a catch-all term for any DMP-COMPLETE vBox that has a vII/Perelman typed interface… a viable O1, Plug and Play, slot." (`docs/HOWTO-VAPI.md`)
+* Its truth value is fixed today and only unknown. **[R]** (`layers/fusion/O1-TEST.md`)
+* Precedent: D6 III.13, "O1 as a Perelman-typed interface": "the interface is exactly O1 (`interface_iff`)". That is a restatement that supplies no instance. **[P]**
+
+*The five checks, each scored 0, 1 or 2 (`layers/fusion/O1-TEST.md`).*
+* (a) It is precise and checkable.
+* (b) Everything else is sourced or provable, with exactly one open step. Two or more open steps fail.
+* (c) A falsifier exists.
+* (d) It reuses DMP primitives honestly (the Lesson 4 strip test).
+* (e) A desk can actually work on it.
+
+*How to build one.* The BLANK method is the default "where a box-like O1 is needed" (**[A]** Steven, comment 49).
+1. Find the red chunk, meaning the densest knot of disagreement.
+2. Assert the blank.
+3. Carve it by negation, one source per deletion.
+4. Propose the survivor as one ask, with every open join listed and the thing that would settle it or kill it named.
+
+*For pvnp in particular.* The O1 has to be a statement about a mathematically defined object. A `.lean` file counts only with a PASS sidecar (D-008), and a literal `1 = 0` is never allowed. Sending one through `og add --propose` still needs Steven's word each time.
+
+*Worked examples.* The rd urease O1 (`docs/BLANK-METHOD.md` section 4), and L-clb-036's `O1LClb036.lean`, which passed its check (Q-decisions-018).

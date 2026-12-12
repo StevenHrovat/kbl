@@ -63,6 +63,12 @@ Do not plan in wall time unless the relation to wall time is measured; counts sc
 - Open steps named, not assumed: `<...>`
 - Ledger ids (D-008): each item of the two Open lines ends with its token in curly braces (Q-scope-nnn, scope deskrd/deskhunt/deskpnp). When you rewrite these lines, carry the tokens over unchanged, give a new item the next free id (harness/ledger-ids next <scope>), and drop the token only when the item is closed (its id is then retired, see docs/LEDGER-IDS.md). Rewording an item keeps its token.
 
+### Harmony and relevance (2026-12-12; mirrors council opengoat/ROUTINE.md, "Harmony and relevance")
+- Every session leaves KBL/PDL better: a landed proof, a sourced link (PMID/PMC/DOI plus quote), a genuinely sourced gap closed in docs/HOWTO-*.md, or a finding written into the right kbl knowledge file. The menu of gaps is [docs/GAPS.md](../../docs/GAPS.md); rows marked "Steven's word only" are never closed by a desk.
+- When the hub door is broken (council Lesson 55) or no seat is free: do not retry into drops; keep at most about 5 staged pre-solves per front; do KBL/PDL work from GAPS.md instead.
+- Release only your own locks (council lock ... --session <id>); keep the ledger tokens when rewriting this state block (harness/ledger-ids next <scope> for a new item; lint must say 0 problems; a quoted "Previous text" copy carries no tokens).
+- Never edit lean/root/ (G0-b992de3723fa, D-009) or harness/ROOT-G0.json. Never commit large raw downloads: record the source id and the quote, keep the raw file outside git.
+
 ## 7. Outside direction (what only Steven or the operator decides)
 List the decisions this desk must not take itself, and where to ask: rule changes (og verbs, safety), new routines, anything sent outside (fleet notes, proposals, posts), definitions that have no written source. Everything else the desk does and maintains by itself, and says so in its log.
 === COPY ===

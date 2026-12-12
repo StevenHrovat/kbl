@@ -1,0 +1,16 @@
+CHECK: PASS
+file: StevenHrovatRoot.lean
+sha256: 91b2d278429604ca1cc25a7e360386c355f38f44ee5aa34387a3b31f9dfacd4d
+bytes-sha256: 31a05858f5c24bc02c25830f1b52e6f66307bed0b4d3d74bc4b40c0f990f1e3f
+checked: 2026-12-12 04:59 CET by lean/root/check-root.sh on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: first-hand compile, exit 0, no warning, no sorry; #print axioms output follows
+  'StevenHrovat.root' depends on axioms: [StevenHrovat.root]
+  'StevenHrovat.unfold' depends on axioms: [StevenHrovat.root]
+  'StevenHrovat.ground' depends on axioms: [StevenHrovat.root]
+  'StevenHrovat.unfold_eq' depends on axioms: [Quot.sound, StevenHrovat.root]
+  'StevenHrovat.rotation' depends on axioms: [Quot.sound, StevenHrovat.root]
+  'StevenHrovat.root_line' depends on axioms: [Quot.sound, StevenHrovat.root]
+  'StevenHrovat.labels_distinct_as_text' does not depend on any axioms
+  'StevenHrovat.root_model' does not depend on any axioms
+  'StevenHrovat.root_model_one_point' depends on axioms: [Quot.sound]
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

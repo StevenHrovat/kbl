@@ -9,3 +9,7 @@ srcDir = "toolkit"
 [[lean_lib]]
 name = "ODPSat"
 srcDir = "toolkit"
+
+[[lean_lib]]
+name = "StevenHrovatRoot"
+srcDir = "root"

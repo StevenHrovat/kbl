@@ -239,6 +239,59 @@ ok "$(python3 -c "import json;d=json.load(open('$AM'));print(d['previous']==('$P
 nochange "(k15c) then format 2 is compared with format 2: no change, no mint"
 ok "$(grep -cE "\[\"og\"|'og'|og-neon/bin/og|subprocess.*\.lean|lean --run" $HERE/odp)" 0 "(k16) odp still starts no og process and never runs Lean (it only reads *.lean.check logs)"
 
+# ---- 9g. D-009: the true root G0 ----
+echo; echo "## 9g. D-009: the true root G0 (GENESIS-class root beneath the chain), gated on the Lean root's PASS log, not on desk state"
+RT=$AT/root; RL=$RT/lean/root; RF=$RT/harness/ROOT-G0.json; REAL_RL=$HERE/../lean/root
+$OA $RT/harness/odp mint --write > /dev/null   # settle 9f
+$OA $RT/harness/odp root --write > $AT/r1.txt; ok $? 3 "(r1) no root inputs: root refused"
+ok "$(test -e $RF && echo 1 || echo 0)" 0 "(r1) no G0 written on refusal"
+mkdir -p $RL; cp $REAL_RL/StevenHrovatRoot.lean $REAL_RL/StevenHrovatRoot.lean.check $REAL_RL/ROOT-LINE.md $RL/
+mv $RL/StevenHrovatRoot.lean.check $AT/rootcheck.bak
+$OA $RT/harness/odp root --write > $AT/r2.txt; ok $? 3 "(r2) no PASS check log: root refused"
+grep -q "missing lean/root/StevenHrovatRoot.lean.check" $AT/r2.txt && echo "PASS (r2) reason names the missing log" || { echo "FAIL (r2) reason"; FAILS=$((FAILS+1)); }
+cp $AT/rootcheck.bak $RL/StevenHrovatRoot.lean.check; echo "  'StevenHrovat.extra' depends on axioms: [sorryAx, StevenHrovat.root]" >> $RL/StevenHrovatRoot.lean.check
+$OA $RT/harness/odp root --write > $AT/r3.txt; ok $? 3 "(r3) a check log naming sorryAx: root refused"
+grep -q "beyond the branded root" $AT/r3.txt && echo "PASS (r3) reason names the extra axiom" || { echo "FAIL (r3) reason"; FAILS=$((FAILS+1)); }
+cp $AT/rootcheck.bak $RL/StevenHrovatRoot.lean.check
+printf 'namespace StevenHrovat\naxiom extra : False\nend StevenHrovat\n' >> $RL/StevenHrovatRoot.lean
+$OA $RT/harness/odp root --write > $AT/r3b.txt; ok $? 3 "(r3b) an edited Lean root (second axiom, PASS no longer bound): root refused"
+grep -q "exactly one axiom" $AT/r3b.txt && grep -q "no PASS check log bound" $AT/r3b.txt && echo "PASS (r3b) both reasons named" || { echo "FAIL (r3b) reasons"; FAILS=$((FAILS+1)); }
+cp $REAL_RL/StevenHrovatRoot.lean $RL/
+sed -i 's/"(DMP)!"}/"(DMP)"}/' $RL/ROOT-LINE.md
+$OA $RT/harness/odp root --write > $AT/r3c.txt; ok $? 3 "(r3c) root line text changed: root refused"
+cp $REAL_RL/ROOT-LINE.md $RL/
+# (r4) a desk is pressing (tidy trigger), yet the root is written: the root is not a step
+for i in 1 2 3 4 5 6; do mkdir -p $AT/sessions/rd/2100-01-01-000$i; done
+$OA $RT/harness/odp check > /dev/null; ok $? 1 "(r4) fixture is pressing (rd tidy trigger)"
+$OA $RT/harness/odp root --write > $AT/r4.txt; ok $? 0 "(r4) root written while a desk check fails (desk state does not gate G0)"
+G0=$(python3 -c "import json;print(json.load(open('$RF'))['id'])"); echo "root: $G0"
+case "$G0" in G0-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]) echo "PASS (r4) id is G0-<12 hex>";; *) echo "FAIL (r4) id $G0"; FAILS=$((FAILS+1));; esac
+ok "$(python3 -c "import json;d=json.load(open('$RF'));print(d['class'],d['kind'],len(d['inputs']))")" "GENESIS-root ROOT 3" "(r4) record is GENESIS-root, kind ROOT, three inputs"
+rm -rf $AT/sessions/rd/2100-01-01-000*
+cp $RF $AT/g0.json
+$OA $RT/harness/odp root --write > $AT/r5.txt; ok $? 0 "(r5) same inputs again: exit 0"
+grep -q "^no change, still $G0$" $AT/r5.txt && cmp -s $RF $AT/g0.json && echo "PASS (r5) no change, G0 file untouched" || { echo "FAIL (r5) G0 rewritten"; FAILS=$((FAILS+1)); }
+# (r6) the next mint carries root: G0 and the ROOT kind; the one after carries root but not ROOT
+$OA $RT/harness/odp mint --write > /dev/null; ok $? 0 "(r6) mint after G0 writes"
+ok "$(python3 -c "import json;d=json.load(open('$AM'));print(d['root']=='$G0','ROOT' in d['kinds'],d['kinds'][0])")" "True True ROOT" "(r6) first mint after G0 carries root=G0 and kind ROOT"
+nochange "(r6b) unchanged again: no mint (root unchanged)"
+echo "- Dryrun sentence after the root." >> $RT/docs/LEARNINGS.md
+$OA $RT/harness/odp mint --write > /dev/null
+ok "$(python3 -c "import json;d=json.load(open('$AM'));print(d['root']=='$G0','ROOT' in d['kinds'])")" "True False" "(r6c) a later mint still carries root=G0, without ROOT"
+# (r7) editing the Lean root after G0: root refuses, mint refuses, nothing written
+cp $AM $AT/m-r7.json; echo "-- edit" >> $RL/StevenHrovatRoot.lean
+$OA $RT/harness/odp root --write > /dev/null; ok $? 3 "(r7) edited root after G0: root refused"
+cmp -s $RF $AT/g0.json && echo "PASS (r7) G0 never rewritten" || { echo "FAIL (r7) G0 changed"; FAILS=$((FAILS+1)); }
+echo "- Dryrun r7 change." >> $RT/docs/LEARNINGS.md
+$OA $RT/harness/odp mint --write > $AT/r7.txt; ok $? 3 "(r7) mint refused while the written root does not verify"
+cmp -s $AM $AT/m-r7.json && echo "PASS (r7) no mint written" || { echo "FAIL (r7) mint written"; FAILS=$((FAILS+1)); }
+cp $REAL_RL/StevenHrovatRoot.lean $RL/
+# (r8) trace: the chain from git history, G0 beneath it
+git -C $RT add -A; git -C $RT -c user.name=dryrun -c user.email=dryrun@example.invalid commit -qm r8
+$OA $RT/harness/odp root --trace > $AT/r8.txt; ok $? 0 "(r8) trace exits 0"
+grep -q "^$G0 .*beneath the chain" $AT/r8.txt && grep -q "broken: 0" $AT/r8.txt && grep -q "G0 inputs verify now: yes" $AT/r8.txt && echo "PASS (r8) G0 shown beneath the chain, no broken link, inputs verify" || { echo "FAIL (r8) trace"; cat $AT/r8.txt; FAILS=$((FAILS+1)); }
+ok "$(grep -cE "\[\"og\"|'og'|og-neon/bin/og|subprocess.*\.lean|lean --run" $HERE/odp)" 0 "(r9) odp still starts no og process and never runs Lean"
+
 if [ "${1:-}" = "--real" ]; then
   echo; echo "## 8. one tiny real call to each worker"
   echo "Reply with exactly one line: the word OK. Do nothing else, use no tools." > $S/briefs/tiny.md

@@ -10,10 +10,16 @@
                       A mint is one file under harness/, removable with git. The manifest is the ARTIFACT SET
                       (verified results, grounded entries, author-grounded entries, open/contradiction ledger, shape); each mint records
                       its step kind(s): VERIFY, GROUND, AUTHOR, RESOLVE, SHAPE, WITNESS, GENESIS (D-005, D-008).
+  odp root [--write]      the true root G0 (D-009): verify the root inputs (the Lean root, its PASS check log, the root
+                          line text), print the G0 record; --write writes harness/ROOT-G0.json once. Independent of the
+                          desk checks (a root is not a step), but refuses (exit 3) unless the Lean root's PASS log
+                          verifies. Never rewrites an existing G0: changed inputs are refused, the same inputs are a no-op.
+  odp root --trace        trace the mint chain from the git history of SETUP-MINTED.json down to G0 (read-only):
+                          every link previous -> id is checked, then G0 is shown beneath the chain's GENESIS.
   odp og [args]           prints the og command a human would run. NEVER runs it (exit 3).
 
 Rule (Steven, 2026-12-11, t1443u): the MINTED harness never runs og; it may print or wrap the og command.
-This file starts no subprocess except read-only `git log` / `git ls-files` on the kbl repo and a read-only
+This file starts no subprocess except read-only `git log` / `git ls-files` / `git show` / `git rev-parse` on the kbl repo and a read-only
 `git ls-files` on the council repo (COUNCIL_ROOT), whose committed verdict snapshots and knowledge files feed
 the artifact-set manifest (D-005).
 Python 3 standard library only. Created with AI assistance.
@@ -30,6 +36,7 @@ STEPS_STALE = 15 * 60            # routine staleness rule (see lock_state)
 PROC = os.environ.get("ODP_PROC", "/proc")
 LOCK_RUN = re.compile(r"routine run (\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})")
 MINT_FILE = os.environ.get("ODP_MINT_FILE", os.path.join(HERE, "SETUP-MINTED.json"))
+ROOT_FILE = os.environ.get("ODP_ROOT_FILE", os.path.join(HERE, "ROOT-G0.json"))
 STAMP = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}$")
 
 
@@ -228,11 +235,12 @@ STEP_KINDS = {   # extensible: add a kind here (name -> what it means), then tea
     "SHAPE":   "a layout / structure / tool change that moves the knowledge",
     "WITNESS": "an item entered the ledger (an open step named, a witnessed no, a rejected verdict)",
     "GENESIS": "the first mint: the whole set is new",
+    "ROOT":    "the first mint that carries the root G0 (D-009): the chain is grounded on the branded Lean root from here on",
 }
-KIND_ORDER = ["VERIFY", "GROUND", "AUTHOR", "RESOLVE", "SHAPE", "WITNESS", "GENESIS"]
+KIND_ORDER = ["ROOT", "VERIFY", "GROUND", "AUTHOR", "RESOLVE", "SHAPE", "WITNESS", "GENESIS"]
 
 KBL_PARTS = ("layers/", "docs/", "harness/", "e0/", "lean/")
-KBL_SKIP = re.compile(r"(^|/)SETUP-MINTED\.json$|^harness/CHANGELOG\.md$|^layers/[^/]+/README\.md$|\.lean\.check$")
+KBL_SKIP = re.compile(r"(^|/)SETUP-MINTED\.json$|(^|/)ROOT-G0\.json$|^harness/CHANGELOG\.md$|^layers/[^/]+/README\.md$|\.lean\.check$")
 COUNCIL_PARTS = ("LESSONS.md", "toolkit/", "opengoat/exams/", "opengoat/ROUTINE.md", "mint/", "opengoat/steven-readings.md")
 CODE_EXT = (".py", ".sh", ".lean", ".json", ".jsonl.schema")
 VOLATILE_LINE = re.compile(r"^\s*[-*]\s*(?:\*\*)?\s*(?:Sessions since last desk tidy|Last desk tidy)\s*(?:\*\*)?\s*:", re.I)
@@ -496,6 +504,149 @@ def manifest(fmt=MANIFEST_FORMAT):
     return A, keys, h
 
 
+# ---------------------------------------------------------------------------------------------
+# The true root G0 (Steven, t1672, card answer 2026-12-12 04:56 CET; docs/DECISIONS.md D-009).
+# G0 is a GENESIS-class ROOT record, not a step of the artifact set: it sits beneath the chain. Its inputs are the
+# branded Lean root (the rotation), that file's PASS check log (D-008 sidecar, bound to its bytes) and the root line
+# text. Its id hashes those inputs (path + sha256 of the raw bytes, in path order). The id is TRACED to the inputs
+# (anyone can recompute it from the files at the recorded commit); it is never decoded back to them.
+# Gate (why it differs from mint): a root is not a step, so the desk checks (tidy triggers, live locks) do not gate it.
+# What does gate it: the Lean root must count under D-008 (PASS log bound to the current bytes), the log's
+# #print axioms lines may name no axiom beyond the branded one and Lean's standard three, the file declares exactly one
+# axiom (the branded one), and the root line text carries the exact line. G0 is written once and never rewritten.
+# ---------------------------------------------------------------------------------------------
+ROOT_LEAN = "lean/root/StevenHrovatRoot.lean"
+ROOT_INPUTS = (ROOT_LEAN, ROOT_LEAN + ".check", "lean/root/ROOT-LINE.md")
+ROOT_LINE = '{"StevenHrovat"="1"="Huntingtin"="(DMP)!"}'
+ROOT_AXIOM = "StevenHrovat.root"
+ROOT_STD_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
+AXIOM_DECL = re.compile(r"^\s*(?:private\s+|protected\s+)?axiom\s+(\S+)", re.M)
+AXIOM_LINE = re.compile(r"'([^']+)' depends on axioms: \[([^\]]*)\]")
+
+
+def root_verify(base=None):
+    """(ok, reasons, info). Reads only the three root input files under the kbl root (base)."""
+    base = base or KBL
+    raw, why = {}, []
+    for p in ROOT_INPUTS:
+        f = os.path.join(base, p)
+        if not os.path.isfile(f):
+            why.append("missing " + p)
+        else:
+            raw[p] = open(f, "rb").read()
+    if why:
+        return False, why, {}
+    if not lean_checked(raw[ROOT_LEAN], raw[ROOT_LEAN + ".check"]):
+        why.append("no PASS check log bound to the current bytes of " + ROOT_LEAN + " (D-008)")
+    lean_txt = raw[ROOT_LEAN].decode("utf-8", "replace")
+    decls = AXIOM_DECL.findall(re.sub(r"/-.*?-/", "", lean_txt, flags=re.S))
+    if decls != ["root"] or "namespace StevenHrovat" not in lean_txt:
+        why.append("the Lean root must declare exactly one axiom, StevenHrovat.root (found %s)" % (decls or "none"))
+    log = raw[ROOT_LEAN + ".check"].decode("utf-8", "replace")
+    printed = {}
+    for name, ax in AXIOM_LINE.findall(log):
+        printed[name] = [a.strip() for a in ax.split(",") if a.strip()]
+    extra = sorted({a for v in printed.values() for a in v} - ROOT_STD_AXIOMS - {ROOT_AXIOM})
+    if not printed:
+        why.append("the check log carries no #print axioms lines")
+    if extra:
+        why.append("the check log names axioms beyond the branded root and the standard three: %s" % extra)
+    if not any(ROOT_AXIOM in v for k, v in printed.items() if k != ROOT_AXIOM):
+        why.append("no theorem in the check log depends on " + ROOT_AXIOM)
+    if ROOT_LINE not in raw["lean/root/ROOT-LINE.md"].decode("utf-8", "replace"):
+        why.append("lean/root/ROOT-LINE.md does not carry the root line " + ROOT_LINE)
+    ins = [{"path": p, "sha256": hashlib.sha256(raw[p]).hexdigest()} for p in sorted(raw)]
+    h = hashlib.sha256(("G0\n" + "".join("%s\t%s\n" % (i["path"], i["sha256"]) for i in ins)).encode()).hexdigest()
+    return not why, why, {"inputs": ins, "sha": h, "axioms": printed}
+
+
+def root_record():
+    """The G0 record odp would write now, or (None, reasons)."""
+    ok, why, info = root_verify()
+    if not ok:
+        return None, why
+    prev = json.load(open(MINT_FILE)) if os.path.exists(MINT_FILE) else None
+    rec = {"root": "G0", "id": "G0-" + info["sha"][:12], "class": "GENESIS-root", "kind": "ROOT",
+           "root_sha256": info["sha"], "root_line": ROOT_LINE, "axiom": ROOT_AXIOM,
+           "inputs": info["inputs"], "print_axioms": info["axioms"],
+           "beneath": {"chain_genesis": chain_genesis(), "chain_head_when_written": prev["id"] if prev else None},
+           "link_rule": "G0 is beneath the chain: mint-1 (GENESIS) .. the head when G0 was written are traced to it by this "
+                        "record; every later mint carries root = this id. Nothing is rewritten. A digest is traced to its "
+                        "origin, never decoded back to its input.",
+           "kbl_commit": git("rev-parse", "HEAD"), "written_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+           "source": "Steven t1672, card answer 2026-12-12 04:56 CET; docs/DECISIONS.md D-009"}
+    return rec, []
+
+
+def chain_history():
+    """[(commit, mint record)] oldest first, from the git history of the mint file (read-only)."""
+    rel = os.path.relpath(MINT_FILE, KBL)
+    out = []
+    for c in reversed(git("log", "--format=%H", "--", rel).splitlines()):
+        try:
+            out.append((c, json.loads(git("show", "%s:%s" % (c, rel)))))
+        except ValueError:
+            continue
+    return out
+
+
+def chain_genesis():
+    h = chain_history()
+    for c, r in h:
+        if r.get("previous") is None:
+            return r.get("id")
+    return h[0][1].get("id") if h else None
+
+
+def root_current():
+    """The id of a written G0 that still verifies, or None if no G0 is written. Raises SystemExit(3) on a broken root."""
+    if not os.path.exists(ROOT_FILE):
+        return None
+    g0 = json.load(open(ROOT_FILE))
+    ok, why, info = root_verify()
+    if not ok or "G0-" + info["sha"][:12] != g0.get("id"):
+        print("REFUSED: the written root %s no longer verifies (%s). No mint written." %
+              (g0.get("id"), "; ".join(why) or "its inputs changed since it was written"))
+        raise SystemExit(3)
+    return g0["id"]
+
+
+def root_main(argv):
+    if "--trace" in argv:
+        g0 = json.load(open(ROOT_FILE)) if os.path.exists(ROOT_FILE) else None
+        hist, bad, prev = chain_history(), 0, None
+        for c, r in hist:
+            if prev is not None and r.get("previous") not in (prev, r.get("id")) and r.get("id") != prev:
+                print("BROKEN LINK at %s: previous %s, expected %s" % (r.get("id"), r.get("previous"), prev)); bad += 1
+            if r.get("id") != prev:
+                print("%-24s previous %-24s kinds %-34s root %s" % (r.get("id"), r.get("previous"), ",".join(r.get("kinds") or []), r.get("root", "-")))
+            prev = r.get("id")
+        if g0:
+            print("%-24s beneath the chain (GENESIS %s, head when written %s); inputs: %s" %
+                  (g0["id"], g0["beneath"]["chain_genesis"], g0["beneath"]["chain_head_when_written"],
+                   ", ".join(i["path"] for i in g0["inputs"])))
+            ok, why, info = root_verify()
+            print("G0 inputs verify now: %s" % ("yes" if ok and "G0-" + info["sha"][:12] == g0["id"] else "NO " + "; ".join(why)))
+            bad += 0 if ok and "G0-" + info["sha"][:12] == g0["id"] else 1
+        else:
+            print("no G0 written yet")
+        print("chain links checked: %d; broken: %d" % (len(hist), bad))
+        return 0 if bad == 0 else 1
+    rec, why = root_record()
+    if rec is None:
+        print("REFUSED: the root does not verify: " + "; ".join(why) + ". No G0 written."); return 3
+    if os.path.exists(ROOT_FILE):
+        old = json.load(open(ROOT_FILE))
+        if old.get("id") == rec["id"]:
+            print("no change, still " + old["id"]); return 0
+        print("REFUSED: a root is never rewritten. Written: %s; the inputs now give %s. A new root needs a new decision."
+              % (old.get("id"), rec["id"])); return 3
+    if "--write" not in argv:
+        print("would write %s: %s (inputs %s)" % (ROOT_FILE, rec["id"], ", ".join(i["path"] for i in rec["inputs"]))); return 0
+    json.dump(rec, open(ROOT_FILE, "w"), indent=1); open(ROOT_FILE, "a").write("\n")
+    print("wrote root %s beneath %s" % (rec["id"], rec["beneath"]["chain_genesis"])); return 0
+
+
 def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__); return 0
@@ -504,6 +655,8 @@ def main(argv):
         print("odp never runs og. A human (with Steven's word where the verb needs it) would run:")
         print("  og " + " ".join(argv[1:] or ["setup"]))
         return 3
+    if sub == "root":
+        return root_main(argv[1:])
     reg, rows = evaluate()
     if sub == "status" and "--json" in argv:
         print(json.dumps(rows, indent=1)); return 0
@@ -518,8 +671,10 @@ def main(argv):
             print("REFUSED: still pressing (%d failing). No mint written. Current mint: %s." %
                   (fails, prev["id"] if prev else "none (no mint has ever been written)"))
             return 3
+        g0 = root_current()   # D-009: None before G0 exists; exit 3 if a written G0 no longer verifies
         atoms, keys, sha = manifest()
-        if prev and prev.get("manifest_sha256") == sha and prev.get("manifest_format", 1) == MANIFEST_FORMAT:
+        if prev and prev.get("manifest_sha256") == sha and prev.get("manifest_format", 1) == MANIFEST_FORMAT \
+                and prev.get("root") == g0:
             print("no change, still " + prev["id"]); return 0
         n = (prev["mint"] + 1) if prev else 1
         prev_keys = set(prev["atoms"]) if prev and isinstance(prev.get("atoms"), list) else None
@@ -546,11 +701,14 @@ def main(argv):
             fmt_change = {"from": prev_fmt, "to": MANIFEST_FORMAT, "previous_manifest_atoms": len(prev_keys),
                           "atoms_read_in_previous_format": len(keys1), "atoms_in_new_format": len(keys),
                           "note": "delta is the change since the previous mint, read in the previous format; SHAPE added once for the format change (D-008)"}
+        if g0 and not (prev and prev.get("root") == g0):   # the first mint that carries G0
+            kinds = [k for k in KIND_ORDER if k in set(kinds) | {"ROOT"}]
         rec = {"mint": n, "id": "mint-%d-%s" % (n, sha[:12]), "previous": prev["id"] if prev else None,
                "kinds": kinds, "step": kinds[0] if kinds else None, "delta": by,
                "kbl_commit": git("rev-parse", "HEAD"), "minted_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                "manifest_sha256": sha, "manifest_atoms": len(keys), "manifest_format": MANIFEST_FORMAT, "checks": rows, "atoms": keys}
         if fmt_change: rec["format_change"] = fmt_change
+        if g0: rec["root"] = g0
         if "--write" not in argv:
             print("would write %s: %s (kinds: %s; delta %s)" % (MINT_FILE, rec["id"], ",".join(kinds), by)); return 0
         json.dump(rec, open(MINT_FILE, "w"), indent=1); open(MINT_FILE, "a").write("\n")

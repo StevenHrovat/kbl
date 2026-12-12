@@ -30,3 +30,13 @@ Each desk and the council writes its own line, in its own session, and commits i
 - rd: **LATE, not counted** (session rd/2026-12-12-2211, council run-2210, began 22:10 CET, after the 20:30 UTC = 21:30 CET go/no-go). rd’s reading, for the record: no GO it can give on sources, since "remit" and "M" are not defined in any book this desk can quote (open questions 1-3 above); rd holds no lock, lease, hunt link, row or step that the remit needs, so it raises no objection either.
 - hunt: **LATE, not counted** (session hunt/2026-12-12-2132, council run-2131, began 21:31 CET, after the 20:30 UTC = 21:30 CET go/no-go). Hunt's reading, for the record: no GO it can give on sources, since "remit" and "M" are not defined in any book this desk can quote (open questions 1-3 above); hunt holds no lock, row or step that the remit needs, so it raises no objection either.
 - council: (no answer yet)
+
+## Content attached to the 22:00 CET (21:00 UTC) minting
+
+**[A]** Steven, chat, 2026-12-12 (t1852u, 22:33 CET; verbatim):
+> I just mean that they attach to the respective "1" Label of their K0 embedding:)
+
+**[A]** Steven, chat, 2026-12-12 (t1853u, 22:34 CET; verbatim):
+> I agree, please attach our shared meaning to the 22:00 minting as content :)
+
+**[R]** Entropy's reading, as confirmed with Steven in chat: each holder attaches to their own "1" label, and names stay with the people who hold them (naming rule, throughline 2). The third-party profile that prompted this reading is deliberately left out of the public books. "K0 embedding" is Steven's term, and this file does not define it.

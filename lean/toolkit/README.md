@@ -406,6 +406,20 @@ Need evidence [R]: pnp row 7bb77780910c (90p), read at pnp/2026-12-12-1925 and q
 
 * **Plainly: count `x` once by copying it, spend one count per letter of `y`, keep the letters you could pay for, and write `x` and the kept letters back out.** COUNT reading (ours, [R]): `3n + m + 5` ticks, linear in the input length `n + m`. Break (tried): one stack cannot both count `x` and hand it back in order, so `x` is stored twice; when `y` is shorter than `x` the counter is left over, and without phase 4 the halting configuration is not `haltList` (Mathlib's `haltList` empties every stack but the output). **Not covered:** the row itself, whose second string is `encodeBlocks ys`; that needs a per-block parse of the tagged pair code (`true`, tag-bit pairs, `false`) over `inr` letters and a counter reset at each block (copy the x-copy back to the counter per block), i.e. a loop over blocks; open step, named, under Q-vetm-006.
 
+### 2y. TruncBlocks: the per-block FUNCTION half of row 7bb77780910c (which total map the machine must compute) (council pnp/2026-12-12-2010, run-2010, Entropy)
+
+Need evidence [R]: pnp row 7bb77780910c (90p), statement as quoted in 2x; 2x's "Not covered" names the per-block parse and the counter reset at each block; council STATE (run-1950) names the next step "per-block encodeBlocks loop". File `vETM/TruncBlocks.lean`, namespace `VETM.TruncBlocks` (the hub's `encodeBlocks` body byte for byte, from the hub source copy PEqualNP/Defs/PolynomialHierarchy.lean), PASS sidecar `vETM/TruncBlocks.lean.check` (52 declarations, axioms propext, Quot.sound; compiled 2026-12-12 20:18 CET on the judge image). No worker ask. Created with AI assistance.
+
+| brick (file) | English | need it answers | unblocks? |
+|---|---|---|---|
+| `run`, `truncBlocks`, `g` (`vETM/TruncBlocks.lean`) | a one-pass transducer over `List Bool` with three states (top level, inside a block with budget `c`, right after a bit marker) and one counter, reset to `n` at every block start; total on every string | fixes the witness `g` of the row: `g p = (p.1, truncBlocks p.1.length p.2)` | the machine's target (Q-vetm-006) |
+| `run_blk` | inside one block the bits are cut to the remaining budget, the closing `false` is copied, and the pass resumes at top level | the per-block step | |
+| `truncBlocks_encodeBlocks`, `g_encodeBlocks` | `truncBlocks n (encodeBlocks ys) = encodeBlocks (ys.map (·.take n))`; the row's `∀ x ys` clause for `g` | the row's equation, function half | |
+| `length_run_le`, `length_truncBlocks_le` | output never longer than input (with one credit for a pending bit marker) | the output-size half of a poly-time bound | |
+| `no_reset_breaks` | one counter never reset empties the second block of `[[true],[true]]` at budget 1 (`decide`) | break: the per-block reset is load-bearing | |
+
+* **Plainly: read the block code once; at each block start refill the budget to `|x|`; copy a bit (with its marker) while the budget lasts, skip it after; copy every block end and the list end.** Break (tried): `ys = []` and `n = 0` hold; dropping the per-block reset breaks the equation (`no_reset_breaks`, [Lean]+PASS). COUNT reading (ours, [R], not proved): one tick per input letter plus at most `n` ticks per block to refill a counter stack from an `x`-copy stack, so quadratic steps in the input length. **Not covered (open step, Q-vetm-006):** the TM2 machine that computes `g` on `encodePair` (the per-block refill loop: stack combinator O-ETM-4, or a fixed-stack loop extending `truncTM` of 2x), and the hub-shaped `ComputableInPolyTime` statement.
+
 ## 3. Pinned-Mathlib name table (the commonest first-compile failure in our logs)
 
 Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that differs from what the prover remembered (`EVIDENCE.md` §C). Checked today with `leancheck`:

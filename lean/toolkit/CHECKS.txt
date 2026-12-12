@@ -68,3 +68,4 @@ CHECK: WalshGram (council run-1709, hunt/2026-12-12-1711, leancheck 17:17 CET): 
 CHECK: vETM/EmitNat (council run-1803, hunt/2026-12-12-1805, leancheck 18:10 CET): compiled, sidecar PASS decls=15, axioms propext/Classical.choice/Quot.sound
 CHECK: ChainRank (council run-1823, pnp/2026-12-12-1824, leancheck 18:36 CET): compiled, sidecar PASS decls=5, axioms propext/Classical.choice/Quot.sound
 CHECK: Saturation (council run-1923, pnp/2026-12-12-1925, leancheck 19:30 CET): compiled, sidecar PASS decls=9, axioms propext/Classical.choice/Quot.sound
+CHECK: vETM/TruncBlocks (council run-2010, pnp/2026-12-12-2010, leancheck 20:18 CET): compiled, sidecar PASS decls=52, axioms propext/Quot.sound

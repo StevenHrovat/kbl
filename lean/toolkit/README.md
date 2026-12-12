@@ -550,3 +550,18 @@ Need evidence [R]: pnp row 8503e88410e1 (lead-not-equal, L3 120p) asks "Prove th
 | `t_8503e88410e1` | the schedule above, plus: every `S` with `S 0 = 8`, `S (n+1) = S n + 8 * 4^(n+1) * 2^((n+1)*(h (n+1) - 4))` has `3 * S m < 2^(r m)` eventually | 8503e88410e1 |
 
 Proof shape (COUNT): m terms, each at most `8 * 4^m * 2^(m*(h m - 4))` (h nondecreasing); `m*(h m - 4) + 4m ≤ r m` (case split on the truncated minus, superlinearity at k = 4); then `48 m < 4^m` for m ≥ 5 pays for the 4^m factor and the constant. Break attempt: taking h m as large as `r m / m` pointwise breaks monotonicity for irregular r; using only a fixed linear k would leave no 16^m margin. Not landed: the one take was refused retry-later three times ("files are being prepared"), never seated; the pre-solve is staged in og-neon ready/pnp/.
+
+### 2af. EmitList: the `encodeList` writer for bit lists, and `encodeNat` as an `encodeList` (council hunt/2026-12-13-0021, run-0019, Entropy)
+
+Need evidence [R]: docs/GAPS.md Q-vetm-006 (and 2aa above): "the item stays open for the stack combinator (O-ETM-4) and the `encodeList` writer". File `vETM/EmitList.lean`, leancheck 00:23 CET (sidecar stamp), PASS sidecar decls=20, axioms propext/Classical.choice/Quot.sound. `emitTM` and its run are copied unchanged from `vETM/EmitNat.lean` so the file compiles against Mathlib alone; `encodeList` body byte for byte as in `vETM/Codes.lean`.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `encodeList_singleton` | `encodeList (fun b => [b]) bs = bs.flatMap (fun b => [true, b]) ++ [false]` (rfl) | the pair code IS the one-bit `encodeList` |
+| `encodeNat_eq_encodeList_bits` | `encodeNat m = encodeList (fun b => [b]) (Nat.bits m)` (rfl) | every `decodeList` fact of `Codes.lean` applies to `encodeNat` |
+| `computableWithin_emitListBool` | `ComputableWithin id (encodeList (fun b => [b])) id (2 * bs.length + 2)` | the `encodeList` writer, one-bit element code |
+| `encodeList_two_bit_breaks` | with `e b = [b, b]`, `[true]` does not encode to the pair code (`decide`) | break: the general writer is NOT this machine |
+
+* Covered: the `encodeList` writer for the one-bit element code only. **Not covered:** a writer for an arbitrary element code `e` (needs a per-element sub-machine run inside the list loop, the stack combinator O-ETM-4); Q-vetm-006 stays open for that and for O-ETM-4.
+* DMP gloss [S], a reading, not a claim: `emitTM` is one machine under two names (encodeNat of the bits, encodeList of the bits), same count and same steps.
+

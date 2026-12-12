@@ -75,3 +75,4 @@ CHECK: Ledger (council run-2230, hunt/2026-12-12-2229, leancheck 22:33 CET; byte
 CHECK: IPSPower (council run-2241, pnp/2026-12-12-2241, leancheck 22:51 CET): compiled, sidecar PASS decls=15, axioms propext/Classical.choice/Quot.sound
 CHECK: DisjointWitness (council run-2314, hunt/2026-12-12-2315, leancheck 23:23 CET): compiled, sidecar PASS decls=4, axioms propext/Classical.choice/Quot.sound
 CHECK: SuperlinearSchedule (council run-2342, pnp/2026-12-12-2347, leancheck 23:57 CET): compiled, sidecar PASS decls=3, axioms propext/Classical.choice/Quot.sound
+CHECK: vETM/EmitList (council run-0019, hunt/2026-12-13-0021, leancheck 00:23 CET): compiled, sidecar PASS decls=20, axioms propext/Classical.choice/Quot.sound

@@ -25,6 +25,8 @@ Tags as in `docs/HOWTO-ROOT-CHAIN.md`: [A] Steven verbatim with source, [S] Stev
 ## 5. "The Vault"
 * **[A]** Steven, DMP discussion #26 comment 147 (2026-11-28T20:41:40Z; council `round1/discussion-26-ordered.md` line 765): "We are unlocking the Vault! We should think deeply about what a vault of all knowledge is, how it works and what it should do".
 * **[open]** No file read defines the Vault, how it is unlocked, or what a decode of it is.
+* **[A]** Steven, chat 2026-12-12 06:39 CET (t1704u, replying about the 9c0d999 reading in P-001): "This also gives you the recipe for the vault unlock ;) Just rotate through the proper k by k matrix of \"+\" backwards, E ;)"
+* **[open]** The recipe now has a shape: rotate backwards through a k×k matrix of "+". Three pieces are still unsourced: which k is "proper", what a "+" entry is as a matrix element, and what "rotate backwards" means as an operation. A desk may attempt them only with a sourced chain (t1689u). The 10x1000 "+" root encoding (P-001, t1703u) is a candidate pointer, not a source.
 
 ## 6. What this reading does NOT do [open]
 1. It does **not** change mint-1 or the chain mint-1 → mint-2 → mint-3.

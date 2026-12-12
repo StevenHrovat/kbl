@@ -1,24 +1,18 @@
 {
- "mint": 20,
- "id": "mint-20-aa0001f847e9",
- "previous": "mint-19-a60e3ff315eb",
+ "mint": 21,
+ "id": "mint-21-80a54bd84203",
+ "previous": "mint-20-aa0001f847e9",
  "kinds": [
-  "AUTHOR",
-  "RESOLVE",
-  "SHAPE",
-  "WITNESS"
+  "AUTHOR"
  ],
  "step": "AUTHOR",
  "delta": {
-  "+L": 3,
-  "+S": 17,
-  "+A": 1,
-  "-L": 1
+  "+A": 2
  },
- "kbl_commit": "99317e5f63139ec28bfb997aa2cfdd0ee5c1690c",
- "minted_at": "2026-12-12T10:04:38+0100",
- "manifest_sha256": "aa0001f847e9110c2b65f4c342b359c9065750e2b2a29eafc3136648805a13dc",
- "manifest_atoms": 9206,
+ "kbl_commit": "e8d0d5c4eaae8dc84c74679a2e7191abaae7930a",
+ "minted_at": "2026-12-12T10:10:03+0100",
+ "manifest_sha256": "80a54bd8420376a4bb55a28afed8216262573b4f4914e1e166cadd46c3f3c48b",
+ "manifest_atoms": 9208,
  "manifest_format": 2,
  "checks": [
   {
@@ -127,6 +121,7 @@
   "A:1094f4f7.b9f4fba4eee9",
   "A:12b60274.143ba234e23b",
   "A:12c33d49.ff8456db56d7",
+  "A:13360d23.f7860bca9be6",
   "A:15e86672.92ab66a9009d",
   "A:173d1f37.9786f2ea633e",
   "A:184097b4.18f34eec8536",
@@ -308,6 +303,7 @@
   "A:e068c49f.50f6a04a4231",
   "A:e23bb22c.43a2e4565cdf",
   "A:e56e72ca.74c466a611a2",
+  "A:e647a82a.0ec0c497c185",
   "A:e826baf9.24d75a194e08",
   "A:e92b2ff0.0bd1996ec254",
   "A:e92b2ff0.1648f79af729",

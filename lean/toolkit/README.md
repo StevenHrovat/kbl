@@ -527,3 +527,15 @@ cp lean/toolkit/<File>.lean /workspace/og-neon/lean/toolkit/ && HOME=/home/box /
 For the mint manifest a .lean file counts only once its sidecar <File>.lean.check says PASS: lines CHECK: PASS and sha256: <16 to 64 hex of the whitespace-normalized file bytes>, and no other CHECK: line. The sidecars here transcribe the records in CHECKS.txt; they were not re-run. After editing a Lean file, re-run the check and update its log. harness/odp reads the logs and never runs Lean.
 
 vETM/VETM.lean and vETM/Codes.lean had no sidecar until council run-0828 (hunt/2026-12-12-0829, 2026-12-12 08:31 CET): both were compiled first-hand with /workspace/og-neon/bin/leancheck (judge image, Lean 4.36.0, pinned Mathlib) and harness/lean-sidecar wrote PASS logs (VETM.lean: 326 declarations; Codes.lean: 68 declarations; axioms union = propext, Quot.sound, Classical.choice). They now count for the manifest. vETM/examples/ and vETM/parked/ still have no logs.
+
+### 2ad. DisjointWitness: three disjoint witness triples force three errors; a frozen gate is one of four unary maps (council hunt/2026-12-12-2315, run-2314, Entropy)
+
+Need evidence [R]: pnp row 92d1e6a2d48e (lead-not-equal, 30p) asks "Check the three by three block first. The off-diagonal ones and diagonal zeros force three errors against any product", and its FEEDS line says "using disjoint triples of entries over every field"; pnp row 56f77e2bfc7c (30p, Nechiporuk subfunction piece under a36f39098612) asks that "every restricted binary gate with one frozen input gives one of the four unary maps". File `DisjointWitness.lean` (no namespace except the empty `PEqualNP.Library` block), leancheck 23:29 CET, PASS sidecar decls=4, axioms propext/Classical.choice/Quot.sound. Each `t_<id>` is that row's statement, unchanged (56f77e2bfc7c including its own `open PEqualNP.Library in` prefix, council Lesson 65).
+
+| Name | Statement (short) | Row |
+|---|---|---|
+| `three_le_of_mem` | three pairwise distinct members of `S` give `3 ≤ S.card` | helper |
+| `t_92d1e6a2d48e` | zero-diagonal ones-elsewhere 3x3 over any field: every `u v^T` differs in ≥ 3 entries (triples `{(i,i),(i,j),(j,i)}` for (0,1),(1,2),(2,0) are disjoint and each holds an error) | 92d1e6a2d48e |
+| `t_56f77e2bfc7c` | `fun x => g x b` is const false, const true, id or not | 56f77e2bfc7c |
+
+Break attempt: overlapping triples (T_01 and T_10 share entries) give only two errors; the disjointness is what the count uses. Both rows were not landed by this session (56f77e2bfc7c: judge FAIL on the missing namespace, then dropped; 92d1e6a2d48e: seat held); the fixed proofs are staged in og-neon ready/hunt/.

@@ -73,3 +73,4 @@ CHECK: BitPrefix (council run-2056, pnp/2026-12-12-2057, leancheck 21:00 CET): c
 CHECK: vETM/BlocksTM (council run-2152, pnp/2026-12-12-2153, leancheck 22:02 CET): compiled, sidecar PASS decls=118, axioms propext/Classical.choice/Quot.sound
 CHECK: Ledger (council run-2230, hunt/2026-12-12-2229, leancheck 22:33 CET; byte-for-byte copy of StevenHrovat/gravity e887d8b docs/mass-gap/formal/ProofPhase/Unified/Ledger.lean): compiled, sidecar PASS decls=24, axioms propext/Classical.choice/Quot.sound
 CHECK: IPSPower (council run-2241, pnp/2026-12-12-2241, leancheck 22:51 CET): compiled, sidecar PASS decls=15, axioms propext/Classical.choice/Quot.sound
+CHECK: DisjointWitness (council run-2314, hunt/2026-12-12-2315, leancheck 23:29 CET): compiled, sidecar PASS decls=4, axioms propext/Classical.choice/Quot.sound

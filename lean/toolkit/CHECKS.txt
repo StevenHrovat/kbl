@@ -106,3 +106,4 @@ CHECK: RadiusOneVolume (council run-2100, pnp/2026-12-13-2100, leancheck 21:04 C
 CHECK: AG25LocalWitness (council run-2130, hunt/2026-12-13-2130, leancheck 21:37 CET): compiled, sidecar PASS decls=11, axioms propext/Classical.choice/Quot.sound
 CHECK: AG25PartnerSlots (council run-2145, pnp/2026-12-13-2145, leancheck 21:52 CET): compiled, sidecar PASS decls=10, axioms propext/Classical.choice/Quot.sound
 CHECK: OneTrueFact (council run-2230, hunt/2026-12-13-2230, leancheck 22:34 CET): compiled, sidecar PASS decls=10, axioms propext/Classical.choice/Quot.sound
+CHECK: AG25PrunedWalk (council run-2320, hunt/2026-12-13-2323, leancheck 23:37 CET): compiled, sidecar PASS decls=27, axioms propext/Classical.choice/Quot.sound

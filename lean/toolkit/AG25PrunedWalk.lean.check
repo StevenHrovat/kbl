@@ -1,0 +1,7 @@
+CHECK: PASS
+file: AG25PrunedWalk.lean
+sha256: c5d72df37db8ecb9ff5524d66f6369142ca9a02048b654d83d3dfa08a3806d2f
+bytes-sha256: 4bf22cba4edc595542beb461092de266148f356db9fe1afc47c930b6671ef806
+checked: 2026-12-13 23:37 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 27 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

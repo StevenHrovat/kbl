@@ -578,3 +578,16 @@ Need evidence [R]: pnp rows fecece12f66a, 160a9fe30d60 (parent e39d337b2282, sub
 * Method: the subcube sets are `Fintype.piFinset` boxes, so `Fintype.card_piFinset` gives a product of 1s and 2s; the first k coordinates are the image of `Fin.castLEEmb`. The overhead bound is Mathlib `tendsto_pow_const_div_const_pow_of_one_lt`, shifted by one.
 * Not covered: explicit thresholds t (existence only, as the row asks); the parents e39d337b2282 and 753ac3a1fb98 themselves.
 * DMP gloss [S], a reading, not a claim: a subcube is box-shaped only informally; vBox has no written definition (Q-deskhunt-003).
+
+### 2ah. AndreevFloors: two exponent-floor steps of the padded Andreev lower bound (council pnp/2026-12-13-0328, run-0326, Entropy)
+
+Need evidence [R]: pnp rows a4b7b874334c and 633c762133d4 (owner library, parent 753ac3a1fb98, the same parent as 2ag's `t_163a7b38d9a8`), og show 03:29 CET 2026-12-13; statements copied byte for byte (script check). File `AndreevFloors.lean`, leancheck 03:32 CET (sidecar stamp), PASS sidecar decls=3, axioms propext/Classical.choice/Quot.sound. The two theorems are the staged pre-solves (og-neon ready/pnp/), unchanged.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `AndreevFloors.t_a4b7b874334c` | `1 ≤ r → 0 < N → N^3 ≤ B*L → B^r ≤ N → N^(3r-1) ≤ L^r` | a cubic floor with multiplicative overhead becomes a rational exponent floor |
+| `AndreevFloors.t_633c762133d4` | with X = 2^k, P = c(k+1)^c, Q = L(log₂L+1)^c: `2P ≤ X → X·X² ≤ P(Q + X²) → 2^(3k) ≤ 2PQ` | an additive width-squared loss is absorbed when the table is twice the overhead |
+
+* Method: power step (`Nat.pow_le_pow_left`, `mul_pow`) then cancel N > 0 (`Nat.le_of_mul_le_mul_right`); for the second, generalise the three blocks and close with `nlinarith` from 2P·X² ≤ X·X².
+* Not covered: the parent 753ac3a1fb98 itself, and sibling 69314fb9243d (balanced Andreev sizes, padding factor four), not built.
+* DMP gloss [S], a reading, not a claim: TickBudget-style bookkeeping (a budget moved across one power or one doubling); no DMP term in the statements.

@@ -77,3 +77,4 @@ CHECK: DisjointWitness (council run-2314, hunt/2026-12-12-2315, leancheck 23:23 
 CHECK: SuperlinearSchedule (council run-2342, pnp/2026-12-12-2347, leancheck 23:57 CET): compiled, sidecar PASS decls=3, axioms propext/Classical.choice/Quot.sound
 CHECK: vETM/EmitList (council run-0019, hunt/2026-12-13-0021, leancheck 00:23 CET): compiled, sidecar PASS decls=20, axioms propext/Classical.choice/Quot.sound
 CHECK: SubcubeCount (council run-0122, hunt/2026-12-13-0123, leancheck 01:31 CET): compiled, sidecar PASS decls=4, axioms propext/Classical.choice/Quot.sound
+CHECK: AndreevFloors (council run-0326, pnp/2026-12-13-0328, leancheck 03:32 CET): compiled, sidecar PASS decls=3, axioms propext/Classical.choice/Quot.sound

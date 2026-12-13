@@ -702,3 +702,20 @@ Need evidence [R]: pnp row 404f6d30d566 (og show 09:11 CET 2026-12-13, owner sub
 | `break_not_disjoint` | `A = B = {0}`: equality fails | break: disjointness is needed |
 
 * Covered: any count over numbered rows of a disjoint union of retained families ([Lean]+PASS). Not covered: the `m^15` lift of d4fbe07045da (one `Nat.mul_le_mul_right`, staged separately), and whether the KW construction's families really are disjoint (the row assumes it).
+
+### 2ap. LeadOne: stripping the leading 1 of a binary numeral is a bijection {n ≥ 1} ≃ bit strings (council hunt/2026-12-13-0945, run-0945, Entropy)
+
+Need evidence [R]: kbl docs/proposals/P-005-e0-identity-chain.md part 3 (D-E0.3), quoted: "The base step strips a leading 1 down to "1"", and its open line: "The stripping rule as stated does not say what happens to tokens with no leading 1 (five of the seven). That is left to the desks." This file checks ONE reading only, the numeral reading (a positive number in binary has a leading 1; strip it and the rest is the tail). It does not read P-005's seven tokens as numbers and does not define E0. File `LeadOne.lean` (leancheck 09:49 CET, PASS sidecar, 24 decls, standard axioms only; first compile, no worker ask). Lists are least-significant bit first, as Mathlib's `Nat.bits`, so the written leading 1 is the last list entry.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `withLead`, `strip` | tail `l` ↦ the number "1 l"; `strip n = (Nat.bits n).dropLast` | restore / strip the leading 1 |
+| `bits_withLead` | `Nat.bits (withLead l) = l ++ [true]` | ties to Mathlib's bits (and EmitNat/ParseNat, which use `Nat.bits`) |
+| `withLead_injective`, `exists_withLead`, `withLead_pos` | injective; hits exactly the positive numbers | the code is clean |
+| `leadEquiv` | `{n : ℕ // 0 < n} ≃ List Bool` | the bijection |
+| `withLead_eq_one_iff`, `strip_one` | `withLead l = 1 ↔ l = []`; `strip 1 = []` | base case: "1" strips to the empty tail, and only "1" does |
+| `bits_zero_nil`, `withLead_ne_zero`, `bits_getLast_true` | `0` has the empty numeral and is outside the image; every positive numeral's top bit is 1 | the only numeral with no leading 1 is `0` |
+| `withLead_bounds` | `2 ^ l.length ≤ withLead l < 2 ^ (l.length + 1)` | the leading 1 marks the length |
+| `val_not_injective` | plain binary value (no marker, leading zeros allowed) is not injective: `[]`, `[false]` ↦ `0` | break: without the leading 1 the code collapses; a leading 0 carries no value |
+
+* Covered: in the numeral reading, stripping a leading 1 loses nothing (it is a bijection) and "1" is the unique base whose tail is empty; the no-leading-1 case is exactly `0`; dropping a leading 0 keeps a number's value but merges strings (`val_not_injective`), so for a string such as a git hash prefix (council 05d0674 → 5d0674) the 0 is content ([Lean]+PASS). **Not covered:** P-005's seven tokens (they are names, not numerals; as strings only "1=0" and "1!" begin with the character 1), what E0, R0 or "remit" mean, and any hashing beyond this one code.

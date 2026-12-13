@@ -6,14 +6,14 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 
 ## What the layer holds
 1. `links.jsonl` — reading links from desk hand-ins: **(A, why, B)** with phase and graded yes-state r (DESIGN-v0). Each link has a witness. See the longer field notes in git history for the first three sessions; rebuild script: `council/.../2026-12-10-1900/build_kbl_rd.py`.
-2. `hunt-hd-aspirin-chlorate.md` — literature hunt (started 2026-12-10 19:47 CET; links L1–L219) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table, the **L33 chain** hop table and a status table of Steven's human leads at the top. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links. (Desk tidy rd/2026-12-11-1809: the per-session extension list that stood here is in git history, kbl main commit aac16c8 and earlier.)
+2. `hunt-hd-aspirin-chlorate.md` — literature hunt (started 2026-12-10 19:47 CET; links L1–L220) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table, the **L33 chain** hop table and a status table of Steven's human leads at the top. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links. (Desk tidy rd/2026-12-11-1809: the per-session extension list that stood here is in git history, kbl main commit aac16c8 and earlier.)
 
 ## Tags (this layer)
 * **[S]** source quote (exact paper bytes / abstract quote; `kind: source_quote`). Repo-wide README [S] = Steven's words — kept apart by `kind`.
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L218–L219** (rd/2026-12-13-1833, run-1832): Q-rdhunt-036 narrowed from two RBM5-loss GEO matrices ([R] series-matrix readings). In primary rat cortical neurons (GSE98858 / PMID 28818525) RBM5 knockdown raises Cdkn1a (L218, Welch p 0.00397); in adult mouse cortex with brain-specific RBM5 KO (GSE128543 / PMID 32335213) Cdkn1a is unchanged (L219). Opposite sign to L215 (cancer); neither system is HD; Q-rdhunt-036 stays open. No L33 hop closed. Earlier adds: "Moved by desk tidy" sections of the hunt file, its per-session sections, and git history of this file.
+Latest hunt add: **L220** (rd/2026-12-13-1930, run-1929): Q-rdhunt-036 narrowed. In the Q140 × Msh3 HD striatum where L201 found Cdkn1a lower and Msh3-rescued (GSE229827 / GSE237571, PMID 39938516), Rbm5 mRNA is unchanged by Q140 (12 m BH-q 0.90; 6 m q 0.17) and does not move with the rescue ([R] count reading); PubMed RBM5 ∧ striatum/MSN 0, RBM5 ∧ p21 ∧ neuron/brain 0. RBM5 protein/activity in HD MSNs still untested; Q-rdhunt-036 stays open. No L33 hop closed. Earlier adds: "Moved by desk tidy" sections of the hunt file, its per-session sections, and git history of this file.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

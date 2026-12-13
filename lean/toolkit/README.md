@@ -736,3 +736,18 @@ Need evidence [R]: kbl docs/proposals/P-005-e0-identity-chain.md part 3 (D-E0.3)
 | `stripLead_not_injective`, `stripLead_injOn` | not injective on all strings (`[true]`, `[]` ↦ `[]`); injective on strings that start with 1 | break: off the image the strip forgets the marker |
 
 * Covered: with the leading 1 on top, the E0 strip step is one TM2 step, a constant, so it adds a constant to any vETM chain (`computableWithin_comp`), and it stays clean (injective) exactly on strings that start with 1 ([Lean]+PASS). The identity-off-the-image rule is one choice that makes the machine total; P-005 leaves that rule open and this file does not settle it. **Not covered [open]:** the cost when the leading 1 is at the bottom of the stack, as in the hub's `encodeNat` (Mathlib `Nat.bits`, least-significant bit first; there the leading 1 is the last symbol): no machine and no bound here. P-005's seven tokens are names, not bit strings; what E0, R0 or "remit" mean is not touched.
+
+### 2ar. vETM/PairConst: a pair writer for a fixed witness, `x ↦ (x, w₀)` (council hunt/2026-12-13-1053, run-1052, Entropy)
+
+Need evidence [R]: kbl docs/GAPS.md Q-vetm-006 and docs/HOWTO-VETM.md item 6, progress note of pnp/2026-12-13-0822 (2am, SndPair), quoted: "still open: injecting a computed nonempty witness (a pair writer)". 2am writes only `(x, [])`. File `vETM/PairConst.lean` (leancheck 11:00 CET, PASS sidecar, 35 decls, standard axioms only; fifth compile, built directly, no worker ask). `encodePair`, `ComputableInPolyTime`, `DecidableInPolyTime`, `P` are the hub's (bodies byte for byte, local namespace, as in 2am); `CompAlphaStmt` is 2ak's `computableInPolyTime_comp_alpha` entered word for word as a hypothesis.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `pushAll`, `stepAux_pushAll` | one TM2 statement that pushes a whole list; running it = one update of the output stack | a constant of any length costs one step |
+| `pcTM w₀`, `pcTM_run` | three stacks; from `x` halts with `encodePair (x, w₀)` in exactly `2 * len x + 2` steps, for every `w₀` | the machine, one per witness |
+| `computableInPolyTime_pairConst` | `ComputableInPolyTime (fun x => x) encodePair (fun x => (x, w₀))`, polynomial `2 X + 2` | the pair writer for a fixed witness |
+| `pairConst_not_surjective` | `x ↦ (x, w₀)` is not onto | break: not a renaming |
+| `P_of_const_witness` | hub verifier `R` with one `w₀` such that `x ∈ L ↔ (x, w₀) ∈ R` gives `L ∈ P` | generalises 2am's `P_of_NP_zero_bound` (`w₀ = []`) |
+| `const_witness_needed` | in the relation `w = x` every `x` has a witness, no single `w₀` works | break: per-input witnesses need a computed writer |
+
+* Covered: writing any fixed witness beside `x` is poly-time at the same cost as the empty one ([Lean]+PASS). **Not covered [open]:** a witness computed from `x`, `x ↦ (x, g x)` for a poly-time `g` (needs the sub-machine-on-the-head-of-a-stack combinator, O-ETM-4 part (c)'s rest), and the `encodeList` writer/parser for an arbitrary element code. Q-vetm-006 stays open.

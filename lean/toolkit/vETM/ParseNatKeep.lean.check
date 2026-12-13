@@ -1,0 +1,7 @@
+CHECK: PASS
+file: ParseNatKeep.lean
+sha256: b57989112931ecba78248407fc18324452d0761316abdba0d75c300aa2b48d80
+bytes-sha256: 2f9361fb236ce17f8352dc953b3b6ea2aa3dec616615393c6947c15ccf66f3f9
+checked: 2026-12-13 06:13 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 33 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

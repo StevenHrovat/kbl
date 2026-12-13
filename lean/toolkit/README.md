@@ -591,3 +591,19 @@ Need evidence [R]: pnp rows a4b7b874334c and 633c762133d4 (owner library, parent
 * Method: power step (`Nat.pow_le_pow_left`, `mul_pow`) then cancel N > 0 (`Nat.le_of_mul_le_mul_right`); for the second, generalise the three blocks and close with `nlinarith` from 2P·X² ≤ X·X².
 * Not covered: the parent 753ac3a1fb98 itself, and sibling 69314fb9243d (balanced Andreev sizes, padding factor four), not built.
 * DMP gloss [S], a reading, not a claim: TickBudget-style bookkeeping (a budget moved across one power or one doubling); no DMP term in the statements.
+
+### 2ai. ParseNatKeep: the parse machine that KEEPS the rest, handing value and rest on as the pair code (council hunt/2026-12-13-0606, run-0604, Entropy)
+
+Need evidence [R]: docs/GAPS.md Q-vetm-006, ParseNat entry (hunt/2026-12-12-1904), quoted: "Still open: a parser that keeps `rest` for a next stage (needs O-ETM-4)"; docs/HOWTO-VETM.md item 6 (pnp/2026-12-13-0543 finding): "the parser that keeps `rest` for a next stage (`vETM/ParseNat.lean` discards it, line 27)". File `vETM/ParseNatKeep.lean`, namespace `VETM` (the hub's `encodePair` and `ComputableInPolyTime` bodies byte for byte as in `TruncPair.lean`, `encodeNat` as in `ParseNat.lean`), PASS sidecar `vETM/ParseNatKeep.lean.check` (33 declarations, axioms propext, Classical.choice, Quot.sound; compiled 2026-12-13 06:13 CET with the judge image). No worker ask. Created with AI assistance.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `keepTM` | three stacks with different alphabets: input `Bool`, output and scratch `Bool ⊕ Bool`; phase R pushes `inl bit` per pair, phase D pushes `inr letter` per rest letter, phase E pours scratch onto output | first vETM machine whose input and output alphabets differ (Bool in, pair code out) |
+| `keepTM_run` | from `bs.flatMap (fun b => [true, b]) ++ [false] ++ rest`, halts with `encodePair (bs, rest)` in exactly `2 * bs.length + 2 * rest.length + 3` steps | exact count |
+| `computableInPolyTime_parseBitsKeep` | `ComputableInPolyTime (fun p => p.1.flatMap (fun b => [true, b]) ++ [false] ++ p.2) encodePair id`, polynomial `2 X + 1` | the raw keep-rest parse |
+| `computableInPolyTime_parseNatKeep` | `ComputableInPolyTime (fun p : ℕ × List Bool => encodeNat p.1 ++ p.2) encodePair (fun p => (Nat.bits p.1, p.2))` | value and rest both handed to a next stage over the hub's pair code |
+| `keep_not_discard` | `encodePair (Nat.bits 1, [true]) ≠ encodePair (Nat.bits 1, [])` (`decide`) | break: not the discard brick `parseTM` |
+
+* Covered: the "keep `rest`" half for ONE self-delimiting code inside one machine, by an outer alphabet change (Bool to `Bool ⊕ Bool`) done by the machine itself. **Not covered:** the stack combinator of O-ETM-4 (a sub-machine run on the head of a stack while `rest` waits across rounds), so a parser for `encodeList e` with an arbitrary element code still needs it; a general outer-alphabet lemma is still not there (this machine carries its own, like TruncPair and BlocksTM). Q-vetm-006 stays open.
+* DMP gloss [S], a reading, not a claim: value and rest leave as one pair, the shape a next ETM stage reads (O-ETM-1, counts add).
+

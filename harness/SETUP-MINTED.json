@@ -1,23 +1,19 @@
 {
- "mint": 85,
- "id": "mint-85-53ab608672f3",
- "previous": "mint-84-925fd16e3da8",
+ "mint": 86,
+ "id": "mint-86-c6bee9a79d1d",
+ "previous": "mint-85-53ab608672f3",
  "kinds": [
-  "RESOLVE",
-  "SHAPE",
-  "WITNESS"
+  "SHAPE"
  ],
- "step": "RESOLVE",
+ "step": "SHAPE",
  "delta": {
-  "+L": 40,
-  "+S": 3,
-  "-L": 3,
-  "-S": 2
+  "+G": 2,
+  "+S": 2
  },
- "kbl_commit": "4ca9b0187bac7f09e95ac88d465bb3c34fd78ff8",
- "minted_at": "2026-12-13T04:21:23+0100",
- "manifest_sha256": "53ab608672f396e584e3aaae004dfd7906b1ced4b436c8d9e35335a173a0ea2e",
- "manifest_atoms": 11151,
+ "kbl_commit": "1e936f7447dc9e4bd3be77dd95043a8d1f3a9785",
+ "minted_at": "2026-12-13T04:36:46+0100",
+ "manifest_sha256": "c6bee9a79d1dc4d4fead06cb35d32f0bd7e466ddde7e59020cbb8a7563d195f8",
+ "manifest_atoms": 11155,
  "manifest_format": 2,
  "checks": [
   {
@@ -54,7 +50,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 4, counted 4"
+   "detail": "state block says 0, counted 0"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -72,7 +68,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "4 sessions since last tidy (session 2026-12-13-0007, 2026-12-13-0007); trigger fires at >= 5"
+   "detail": "0 sessions since last tidy (session 2026-12-13-0425, 2026-12-13-0425); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -711,6 +707,7 @@
   "G:712b78d99f73",
   "G:715a16b7aaf3",
   "G:71e783191565",
+  "G:7283ee14f2fb",
   "G:72c3c6445a1a",
   "G:72ca35afd182",
   "G:72fd07aa2e45",
@@ -771,6 +768,7 @@
   "G:84da4f70a080",
   "G:84f391e3c755",
   "G:854ab3b14443",
+  "G:85748c91d8d8",
   "G:8618627fc50e",
   "G:8628d62ef629",
   "G:86cd0425232b",
@@ -9470,6 +9468,7 @@
   "S:cc6f12239834",
   "S:cc74c155a823",
   "S:cc8772652100",
+  "S:cc87ac4077d1",
   "S:cc8885cf8068",
   "S:cc8903dcfe48",
   "S:cc9942065839",
@@ -10989,6 +10988,7 @@
   "S:fb98d4a950cc",
   "S:fb9c6127c113",
   "S:fba4bba7928c",
+  "S:fba82c22ff89",
   "S:fba97ded48ae",
   "S:fbb7beca2d87",
   "S:fbca226c134a",

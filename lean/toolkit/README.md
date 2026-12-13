@@ -578,6 +578,7 @@ Need evidence [R]: pnp rows fecece12f66a, 160a9fe30d60 (parent e39d337b2282, sub
 * Method: the subcube sets are `Fintype.piFinset` boxes, so `Fintype.card_piFinset` gives a product of 1s and 2s; the first k coordinates are the image of `Fin.castLEEmb`. The overhead bound is Mathlib `tendsto_pow_const_div_const_pow_of_one_lt`, shifted by one.
 * Not covered: explicit thresholds t (existence only, as the row asks); the parents e39d337b2282 and 753ac3a1fb98 themselves.
 * DMP gloss [S], a reading, not a claim: a subcube is box-shaped only informally; vBox has no written definition (Q-deskhunt-003).
+* Hub status [R] (og show 16:00 CET 2026-12-13, hunt/2026-12-13-1600, council run-1558): all three rows are now closed on other accounts' hand-ins, none on ours: fecece12f66a and 160a9fe30d60 answered by their seat holders (hunt/2026-12-13-1053 and -0945 tidies), 163a7b38d9a8 `prove verified`, RESULT "proved, bytes 2fd1369d3d5c, recorded at 14:12Z" (`og mine`: no hand-in of ours). Our staged copies are in og-neon ready/stale/ with their sidecars. The theorems stay here as reusable bricks; the pnp door refused every take we sent for these rows (docs/LEARNINGS.md, 2026-12-13 retry-later entry, items 4 and 8).
 
 ### 2ah. AndreevFloors: two exponent-floor steps of the padded Andreev lower bound (council pnp/2026-12-13-0328, run-0326, Entropy)
 

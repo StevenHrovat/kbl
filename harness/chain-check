@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""harness/chain-check: read-only check of the DMP root chain across the four root repositories (Q-rootchain-007, part b).
+
+  chain-check dmp=PATH gravity=PATH im=PATH cm=PATH          check the held copies (vendor/<name>/ + PIN) in each working copy given
+  chain-check ... --source dmp=GITDIR gravity=GITDIR ...      also check each pinned commit against its source repository
+
+What it checks, from the sources as written (quoted in docs/HOWTO-ROOT-CHAIN.md 1a, dmp 00-preamble.md "The root chain", dmp 4400cce):
+  * direction: "Each is complete in itself, and each depends only on the ones before it, in one direction"; "Nothing ever points
+    back up the chain". DMP holds no root repository; Gravity holds only dmp; IM only dmp and gravity; CM only dmp, gravity, im.
+    A held copy named for the repository itself or a later rung is a FAIL. A vendor folder that is not a root repository is a NOTE
+    (the rule speaks of the root chain only; cm tools/dmp/src/Rules.Vendor.cs calls other dependencies "mint prep").
+  * the pin: "a pin: the source repository, the commit, the version, and a sha256 over its files in ordinal path order" and
+    "A copy that no longer matches its pin is refused by the gate". The hash recipe is the one the rungs' own gates use
+    (gravity and im tools/check-pin.sh; cm DMP-022 in tools/dmp/src/Rules.Vendor.cs): sha256 over every file of the folder except
+    PIN, in ordinal (byte) path order, each as "<relative path>\\n<bytes>". A missing PIN, a missing line, a hash that differs,
+    a VERSION file that differs from the pinned version (as check-pin.sh does), or a pinned source that names another repository
+    than the folder is a FAIL. Held copies inside held copies (vendor/x/vendor/y) are checked the same way.
+  * with --source: "To hold a repository is to carry a byte-for-byte copy of it": the pinned commit must exist in the source
+    repository, and the held folder must equal `git archive <commit>` of it without .github (the copy rule of tools/pin.sh). FAIL else.
+  * diamond: when one rung sees two different pinned commits of the same root repository along its held paths (for example CM's
+    own dmp and the dmp inside CM's im), it is reported DIAMOND, not FAIL: no source read states whether they must agree.
+What it does not do: it downloads nothing, edits nothing, and never runs og. With --source it runs `git cat-file` and
+`git archive` read-only on the given git directories; without it, no subprocess. Python 3 standard library only.
+
+Exit: 0 when nothing failed, 1 on a FAIL, 2 on a usage error. Created with AI assistance."""
+import hashlib, io, os, subprocess, sys, tarfile
+
+RUNGS = ["dmp", "gravity", "im", "cm"]
+fails = 0
+
+
+def say(kind, msg):
+    global fails
+    if kind == "FAIL":
+        fails += 1
+    print(f"{kind:7} {msg}")
+
+
+def folder_hash(folder):
+    paths = []
+    for b, dirs, files in os.walk(folder):
+        for f in files:
+            rel = os.path.relpath(os.path.join(b, f), folder).replace(os.sep, "/")
+            if rel != "PIN":
+                paths.append(rel)
+    h = hashlib.sha256()
+    for rel in sorted(paths, key=lambda p: p.encode()):
+        h.update(rel.encode() + b"\n")
+        with open(os.path.join(folder, rel), "rb") as fh:
+            h.update(fh.read())
+    return h.hexdigest()
+
+
+def read_pin(path):
+    pin = {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            parts = line.rstrip("\r\n").split("\t")
+            if len(parts) == 2 and parts[0]:
+                pin[parts[0]] = parts[1].strip()
+    return pin
+
+
+def archive_files(gitdir, commit):
+    """name -> bytes of `git archive commit`, without .github (the tools/pin.sh copy rule)."""
+    raw = subprocess.run(["git", "-C", gitdir, "archive", commit], capture_output=True, check=True).stdout
+    out = {}
+    with tarfile.open(fileobj=io.BytesIO(raw)) as t:
+        for m in t.getmembers():
+            if m.isfile() and not (m.name == ".github" or m.name.startswith(".github/")):
+                out[m.name] = t.extractfile(m).read()
+    return out
+
+
+def disk_files(folder):
+    out = {}
+    for b, dirs, files in os.walk(folder):
+        for f in files:
+            rel = os.path.relpath(os.path.join(b, f), folder).replace(os.sep, "/")
+            if rel != "PIN":
+                with open(os.path.join(folder, rel), "rb") as fh:
+                    out[rel] = fh.read()
+    return out
+
+
+def check_holder(rung, folder, label, sources, seen):
+    """Check the vendor/ folders of `folder`, which is (a copy of) repository `rung`."""
+    vend = os.path.join(folder, "vendor")
+    allowed = RUNGS[:RUNGS.index(rung)]
+    if not os.path.isdir(vend):
+        if allowed:
+            say("FAIL", f"{label}: no vendor/ folder, but {rung} holds {', '.join(allowed)} (the root chain)")
+        else:
+            say("OK", f"{label}: DMP holds no root repository (\"DMP stands singular. It depends on nothing.\")")
+        return
+    names = sorted(d for d in os.listdir(vend) if os.path.isdir(os.path.join(vend, d)))
+    for name in names:
+        sub = os.path.join(vend, name)
+        where = f"{label}/vendor/{name}"
+        if name not in RUNGS:
+            say("NOTE", f"{where}: not a root repository; not checked against the chain")
+            continue
+        if name not in allowed:
+            say("FAIL", f"{where}: {rung} may hold only {', '.join(allowed) or 'nothing'}; this points back up the chain")
+            continue
+        pinf = os.path.join(sub, "PIN")
+        if not os.path.isfile(pinf):
+            say("FAIL", f"{where}: no PIN")
+            continue
+        pin = read_pin(pinf)
+        missing = [k for k in ("source", "commit", "version", "sha256") if not pin.get(k)]
+        if missing:
+            say("FAIL", f"{where}/PIN has no {', '.join(missing)} line")
+        src = pin.get("source", "").rstrip("/")
+        if src and src.rsplit("/", 1)[-1].lower().removesuffix(".git") != name:
+            say("FAIL", f"{where}: folder name {name} but the PIN source is {src}")
+        actual = folder_hash(sub)
+        if actual != pin.get("sha256", "").lower():
+            say("FAIL", f"{where}: no longer matches its PIN (pinned {pin.get('sha256', '?')}, found {actual})")
+        else:
+            say("OK", f"{where} = {src} @ {pin.get('commit', '?')[:12]} (version {pin.get('version', '?')}), sha256 matches")
+        vf = os.path.join(sub, "VERSION")
+        if os.path.isfile(vf):
+            v = open(vf, encoding="utf-8").read().strip()
+            if v != pin.get("version", ""):
+                say("FAIL", f"{where}/VERSION says {v} but the PIN says {pin.get('version', '?')}")
+        if name in sources and pin.get("commit"):
+            gd, c = sources[name], pin["commit"]
+            r = subprocess.run(["git", "-C", gd, "cat-file", "-t", c], capture_output=True, text=True)
+            if r.stdout.strip() != "commit":
+                say("FAIL", f"{where}: pinned commit {c[:12]} not found in the source {gd}")
+            else:
+                a, d = archive_files(gd, c), disk_files(sub)
+                if a == d:
+                    say("OK", f"{where}: byte for byte git archive {c[:12]} of the source ({len(d)} files)")
+                else:
+                    diff = sorted(set(a) ^ set(d)) + sorted(k for k in set(a) & set(d) if a[k] != d[k])
+                    say("FAIL", f"{where}: differs from git archive {c[:12]} of the source ({len(diff)} paths, first: {diff[:3]})")
+        seen.setdefault(name, set()).add((pin.get("commit", "?")[:12], pin.get("version", "?"), where))
+        check_holder(name, sub, where, sources, seen)
+
+
+def main(argv):
+    given, sources, mode = {}, {}, None
+    for a in argv:
+        if a == "--source":
+            mode = "src"
+            continue
+        if "=" not in a or a.split("=", 1)[0] not in RUNGS:
+            print(__doc__)
+            return 2
+        k, v = a.split("=", 1)
+        (sources if mode == "src" else given)[k] = v
+    if not given:
+        print(__doc__)
+        return 2
+    for rung in RUNGS:
+        if rung not in given:
+            continue
+        seen = {}
+        check_holder(rung, given[rung], rung, sources, seen)
+        for name, pins in sorted(seen.items()):
+            commits = {c for c, _, _ in pins}
+            if len(commits) > 1:
+                detail = "; ".join(f"{w} @ {c} (v{v})" for c, v, w in sorted(pins, key=lambda p: p[2]))
+                say("DIAMOND", f"{rung} sees {len(commits)} pinned commits of {name}: {detail}")
+    print(f"chain-check: {fails} failing")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

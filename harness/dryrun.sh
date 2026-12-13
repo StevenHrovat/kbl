@@ -139,6 +139,23 @@ python3 $PT/harness/pin-check --copy demo=$PT/copy.bin >/dev/null; ok $? 1 "(p2)
 printf 'EK y OVER E0 @other HASH <not-computed> {\n}\n' > $PT/layers/x/ek2.pdl
 python3 $PT/harness/pin-check >/dev/null; ok $? 1 "(p3) Ek over an undeclared E0 token: exit 1"
 echo "NOTE real tree: $(python3 $HERE/pin-check | tail -1)"
+echo; echo "## 5f. chain-check on scratch repos: a held copy that matches its pin passes, a changed copy fails, DMP holding a later rung fails, a diamond is reported not failed (Q-rootchain-007 b)"
+CT=$T/chain; mkdir -p $CT/dmp $CT/grav/vendor/dmp $CT/cm/vendor/dmp $CT/cm/vendor/im/vendor/dmp
+chash(){ ( cd "$1" && export LC_ALL=C && { find . -type f ! -path ./PIN -print0 | sort -z | while IFS= read -r -d '' f; do printf '%s\n' "${f#./}"; cat "$f"; done; } | sha256sum | cut -c1-64 ); }
+cpin(){ printf 'source\thttps://example.invalid/%s\ncommit\t%s\nversion\t%s\nsha256\t%s\n' "$2" "$3" "$4" "$(chash $1)" > $1/PIN; }
+printf '1\n' > $CT/dmp/VERSION; printf 'rule\n' > $CT/dmp/00.md
+cp $CT/dmp/* $CT/grav/vendor/dmp/; cpin $CT/grav/vendor/dmp dmp aaaa 1
+python3 $HERE/chain-check dmp=$CT/dmp gravity=$CT/grav >/dev/null; ok $? 0 "(c1) held copy matches its pin, DMP holds nothing: exit 0"
+printf 'changed\n' >> $CT/grav/vendor/dmp/00.md
+python3 $HERE/chain-check gravity=$CT/grav >/dev/null; ok $? 1 "(c2) changed held copy: exit 1"
+mkdir -p $CT/dmp/vendor/gravity; printf 'x\n' > $CT/dmp/vendor/gravity/f; cpin $CT/dmp/vendor/gravity gravity bbbb 0
+python3 $HERE/chain-check dmp=$CT/dmp >/dev/null; ok $? 1 "(c3) DMP holds gravity (points back up the chain): exit 1"
+printf '1\n' > $CT/cm/vendor/dmp/VERSION; cpin $CT/cm/vendor/dmp dmp aaaa 1
+printf '0\n' > $CT/cm/vendor/im/vendor/dmp/VERSION; cpin $CT/cm/vendor/im/vendor/dmp dmp cccc 0; cpin $CT/cm/vendor/im im dddd 1
+python3 $HERE/chain-check cm=$CT/cm > $CT/c4.txt; ok $? 0 "(c4) two pinned dmp commits inside cm: exit 0"
+ok "$(grep -c '^DIAMOND cm sees 2 pinned commits of dmp' $CT/c4.txt)" 1 "(c4) the diamond is reported"
+ok "$(grep -cE "subprocess.run\(\[\"git\", \"-C\", gd, \"(cat-file|archive)\"|subprocess.run\(\[\"git\", \"-C\", gitdir, \"archive\"" $HERE/chain-check)" 2 "(c5) chain-check's only subprocesses are read-only git cat-file / archive"
+ok "$(grep -c "og-neon\|\"og\"" $HERE/chain-check)" 0 "(c6) chain-check never runs og"
 echo; echo "## 6. pace from the real logs, onto a COPY of STATE.md (the real STATE.md is not touched)"
 cp "$CR/STATE.md" $T/STATE.md
 COUNCIL_SESSIONS=$REAL $C pace --state $T/STATE.md

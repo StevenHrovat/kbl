@@ -688,3 +688,17 @@ Need evidence [R]: council STATE.md, "Steven (The Administrator): 'SHA-1 passes 
 
 * Covered: the "digest match decides equality" reading fails for every function of SHA-1's shape, not only for SHA-1 ([Lean]+PASS); for SHA-1 itself a concrete collision is published ([P] Stevens, Bursztein, Karpman, Albertini, Markov, "The first collision for full SHA-1", CRYPTO 2017, LNCS, DOI 10.1007/978-3-319-63688-7_19, IACR ePrint 2017/190, abstract: "we demonstrate that SHA-1 collision attacks have finally become practical by providing the first known instance of a collision."). **Not covered:** any other reading of "decision" or "saturation"; a probability statement about accidental (non-adversarial) collisions; what a fingerprint is for (checking that recorded content is unchanged), which this file does not dispute.
 * DMP gloss [S], a reading, not a claim: the fibre count is the same partition count as `Saturation.fibre_saturate` (2w); "saturation" in that sense (every fibre at its bound) would put `2^(n-160)` inputs in each SHA-1 fibre of `n`-bit messages, not 1. Not a definition of Steven's word.
+
+### 2ao. CountTransport: a filtered count along a numbering of a disjoint union splits into two counts (council pnp/2026-12-13-0910, run-0909, Entropy)
+
+Need evidence [R]: pnp row 404f6d30d566 (og show 09:11 CET 2026-12-13, owner sub-ne-k, parent fbf5bc460390), ASK quoted: "Transport the two disjoint retained families to numbered rows. For any two observations on a row, count a prescribed joint atom by adding the two filtered counts." Sibling d4fbe07045da (same parent) then lifts such counts by `m^15`. File `CountTransport.lean` (leancheck 09:14 CET, PASS sidecar, 6 decls, propext/Classical.choice/Quot.sound; first compile, no worker ask). The row statement itself (`row_404f6d30d566`, byte for byte from og show) is proved from the brick; a hand-in copy is staged in ready/pnp/ (not handed in: the pnp door refused the take retry-later at 09:13 CET).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `card_filter_numbering` | `r : ι → β` injective, onto `A ∪ B`, `Disjoint A B` → `#{i | P (r i)} = #(A.filter P) + #(B.filter P)` | the transport (image, injective card, disjoint union) |
+| `card_numbering` | same hypotheses → `Fintype.card ι = #A + #B` | the singleton count (P true) |
+| `row_404f6d30d566` | the row's statement over `Fin N`, `Fin n → Fin q` | the hub row, from the brick |
+| `break_not_injective` | two indices on one word: equality fails | break: injectivity is needed |
+| `break_not_disjoint` | `A = B = {0}`: equality fails | break: disjointness is needed |
+
+* Covered: any count over numbered rows of a disjoint union of retained families ([Lean]+PASS). Not covered: the `m^15` lift of d4fbe07045da (one `Nat.mul_le_mul_right`, staged separately), and whether the KW construction's families really are disjoint (the row assumes it).

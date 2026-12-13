@@ -82,3 +82,4 @@ CHECK: RootChainUses (council run-0620, pnp/2026-12-13-0621, leancheck 06:25 CET
 CHECK: FstPair (council run-0725, pnp/2026-12-13-0725, leancheck 07:30 CET): compiled, sidecar PASS decls=35, axioms propext/Classical.choice/Quot.sound
 CHECK: SndPair (council run-0820, pnp/2026-12-13-0822, leancheck 08:27 CET): compiled, sidecar PASS decls=55, axioms propext/Classical.choice/Quot.sound
 CHECK: HashFibre (council run-0850, hunt/2026-12-13-0851, leancheck 08:55 CET): compiled, sidecar PASS decls=8, axioms propext/Classical.choice/Quot.sound
+CHECK: CountTransport (council run-0909, pnp/2026-12-13-0910, leancheck 09:14 CET): compiled, sidecar PASS decls=6, axioms propext/Classical.choice/Quot.sound

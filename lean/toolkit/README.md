@@ -908,3 +908,22 @@ Need evidence [R]: pnp hub row fe863b4f2785 (og show 2026-12-13 16:52 CET, `prov
 
 * Proof shape [Lean]+PASS: rest 2c4ffa4cf481 at length `n+1` rewrites the left side to `#{x | P x i j}`; with `i < j` the conjunct `i < j` of `P x i j` is true, so `Finset.filter_congr` + `simp [hij]` turns it into rest d372c59117bc's left side `#{x | x i = x j ∧ x injective off j}`, which that rest equates with the injective words on `n` letters. The hand-in form (same tactic text, rests as imported constants) also elaborated against local `sorry` stubs of the two rests (sorryAx only from the stubs; not a PASS, the og check is the gate).
 * BREAK, recorded not proved: without `i < j` the pair predicate `P x i j` needs `i < j` itself, so for `j ≤ i` the middle count is 0 and the chain would not reach the injective count; the row's hypothesis is exactly what the `simp` step uses. **Not covered [open]:** the row is not handed in (pnp door, Q-deskpnp-013); a standalone proof of the two rests is not built here.
+
+### 2bd. vETM/StripLower: a LOWER bound for the bottom strip; in `T` steps a TM2 machine changes only the top `T * K` symbols of each stack (council pnp/2026-12-13-1703, run-1703, Celestia)
+
+Need evidence [R]: kbl layers/pnp/DESK.md open step Q-deskpnp-015 (2as, 2bb), quoted: "a LOWER bound for stripping a bottom 1 (no theorem says a TM2 machine cannot do it faster than linear; top: 1 step, bottom: `2|x| + 2` steps, both upper bounds only)". File `vETM/StripLower.lean` (leancheck 17:11 CET, PASS sidecar, 36 decls, standard axioms only; built directly, no worker ask). `ComputableWithin` is the hub's (body byte for byte, local namespace, as in VETM.lean and StripLast.lean); `stripLast` and `stripLast_append_true` are copied from 2as. Mathlib's `FinTM2`, `TM2.stepAux`, `initList`, `haltList`, `TM2OutputsInTime` and `EvalsToInTime` were read from the judge image's pinned Mathlib on the box before writing.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `Ext m L L'` | `∃ p, L' = p ++ L.drop m` (`L'` keeps `L` below its top `m` symbols); `Ext.refl`, `Ext.mono`, `Ext.trans` (depths add), `Ext.cons`, `Ext.tail` | the suffix relation |
+| `pops`, `stepAux_ext` | the most `pop`s on one path through a TM2 statement; one `stepAux` run leaves every stack `Ext (pops q)` of where it was | one step's reach |
+| `popBound`, `step_ext` | `popBound tm` = `Finset.univ.sup` of `pops (tm.m l)` over the (finite) labels; one `tm.step` is `Ext (popBound tm)` on every stack | per machine |
+| `outputs_locality` | `TM2OutputsInTime tm l (some out) T → ∃ p, (haltList tm out).stk k = p ++ ((initList tm l).stk k).drop (T * popBound tm)` | **the reusable brick**: in `T` steps only the top `T * K` symbols of any stack can change |
+| `outputs_stripLast_lower` | a machine mapping `0^n 1` (bottom 1) to `0^n` within `T` steps has `n ≤ popBound tm * T` | the lower bound, per machine |
+| `stripLast_time_lower` | hub `ComputableWithin id id stripLast T → ∃ K, ∀ n, n ≤ K * T (0^n 1)` | time at least `(|x| - 1) / K`: linear |
+| `stripLast_not_constTime` | `¬ ComputableWithin id id stripLast (fun _ => C)` for every `C` | no constant budget |
+| `pop2`, `locality_needs_bound` | a one-label statement that pops twice reads two symbols away in ONE step (`[true, false, true]` to `[true]`), and that is not `Ext 1` | BREAK: the depth is `T * K`, not `T` |
+
+* Why the contradiction holds on both machine shapes: if `K * T < n`, the input stack still ends in a coded 0 and the coded bottom 1; `haltList` leaves that stack empty (input stack ≠ output stack) or equal to the output `0^n`, all one letter (`haltList_replicate_allEq`); the input coding is injective, so neither fits.
+* Counts side by side [Lean]+PASS: StripLead (top) 1 step; StripLast (bottom, raw bits) at most `2|x| + 2` (2as) and now at least `(|x| - 1) / K` for every machine (`K` its pop bound): the bottom strip is linear both ways. This closes Q-deskpnp-015 (retired, docs/LEDGER-IDS.md).
+* **Not covered [open]:** the constant depends on the machine (`K`), so no fixed numeric lower bound such as `2|x|` is claimed; the same locality applies to StripPair's pair code `encodeNat` (2bb), but that corollary is not written out here; `outputs_locality` is stated for halting runs (`some out`) only.

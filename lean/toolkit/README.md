@@ -607,3 +607,18 @@ Need evidence [R]: docs/GAPS.md Q-vetm-006, ParseNat entry (hunt/2026-12-12-1904
 * Covered: the "keep `rest`" half for ONE self-delimiting code inside one machine, by an outer alphabet change (Bool to `Bool ⊕ Bool`) done by the machine itself. **Not covered:** the stack combinator of O-ETM-4 (a sub-machine run on the head of a stack while `rest` waits across rounds), so a parser for `encodeList e` with an arbitrary element code still needs it; a general outer-alphabet lemma is still not there (this machine carries its own, like TruncPair and BlocksTM). Q-vetm-006 stays open.
 * DMP gloss [S], a reading, not a claim: value and rest leave as one pair, the shape a next ETM stage reads (O-ETM-1, counts add).
 
+
+### 2aj. RootChainUses: a cycle of `USES` side edges changes nothing a layer sees, under PDL 3.6's one-hop reading (council pnp/2026-12-13-0621, run-0620, Entropy)
+
+Need evidence [R]: not a hub row; kbl docs/GAPS.md row Q-rootchain-002 ("design choice; a model of the rule can be stated in Lean") and docs/HOWTO-ROOT-CHAIN.md section 5 item 2 ("Whether `USES` ... may form cycles. Not stated."). Model source quoted: docs/PDL-v0.md line 135 ("A second HML's Ek is visible only if *L* names it (`USES`, section 4.3)"), itself [R]. File `RootChainUses.lean`, leancheck 06:25 CET 2026-12-13 (sidecar stamp), PASS sidecar decls=12, axioms propext/Quot.sound.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `visible` | `e0 ∪ ek l ∪ {t | ∃ m, uses l m ∧ t ∈ ek m}` | the one-hop reading of PDL line 135, a plain set for any `USES` relation |
+| `visible_local` | `(∀ m, u l m ↔ u' l m) → visible e0 ek u l = visible e0 ek u' l` | what a layer sees depends only on its own `USES` edges |
+| `visible_addEdge_other` | `l ≠ a → visible e0 ek (addEdge u a b) l = visible e0 ek u l` | an edge starting elsewhere (e.g. the one closing a cycle) changes nothing for `l` |
+| `visible_cycle_eq` | the two-layer cycle `a ⇄ b` gives `a` the same view as `a → b` alone | the cycle case |
+| `one_hop_ne_transitive` | on `chain3` (0 → 1 → 2): `2 ∈ visibleT … 0 ∧ 2 ∉ visible … 0` | break: one-hop and transitive (`Relation.TransGen`) readings really differ |
+
+* Covered: for the `USES` half of Q-rootchain-002, acyclicity is not needed for what a layer sees to be well defined, under the one-hop reading. **Not covered:** whether `USES` should be acyclic (a rule choice, Steven's), the transitive reading's consequences beyond the break example, and Ek-extends-Ek (PDL 9.13d), where an override order along parents would need a well-founded parent relation; no such mechanism exists in PDL-v0. Q-rootchain-002 stays open.
+* DMP gloss [S], a reading, not a claim: one door per layer; a side edge only lets a layer look, it routes nothing through another layer.

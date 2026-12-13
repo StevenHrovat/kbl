@@ -719,3 +719,20 @@ Need evidence [R]: kbl docs/proposals/P-005-e0-identity-chain.md part 3 (D-E0.3)
 | `val_not_injective` | plain binary value (no marker, leading zeros allowed) is not injective: `[]`, `[false]` ↦ `0` | break: without the leading 1 the code collapses; a leading 0 carries no value |
 
 * Covered: in the numeral reading, stripping a leading 1 loses nothing (it is a bijection) and "1" is the unique base whose tail is empty; the no-leading-1 case is exactly `0`; dropping a leading 0 keeps a number's value but merges strings (`val_not_injective`), so for a string such as a git hash prefix (council 05d0674 → 5d0674) the 0 is content ([Lean]+PASS). **Not covered:** P-005's seven tokens (they are names, not numerals; as strings only "1=0" and "1!" begin with the character 1), what E0, R0 or "remit" mean, and any hashing beyond this one code.
+
+### 2aq. vETM/StripLead: the E0 strip step costs one TM2 step when the leading 1 is on top (council pnp/2026-12-13-1013, run-1010, Entropy)
+
+Need evidence [R]: kbl docs/proposals/P-005-e0-identity-chain.md part 3 (D-E0.3), quoted: "The base step strips a leading 1 down to "1"", plus its open line on tokens with no leading 1. 2ap (LeadOne) checked the numeral reading as a bijection; this entry asks pnp's question of the same step, its COST in pnp's smallest unit (one TM2 step, council STATE.md "smallest unit" ask, pnp line run-0909). File `vETM/StripLead.lean` (leancheck 10:15 CET, PASS sidecar, 25 decls, standard axioms only; second compile, no worker ask). Strings are most-significant bit first here, so the leading 1 is the head of the list and the top of the stack. `ComputableWithin` and `ComputableInPolyTime` are the hub's (bodies byte for byte, local namespace, as in VETM.lean); `withLead`, `bits_withLead`, `exists_withLead` are copied from 2ap.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `stripLead` | `true :: l ↦ l`; every other string unchanged | the strip step, total |
+| `stripTM` | one stack, one statement block: pop, push back a popped `false`, reset, halt | the machine |
+| `computableWithin_stripLead` | `ComputableWithin id id stripLead (fun _ => 1)` | the strip costs 1 TM2 step for every input |
+| `computableInPolyTime_stripLead` | hub `ComputableInPolyTime` with the constant polynomial `C 1` | the strip is poly-time, cost independent of length |
+| `msb`, `stripLead_msb` | `msb n = (Nat.bits n).reverse`; for `0 < n`, `stripLead (msb n) = ((Nat.bits n).dropLast).reverse` | joins 2ap's `strip` read MSB first |
+| `stripLead_one` | `stripLead (msb 1) = []` | base case: "1" strips to the empty string |
+| `stripLead_eq_self_iff` | `stripLead l = l ↔ l.head? ≠ some true` | strings with no leading 1 are exactly the fixed points (a chosen rule) |
+| `stripLead_not_injective`, `stripLead_injOn` | not injective on all strings (`[true]`, `[]` ↦ `[]`); injective on strings that start with 1 | break: off the image the strip forgets the marker |
+
+* Covered: with the leading 1 on top, the E0 strip step is one TM2 step, a constant, so it adds a constant to any vETM chain (`computableWithin_comp`), and it stays clean (injective) exactly on strings that start with 1 ([Lean]+PASS). The identity-off-the-image rule is one choice that makes the machine total; P-005 leaves that rule open and this file does not settle it. **Not covered [open]:** the cost when the leading 1 is at the bottom of the stack, as in the hub's `encodeNat` (Mathlib `Nat.bits`, least-significant bit first; there the leading 1 is the last symbol): no machine and no bound here. P-005's seven tokens are names, not bit strings; what E0, R0 or "remit" mean is not touched.

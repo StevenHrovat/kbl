@@ -179,7 +179,7 @@ These lists carry ids already and are the natural day-to-day menu of the desks. 
 | rdhunt (Q-rdhunt-nnn) | layers/rd/hunt-hd-aspirin-chlorate.md, Open steps | 28 | rd / hunt | PMID/PMC/DOI + quote; a witnessed "no" is a result |
 | efflux (Q-efflux-nnn) | layers/rd/hd-efflux-paths-fleet-draft.md, section 8 | 9 | rd | PMID/PMC/DOI + quote |
 | cdkn1a (Q-cdkn1a-nnn) | layers/rd/papers/HD-CDKN1A-APPROACH.md, section 5 | 6 | rd | PMID/PMC/DOI + quote |
-| deskrd, deskhunt, deskpnp (Q-desk*-nnn) | the state block of each layers/<desk>/DESK.md | 6 / 11 / 11 | the desk itself | the desk's own counted state (odp status, og show) |
+| deskrd, deskhunt, deskpnp (Q-desk*-nnn) | the state block of each layers/<desk>/DESK.md | 7 / 10 / 12 (counted pnp/2026-12-13-1013: distinct tokens in each DESK.md) | the desk itself | the desk's own counted state (odp status, og show) |
 | charter, design0, pdl, hdesign | docs/CHARTER.md section 7, docs/DESIGN-v0.md section 5, docs/PDL-v0.md section 9, harness/DESIGN.md | 16 / 3 / 16 / 5 | council | Steven's sentence or a file read |
 
 ## Notes for whoever keeps this file

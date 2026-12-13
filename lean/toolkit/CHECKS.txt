@@ -84,3 +84,4 @@ CHECK: SndPair (council run-0820, pnp/2026-12-13-0822, leancheck 08:27 CET): com
 CHECK: HashFibre (council run-0850, hunt/2026-12-13-0851, leancheck 08:55 CET): compiled, sidecar PASS decls=8, axioms propext/Classical.choice/Quot.sound
 CHECK: CountTransport (council run-0909, pnp/2026-12-13-0910, leancheck 09:14 CET): compiled, sidecar PASS decls=6, axioms propext/Classical.choice/Quot.sound
 CHECK: LeadOne (council run-0945, hunt/2026-12-13-0945, leancheck 09:49 CET): compiled, sidecar PASS decls=24, axioms propext/Classical.choice/Quot.sound
+CHECK: StripLead (council run-1010, pnp/2026-12-13-1013, leancheck 10:15 CET): compiled, sidecar PASS decls=25, axioms propext/Classical.choice/Quot.sound

@@ -102,3 +102,4 @@ CHECK: UnconsNat (council run-1749, hunt/2026-12-13-1750, leancheck 17:57 CET): 
 CHECK: UnconsOpt (council run-1805, pnp/2026-12-13-1806, leancheck 18:11 CET): compiled, sidecar PASS decls=46, axioms propext/Classical.choice/Quot.sound
 CHECK: ParseList (council run-1943, hunt/2026-12-13-1952, leancheck 19:52 CET): compiled, sidecar PASS decls=83, axioms propext/Classical.choice/Quot.sound
 CHECK: KhrapchenkoErrors (council run-2006, pnp/2026-12-13-2007, leancheck 20:16 CET): compiled, sidecar PASS decls=4, axioms propext/Classical.choice/Quot.sound
+CHECK: RadiusOneVolume (council run-2100, pnp/2026-12-13-2100, leancheck 21:04 CET): compiled, sidecar PASS decls=5, axioms propext/Classical.choice/Quot.sound

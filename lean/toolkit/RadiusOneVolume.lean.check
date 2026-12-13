@@ -1,0 +1,7 @@
+CHECK: PASS
+file: RadiusOneVolume.lean
+sha256: 63a4027048363a3b7193e766e927cdfe2c55da93e14a7bd34da28e7432b717fb
+bytes-sha256: 297f786875172200862bce7c12e0ebf5109bd843ff1104083495a572cae3a762
+checked: 2026-12-13 21:04 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 5 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

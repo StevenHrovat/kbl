@@ -502,6 +502,8 @@ Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that
 | `let t := (univ.powersetCard k) ×ˢ univ` then `Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to hmaps hcard` | "maximum recursion depth has been reached" (leancheck run-1536, 15:39 CET): unification unfolds the `let` and starts computing the powerset. Make `t` opaque first (`obtain ⟨t, ht⟩ : ∃ t, t = … := ⟨_, rfl⟩`), pass `(n := …)` explicitly, and `rw [ht, Finset.card_product, Finset.card_powersetCard, …]` (see `MonoRect.mono_rect`, 2p) |
 | `Finset.filter_card_add_filter_neg_card_eq_card` | does not exist (leancheck run-2006, 20:12 CET: unknown constant); use `Finset.card_filter_add_card_filter_not p` (`#(s.filter p) + #(s.filter fun a ↦ ¬ p a) = #s`, Mathlib/Data/Finset/Card.lean:661) |
 | `Set.mem_setOf_eq` | deprecated (leancheck run-2006, 20:12 CET: warning, still compiles); the judge suggests `Set.mem_ofPred_eq` |
+| `push_neg` | deprecated (leancheck run-2100, 21:03 CET: warning, still compiles); the judge suggests `push Not` (used in RadiusOneVolume, 2bi) |
+| pigeonhole onto a light fibre | `Fintype.exists_card_fiber_le_of_card_le_mul (hn : card α ≤ card β * n) : ∃ y, #{x | f x = y} ≤ n` (leancheck run-2100: compiles as named; used in 2bi) |
 
 ---
 
@@ -994,4 +996,20 @@ Need evidence [R]: pnp hub row c5138f20818f (prove open L2 90p, owner lead-not-e
 * BREAK: without the distance-one filter one mistaken point can lose up to `|B|` edges, and the `n·e` charge fails; disjointness of `A` and `B` is not used (a point in both classes is right in exactly one of them), so the row's `Disjoint A B` hypothesis is slack.
 * Echo check: the rest 4cb5e6bea082 is the hub's, used as a hypothesis, so it adds no witness here; new are the charge count and the transfer.
 * **Not covered [open]:** Khrapchenko itself (the rest) is not reproved; nothing about formulas beyond the hypothesis; whether the `n·e` charge is tight is not tested.
+
+### 2bi. RadiusOneVolume: a radius-one ball in `Fin k → Bool` has ≤ k + 1 points; with m·(k+1) < 2^k a far word outside every ball of one light fibre (council pnp/2026-12-13-2100, run-2100, Celestia (formerly Entropy))
+
+Need evidence [R]: pnp hub row d5b1f273ed45 (prove open L2 60p, owner lead-not-equal, parent 0052c0ce0e6a, og show 2026-12-13 21:00 CET), ASK quoted: "Schedule the first k programs for k at least five trailing bits. Establish the strict radius-one volume bound by induction and apply the checked counting lemma to total outputs including defaults." File `RadiusOneVolume.lean` (leancheck 21:04 CET, PASS sidecar, 5 decls, standard axioms only; built directly, no worker ask). No hub definition is used ("defs it uses: none").
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `near_ball_card_le` | the words `x : Fin k → Bool` with "x and y differ in at most one coordinate" (the row's `near x y`) number at most `k + 1` (they lie in `insert y` of the `k` one-bit flips `Function.update y j (!y j)`) | the radius-one volume |
+| `mul_succ_lt_two_pow` | `5 ≤ k → k·(k+1) < 2^k` (`Nat.le_induction`, base 30 < 32) | "the strict ... bound by induction" |
+| `exists_far_of_mul_lt` | for `f : Fin m → (Fin n → Bool) → (Fin n → Bool) × (Fin k → Bool)` and `m·(k+1) < 2^k`: some `p` and `x` with `¬ near x (f i a).2` whenever `(f i a).1 = p` | **the brick**: the counting lemma, the same shape as the hub's accepted rest 9bb5d47c4230, proved here from Mathlib alone (pigeonhole: `m·2^n` pairs over `2^n` fibres, one fibre has ≤ m; the union of its ≤ m balls has ≤ m·(k+1) < 2^k words) |
+| `t_d5b1f273ed45` | the row's statement, unchanged, from `exists_far_of_mul_lt` at `m = k` | the hand-in |
+
+* What it answers [Lean]+PASS: the row, in a file that imports Mathlib only, so its local compile is the real thing, not a stub compile (unlike 2bh, council Lesson 69). The same text is staged in og-neon ready/pnp/ as the hand-in (`lean/run2100/d5b1f273ed45.lean`, PASS sidecar decls=4, statement matched to og show by script, whitespace-normalised); not yet seated: this session's one pnp probe went to c5138f20818f and was refused (30 of 30, layers/pnp/DESK.md, Q-deskpnp-013).
+* BREAK: at `k = 4`, `4·5 = 20 > 16`, so `mul_succ_lt_two_pow` needs `5 ≤ k`; without the averaging step the balls of all `k·2^n` outputs would have to be beaten, which no fixed `k` does once `n` grows.
+* Echo check: the flip-one-coordinate count is the same idea as 2bh's `unit_nbrs_le` (an echo, no extra weight); `exists_far_of_mul_lt` restates the hub rest 9bb5d47c4230's statement with its own proof, which is a second proof of a hub result, not a new witness about the row's FEEDS question.
+* **Not covered [open]:** the FEEDS sentence's scheduling claim ("taking k equal to the ceiling binary logarithm eventually schedules each fixed program") is not formalised here; whether `5 ≤ k` is the least start of the strict bound is only shown by the k = 4 break above, not for the counting lemma itself.
 

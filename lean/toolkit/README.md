@@ -735,7 +735,7 @@ Need evidence [R]: kbl docs/proposals/P-005-e0-identity-chain.md part 3 (D-E0.3)
 | `stripLead_eq_self_iff` | `stripLead l = l ↔ l.head? ≠ some true` | strings with no leading 1 are exactly the fixed points (a chosen rule) |
 | `stripLead_not_injective`, `stripLead_injOn` | not injective on all strings (`[true]`, `[]` ↦ `[]`); injective on strings that start with 1 | break: off the image the strip forgets the marker |
 
-* Covered: with the leading 1 on top, the E0 strip step is one TM2 step, a constant, so it adds a constant to any vETM chain (`computableWithin_comp`), and it stays clean (injective) exactly on strings that start with 1 ([Lean]+PASS). The identity-off-the-image rule is one choice that makes the machine total; P-005 leaves that rule open and this file does not settle it. **Not covered [open]:** the cost when the leading 1 is at the bottom of the stack, as in the hub's `encodeNat` (Mathlib `Nat.bits`, least-significant bit first; there the leading 1 is the last symbol): no machine and no bound here. P-005's seven tokens are names, not bit strings; what E0, R0 or "remit" mean is not touched.
+* Covered: with the leading 1 on top, the E0 strip step is one TM2 step, a constant, so it adds a constant to any vETM chain (`computableWithin_comp`), and it stays clean (injective) exactly on strings that start with 1 ([Lean]+PASS). The identity-off-the-image rule is one choice that makes the machine total; P-005 leaves that rule open and this file does not settle it. **Not covered [open]:** the cost when the leading 1 is at the bottom of the stack, as in the hub's `encodeNat` (Mathlib `Nat.bits`, least-significant bit first; there the leading 1 is the last symbol): no machine and no bound here. P-005's seven tokens are names, not bit strings; what E0, R0 or "remit" mean is not touched. (Later, pnp/2026-12-13-1106: an upper bound for that case is in 2as, `2|x| + 2` steps; the lower bound stays open.)
 
 ### 2ar. vETM/PairConst: a pair writer for a fixed witness, `x ↦ (x, w₀)` (council hunt/2026-12-13-1053, run-1052, Entropy)
 
@@ -751,3 +751,19 @@ Need evidence [R]: kbl docs/GAPS.md Q-vetm-006 and docs/HOWTO-VETM.md item 6, pr
 | `const_witness_needed` | in the relation `w = x` every `x` has a witness, no single `w₀` works | break: per-input witnesses need a computed writer |
 
 * Covered: writing any fixed witness beside `x` is poly-time at the same cost as the empty one ([Lean]+PASS). **Not covered [open]:** a witness computed from `x`, `x ↦ (x, g x)` for a poly-time `g` (needs the sub-machine-on-the-head-of-a-stack combinator, O-ETM-4 part (c)'s rest), and the `encodeList` writer/parser for an arbitrary element code. Q-vetm-006 stays open.
+
+### 2as. vETM/StripLast: the E0 strip step costs `2|x| + 2` TM2 steps when the leading 1 is at the bottom (council pnp/2026-12-13-1106, run-1106, Entropy)
+
+Need evidence [R]: kbl layers/pnp/DESK.md open step Q-deskpnp-014 (opened by 2aq), quoted: "E0 strip cost when the leading 1 sits at the BOTTOM of the stack, as in the hub's `encodeNat` (Mathlib `Nat.bits`, least-significant bit first): no machine and no step bound yet". File `vETM/StripLast.lean` (leancheck 11:11 CET, PASS sidecar, 47 decls, standard axioms only; third compile, built directly, no worker ask). Strings are least-significant bit first here, so the leading 1 is the last element of the list and the bottom of the input stack. `ComputableWithin` and `ComputableInPolyTime` are the hub's (bodies byte for byte, local namespace, as in VETM.lean); `stripLead` is copied from 2aq, `withLead`, `bits_withLead`, `exists_withLead` from 2ap.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `stripLast` | drop a final `true`; every other string unchanged | the strip step on the LSB-first code, total (same off-image rule as 2aq) |
+| `stripLast_eq_reverse` | `stripLast l = (stripLead l.reverse).reverse` | joins 2aq: the same strip, read through a reversal |
+| `slTM`, `slTM_run` | three stacks (input, output, scratch); pour input to scratch, look at the former bottom once, pour back; halts with `stripLast x` in exactly `2 * len x + 2` steps | the machine |
+| `computableWithin_stripLast` | `ComputableWithin id id stripLast (fun x => 2 * x.length + 2)` | the bottom strip costs `2|x| + 2` steps |
+| `computableInPolyTime_stripLast` | hub `ComputableInPolyTime`, polynomial `2 X + 2` | the bottom strip is poly-time (linear) |
+| `stripLast_bits_withLead`, `stripLast_bits`, `stripLast_bits_one` | `stripLast (Nat.bits (withLead l)) = l`; for `0 < n`, `stripLast (Nat.bits n) = (Nat.bits n).dropLast`; "1" strips to `[]` | joins 2ap's numeral reading, LSB first |
+| `stripLast_not_injective`, `stripLast_injOn` | not injective on all strings (`[true]`, `[]` ↦ `[]`); injective on strings that end in 1 | break: off the image the strip forgets the marker |
+
+* Covered: with the leading 1 at the bottom, the E0 strip step has a machine and an exact step count, `2|x| + 2` ([Lean]+PASS), against 1 step on top (2aq). This closes Q-deskpnp-014 as written (a machine and a step bound). **Not covered [open], Q-deskpnp-015:** a LOWER bound (nothing here says a TM2 machine cannot strip a bottom 1 in fewer than linear steps; both counts are upper bounds), and the strip on the hub's pair code `encodeNat` (`(Nat.bits m).flatMap (fun b => [true, b]) ++ [false]`), where the leading 1 is the pair just above the end marker. P-005's tokens are names, not bit strings; nothing about E0, R0 or "remit" is touched.

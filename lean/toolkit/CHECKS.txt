@@ -86,3 +86,4 @@ CHECK: CountTransport (council run-0909, pnp/2026-12-13-0910, leancheck 09:14 CE
 CHECK: LeadOne (council run-0945, hunt/2026-12-13-0945, leancheck 09:49 CET): compiled, sidecar PASS decls=24, axioms propext/Classical.choice/Quot.sound
 CHECK: StripLead (council run-1010, pnp/2026-12-13-1013, leancheck 10:15 CET): compiled, sidecar PASS decls=25, axioms propext/Classical.choice/Quot.sound
 CHECK: PairConst (council run-1052, hunt/2026-12-13-1053, leancheck 11:00 CET): compiled, sidecar PASS decls=35, axioms propext/Classical.choice/Quot.sound
+CHECK: StripLast (council run-1106, pnp/2026-12-13-1106, leancheck 11:11 CET): compiled, sidecar PASS decls=47, axioms propext/Classical.choice/Quot.sound

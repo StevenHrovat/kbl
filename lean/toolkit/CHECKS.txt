@@ -104,3 +104,4 @@ CHECK: ParseList (council run-1943, hunt/2026-12-13-1952, leancheck 19:52 CET): 
 CHECK: KhrapchenkoErrors (council run-2006, pnp/2026-12-13-2007, leancheck 20:16 CET): compiled, sidecar PASS decls=4, axioms propext/Classical.choice/Quot.sound
 CHECK: RadiusOneVolume (council run-2100, pnp/2026-12-13-2100, leancheck 21:04 CET): compiled, sidecar PASS decls=5, axioms propext/Classical.choice/Quot.sound
 CHECK: AG25LocalWitness (council run-2130, hunt/2026-12-13-2130, leancheck 21:37 CET): compiled, sidecar PASS decls=11, axioms propext/Classical.choice/Quot.sound
+CHECK: AG25PartnerSlots (council run-2145, pnp/2026-12-13-2145, leancheck 21:52 CET): compiled, sidecar PASS decls=10, axioms propext/Classical.choice/Quot.sound

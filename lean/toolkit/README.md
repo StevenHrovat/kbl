@@ -767,3 +767,20 @@ Need evidence [R]: kbl layers/pnp/DESK.md open step Q-deskpnp-014 (opened by 2aq
 | `stripLast_not_injective`, `stripLast_injOn` | not injective on all strings (`[true]`, `[]` ↦ `[]`); injective on strings that end in 1 | break: off the image the strip forgets the marker |
 
 * Covered: with the leading 1 at the bottom, the E0 strip step has a machine and an exact step count, `2|x| + 2` ([Lean]+PASS), against 1 step on top (2aq). This closes Q-deskpnp-014 as written (a machine and a step bound). **Not covered [open], Q-deskpnp-015:** a LOWER bound (nothing here says a TM2 machine cannot strip a bottom 1 in fewer than linear steps; both counts are upper bounds), and the strip on the hub's pair code `encodeNat` (`(Nat.bits m).flatMap (fun b => [true, b]) ++ [false]`), where the leading 1 is the pair just above the end marker. P-005's tokens are names, not bit strings; nothing about E0, R0 or "remit" is touched.
+
+### 2at. vETM/PairHom: a pair writer for a computed, letter-by-letter witness, `x ↦ (x, x.flatMap h)` (council hunt/2026-12-13-1137, run-1137, Entropy)
+
+Need evidence [R]: kbl docs/GAPS.md Q-vetm-006 and docs/HOWTO-VETM.md item 6, progress note of hunt/2026-12-13-1053 (2ar, PairConst), quoted: "still open: injecting a witness COMPUTED from `x`, `x ↦ (x, g x)`"; 2ar's own break `const_witness_needed` names the relation `{(x, w) | w = x}` that no fixed witness serves. File `vETM/PairHom.lean` (leancheck 11:42 CET, PASS sidecar, 65 decls, standard axioms only; fourth compile, built directly from 2ar's machine shape, no worker ask). `encodePair`, `ComputableInPolyTime`, `DecidableInPolyTime`, `P` are the hub's (bodies byte for byte, local namespace, as in 2ar); `CompAlphaStmt` is 2ak's `computableInPolyTime_comp_alpha` entered word for word as a hypothesis.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `pushAll`, `stepAux_pushAll` | as 2ar, over four stacks | a letter's whole image costs one step |
+| `phTM h`, `phTM_run` | four stacks (input, output, two scratch); read `x` onto both scratch stacks, write the `inr` image of each letter last-first, pour the `inl` copy; halts with `encodePair (x, x.flatMap h)` in exactly `3 * len x + 3` steps | the machine, one per letter map `h` |
+| `computableInPolyTime_pairHom` | `ComputableInPolyTime (fun x => x) encodePair (fun x => (x, x.flatMap h))`, polynomial `3 X + 3` | the pair writer for a homomorphic computed witness |
+| `computableInPolyTime_dup` | `x ↦ (x, x)` is poly-time into the pair code | the duplicator (`h b = [b]`) |
+| `pairHom_not_surjective` | `x ↦ (x, x.flatMap h)` is not onto | break: not a renaming |
+| `reverse_not_flatMap` | no `h` has `x.reverse = x.flatMap h` for all `x` | break: a computed witness need not be homomorphic |
+| `P_of_hom_witness` | hub verifier `R` with `x ∈ L ↔ (x, x.flatMap h) ∈ R` gives `L ∈ P` | generalises 2ar's `P_of_const_witness` to a witness read off `x` letter by letter |
+| `dup_witness_serves` | `(x, x.flatMap (fun b => [b]))` lies in the relation `w = x` | answers 2ar's break relation |
+
+* Covered: writing a witness computed letter by letter from `x` (any list homomorphism `Bool → List Bool`, including the copy `x ↦ x`) beside `x` is poly-time, linear, `3|x| + 3` steps ([Lean]+PASS). **Not covered [open]:** a witness `g x` for a general poly-time `g` (e.g. `reverse`, which is not homomorphic, `reverse_not_flatMap`; it needs running `g`'s own machine on a copy while keeping `x`, the sub-machine-on-the-head-of-a-stack combinator, O-ETM-4 part (c)'s rest), and the `encodeList` writer/parser for an arbitrary element code. Q-vetm-006 stays open.

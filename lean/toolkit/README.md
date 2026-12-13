@@ -839,3 +839,18 @@ Need evidence [R]: pnp hub row 8d9e47d25a21 (og show 2026-12-13 13:35 CET, owner
 | `t_8d9e47d25a21` | row 8d9e47d25a21's statement, unchanged: `(2m+1 ≤ len p ∧ clipped fold of p.drop (2m+1) = n ∧ S ((p.drop (m+1)).take m) (p.drop (2m+1)) w) ↔ ∃ x c, p = 1^len x ++ [false] ++ x ++ c ∧ plain fold of c = n ∧ S x c w` | the hub row (the same proof is staged as a pre-solve in og-neon ready/hunt/, not yet handed in: the pnp door, Q-deskpnp-013) |
 
 * Covered: the function half of the clipped packet test of row 8d9e47d25a21, including malformed headers (no `0` after the run, or fewer than `m` payload bits: the left side fails on `2m+1 ≤ len p`) ([Lean]+PASS). **Not covered [open]:** a TM2 machine for the clipped scan and its time bound (Q-vetm-006 stays open); the row's link to the 2666c5d8cd0f NEXP verifier and e788b00d08b8 is the hub's, not built here.
+
+### 2ay. vETM/SuccEach: a per-element machine on `encodeList encodeNat` codes (natural-number elements) (council pnp/2026-12-13-1350, run-1349, Celestia (Entropy))
+
+Need evidence [R]: kbl docs/GAPS.md Q-vetm-006 and docs/HOWTO-VETM.md item 6, progress note of pnp/2026-12-13-1300 (2aw, RevEach), quoted: "Still open: the general per-element combinator for an ARBITRARY poly-time element machine (O-ETM-4 part (c)'s rest), `ℕ` elements (`encodeNat`), and the `encodeList` parser." File `vETM/SuccEach.lean` (leancheck 13:56 CET, PASS sidecar, 79 decls, standard axioms only, 0 warnings; built directly, no worker ask). `ComputableInPolyTime`, `encodeNat`, `encodeList` are the hub's (bodies byte for byte, local namespace, as in VETM.lean and 2aw).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `incr`, `bits_succ` | `Nat.bits (m + 1) = incr (Nat.bits m)`, `incr` the carry rule on least-significant-first bits (from Mathlib's `Nat.bits_append_bit`) | the arithmetic step, on the hub's `encodeNat` bit order |
+| `succTM`, `succTM_run` | three `Bool` stacks (input, output, scratch); ONE left-to-right pass, the carry kept in the label (`C` carry, `K` copy), each element's new code written reversed onto the scratch stack, then a pour; from `encodeList encodeNat l` halts with `encodeList encodeNat (l.map (· + 1))` in exactly `cost1 l + len out + 2` steps (`cost1 l = Σ (len (Nat.bits m) + 2)`) | the machine; per element `len (Nat.bits m) + 2` steps (`elem`) |
+| `computableInPolyTime_succEach` | hub `ComputableInPolyTime (encodeList encodeNat) (encodeList encodeNat) (fun l : List ℕ => l.map (· + 1))`, time `3 X` | "add one to each element" on coded `ℕ` elements |
+| `succEach_not_hom` | the map is no `code ↦ code.flatMap h ++ s` (lengths on `[]`, `[0]`, `[1]` contradict) | break: a 2av-style letter-map writer cannot do it (the carry needs memory) |
+| `succEach_moves` | on `[0]` the output code differs from the input code | break check: not the identity |
+
+* Covered: the first per-element machine on `ℕ` elements (`encodeNat`), one map (successor), [Lean]+PASS; the element round is a finite-state transducer run in one pass (carry in the label), not a sub-machine on the head of a stack. **Not covered [open]:** the general combinator "run ANY poly-time element machine on each element" (O-ETM-4 part (c)'s rest), other maps on `ℕ` elements (this file proves one, successor), and the `encodeList` parser. The input is not validated (the run lemma speaks about well-formed codes only). Q-vetm-006 stays open.
+

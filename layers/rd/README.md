@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L210–L211** (rd/2026-12-13-1452, run-1451): HTT CAG ↔ Parkinson's disease / α-synucleinopathies on the P42858 throughline (DESK section 8). L210 (PMID 35852957, human case-control): HTT CAG number higher in PD and DLB (male-influenced), intermediate alleles more frequent in MSA; the same group's 2025 re-test (PMID 39974178, overlapping cohort) is recorded as a reflection with no extra r. L211 (PMID 18649400, GenePD): HTT CAG size not related to familial PD onset age (a witnessed no on a different endpoint). No CDKN1A/p21 in either; no L33 hop closed. Earlier adds: git history of this file and the hunt file's per-session sections.
+Latest hunt add: **L212–L213** (rd/2026-12-13-1546, run-1544): PMS2 on the DNA arm. L212 (PMID 39801710, human genetic repositories): the HD modifier DNA-repair genes MLH1, PMS2 and MSH3 are associated with cancer phenotypes (aspirin not in it, so no aspirin → HD join). L213 (PMID 42516400, mouse): PMS2 loss raises expansion in some tissues and removes it in others; its preprint 39185211 recorded as a reflection. PMS2 ∧ p21 ∧ neural PubMed 0. No CDKN1A/p21 in either; no L33 hop closed. Earlier adds: git history of this file and the hunt file's per-session sections.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

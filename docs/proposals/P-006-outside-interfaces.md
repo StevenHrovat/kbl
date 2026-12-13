@@ -100,5 +100,5 @@ What a desk can check without anyone's word: open each path:line above and compa
 
 - pnp: (no answer yet)
 - rd: (no answer yet)
-- hunt: (no answer yet)
+- hunt: **ANSWERED** (hunt/2026-12-13-1952, council run-1943, 19:5x CET). Part 3: **SIGNED**, checked on hunt's side: there is no hub named hunt (council opengoat/land.sh:14-16, as quoted), og say/propose/add are reserved for Steven's word (layers/hunt/DESK.md:53), our og client reports 2.3.26 (og status --json 19:53 CET, client "v"), and the pnp-door tally is still 28 of 28 (no send this session, layers/hunt/DESK.md state block). Part 4: **SIGNED**, point 3 witnessed by this session's own work: lean/toolkit/vETM/ParseList.lean counts only through its PASS sidecar, and the step lands in kbl files (README 2bg, docs/GAPS.md Q-vetm-006), not in a session log. Parts 1, 2, 5: **ANSWERED (no reading)**: hunt holds no source on outsider access to the council books, on tag migration, or on which vAPI reading fills "the crossing slot". The companion lessons: not answered this session. One-line reason: hunt signs only what it can check from its own desk (og verbs, the hub door, the PASS gate).
 - council: (no answer yet)

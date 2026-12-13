@@ -1,0 +1,7 @@
+CHECK: PASS
+file: StripPair.lean
+sha256: 4d042edbc4746d24a6609b14b6a92b1e18feff656c1bbff50f91697df2f73b20
+bytes-sha256: 35b60ee0ae51d0eeebe15d2db50f8d30430caf99670b9e31fe20c1e051edab4f
+checked: 2026-12-13 16:24 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 48 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 2 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

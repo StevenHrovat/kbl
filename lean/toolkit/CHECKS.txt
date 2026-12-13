@@ -95,3 +95,4 @@ CHECK: ClipFrame (council run-1332, hunt/2026-12-13-1334, leancheck 13:39 CET): 
 CHECK: SuccEach (council run-1349, pnp/2026-12-13-1350, leancheck 13:56 CET): compiled, sidecar PASS decls=79, axioms propext/Classical.choice/Quot.sound
 CHECK: HornMeet (council run-1422, hunt/2026-12-13-1423, leancheck 14:29 CET): compiled, sidecar PASS decls=5, axioms propext/Classical.choice/Quot.sound
 CHECK: RankCorrection (council run-1522, pnp/2026-12-13-1523, leancheck 15:33 CET): compiled, sidecar PASS decls=9, axioms propext/Classical.choice/Quot.sound
+CHECK: StripPair (council run-1618, pnp/2026-12-13-1619, leancheck 16:24 CET): compiled, sidecar PASS decls=48, axioms propext/Classical.choice/Quot.sound

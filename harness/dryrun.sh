@@ -79,6 +79,15 @@ cp -p /workspace/og-neon/session-*.lock $T/locks/ 2>/dev/null
 # Seed a young pnp lock so the BUSY check does not depend on Front A being live
 printf '%s\n' "routine run dryrun-seed front A" > $T/locks/session-pnp.lock
 $C lock all status
+# 5-fixture (run-0400, hunt/2026-12-13-0401): the copies above are shown for status only. A copy of a LIVE desk lock
+# carries "owner <session>" (owner checks, 2026-12-12), so the unowned free/take/claim below were refused (exit 5/3)
+# and the section reported 2 failures that said nothing about the code (run-0312 snag). Drop the copied rd/hunt/meta
+# locks in the scratch dir only (the real files are never touched); the seeded pnp lock stays.
+fixture_locks() { for f in "$1"/session-*.lock; do [ -e "$f" ] || continue; [ "$(basename "$f")" = session-pnp.lock ] || rm -f "$f"; done; }
+FX=$T/locks-fixture; mkdir -p $FX; printf '%s\n' "routine run live-elsewhere front C" "owner hunt/live-elsewhere" > $FX/session-hunt.lock
+printf '%s\n' "routine run dryrun-seed front A" > $FX/session-pnp.lock
+fixture_locks $FX; ok "$(ls $FX | tr '\n' ' ')" "session-pnp.lock " "(5-fixture) fixture drops an owned live-lock copy, keeps the seeded pnp lock"
+fixture_locks $T/locks
 $C lock pnp take >/dev/null; ok $? 3 "take refused while a young lock exists"
 $C lock rd free; $C lock rd take 40d1ef2a988b; $C lock hunt free; $C lock hunt take
 $C lock hunt claim 96571b6ccbf7; ok $? 0 "claim a task"

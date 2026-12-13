@@ -45,6 +45,26 @@ grep -q "^=== REQUIRED: WRITE THE DMP FRAME FIRST" $T/b-pnp.md && echo "PASS fra
 ok "$(grep -c '^front hunt, 7 parts' $T/brief-hunt.txt)" 1 "hunt brief reports 7 parts"
 ok "$(test -f $HERE/lean-toolkit-pointers.md && echo 1 || echo 0)" 1 "lean-toolkit-pointers.md exists"
 echo "council root: ${COUNCIL_ROOT:-/workspace/council} ; harness dir: $HERE"
+# 1e. worker-rule quotes of Steven's turns recorded in docs/DECISIONS.md stay byte for byte (run-0312: rules/hunt.md
+#     still quoted the superseded 2026-12-11 vAPI note after D-011 t1688u). A source line naming "(tNNNNu)" and
+#     docs/DECISIONS.md is followed by "> " lines; each must be a "> " line of DECISIONS.md. Scratch copy: a changed quote fails.
+cat > $T/quotecheck.py <<'PY2'
+import re, sys
+rules, dec = sys.argv[1:-1], open(sys.argv[-1], encoding="utf-8").read().split("\n")
+decq = {l[2:] for l in dec if l.startswith("> ")}
+n = bad = 0
+for r in rules:
+    lines = open(r, encoding="utf-8").read().split("\n")
+    for i, l in enumerate(lines):
+        if re.search(r"\(t\d+u\)", l) and "docs/DECISIONS.md" in l:
+            j = i + 1
+            while j < len(lines) and lines[j].startswith("> "):
+                n += 1; bad += lines[j][2:] not in decq; j += 1
+print(n, bad)
+PY2
+ok "$(python3 $T/quotecheck.py $HERE/rules/*.md $HERE/../docs/DECISIONS.md | awk '{print ($1>0 && $2==0)}')" 1 "(1e) rules quote DECISIONS.md turns byte for byte"
+sed 's/two viable readings at this point/two viable readings/' $HERE/rules/hunt.md > $T/hunt-changed.md
+ok "$(python3 $T/quotecheck.py $T/hunt-changed.md $HERE/../docs/DECISIONS.md | awk '{print ($2>0)}')" 1 "(1e) a changed quote is caught"
 
 echo; echo "## 2. ask --dry-run (exact commands, nothing executed)"
 $C ask neon $S/briefs/hunt-task.md --dry-run; $C ask opus $S/briefs/hunt-task.md --dry-run

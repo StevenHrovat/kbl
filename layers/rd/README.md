@@ -1,6 +1,6 @@
 # Layer `rd`: KBL's first knowledge layer (rare-disease reading links)
 
-Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-13-0833, highest link **L206**; desk tidy rd/2026-12-13-0833). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
+Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-13-0925, highest link **L208**; desk tidy rd/2026-12-13-0833). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
 
 Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
 
@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **no new L-link** (rd/2026-12-13-0833, run-0832): Q-rdhunt-034 worked from two open records — GEO GSE109534 holds no HD180 sample (part (b) answered), and Cellosaurus keeps Świtońska's ND42222–4 (L39) and Mehta's CS09iHD109n (L206) as two lineages with one profile (female, 9 y, 109 CAG) and no same-individual link, so donor identity stays [U] and the two are not counted as independent; highest link unchanged at **L206**. Earlier adds are in the hunt file's per-session sections; desk tidy rd/2026-12-13-0833 moved the running paragraph that stood here verbatim to the hunt file section "Moved by desk tidy rd/2026-12-13-0833"; nothing deleted.
+Latest hunt add: **L207–L208** (rd/2026-12-13-0925, run-0925): Steven's CO2 lead (t1460u) and the literature side of Q-decisions-012 searched again with a counted PubMed query (6 + 2 hits, all read): whole-body CO2 release is **not different** in YAC128 HD mice (L207, PMID 26041817, witnessed null) and the CBF answer to inhaled CO2 is reduced in zQ175DN mice (L208, PMID 38627751, an independent model counterpart of L89); blood CO2 in HD people is still not found, Q-decisions-012 stays open, no L33 hop closed. Previous paragraph (rd/2026-12-13-0833): Q-rdhunt-034 worked from GEO and Cellosaurus (HD180 never deposited; L39/L206 donor identity [U]); see the hunt file's per-session sections and git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

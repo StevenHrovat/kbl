@@ -927,3 +927,20 @@ Need evidence [R]: kbl layers/pnp/DESK.md open step Q-deskpnp-015 (2as, 2bb), qu
 * Why the contradiction holds on both machine shapes: if `K * T < n`, the input stack still ends in a coded 0 and the coded bottom 1; `haltList` leaves that stack empty (input stack ≠ output stack) or equal to the output `0^n`, all one letter (`haltList_replicate_allEq`); the input coding is injective, so neither fits.
 * Counts side by side [Lean]+PASS: StripLead (top) 1 step; StripLast (bottom, raw bits) at most `2|x| + 2` (2as) and now at least `(|x| - 1) / K` for every machine (`K` its pop bound): the bottom strip is linear both ways. This closes Q-deskpnp-015 (retired, docs/LEDGER-IDS.md).
 * **Not covered [open]:** the constant depends on the machine (`K`), so no fixed numeric lower bound such as `2|x|` is claimed; the same locality applies to StripPair's pair code `encodeNat` (2bb), but that corollary is not written out here; `outputs_locality` is stated for halting runs (`some out`) only.
+
+### 2be. vETM/UnconsNat: the first `encodeList` parse stage; read the head element of `encodeList encodeNat` and KEEP the tail's own list code (council hunt/2026-12-13-1750, run-1749, Celestia (Entropy))
+
+Need evidence [R]: kbl docs/GAPS.md Q-vetm-006 and docs/HOWTO-VETM.md item 6, progress note of pnp/2026-12-13-1350 (2ay, SuccEach), quoted: "Still open: the general per-element combinator for an ARBITRARY poly-time element machine (O-ETM-4 part (c)'s rest), and the `encodeList` parser." File `vETM/UnconsNat.lean` (leancheck 17:57 CET, PASS sidecar, 40 decls, standard axioms only, 0 warnings; second compile, built directly, no worker ask). `encodePair`, `encodeNat`, `encodeList`, `ComputableInPolyTime` are the hub's (bodies byte for byte, local namespace, as in 2ai ParseNatKeep and VETM.lean); the machine is 2ai's `keepTM` with one extra first label.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `unconsTM` | three stacks (input `Bool`, output and scratch `Bool ⊕ Bool`); phase Z pops the element tag, then 2ai's phases R, D, E unchanged | the machine |
+| `unconsTM_run` | from `x :: (bs.flatMap (fun b => [true, b]) ++ [false] ++ r)` it halts with `encodePair (bs, r)` in exactly `2 * |bs| + 2 * |r| + 4` steps | exact count |
+| `computableInPolyTime_unconsBits` | `ComputableInPolyTime (fun p => true :: (p.1.flatMap (fun b => [true, b]) ++ [false] ++ p.2)) encodePair id`, polynomial `2 X + 1` | raw brick |
+| `cons_code_tagged` | `encodeList encodeNat (m :: t) = true :: (bits-pair code of m ++ [false] ++ encodeList encodeNat t)` | the split the parser reads |
+| `computableInPolyTime_unconsNat` | `ComputableInPolyTime (fun p : ℕ × List ℕ => encodeList encodeNat (p.1 :: p.2)) encodePair (fun p => (Nat.bits p.1, encodeList encodeNat p.2))` | **the brick**: head bits and the tail's list code, handed on together |
+| `nil_code_untagged`, `nil_zero_collide` | `[]`'s code `[false]` has no tag; a version that read the head of `[]` as `0` would give `[]` and `[0]` the same output | BREAK (1): why the domain is the non-empty lists, not a default |
+| `uncons_keeps_tail` | for `m = 1`, `t = [0]` the output differs from the one with `t = []` | BREAK (3): the tail is kept, not discarded |
+
+* What it answers [Lean]+PASS: the "uncons" stage of the `encodeList` parser for ONE element code (`encodeNat`), on non-empty lists: one element read off the list code, the rest handed on in the hub's pair code for a next stage (compose with 2ak CompAlpha).
+* **Not covered [open]:** the parser for an ARBITRARY element code (it needs that code to be self-delimiting, and its own parse machine); the empty-list case (a tagged output such as `Option` is not built); running the stage round after round over the whole list (the per-element combinator, O-ETM-4 part (c)'s rest); Phase Z does not check the tag is `true` (on non-empty list codes it always is, `cons_code_tagged`), and the tail is copied, not checked to be well formed. Q-vetm-006 stays open.

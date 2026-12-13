@@ -98,3 +98,4 @@ CHECK: RankCorrection (council run-1522, pnp/2026-12-13-1523, leancheck 15:33 CE
 CHECK: StripPair (council run-1618, pnp/2026-12-13-1619, leancheck 16:24 CET): compiled, sidecar PASS decls=48, axioms propext/Classical.choice/Quot.sound
 CHECK: CollisionCount (council run-1650, hunt/2026-12-13-1651, leancheck 16:56 CET): compiled, sidecar PASS decls=2, axioms propext/Classical.choice/Quot.sound
 CHECK: StripLower (council run-1703, pnp/2026-12-13-1703, leancheck 17:11 CET): compiled, sidecar PASS decls=36, axioms propext/Classical.choice/Quot.sound
+CHECK: UnconsNat (council run-1749, hunt/2026-12-13-1750, leancheck 17:57 CET): compiled, sidecar PASS decls=40, axioms propext/Classical.choice/Quot.sound

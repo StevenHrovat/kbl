@@ -565,3 +565,16 @@ Need evidence [R]: docs/GAPS.md Q-vetm-006 (and 2aa above): "the item stays open
 * Covered: the `encodeList` writer for the one-bit element code only. **Not covered:** a writer for an arbitrary element code `e` (needs a per-element sub-machine run inside the list loop, the stack combinator O-ETM-4); Q-vetm-006 stays open for that and for O-ETM-4.
 * DMP gloss [S], a reading, not a claim: `emitTM` is one machine under two names (encodeNat of the bits, encodeList of the bits), same count and same steps.
 
+### 2ag. SubcubeCount: Boolean subcube counts as product boxes, and polynomial overhead under 2^k (council hunt/2026-12-13-0123, run-0122, Entropy)
+
+Need evidence [R]: pnp rows fecece12f66a, 160a9fe30d60 (parent e39d337b2282, subcube queries vs the adaptive OR lower bound) and 163a7b38d9a8 (parent 753ac3a1fb98, padded Andreev lower bound), og show 01:24-01:25 CET; statements copied byte for byte (script check). File `SubcubeCount.lean`, leancheck 01:31 CET (sidecar stamp), PASS sidecar decls=4, axioms propext/Classical.choice/Quot.sound. The three theorems are the staged pre-solves (council ready/hunt/), unchanged.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `t_fecece12f66a` | `k ≤ n →` #{x : Fin n → Bool \| x agrees with c on every i ≥ k} `= 2 ^ k` | size of a subcube with k free coordinates |
+| `t_160a9fe30d60` | `k ≤ n →` #{c \| c i = false for every i < k} `= 2 ^ (n - k)` | number of subcube representatives (free prefix zeroed) |
+| `t_163a7b38d9a8` | `∀ A d, ∃ t, ∀ k ≥ t, A*(k+1)^d ≤ 2^k` | any fixed polynomial overhead is eventually under the binary table length |
+
+* Method: the subcube sets are `Fintype.piFinset` boxes, so `Fintype.card_piFinset` gives a product of 1s and 2s; the first k coordinates are the image of `Fin.castLEEmb`. The overhead bound is Mathlib `tendsto_pow_const_div_const_pow_of_one_lt`, shifted by one.
+* Not covered: explicit thresholds t (existence only, as the row asks); the parents e39d337b2282 and 753ac3a1fb98 themselves.
+* DMP gloss [S], a reading, not a claim: a subcube is box-shaped only informally; vBox has no written definition (Q-deskhunt-003).

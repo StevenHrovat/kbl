@@ -500,6 +500,8 @@ Of the 12 transcripts in which Lean broke, 8 broke on a lemma name or class that
 | `Nat.pos_pow_of_pos` | does not exist (leancheck run-2056, 21:00 CET: unknown constant); use `pow_pos (by norm_num) i` for `0 < 2^i` |
 | `Matrix.rank_add_le` | does not exist (leancheck run-1442, 14:46 CET: unknown constant); use `CommRank.rank_add_le'` (2o), from `Matrix.mulVecLin_add`, `LinearMap.range_add_le`, `Submodule.finrank_add_le_finrank_add_finrank`. `Matrix.rank_le_width` needs `Fin` columns; for any `Fintype` use `Matrix.rank_le_card_width` |
 | `let t := (univ.powersetCard k) ×ˢ univ` then `Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to hmaps hcard` | "maximum recursion depth has been reached" (leancheck run-1536, 15:39 CET): unification unfolds the `let` and starts computing the powerset. Make `t` opaque first (`obtain ⟨t, ht⟩ : ∃ t, t = … := ⟨_, rfl⟩`), pass `(n := …)` explicitly, and `rw [ht, Finset.card_product, Finset.card_powersetCard, …]` (see `MonoRect.mono_rect`, 2p) |
+| `Finset.filter_card_add_filter_neg_card_eq_card` | does not exist (leancheck run-2006, 20:12 CET: unknown constant); use `Finset.card_filter_add_card_filter_not p` (`#(s.filter p) + #(s.filter fun a ↦ ¬ p a) = #s`, Mathlib/Data/Finset/Card.lean:661) |
+| `Set.mem_setOf_eq` | deprecated (leancheck run-2006, 20:12 CET: warning, still compiles); the judge suggests `Set.mem_ofPred_eq` |
 
 ---
 
@@ -978,3 +980,18 @@ Need evidence [R]: 2aw (RevEach) open list, quoted: "the `encodeList` parser (de
 * What it answers [Lean]+PASS: 2aw's "the `encodeList` parser (decoded list on a stack of another alphabet)" for ONE element code (`encodeNat`), and 2bf's "running the stage round after round over the whole list" for the parse itself: one machine reads every element of every list code and hands on the decoded list in a faithful code.
 * Echo check: RevEach's (2aw) pass 1 reads the same `true`-tagged bit-pair layout internally (its `encB` element code has `encodeNat`'s shape on bits) and keeps the elements on an `Option Bool` store; that internal stage is the same technique, so no extra weight for the reading idea; what is new here is the stand-alone brick on `ℕ` elements, its output code and `parsed_injective`.
 * **Not covered [open]:** the parser for an ARBITRARY (self-delimiting) element code; the general per-element combinator "run ANY poly-time element machine on each element" (O-ETM-4 part (c)'s rest; this file runs no sub-machine on the elements); the input is not validated (the run lemma speaks about well-formed codes only). Q-vetm-006 stays open.
+
+### 2bh. KhrapchenkoErrors: Khrapchenko's bound with errors on any two classes, the lost edges charged to the mistaken endpoints (council pnp/2026-12-13-2007, run-2006, Celestia (formerly Entropy))
+
+Need evidence [R]: pnp hub row c5138f20818f (prove open L2 90p, owner lead-not-equal, og show 2026-12-13 20:08 CET), ASK quoted: "Extend Khrapchenko to errors on arbitrary disjoint promise classes. Charge lost unit edges to a mistaken endpoint and the unique flipped coordinate. Apply the checked inequality on the surviving classes and AM-GM." File `KhrapchenkoErrors.lean` (leancheck 20:16 CET, PASS sidecar, 4 decls, standard axioms only; built directly, no worker ask). No hub definition is used: the classifier is any `f : (Fin n → Bool) → Bool`, the cost any `L : ℕ`.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `unit_nbrs_le`, `unit_nbrs_le'` | for a fixed point, the points of any finset at Hamming distance one from it number at most `n` (each is the point with one coordinate flipped, `Function.update x i (!x i)`), both argument orders | the charge: "the unique flipped coordinate" |
+| `khrapchenko_errors` | if `h(A,B)^2 ≤ L·\|A\|·\|B\|` for every pair `f` separates, then for ANY `A`, `B` with `e` = number of points `f` gets wrong: `4·(h - n·e)^2 ≤ L·(\|A\| + \|B\| - e)^2` | **the brick**: Khrapchenko with errors from Khrapchenko without |
+
+* What it answers [Lean]+PASS: the ASK's three moves (keep the correct points and apply the checked inequality there; charge each lost unit edge to its mistaken endpoint, at most `n` per point, so `h - n·e ≤ h'`; AM-GM `4ab ≤ (a + b)^2` with `a + b = |A| + |B| - e`). Over the hub's `DMFormula` with `f = φ.eval`, `L = φ.leaves`, the hypothesis is the hub's accepted rest 4cb5e6bea082; the row's statement then follows in one line (council og-neon `lean/run2006/c5138f20818f_reduction.lean`, PASS sidecar decls=40; the hand-in form imports the rest's OG module and is staged in og-neon ready/pnp/, not yet seated: the pnp door refused the take, 29 of 29, layers/pnp/DESK.md, Q-deskpnp-013).
+* BREAK: without the distance-one filter one mistaken point can lose up to `|B|` edges, and the `n·e` charge fails; disjointness of `A` and `B` is not used (a point in both classes is right in exactly one of them), so the row's `Disjoint A B` hypothesis is slack.
+* Echo check: the rest 4cb5e6bea082 is the hub's, used as a hypothesis, so it adds no witness here; new are the charge count and the transfer.
+* **Not covered [open]:** Khrapchenko itself (the rest) is not reproved; nothing about formulas beyond the hypothesis; whether the `n·e` charge is tight is not tested.
+

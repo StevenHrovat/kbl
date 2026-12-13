@@ -1,0 +1,11 @@
+-- Ek of the council hyper-meaning-layer (PDL v0.4.1 section 3.6; DRAFT, STUB, not pinned). Created with AI assistance.
+-- Terms the pinned OEWN 2025 E0 does not carry as these DMP words. Labels are the D6 words, byte-identical.
+-- Source of DB and GG: StevenHrovat/gravity at e887d8b, docs/paper/D6/draft/01-part-I-dmp.md, I.8 table (PDF p. 10-11).
+-- No hash is computed until hash granularity is decided (PDL open item 13e), as in layers/rd/ek.pdl and layers/pnp/ek.pdl.
+-- The DEF form "COMMIT gravity@<sha> <file>" is NEW here (the pnp Ek cites kbl commits only): proposed, open (Q-pdl-013).
+-- The letters DB and GG are NOT expanded (D6 gives function only; PDL 9.2, Q-pdl-002).
+EK council OVER E0 @oewn-2025 HASH <not-computed> {
+  TERM ek:council:db = "DB"  DEF COMMIT gravity@e887d8b docs/paper/D6/draft/01-part-I-dmp.md ;  -- I.8: "a containing boundary" | "a box with its outside" | "conditioning on a boundary; a lossy channel"
+  TERM ek:council:gg = "GG"  DEF COMMIT gravity@e887d8b docs/paper/D6/draft/01-part-I-dmp.md ;  -- I.8: "the verified protocol between clusters of systems" | "an act that leaves through the gate" | "(no counterpart; used only in the Outlook)"
+  TERM ek:council:bb = "BB"  DEF NOT_WRITTEN ;  -- Steven's offered name (t1888u); not defined in D6; the reading is [R] in STATE.md (council b16c0a1), so def: open
+}

@@ -482,3 +482,84 @@ Council round 14 (2026-12-11, about 06:40 CET; Opus `claude-opus-5-5` and Neon `
 **Not changed:** `links.jsonl`, the hunt file, the rd README, CHARTER, `lean/toolkit/`.
 
 **Is tag migration of `links.jsonl` purely mechanical and safe? No (both).** Only the phase part is mechanical (`phase/r/undecided → sphase` holds on all 81). The 84 old-[R] witnesses have no target tag without hold item 4, `[I] review` could be [R] or [AI], and `[S] source_span_of_ask` could be [P] or [A]. Migration stays an open item.
+
+## 14. D6's meaning of DB and GG (addendum, 2026-12-13, forward-only)
+
+Steven [A] (t1889u, 07:29 CET): "In that reading DB would become the whole surface interface of BB through GG! Interesting!" and (t1890u, 07:30 CET): "Both have already well defined meaning in DMP D6, so please add anything missing to PDL, as it should be :) then make it usable in KBL and offer it to the desks please!"
+
+### 14.1 What PDL had before this section
+* **GG:** section 1.1 quotes D6 I.8 second-hand (through `dmp-native.md` line 164, cut at "..."): function only, letters unexpanded (9.2, Q-pdl-002); section 6.4 is the envelope proposal (9.9), 6.5 COUNT, 6.6 ANSWER. The D6 primary text had not been opened for this file. The Milky Way row and D6 XI.1 were not quoted.
+* **DB:** **no entry.** The token "DB" does not occur in `docs/PDL-v0.md` at all. (It occurs elsewhere in kbl: D-011 and `docs/HOWTO-ENDECODE-DB.md`, see 14.4.)
+* **BB:** not in kbl at all (only in the council books, STATE.md at `b16c0a1`, as Steven's offered name).
+
+### 14.2 What D6 says (primary text, verbatim)
+**Source.** "Grand Unified Information Duality, Draft 6" (D6) is in gravity `docs/paper/D6/` (e887d8b)`docs/paper/D6/` at gravity commit `e887d8b`. The contracted draft is `docs/paper/D6/draft/*.md` and the PDF `docs/paper/D6/latex/guid-v8-D6.pdf` (47 pages, printed page = PDF page). The full text is the git tag `d6-full` (`a3e7227`) in the same repo. The first author's readings clause by clause are in `docs/paper/D6/READINGS.md`.
+
+**DB, D6 I.8 "The vocabulary in one table", PDF p. 10** (columns: DMP word | Plain meaning | Reading | Precise counterpart | Part II):
+> | DB | a containing boundary | a box with its outside | conditioning on a boundary; a lossy channel | II.12 |
+
+**DB, D6 I.3 "The existence boundary (DB)"**, full text at `d6-full` `docs/paper/D6/draft/01-part-I-dmp.md` lines 76-95 (also READINGS.md lines 80-98). Not printed in the contracted PDF; the contracted PDF prints only the I.8 row:
+> A boundary *contains* information when no part beyond it is trusted for any act on that information. Nothing crosses a
+> containing boundary. In the physical reading the author calls such a boundary an **existence boundary**, a DB. Three statements
+> about a DB carry most of the weight of this paper:
+>
+> 1. Only existence crosses a DB; information that would cross is lost.
+> 2. Every layer has its own Duality, so the inside of a DB is a system of its own.
+> 3. Anything that crosses a DB is re-attached to a new G0, and "anything not compatible with the encoder in the DB is lost"
+>
+> **Reading (I.3).** A DB is a box together with its outside. "Only existence crosses" says the box sees its outside only through a
+> boundary condition. "What the encoder cannot carry is lost" says the passage across the boundary is a **lossy channel**: a
+> re-encoding into a coarser description, which can only forget. Every renormalisation step, every conditioning on an outside, and
+> every transfer step of a Markov chain is such a channel. **[reading]**
+
+**DB, D6 II.4 "The one-box test", PDF p. 14** (draft/02-part-II-machine.md line 124):
+> **The reading.** The author's sharpening: a box needs no outside, because every confinement has one shared gate at the DB.
+
+**DB, D6 CLAIMS.md row A.5t** (the owner's reading, status "reading"):
+> The owner's reading: since the DB can be drawn freely, every setting that can be placed through the gate can be certified
+
+**Milky Way, D6 I.8, PDF p. 11** (the gate that GG leaves through):
+> | Milky Way | the one interface of a system to its outside: everything that leaves passes it | the gate of a whole system | the shared gate of the one-box test, at the scale of a system | II.4 |
+
+**GG, D6 I.8, PDF p. 11:**
+> | GG | the verified protocol between clusters of systems | an act that leaves through the gate | (no counterpart; used only in the Outlook) | none |
+
+**GG, D6 XI.1 "The concept, in the first author's terms", PDF p. 37** (draft/11-outlook-settling-machine.md lines 22-24; status [reading]):
+> * **One interface to the outside: Milky Way.** Everything that leaves the system passes one Milky Way interface. Milky Way
+>   checks twice, by hash and TTL, that the IM is correct and a valid act, and only then sends it out as GG: the content of that
+>   "forward pass", or settling.
+
+**D6 does not expand the letters "DB" or "GG".** D6 gives each a plain meaning, a reading and (for DB) a precise counterpart; for GG it says "(no counterpart; used only in the Outlook)". Nothing in D6 defines "BB", "throughline-to-3D map" or "3Dk0 embedding".
+
+
+### 14.3 What this adds to PDL
+**[P]** (D6 only; no reading added):
+1. **DB** is, in D6's own words, "a containing boundary", read as "a box with its outside", with the precise counterparts "conditioning on a boundary; a lossy channel" (II.12). D6 I.3 adds: only existence crosses a DB; every layer has its own Duality, so the inside of a DB is a system of its own; what crosses is re-attached to a new G0.
+2. **GG** is, in D6's words, "the verified protocol between clusters of systems", read as "an act that leaves through the gate"; it has no precise counterpart in D6. D6 XI.1 says Milky Way checks an act and "only then sends it out as GG".
+3. **The gate sits at the DB** (D6 II.4: "every confinement has one shared gate at the DB") and the gate of a whole system is Milky Way (D6 I.8).
+4. **The letters** of DB and GG are not expanded in D6. 9.2 stands unchanged. D6's meaning for GG is functional, as PDL already said.
+
+**[R]** (reading, unconfirmed; this is how it fits PDL's own frame, not something D6 says): section 1.3's picture reads one step further. MW (the gate) sits at the DB; the IM ring is the inside of the DB; GG is what an act becomes when it leaves the DB through MW. This matches PDL 1.3's "a PDL truth crosses to another cluster only inside a GG envelope" and D6 I.3 item 1 "Only existence crosses a DB". Nothing in the grammar (4.3) or the gate checks (4.4) changes.
+
+**No new grammar and no new gate check are proposed.** The terms are made referable through an Ek stub (see `kbl-entry.md`, target `layers/council/ek.pdl`), as 3.6 already provides.
+
+### 14.4 Where kbl already says something different or additional (forward-only, nothing rewritten)
+* `docs/DECISIONS.md` D-011 **[A]** (t1686u, 2026-12-12 05:53 CET): "The DB is always the one IO channel at the confinement boundary of that system." Compatible reading [R]: the "containing boundary" of D6 I.8 and "the confinement boundary" are the same boundary, and the "one IO channel" is the gate at it (D6 II.4). Unconfirmed.
+* `docs/HOWTO-ENDECODE-DB.md` line 14 reads DB as "a store that contains labels / G0s ... in KBL, a knowledge shelf (Adhara, a layer's links.jsonl)", tagged [R] there. D6 I.8 says "a containing boundary", not a store. **[R]** the KBL shelf reading is a reading about what sits inside such a boundary, not D6's definition of the word. The HOWTO owns that file; this addendum only points at the difference. (HOWTO-ENDECODE-DB already says "The KBL reading is [R]".)
+* `docs/HOWTO-VAPI.md` item 5 / `docs/HOWTO-ROOT-CHAIN.md` line 32 hold the GG chain (t1200u "the content part of any external IM"; owner texts at PREP.md 1178, existence.tex 610-612). They fit D6's "verified protocol between clusters of systems" and "an act that leaves through the gate"; D6 adds no per-kind payload fields, so Q-vapi-009 stays open.
+* `docs/lclb036-design.md` layer C "reflection positivity at the DB" stays parked and unsourced; this addendum does not touch it (Q-decisions-010).
+
+### 14.5 BB and the reading Steven stated (kept apart from D6)
+**BB is not in D6.** It is Steven's offered name (t1888u, 07:27 CET, [A]: "How about BB, for Big-Bang And/Or Bubble-Blowup ;)"); the reading it names is recorded in the council's `STATE.md` (`b16c0a1`, last section). PDL gives BB no definition. The following is **[R], Entropy's, unconfirmed by Steven**:
+* Steven's sentence reads: DB is "the whole surface interface of BB", reached "through GG".
+* In the cylinder picture of the BB reading (the throughline from A to B is the axis, a point is (t along it, a sector angle, a distance from it)), "surface" means every point at one chosen distance from the throughline plus the two end caps. A DB drawn there would be that surface. D6 fits only loosely: A.5t says "the DB can be drawn freely", so the choice of the distance would be a choice of where the DB is drawn. D6 does not say this about BB.
+* "Through GG": whatever crosses that surface as a valid act is a GG act (D6 I.8 "an act that leaves through the gate"; XI.1 "only then sends it out as GG"). Whether Steven means GG as the traffic or as a channel of the surface, and whether one gate ("the one interface") covers the whole surface, are questions for him (Q-pdl-019).
+* **Name clash to resolve:** D6 I.8 uses `r` for "the right angle ... multiplication by i, the quarter turn". The BB reading as recorded uses "r" for the distance from the throughline. Same letter, two meanings. Until the desks choose, this addendum writes "radius" or "distance" in words for BB and keeps `r` for D6's quarter turn.
+
+### 14.6 New open items (ids provisional until committed; `harness/ledger-ids next` gave Q-pdl-017 on 2026-12-13)
+17. **DB in KBL:** is D6's "containing boundary" the same boundary as D-011's "confinement boundary of that system" and as HOWTO-ENDECODE-DB's shelf reading? Which KBL object, if any, is "the one IO channel" (Q-endecodedb-002 stays the home of that question). {Q-pdl-017}
+18. **GG letters:** D6 gives GG a function and no expansion, so Q-pdl-002 stays open; whether Steven wants an expansion recorded is his word only. {Q-pdl-018}
+19. **BB reading:** the DB-as-surface, GG-as-crossing reading in 14.5, the single-gate question, and the r-clash. {Q-pdl-019}
+
+## 15. Changelog v0.4.1 → addendum
+* New sections 14 and 15 only. No earlier text changed. Primary D6 quotes for DB, Milky Way and GG added; 9.2 unchanged; three open items added (17-19).

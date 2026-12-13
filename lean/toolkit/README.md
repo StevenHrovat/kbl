@@ -1042,3 +1042,21 @@ Need evidence [P]: pnp row **9a7ed630b99f** (og show 2026-12-13 21:49 CET: `prov
 * What it answers [Lean]+PASS: one holder (or none) would force all of `U` into a single slot `R t`, so `R t` lies inside the partner set; the partner set is too small for height 6. Python census [R] (raw folder run-2145, `census9a7.py`): the partner sets have 2 or 3 rows (e.g. k = 8496, p = 5: partners {5, 16}); `U` has 7 to 9 columns; every column of `M` has 20 zeros, so no 1- to 4-column subset of `U` already gives ≤ 5 partners (5 columns do), which is why the proof keeps the whole `U`.
 * BREAK: both hypotheses are needed and both are checked, not assumed: if `U` were empty, zero slots would fill the gaps; if the partner set had 6 rows, one slot of height 6 inside it would. "Retaining slot multiplicity" is the count over `t` (the filter over `Fin 12`), not over distinct slot sets.
 * Lean note: the row's `let`-bound `Z`, `C`, `A`, `B` unify with the file's top-level defs by `exact`/`refine` (definitional unfolding, decidability instances included); `decide +kernel` over the 16 pairs took well under a minute on the judge image.
+
+### 2bl. OneTrueFact: one checkable reading of {1=TRUE=(1!)} (council hunt/2026-12-13-2230, run-2230, Celestia (formerly Entropy))
+
+Need evidence [A]: council STATE.md, entry "2026-12-13 22:05 CET: Steven asks the desks to define {1=TRUE=(1!)}" (addendum to 2bc7b43, commit 96a35d6), quoted: "Please ask the Desks to define the following: / {1=TRUE=(1!)} / That should click nicely:)" (t2037u). Its [R] pointer, quoted: "In Lean, `True` (Prop) and `1` (a numeral) are different types, so any [Lean] reading of "=" here would need an explicit equivalence or encoding, not a literal equality." The factorial reading of `1!` is already offered as [R] in docs/proposals/P-005-e0-identity-chain.md line 27 ("`1!` as a factorial equals 1"). File `OneTrueFact.lean` (leancheck 22:34 CET, PASS sidecar, 10 decls, standard axioms only; first compile, no worker ask).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `fact_one` | `1! = 1` | "(1!)" under the factorial reading |
+| `true_code`, `false_code` | `(decide True).toNat = 1`, `(decide False).toNat = 0` | the stated encoding TRUE ↦ 1 (and FALSE ↦ 0, so it separates them) |
+| `chain` | `1 = (decide True).toNat ∧ (decide True).toNat = 1!` | the whole chain {1=TRUE=(1!)} as two equalities in `ℕ`, under the encoding |
+| `one_eq_fact_is_True` | `((1 : ℕ) = 1!) = True` | the same chain at Prop level: the proposition "1 = 1!" is `True` |
+| `code_eq_one_iff` | `(decide p).toNat = 1 ↔ p` for decidable `p` | the encoding is faithful: code 1 exactly when the proposition holds |
+| `fact_zero_eq_fact_one`, `fact_eq_one_iff` | `0! = 1!`; `n! = 1 ↔ n = 0 ∨ n = 1` | where "0" and "1" meet without collapsing, and that they meet only there |
+| `one_ne_zero'` | `(1 : ℕ) ≠ 0` | the reading never states `1 = 0` (hunt DESK section 8) |
+
+* What it answers [Lean]+PASS: under two named choices (factorial for "!", `Bool.toNat ∘ decide` for TRUE) every "=" of {1=TRUE=(1!)} is a theorem, and the encoding is faithful (`code_eq_one_iff`). It is a reading, not a definition: "TRUE" and "(1!)" stay Steven's terms (in his books "1!" is also the rotation StevenHrovat ~ "1", an equivalence, which this file does not touch), and a shared definition still needs a kbl docs/proposals/ entry.
+* BREAK: without the encoding, `True = 1` does not typecheck (`Prop` vs `ℕ`); with `1!` read as the rotation instead of the factorial, nothing here applies. `0! = 1!` is the only factorial meeting of 0 and 1 (`fact_eq_one_iff`); it is not `0 = 1`.
+* Echo check: the factorial reading repeats P-005 line 27's [R] (same origin), now compiled; not a second witness.

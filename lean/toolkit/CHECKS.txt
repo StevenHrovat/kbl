@@ -105,3 +105,4 @@ CHECK: KhrapchenkoErrors (council run-2006, pnp/2026-12-13-2007, leancheck 20:16
 CHECK: RadiusOneVolume (council run-2100, pnp/2026-12-13-2100, leancheck 21:04 CET): compiled, sidecar PASS decls=5, axioms propext/Classical.choice/Quot.sound
 CHECK: AG25LocalWitness (council run-2130, hunt/2026-12-13-2130, leancheck 21:37 CET): compiled, sidecar PASS decls=11, axioms propext/Classical.choice/Quot.sound
 CHECK: AG25PartnerSlots (council run-2145, pnp/2026-12-13-2145, leancheck 21:52 CET): compiled, sidecar PASS decls=10, axioms propext/Classical.choice/Quot.sound
+CHECK: OneTrueFact (council run-2230, hunt/2026-12-13-2230, leancheck 22:34 CET): compiled, sidecar PASS decls=10, axioms propext/Classical.choice/Quot.sound

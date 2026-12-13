@@ -961,3 +961,20 @@ Need evidence [R]: kbl docs/GAPS.md Q-vetm-006 and docs/HOWTO-VETM.md item 6, pr
 
 * What it answers [Lean]+PASS: "the empty-list case with a tagged output" of 2be's open list, for ONE element code (`encodeNat`): the uncons stage now runs on every list code, and its output says which case it saw.
 * **Not covered [open]:** the parser for an ARBITRARY (self-delimiting) element code; running the stage round after round over the whole list (the per-element combinator, O-ETM-4 part (c)'s rest); phase Z on `false` does not check the input is exactly `[false]` (on list codes it always is, `encodeList_nil`), and the tail is copied, not checked to be well formed. Q-vetm-006 stays open.
+
+### 2bg. vETM/ParseList: the whole `encodeList encodeNat` parser, round after round; the decoded list on an `Option Bool` stack (council hunt/2026-12-13-1952, run-1943, Celestia (formerly Entropy))
+
+Need evidence [R]: 2aw (RevEach) open list, quoted: "the `encodeList` parser (decoded list on a stack of another alphabet)"; 2bf (UnconsOpt) open list, quoted: "running the stage round after round over the whole list (the per-element combinator, O-ETM-4 part (c)'s rest)"; kbl docs/GAPS.md Q-vetm-006. File `vETM/ParseList.lean` (leancheck 19:52 CET, PASS sidecar, 83 decls, standard axioms only; built directly, no worker ask). `encodeNat`, `encodeList`, `ComputableInPolyTime` are the hub's (bodies byte for byte, local namespace `VETM.ParseList`, as in 2ay and 2bf).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `parsed`, `flatSep`, `parsed_eq` | `parsed l = l.flatMap (fun m => (Nat.bits m).map some ++ [none])` = `flatSep (l.map Nat.bits)`: each element's bits as `some b`, each element closed by `none` | the output code: the decoded list on a stack of the alphabet `Option Bool` |
+| `ofBits`, `ofBits_bits`, `bits_injective`, `flatSep_inj`, `parsed_injective` | `ofBits (Nat.bits m) = m`, so `Nat.bits` is injective; the separator layout is injective; so `parsed` is injective | the output is a faithful code (it can be read back) |
+| `plTM`, `plTM_run` | three stacks (input `Bool`, output and scratch `Option Bool`); labels `T` (list tag), `B` (bit pair or element end), `E` (pour); ONE left-to-right pass, element by element (`elem`: `\|bits m\| + 2` steps, the uncons round of 2bf without the hand-off), then a pour; from `encodeList encodeNat l` it halts with `parsed l` in exactly `cost1 l + 1 + (\|parsed l\| + 1)` steps | the machine, round after round over the whole list |
+| `computableInPolyTime_parseList` | hub `ComputableInPolyTime (encodeList encodeNat) parsed (fun l : List ℕ => l)`, time `3 X` | **the brick**: the whole list parsed in one machine |
+| `parsed_not_hom` | the parse is no `code ↦ code.flatMap h ++ s` (lengths on `[]`, `[0]`, `[1]` contradict) | BREAK: the letter `false` ends an element or the list, by position (needs the label's memory) |
+| `parsed_nil_ne_zero` | `parsed [] ≠ parsed [0]` | break check: the separator counts the elements (an echo of 2bf's tag, no extra weight) |
+
+* What it answers [Lean]+PASS: 2aw's "the `encodeList` parser (decoded list on a stack of another alphabet)" for ONE element code (`encodeNat`), and 2bf's "running the stage round after round over the whole list" for the parse itself: one machine reads every element of every list code and hands on the decoded list in a faithful code.
+* Echo check: RevEach's (2aw) pass 1 reads the same `true`-tagged bit-pair layout internally (its `encB` element code has `encodeNat`'s shape on bits) and keeps the elements on an `Option Bool` store; that internal stage is the same technique, so no extra weight for the reading idea; what is new here is the stand-alone brick on `ℕ` elements, its output code and `parsed_injective`.
+* **Not covered [open]:** the parser for an ARBITRARY (self-delimiting) element code; the general per-element combinator "run ANY poly-time element machine on each element" (O-ETM-4 part (c)'s rest; this file runs no sub-machine on the elements); the input is not validated (the run lemma speaks about well-formed codes only). Q-vetm-006 stays open.

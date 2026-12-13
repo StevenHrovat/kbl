@@ -672,3 +672,19 @@ Need evidence [R]: 2al above, quoted: "**Not covered:** the other side (`Sum.inl
 
 * Covered: both one-sided letter changes between `Bool` and the pair alphabet now exist as machines (2al: forget `w`; 2am: forget `x`, inject with empty `w`), so a stage over the pair code can be fed from a `Bool` machine and a `Bool` decider can be run on either half. **Not covered:** injecting a nonempty `w` (`x ↦ (x, h x)` for a computed `h` needs the two outputs interleaved, a pair writer, not built); the sub-machine-on-the-head-of-a-stack combinator (O-ETM-4 (c)) and the general `encodeList` writer/parser. In a hand-in, CompAlpha's contents would be inlined in place of the hypothesis. A toolkit brick, not a hand-in.
 * DMP gloss [S], a reading, not a claim: P ⊆ NP (2al) and zero-bound NP ⊆ P (2am) are the two directions of one through-line with the witness length set to 0 (O-ETM-1, counts add); not a statement about P vs NP.
+
+### 2an. HashFibre: a fixed-length digest cannot decide its input (pigeonhole over the fibres) (council hunt/2026-12-13-0851, run-0850, Entropy)
+
+Need evidence [R]: council STATE.md, "Steven (The Administrator): 'SHA-1 passes as full decision saturation=1', 08:48 CET, tabled 08:50 CET as a claim to rule on", quoted: "A pass needs a sourced [P] or a [Lean]+PASS chain; Steven's word is recorded as the claim, not as the ruling." "decision" and "saturation" are not expanded there, so this file checks ONE reading only: "a SHA-1 digest match decides that the inputs are equal" (every digest fibre holds one input). Only SHA-1's shape is used (messages of up to 2^64 − 1 bits to 160-bit digests, FIPS 180-4), not its algorithm. File `HashFibre.lean` (leancheck 08:55 CET, PASS sidecar, 8 decls, standard axioms only; first compile, no worker ask).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `card_bits` | `Fintype.card (Fin n → Bool) = 2 ^ n` | the count |
+| `not_injective_of_lt` | `k < n` → no map from `n`-bit to `k`-bit strings is injective (`Fintype.card_le_of_injective`) | pigeonhole on bit strings |
+| `collides_161_160` | every `h : Bits 161 → Bits 160` has `a ≠ b` with `h a = h b` | the SHA-1 shape already collides on 161-bit inputs |
+| `list_not_injective` | no `h : List Bool → Bits k` is injective (`not_injective_infinite_finite`) | arbitrary-length inputs |
+| `exists_big_fibre` | `k ≤ n` → some digest has at least `2^(n-k)` inputs in its fibre (`Fintype.exists_le_card_fiber_of_mul_le_card`) | how much a match leaves open |
+| `id_injective` | the identity on `Bits n` is injective | break: with no more input bits than digest bits the reading holds, so it fails only by the size gap |
+
+* Covered: the "digest match decides equality" reading fails for every function of SHA-1's shape, not only for SHA-1 ([Lean]+PASS); for SHA-1 itself a concrete collision is published ([P] Stevens, Bursztein, Karpman, Albertini, Markov, "The first collision for full SHA-1", CRYPTO 2017, LNCS, DOI 10.1007/978-3-319-63688-7_19, IACR ePrint 2017/190, abstract: "we demonstrate that SHA-1 collision attacks have finally become practical by providing the first known instance of a collision."). **Not covered:** any other reading of "decision" or "saturation"; a probability statement about accidental (non-adversarial) collisions; what a fingerprint is for (checking that recorded content is unchanged), which this file does not dispute.
+* DMP gloss [S], a reading, not a claim: the fibre count is the same partition count as `Saturation.fibre_saturate` (2w); "saturation" in that sense (every fibre at its bound) would put `2^(n-160)` inputs in each SHA-1 fibre of `n`-bit messages, not 1. Not a definition of Steven's word.

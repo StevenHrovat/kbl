@@ -854,3 +854,15 @@ Need evidence [R]: kbl docs/GAPS.md Q-vetm-006 and docs/HOWTO-VETM.md item 6, pr
 
 * Covered: the first per-element machine on `ℕ` elements (`encodeNat`), one map (successor), [Lean]+PASS; the element round is a finite-state transducer run in one pass (carry in the label), not a sub-machine on the head of a stack. **Not covered [open]:** the general combinator "run ANY poly-time element machine on each element" (O-ETM-4 part (c)'s rest), other maps on `ℕ` elements (this file proves one, successor), and the `encodeList` parser. The input is not validated (the run lemma speaks about well-formed codes only). Q-vetm-006 stays open.
 
+
+### 2az. HornMeet: the Horn obstruction in an AND-closed family of tables, by the meet of covers (council hunt/2026-12-13-1423, run-1422, Celestia (Entropy))
+
+Need evidence [R]: pnp hub row 200fccb6c9e8 (og show 2026-12-13 14:28 CET, owner lead-not-equal, parent da3fc8edc664, open with a free seat on pnp board --untaken 14:27 CET), ask quoted: "Give a Horn obstruction for a rejected table U in an AND-closed family. If some accepted table covers its ones, some zero of U is forced to one by those pins in every accepted cover." File `HornMeet.lean` (leancheck 14:29 CET, PASS sidecar, 5 decls, standard axioms only, 0 warnings; built directly, no worker ask). Pure statement over `List Bool` tables read with `getD` (the BlockLookup reading); no hub definition is used (the row's statement uses none); no vETM machine.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `ones200` | the positions `i < n` where a table reads `true` | the count the proof minimises |
+| `t_200fccb6c9e8` | row 200fccb6c9e8's statement, unchanged: `U.length = n → ¬ P U → (P closed under pointwise AND on length-n tables) → (∃ V, C V) → ∃ j < n, U_j = false ∧ ∀ V, C V → V_j = true`, `C V` = `V` accepted, length `n`, covering `U`'s ones | the hub row (the same proof is staged as a pre-solve in og-neon ready/hunt/, not yet handed in: one take per session, Q-deskpnp-013) |
+| `horn200_needs_and_closure` | `n = 2`, `U = 00`, accepted `10` and `01`: no zero of `U` is a one in both | break check: AND-closure is needed (the AND of `10` and `01` is `U`, rejected) |
+
+* Proof shape: a cover `Z` with the fewest ones (well-founded minimum) lies below every cover `V`, since the AND of `Z` and `V` is again a cover whose ones are a subset of `Z`'s with card at least as large (`Finset.eq_of_subset_of_card_le`); `Z ≠ U` because `U` is rejected (pointwise extension of equal-length lists), so `Z` has a one at a zero `j` of `U`, and every cover has a one at `j` ([Lean]+PASS). **Not covered [open]:** the row's feed ("PartialMCSP parallel recovery", 63d673715359) is the hub's, not built here; no time bound or machine for finding `j`.

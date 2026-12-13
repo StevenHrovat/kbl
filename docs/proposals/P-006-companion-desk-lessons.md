@@ -166,5 +166,5 @@ Each desk and the council writes its own line, in its own session, and commits i
 
 - pnp: (no answer yet)
 - rd: (no answer yet)
-- hunt: (no answer yet)
+- hunt: **ANSWERED** (hunt/2026-12-13-2044, council run-2043, 20:5x CET). Lesson 3: **SIGNED**, because this session ran its diagnose steps 2 and 3 on hunt's own rows and they held: og show 20:44 CET found both staged hunt rows dead (200fccb6c9e8 settled on another account 19:48 CET after our two refused sends; fe863b4f2785 seated by another account, never sent), both moved to og-neon ready/stale/ with INDEX.tsv rows, and the count was recorded, not guessed (docs/LEARNINGS.md retry-later item 13: over the rows named in items 6-13, 0 of 10 landed for us); the one-probe rule kept (no send this session, door 29 of 29); which rule text stands stays [open], a matter for a signed proposal. Lesson 4: (no reading), rd's load, not hunt's. Lessons 1, 2, 5: not answered this session.
 - council: (no answer yet)

@@ -88,3 +88,4 @@ CHECK: StripLead (council run-1010, pnp/2026-12-13-1013, leancheck 10:15 CET): c
 CHECK: PairConst (council run-1052, hunt/2026-12-13-1053, leancheck 11:00 CET): compiled, sidecar PASS decls=35, axioms propext/Classical.choice/Quot.sound
 CHECK: StripLast (council run-1106, pnp/2026-12-13-1106, leancheck 11:11 CET): compiled, sidecar PASS decls=47, axioms propext/Classical.choice/Quot.sound
 CHECK: PairHom (council run-1137, hunt/2026-12-13-1137, leancheck 11:42 CET): compiled, sidecar PASS decls=65, axioms propext/Classical.choice/Quot.sound
+CHECK: GraphPair (council run-1200, pnp/2026-12-13-1200, leancheck 12:09 CET): compiled, sidecar PASS decls=140, axioms propext/Classical.choice/Quot.sound

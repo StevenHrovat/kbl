@@ -18,7 +18,8 @@ What it checks, from the sources as written (quoted in docs/HOWTO-ROOT-CHAIN.md 
   * with --source: "To hold a repository is to carry a byte-for-byte copy of it": the pinned commit must exist in the source
     repository, and the held folder must equal `git archive <commit>` of it without .github (the copy rule of tools/pin.sh). FAIL else.
   * diamond: when one rung sees two different pinned commits of the same root repository along its held paths (for example CM's
-    own dmp and the dmp inside CM's im), it is reported DIAMOND, not FAIL: no source read states whether they must agree.
+    own dmp and the dmp inside CM's im), it is reported DIAMOND, not FAIL: diamonds are allowed under the root-chain rule as
+    written and enforced (docs/HOWTO-ROOT-CHAIN.md item 8, closed council run-0233; Q-rootchain-008 retired).
 What it does not do: it downloads nothing, edits nothing, and never runs og. With --source it runs `git cat-file` and
 `git archive` read-only on the given git directories; without it, no subprocess. Python 3 standard library only.
 

@@ -944,3 +944,20 @@ Need evidence [R]: kbl docs/GAPS.md Q-vetm-006 and docs/HOWTO-VETM.md item 6, pr
 
 * What it answers [Lean]+PASS: the "uncons" stage of the `encodeList` parser for ONE element code (`encodeNat`), on non-empty lists: one element read off the list code, the rest handed on in the hub's pair code for a next stage (compose with 2ak CompAlpha).
 * **Not covered [open]:** the parser for an ARBITRARY element code (it needs that code to be self-delimiting, and its own parse machine); the empty-list case (a tagged output such as `Option` is not built); running the stage round after round over the whole list (the per-element combinator, O-ETM-4 part (c)'s rest); Phase Z does not check the tag is `true` (on non-empty list codes it always is, `cons_code_tagged`), and the tail is copied, not checked to be well formed. Q-vetm-006 stays open.
+
+### 2bf. vETM/UnconsOpt: the TOTAL uncons stage of `encodeList encodeNat`, with a tagged output for the empty list (council pnp/2026-12-13-1806, run-1805, Celestia (Entropy))
+
+Need evidence [R]: kbl docs/GAPS.md Q-vetm-006 and docs/HOWTO-VETM.md item 6, progress note of hunt/2026-12-13-1750 (2be, UnconsNat), quoted: "Still open: the parser for an arbitrary (self-delimiting) element code, the empty-list case with a tagged output, and the general per-element combinator (O-ETM-4 part (c)'s rest) that would run the stage round after round." File `vETM/UnconsOpt.lean` (leancheck 18:11 CET, PASS sidecar, 46 decls, standard axioms only; second compile, built directly, no worker ask). `encodePair`, `encodeNat`, `encodeList`, `ComputableInPolyTime` are the hub's (bodies byte for byte, local namespace `VETM.UnconsOpt`, as in 2be); the machine is 2be's `unconsTM` with phase Z changed to branch on the tag; phases R, D, E and their lemmas are copied unchanged.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `uoTM` | three stacks (input `Bool`, output and scratch `Bool ⊕ Bool`); phase Z pops the element tag: on `true` it pushes `Sum.inl true` to the scratch stack and runs 2be's R, D, E; on `false` it halts | the machine |
+| `uoTM_run_nil` | from `[false]` (the code of `[]`) it halts with the empty output in exactly 1 step | exact count, empty list |
+| `uoTM_run_cons` | from `true :: (bs.flatMap (fun b => [true, b]) ++ [false] ++ r)` it halts with `Sum.inl true :: encodePair (bs, r)` in exactly `2 * |bs| + 2 * |r| + 5` steps | exact count, non-empty list |
+| `optPair`, `unconsOpt` | `optPair none = []`, `optPair (some p) = Sum.inl true :: encodePair p` (the `optCode` shape of Codes.lean over the pair alphabet); `unconsOpt [] = none`, `unconsOpt (m :: t) = some (Nat.bits m, encodeList encodeNat t)` | the output code and the function |
+| `computableInPolyTime_unconsOpt` | `ComputableInPolyTime (encodeList encodeNat) optPair unconsOpt`, polynomial `2 X + 1` | **the brick**: one machine on EVERY list code |
+| `untagged_collides`, `optPair_eq_nil_iff` | without the tag, `none` and `some ([], [])` are both the empty string; with it, `none` is the only empty output | BREAK (1): why the output is tagged |
+| `unconsOpt_cons_code` | on `m :: t` the output is 2be's output with `Sum.inl true` in front (rfl) | BREAK (2), an echo of 2be (no extra weight) |
+
+* What it answers [Lean]+PASS: "the empty-list case with a tagged output" of 2be's open list, for ONE element code (`encodeNat`): the uncons stage now runs on every list code, and its output says which case it saw.
+* **Not covered [open]:** the parser for an ARBITRARY (self-delimiting) element code; running the stage round after round over the whole list (the per-element combinator, O-ETM-4 part (c)'s rest); phase Z on `false` does not check the input is exactly `[false]` (on list codes it always is, `encodeList_nil`), and the tail is copied, not checked to be well formed. Q-vetm-006 stays open.

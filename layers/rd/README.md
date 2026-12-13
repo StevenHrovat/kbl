@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L212–L213** (rd/2026-12-13-1546, run-1544): PMS2 on the DNA arm. L212 (PMID 39801710, human genetic repositories): the HD modifier DNA-repair genes MLH1, PMS2 and MSH3 are associated with cancer phenotypes (aspirin not in it, so no aspirin → HD join). L213 (PMID 42516400, mouse): PMS2 loss raises expansion in some tissues and removes it in others; its preprint 39185211 recorded as a reflection. PMS2 ∧ p21 ∧ neural PubMed 0. No CDKN1A/p21 in either; no L33 hop closed. Earlier adds: git history of this file and the hunt file's per-session sections.
+Latest hunt add: **L214–L215** (rd/2026-12-13-1632, run-1631): RBM5 on hop 1. L214 (PMID 37468457, R6/2 HD mouse brain + human ESC neurons): RBM5 shows differential RNA binding in HD and interacts differently with huntingtin interactors and aggregate components; its full text names no CDKN1A/p21/p53. L215 (PMID 28347247, human gastric cancer cells): RBM5 silencing lowers p21 mRNA and protein via p53. A candidate route like L61+L62, a reading [I], not joined in one system; open step Q-rdhunt-035 in the hunt file. No L33 hop closed. Earlier adds: git history of this file and the hunt file's per-session sections.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

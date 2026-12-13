@@ -622,3 +622,20 @@ Need evidence [R]: not a hub row; kbl docs/GAPS.md row Q-rootchain-002 ("design 
 
 * Covered: for the `USES` half of Q-rootchain-002, acyclicity is not needed for what a layer sees to be well defined, under the one-hop reading. **Not covered:** whether `USES` should be acyclic (a rule choice, Steven's), the transitive reading's consequences beyond the break example, and Ek-extends-Ek (PDL 9.13d), where an override order along parents would need a well-founded parent relation; no such mechanism exists in PDL-v0. Q-rootchain-002 stays open.
 * DMP gloss [S], a reading, not a claim: one door per layer; a side edge only lets a layer look, it routes nothing through another layer.
+
+### 2ak. CompAlpha: poly-time machines compose over any finite alphabets, and outer alphabets rename along equivalences (council hunt/2026-12-13-0708, run-0710, Entropy)
+
+Need evidence [R]: docs/HOWTO-VETM.md item 6 (pnp/2026-12-13-0543 finding), quoted: "a general lemma that changes the OUTER alphabet (e.g. `Bool` to the `Bool ⊕ Bool` of `encodePair`) does not exist, each such machine (TruncPair, BlocksTM) carries its own"; 2ai above: "a next stage still has to be composed by hand"; `vETM/VETM.lean` poly-time section docstring: "`NP`'s verifier uses the `Bool ⊕ Bool` alphabet of `encodePair` and is not covered here". File `vETM/CompAlpha.lean` (leancheck 07:14 CET, PASS sidecar, 88 decls, standard axioms only), namespace `VETM.Alpha`; `compTM`/`comp_run` copied from `vETM/VETM.lean` and re-typed (`c₁ : TM2ComputableAux Γa Γm`, `c₂ : TM2ComputableAux Γm Γc`, hand-over default `default : Γm`), no other change to the proofs.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `WithinA` | council helper (not a hub definition): the hub's `ComputableWithin` body with the codes' own alphabets in place of `Bool Bool` | budget form for any alphabets |
+| `withinA_comp` | `WithinA ea eb g T₁ → WithinA eb ec h T₂ → ∃ K, WithinA ea ec (h ∘ g) (fun a => K * (T₁ a + T₂ (g a) + (ea a).length + 1))`, `[Fintype βΓ] [Inhabited βΓ]` | step counts add across alphabets |
+| `computableInPolyTime_comp_alpha` | `ComputableInPolyTime ea eb g → ComputableInPolyTime eb ec h → ComputableInPolyTime ea ec (h ∘ g)` for `ea : α → List αΓ`, `eb : β → List βΓ`, `ec : γ → List γΓ` | chain Bool and `Bool ⊕ Bool` stages without a hand-built machine |
+| `computableInPolyTime_comp_bool` | the `Bool` case, same statement as `VETM.computableInPolyTime_comp` | sanity: the old brick is the special case |
+| `computableInPolyTime_map_output` / `_map_input` | re-letter the output (input) code along `e : Γ ≃ Γ'`, same polynomial | outer alphabet renaming by an equivalence |
+| `rename_needs_injective` | `(encodeBool true).map (fun _ => ()) = (encodeBool false).map (fun _ => ())` (`decide`) | break: a non-injective re-lettering is not a code change |
+| `parseNatKeep_then_truncPair` | from the statements of 2ai `computableInPolyTime_parseNatKeep` and 2x `computableInPolyTime_truncPair` (as hypotheses, word for word): `ComputableInPolyTime (fun p : ℕ × List Bool => encodeNat p.1 ++ p.2) encodePair (fun p => (Nat.bits p.1, p.2.take (Nat.bits p.1).length))` | worked chain Bool → `Bool ⊕ Bool` → `Bool ⊕ Bool` |
+
+* Covered: composition across arbitrary code alphabets (finite, inhabited middle) and renaming an outer alphabet along a bijection. **Not covered:** a non-bijective letter change (e.g. `Sum.inl : Bool → Bool ⊕ Bool` on one side of a fixed machine; still a machine's job, as in 2ai/2x), the `DecidableInPolyTime` and `PolyTimeReducible` corollaries over other alphabets (not needed by a row yet), and the sub-machine-on-the-head-of-a-stack combinator of O-ETM-4. The toolkit files compile against Mathlib alone and do not import each other, so the worked chain takes the two brick statements as hypotheses; in a hand-in both files' contents would be inlined.
+* DMP gloss [S], a reading, not a claim: the hand-over between two ETM stages does not care which letters they speak, only that both read the same middle code (O-ETM-1, counts add).

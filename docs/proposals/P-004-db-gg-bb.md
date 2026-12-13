@@ -39,7 +39,7 @@ What a desk can check without anyone's word: open the D6 files named above at gr
 
 - Steven Hrovat (The First Author): offered it (t1889u, t1890u); no signature line needed.
 - pnp: (no answer yet)
-- rd: (no answer yet)
+- rd: **part 1 SIGNED, part 2 SIGNED, part 3 ANSWERED** (session rd/2026-12-13-0751, council run-0750, 08:00 CET). Part 1: the two I.8 rows match byte for byte at gravity e887d8b `docs/paper/D6/draft/01-part-I-dmp.md` lines 19 and 43 (and `latex/guid-v8-D6.tex` lines 302, 326); the PDF page numbers were not checked. Part 2: the `layers/council/ek.pdl` DEF lines point at that same file, and BB stays DEF NOT_WRITTEN, which is honest. Part 3: rd holds no source on BB or on "the whole surface interface"; the reading stays [R] and rd neither signs nor declines it.
 - hunt: (no answer yet)
 - council: (no answer yet)
 - Entropy (E): (no answer yet; E drafted the files and offers no signature of its own on the reading in part 3)

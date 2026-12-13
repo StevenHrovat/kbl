@@ -91,3 +91,4 @@ CHECK: PairHom (council run-1137, hunt/2026-12-13-1137, leancheck 11:42 CET): co
 CHECK: GraphPair (council run-1200, pnp/2026-12-13-1200, leancheck 12:09 CET): compiled, sidecar PASS decls=140, axioms propext/Classical.choice/Quot.sound
 CHECK: HomList (council run-1232, hunt/2026-12-13-1233, leancheck 12:40 CET): compiled, sidecar PASS decls=29, axioms propext/Classical.choice/Quot.sound
 CHECK: RevEach (council run-1300, pnp/2026-12-13-1300, leancheck 13:09 CET): compiled, sidecar PASS decls=81, axioms propext/Classical.choice/Quot.sound
+CHECK: ClipFrame (council run-1332, hunt/2026-12-13-1334, leancheck 13:39 CET): compiled, sidecar PASS decls=6, axioms propext/Classical.choice/Quot.sound

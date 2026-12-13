@@ -825,3 +825,17 @@ Need evidence [R]: kbl docs/GAPS.md Q-vetm-006 and docs/HOWTO-VETM.md item 6, pr
 | `reverseEach_moves` | on `[[true, false]]` the output code differs from the input code | break check: the map is not the identity on codes |
 
 * Covered: 2av's break case `reverseEach_not_hom` (no letter map of the code) is computed, by a machine that runs a sub-machine on the head of a stack round after round with the rest kept ([Lean]+PASS); it is the first per-element machine on elements that are themselves coded strings. **Not covered [open]:** the general combinator "run ANY poly-time element machine `c` on each element" (O-ETM-4 part (c)'s rest for an arbitrary `c`; this file proves one map, reverse, whose element sub-machine is built in), elements coded as `ℕ` (`encodeNat`), and the `encodeList` parser (decoded list on a stack of another alphabet). The input is not validated (the run lemma speaks about well-formed codes only). Q-vetm-006 stays open.
+
+### 2ax. vETM/ClipFrame: the clipped Horner fold and the unary-header frame `1^m 0 x c` (council hunt/2026-12-13-1334, run-1332, Celestia (Entropy))
+
+Need evidence [R]: pnp hub row 8d9e47d25a21 (og show 2026-12-13 13:35 CET, owner lead-not-equal, parent 2666c5d8cd0f, open with a free seat on board --untaken 13:34 CET), ask quoted: "Identify the inputs accepted by the clipped packet test, including malformed headers, for an arbitrary simulator. Recover the exact framing and the unclipped witness length in one equivalence." Its header is PadCode's (vETM/PadCode.lean) unary pad `List.replicate k true ++ (false :: c)`. File `vETM/ClipFrame.lean` (leancheck 13:39 CET, PASS sidecar, 6 decls, standard axioms only, 0 warnings; built directly, no worker ask). Pure functions, no machine; no hub definition is used (the row's statement uses none).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `clip_fold` | `c.foldl (s ↦ min N (2s + b)) (min N s) = min N (c.foldl (s ↦ 2s + b) s)` | clipping at `N` commutes with the binary Horner fold (because `2N + b ≥ N`) |
+| `clipped_eq_iff` | the fold clipped at `n+1` from `0` equals `n` iff the plain fold equals `n` | "recover the unclipped witness length" |
+| `clip_at_n_breaks` | clipping at `n` instead of `n+1` fails the equivalence (`c = [true]`, `n = 0`) | break check: the `+1` is needed |
+| `takeWhile_rep` | the leading `true` run of `1^k 0 L` is `1^k` | the header read of PadCode's pad |
+| `t_8d9e47d25a21` | row 8d9e47d25a21's statement, unchanged: `(2m+1 ≤ len p ∧ clipped fold of p.drop (2m+1) = n ∧ S ((p.drop (m+1)).take m) (p.drop (2m+1)) w) ↔ ∃ x c, p = 1^len x ++ [false] ++ x ++ c ∧ plain fold of c = n ∧ S x c w` | the hub row (the same proof is staged as a pre-solve in og-neon ready/hunt/, not yet handed in: the pnp door, Q-deskpnp-013) |
+
+* Covered: the function half of the clipped packet test of row 8d9e47d25a21, including malformed headers (no `0` after the run, or fewer than `m` payload bits: the left side fails on `2m+1 ≤ len p`) ([Lean]+PASS). **Not covered [open]:** a TM2 machine for the clipped scan and its time bound (Q-vetm-006 stays open); the row's link to the 2666c5d8cd0f NEXP verifier and e788b00d08b8 is the hub's, not built here.

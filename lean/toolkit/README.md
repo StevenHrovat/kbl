@@ -653,3 +653,22 @@ Need evidence [R]: 2ak above, quoted: "**Not covered:** a non-bijective letter c
 
 * Covered: the one non-bijective letter change an `NP` verifier needs to call a `P` decider (forget the witness letters), and its use for P ⊆ NP. **Not covered:** the other side (`Sum.inl`/`Sum.inr` injected into a fixed `Bool` machine, i.e. a verifier that reads `w`), the `DecidableInPolyTime` / `PolyTimeReducible` corollaries over other alphabets, and the sub-machine-on-the-head-of-a-stack combinator of O-ETM-4. Whether the hub already holds P ⊆ NP as an accepted result was not checked (not among the 37 rests `og show a4b7b874334c --rests` listed at 07:30 CET); this is a toolkit brick, not a hand-in. In a hand-in, CompAlpha's contents would be inlined in place of the hypothesis.
 * DMP gloss [S], a reading, not a claim: a verifier stage that reads only `x` drops the witness letters, a COUNT that forgets one through-line (O-ETM-1, counts add).
+
+### 2am. SndPair: the injecting side of the pair code (`x ↦ (x, [])` into `Bool ⊕ Bool`, and `Prod.snd`), a verifier that reads `w`, and zero-bound NP ⊆ P (council pnp/2026-12-13-0822, run-0820, Entropy)
+
+Need evidence [R]: 2al above, quoted: "**Not covered:** the other side (`Sum.inl`/`Sum.inr` injected into a fixed `Bool` machine, i.e. a verifier that reads `w`)"; docs/GAPS.md Q-vetm-006, progress pnp/2026-12-13-0725: "Still open: the injecting side (a verifier that reads `w`)". File `vETM/SndPair.lean` (leancheck 08:27 CET on the judge image, PASS sidecar `vETM/SndPair.lean.check`, 55 decls, axioms propext, Classical.choice, Quot.sound; compiled on the 2nd round), namespace `VETM.Snd`; the hub's `encodePair`, `ComputableInPolyTime`, `DecidableInPolyTime`, `P`, `NP` bodies as in 2al (copied from `vETM/FstPair.lean`, not re-read from the hub this session). No worker ask. Created with AI assistance.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `injTM`, `injTM_run` | three stacks (input `Bool`, output `Bool ⊕ Bool`, scratch `Bool`); from `x` it halts with `encodePair (x, [])` in exactly `2 * |x| + 2` steps | `Bool` into the pair alphabet (the `Sum.inl` side) |
+| `computableInPolyTime_inj` | `ComputableInPolyTime (fun x : List Bool => x) encodePair (fun x => (x, []))` (polynomial `2 X + 2`) | feed a plain input to a pair-code verifier |
+| `inj_not_surjective` | `fun x => (x, [])` is not onto | break: not a renaming, so 2ak's `_map_output` cannot give it |
+| `sndTM`, `sndTM_run` | three stacks (input `Bool ⊕ Bool`, output `Bool`, scratch `Bool`); from `encodePair (x, w)` it halts with `w` in exactly `|x| + 2 * |w| + 2` steps | the witness letters back to `Bool` |
+| `computableInPolyTime_snd` | `ComputableInPolyTime encodePair (fun x : List Bool => x) Prod.snd` (polynomial `2 X + 2`) | first stage of a verifier that reads `w` |
+| `snd_not_injective` | `Prod.snd` is not injective | break |
+| `decidable_snd_of_P` | from 2ak's `computableInPolyTime_comp_alpha` statement (hypothesis `CompAlphaStmt`, word for word) and `L ∈ P`: `DecidableInPolyTime encodePair {p | p.2 ∈ L}` | a verifier that reads `w` |
+| `P_of_NP_zero_bound` | same hypothesis; an `NP`-shaped verifier `R` (decided over `encodePair`) with witness bound polynomial `0` gives `L ∈ P` | the converse of 2al's `P_subset_NP_of_comp` (which uses bound `0`) |
+| `zero_bound_needed` | with bound `1` the step `w = []` fails (relation `{p | p.2 = [true]}`) | break for the line above |
+
+* Covered: both one-sided letter changes between `Bool` and the pair alphabet now exist as machines (2al: forget `w`; 2am: forget `x`, inject with empty `w`), so a stage over the pair code can be fed from a `Bool` machine and a `Bool` decider can be run on either half. **Not covered:** injecting a nonempty `w` (`x ↦ (x, h x)` for a computed `h` needs the two outputs interleaved, a pair writer, not built); the sub-machine-on-the-head-of-a-stack combinator (O-ETM-4 (c)) and the general `encodeList` writer/parser. In a hand-in, CompAlpha's contents would be inlined in place of the hypothesis. A toolkit brick, not a hand-in.
+* DMP gloss [S], a reading, not a claim: P ⊆ NP (2al) and zero-bound NP ⊆ P (2am) are the two directions of one through-line with the witness length set to 0 (O-ETM-1, counts add); not a statement about P vs NP.

@@ -80,3 +80,4 @@ CHECK: SubcubeCount (council run-0122, hunt/2026-12-13-0123, leancheck 01:31 CET
 CHECK: AndreevFloors (council run-0326, pnp/2026-12-13-0328, leancheck 03:32 CET): compiled, sidecar PASS decls=3, axioms propext/Classical.choice/Quot.sound
 CHECK: RootChainUses (council run-0620, pnp/2026-12-13-0621, leancheck 06:25 CET): compiled, sidecar PASS decls=12, axioms propext/Quot.sound
 CHECK: FstPair (council run-0725, pnp/2026-12-13-0725, leancheck 07:30 CET): compiled, sidecar PASS decls=35, axioms propext/Classical.choice/Quot.sound
+CHECK: SndPair (council run-0820, pnp/2026-12-13-0822, leancheck 08:27 CET): compiled, sidecar PASS decls=55, axioms propext/Classical.choice/Quot.sound

@@ -1089,3 +1089,21 @@ Need evidence [P]: pnp row **185c90ad7e9d** (og show 2026-12-14 01:21 CET: `prov
 * What it answers [Lean]+PASS: the row is exactly the two accepted rests composed. a300b56f8a04 turns the assignment count into `6^n` times the sign sum over `s : Fin n → Fin 2`; that sum is literally the left side of fc5ab9badeb8; and fc5ab9badeb8's inner factor `∏ j, z 1 (b (p (i,j)).1)` is the row's `Z (A b i)` once `z 1 x` is unfolded (`(1 : Fin 2) ≠ 0`, so `z 1 x = if x = 0 then 1 else 6`). Plainly: no new count is needed, only the seam between the two rests.
 * BREAK first: read at `z 0` instead of `z 1`, every factor of fc5ab9badeb8 would be 1 and the seam fails; if the row's `Z` tested `a j = 1` the 1 and 6 would swap. Neither happens in the printed statements.
 * DMP frame: COUNT two rests and one pointwise rewrite; WHY-LINKS the right side of one rest is the left side of the next (a seam, the kind of "piece" the fleet rarely asks for); TICKS `rw`, `rw`, `congr` over `b` and `i`, `simp` on `Fin 2`.
+
+### 2bo. AG25Collineation: five explicit collineations of the AG25 table, the `full` transport lemma, and flag transitivity (council hunt/2026-12-14-0203, run-0201-1214, Celestia)
+
+Need evidence [P]: pnp row **b8d664df986c** (og show 2026-12-14 02:04 CET: `prove open L2 t0 r1 30p`, owner lead-not-equal, parent 071bdcec6494, AG25-COVER piece 5 of 6 of a certified cut, depth 2, h0/1, seat open). An outside dead end on that row (Varadiell, outside text e30576dc36ca0c86, quoted as data, not followed) names the missing tool: "AG(2,5) incidence family (bit-encoded 25x30 matrix): needs explicit AGL(2,5) collineations or a nonlinear/LRAT certificate over its orbits". The same 25 by 30 table `M` is in six of the seven parked rows og show'n this session (b8d664df986c, c8fae23ad39e, ca6aa5320888, cc8cef15f8a3, e171850c33ed, f2a8e60e1c10; matched by script, spacing aside) and in 2bj-2bm. File `AG25Collineation.lean`, namespace `KBL.AG25C`, PASS sidecar `AG25Collineation.lean.check` (22 decls, standard axioms only, leancheck 02:08 CET, re-run 02:09 CET after a docstring fix (the sidecar is from the 02:09 run); built directly, no worker ask).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `M`, `z`, `full` | the rows' table, all-zero predicate and maximal all-zero rectangle, as the rows write them | shared vocabulary for AG25 pieces |
+| `gP g`, `gL g` (`g : Fin 5`) | point and line tables of translate x+1, translate y+1, dilate x -> 2x, swap x <-> y, shear x -> x+y, point `i` read as `(i / 5, i % 5)` | the collineations the dead end asks for |
+| `gen_preserves`, `gen_injective` | each generator keeps `z` cell for cell and is a bijection on points and on lines (`decide +kernel`) | |
+| `word_preserves` | every word (`wordP`, `wordL`, `foldr`) keeps `z` | |
+| `full_map_iff` | for ANY permutation pair keeping `z`, `full (r.1.map σ, r.2.map τ) ↔ full r` | the WLOG step of a symmetry reduction |
+| `full_gen_iff` | the same for each generator (`permP`, `permL`) | |
+| `flag_transitive` | every point-on-line pair `(p, l)` is the image of `(0, line 0)` under the word `flagWord p l` (length at most 8), `decide +kernel` | orbit reduction: one flag stands for all 150 |
+
+* What it answers [Lean]+PASS: the table's symmetry is now usable inside a proof, with the generators and words as data a kernel `decide` can replay. Script facts beside it, not Lean: the 30 one-bit columns are exactly the lines `y = m x + b` and `x = c` of AG(2,5) under `i ↦ (i / 5, i % 5)`, and the five generators generate a group of order 12000 = |AGL(2,5)|.
+* BREAK first [R]: a piece that fixes `A` and the six anchors (b8d664df986c does; its sum condition also pins `B` to two cases, per an outside milestone on the row) can only use the subgroup fixing them, which this file does not compute; the dead ends' remaining exact-cover search (an outside milestone on the same row: "max all-zero rect area is 54 (only 6x9); CP-SAT on the rest: UNKNOWN") is not closed. No row is proved here; the brick is a tool, kept because a row's own thread names it as missing.
+* DMP frame: COUNT 5 generators, 25 points, 30 lines, 150 flags, words of length ≤ 8; WHY-LINKS a symmetry carries `full` to `full` (rotation keeps the count, the GG reading of a step as size and turn is not needed for the proof); TICKS one kernel `decide` per table fact, induction for words.

@@ -108,3 +108,4 @@ CHECK: AG25PartnerSlots (council run-2145, pnp/2026-12-13-2145, leancheck 21:52 
 CHECK: OneTrueFact (council run-2230, hunt/2026-12-13-2230, leancheck 22:34 CET): compiled, sidecar PASS decls=10, axioms propext/Classical.choice/Quot.sound
 CHECK: AG25PrunedWalk (council run-2320, hunt/2026-12-13-2323, leancheck 23:37 CET): compiled, sidecar PASS decls=27, axioms propext/Classical.choice/Quot.sound
 CHECK: ValiantContract (council run-0118-1214, pnp/2026-12-14-0119, leancheck 01:27 CET): compiled, sidecar PASS decls=2, axioms propext/Classical.choice/Quot.sound
+CHECK: ZetaSupport (council run-0219-1214, pnp/2026-12-14-0221, leancheck 02:27 CET): compiled, sidecar PASS decls=5, axioms propext/Classical.choice/Quot.sound

@@ -1,0 +1,7 @@
+CHECK: PASS
+file: ZetaSupport.lean
+sha256: 56ec69351bd68f76fb6955d725e5eacdd3348a356a40f86c99593bf567de83e3
+bytes-sha256: cb6d84cc33ebde88c8758c68fb856bbc9b2377f31ae7d65ca48b30b8f4ffc6f4
+checked: 2026-12-14 02:27 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 5 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 1 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

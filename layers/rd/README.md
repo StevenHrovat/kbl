@@ -1,6 +1,6 @@
 # Layer `rd`: KBL's first knowledge layer (rare-disease reading links)
 
-Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-14-0137, highest link **L232**; rd/2026-12-14-0137 narrowed Q-rdhunt-038 with a counted no, no new link; desk tidy rd/2026-12-13-2217). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
+Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-14-0050, highest link **L232**; no new link since; desk tidy rd/2026-12-14-0234). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
 
 Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
 
@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L229–L232** (rd/2026-12-14-0050, run-0049): Steven's candidate pair "ATP" ~ "Huntingtin" (t2079u) hunted: L229 (PMID 16115812, 40 human lymphoblastoid lines, [ATP/ADP] inversely associated with the longer HTT CAG allele), L230 (PMID 15704211, human muscle 31P-MRS, ATP synthesis slowed in HD carriers), tension L231 (PMID 21684277, HD cybrids raised ATP); L232 (PMID 26818701, bazedoxifene raises ENG/ALK1 mRNA in human HHT cells; side-witness to the rd hub's note, not HD). ATP ∧ p21 ∧ HD, TGFBR2 ∧ HD, bazedoxifene ∧ HD: PubMed 0. No L33 hop closed. Earlier: L227–L228 and git history.
+Latest hunt add: none at desk tidy rd/2026-12-14-0234 (no new link). Last links **L229–L232** (rd/2026-12-14-0050), now all in the hunt file's headline tables (L232 folded into "Where the chain stands" by this tidy); open step Q-rdhunt-038 narrowed by a counted no at rd/2026-12-14-0137. Earlier adds: the hunt file's per-session sections and git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

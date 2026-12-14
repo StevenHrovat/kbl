@@ -563,3 +563,42 @@ Steven [A] (t1889u, 07:29 CET): "In that reading DB would become the whole surfa
 
 ## 15. Changelog v0.4.1 → addendum
 * New sections 14 and 15 only. No earlier text changed. Primary D6 quotes for DB, Milky Way and GG added; 9.2 unchanged; three open items added (17-19).
+
+## 16. Notebook and page (addendum, 2026-12-14, forward-only)
+
+Steven [A] (t2116u, 09:36 CET): "Please post as proposed! As a proposed Notebook page :)" and (t2118u, 09:37 CET): "Notebook and page should become part of PDL."
+
+Steven [A] (t2119u, 09:38 CET): "Maybe a Notebook could be the GG scratchpad for the IMs fact based paper 🤔"
+
+Steven [A] (t2120u, 09:39 CET): "Thanks, that sounds lovely! Make sure it is properly DMP-native for vAPI access in vETM environments. It should click right in 😊♥️"
+
+Steven [A] (t2127u, 09:48 CET): "Approved as is with the explicit offered reading of "IDs" as "Ideas"!"
+
+### 16.1 What PDL has so far
+* **Notebook, page:** no `NOTEBOOK` or `PAGE` term or statement in `docs/PDL-v0.md`. In D6, "page" is used only in prose ("The core in one page", gravity `docs/paper/D6/draft/00-abstract-introduction.md` line 72 at e887d8b), and "Notebook" does not appear in kbl or in D6 (`git grep`, kbl main and gravity e887d8b / d6-full, 2026-12-14).
+* **GG:** section 1.3 puts GG in the outer ring; the GG-ring statements are `SAY` (6.3), `COUNT` (6.5, grammar line 207) and `ANSWER` (6.6).
+* **"scratchpad", "IMs", "fact based paper", "vETM environments":** none of these occurs in kbl (scoped `rg`, 2026-12-14). They are kept as Steven wrote them and not expanded.
+
+### 16.2 Recorded, not defined
+* Both words are taken into PDL as Steven's offered terms, with `DEF NOT_WRITTEN` (3.6, line 124: "No definition is invented"). Their meaning, and whether a page is a part of a Notebook, are his word or the desks' to record.
+* t2119u is recorded as his **offered reading** (a "maybe"), not a definition: a Notebook could be "the GG scratchpad for the IMs fact based paper". Both terms stay `DEF NOT_WRITTEN`. "IMs" and "fact based paper" stay as written.
+* t2120u is recorded as his **direction** for this section (offered, not ordered): wire it to the DMP-native hooks for vAPI access in vETM environments that kbl already has (16.3). "vETM environments" is not expanded.
+* t2127u records his explicit offered reading of "IDs" as "Ideas" (offered, not a definition). The cited source texts (PDL 3.6, limit design "IDs only", HOWTO-ENDECODE-DB) are quoted unchanged. Whether the reading applies to every "ids" in PDL is the desks' to record. [open]
+
+### 16.3 DMP-native hooks (existing hooks only; nothing new defined)
+**DMP-native hooks.** Each hook below already exists in kbl or in a file kbl cites; only its name is pointed at, and nothing here defines Notebook, page or "vETM environments".
+* **Term ids [P].** 3.6 (line 124): a term has an id `ek:<layer>:<name>`, a label, and a `DEF` that is a source or `NOT_WRITTEN`; with `NOT_WRITTEN` "the term still resolves (it has an id) but the gate marks it `def: open`". 14.3 (line 544) made DB and GG referable the same way, through `layers/council/ek.pdl`, which holds `ek:council:db`, `ek:council:gg` and `ek:council:bb` (`DEF NOT_WRITTEN`). [R] `ek:council:notebook` and `ek:council:page`, both `DEF NOT_WRITTEN`, would be the same shape. No Ek line is written by this addendum; the council Ek is the council's.
+* **GG ring [R].** If his offered reading holds, a Notebook as a "GG scratchpad" sits in the outer ring of 1.3 (lines 35-36), beside `COUNT` (6.5) and `ANSWER` (6.6), which are never gate input (check 7, line 228). Not settled: whether a "GG scratchpad" is a GG-ring statement at all.
+* **vAPI access [P].** `docs/HOWTO-VAPI.md` line 13 (D-010, t1685u) [A]: vAPI is "a catch-all term for any DMP-COMPLETE vBox that has a vII/Perelman typed interface. That extensible interface is a vAPI." Line 26: hyper-layers attach "through a vII typed vAPI to the central meta-embedding", with "Narrow GG channel specs for every vAPI interface" (limit `docs/vETM-E0-CLM-design.md` lines 28-30, 47). Line 14 (D-011, t1688u) [A]: "vAPI has two viable readings at this point: virtual Application Programming Interface and virtual Axis Product Interface!" Neither is chosen. Line 30: the two meanings, vAPI-as-card (D6 "vibe API") and vAPI-as-move (MOI-98 faithful transfer), stay named apart (Q-vapi-001). This addendum chooses neither reading and joins neither meaning. 14.4 (line 549): the per-kind fields inside a GG payload stay open (Q-vapi-009).
+* **vETM, ids only [P].** `docs/HOWTO-VETM.md` line 59 (D-011, t1686u) [A]: the "v" in vETM means virtualized, "not a Real one-box with inherent measurement uncertainty, but a simulated exact one-box model." Line 33 (2b): "vETM" names two things, limit's system (E0 + .CLM) and the toolkit's machine bricks (Q-vetm-002). limit `docs/vETM-E0-CLM-design.md` (4a3c788) line 31-32: "E0 plus the .CLM is one vETM"; line 51: "all units and messages reference IDs only"; line 71: "Messages never carry text." `docs/HOWTO-ENDECODE-DB.md` line 56: a strict-JSON unit of ids only, `{"doc": "LIMIT:DOC:12", "attr": "LIMIT:ATTR:7", "quote": "Bagels", "start": 20, "end": 26}`. (Design line 158 calls the same unit "strict JSON, no free text"; the `quote` field holds the span's bytes for the byte check, line 166.)
+* **How they would meet [R], unconfirmed.** A Notebook or page, once it has an Ek id, could be referred to by that id inside an ids-only unit carried across a vII-typed vAPI with its narrow GG channel spec. Whether that is what "vAPI access in vETM environments" names, and which vETM (system or bricks) is meant, is not in any file read (open items 22, 23).
+
+### 16.4 New open items (ids provisional until committed; `harness/ledger-ids next pdl` gave Q-pdl-020 on 2026-12-14)
+20. **Notebook and page:** what a page is in PDL, and how a page relates to the Notebook read as "the GG scratchpad for the IMs fact based paper" (t2119u, offered). What "IMs" and "fact based paper" name stays Steven's word. {Q-pdl-020}
+21. **Proposed:** whether a "proposed" Notebook page (t2116u) is its own state, beside the tags. {Q-pdl-021}
+22. **vAPI access:** how a Notebook or a page would be reached through a vAPI; whether through vAPI-as-card, vAPI-as-move, or neither; and what would ride in the payload (Q-vapi-009). No vAPI reading or letter reading is chosen here. {Q-pdl-022}
+23. **vETM environments:** what "vETM environments" names (not in kbl), and which vETM is meant, limit's system or the toolkit bricks (Q-vetm-002). {Q-pdl-023}
+
+## 17. Changelog: addendum Notebook and page
+* New sections 16 and 17 only. No earlier text changed. Steven's [A] lines t2116u, t2118u, t2119u (offered reading) and t2120u (direction) recorded; Notebook and page taken in with `DEF NOT_WRITTEN`; existing hooks for Ek ids, the GG ring, vAPI access and ids-only vETM units pointed at, with citations; four open items added (20-23).
+* Approved by Steven, t2127u (09:48 CET), "as is", with his explicit offered reading of "IDs" as "Ideas" recorded in 16.2 (offered, not a definition).

@@ -105,8 +105,53 @@ theorem bound_of_closed (w : α → β → ℕ) (Cs : Finset β) (k : ℕ)
   have := Nat.mul_le_mul_left k this
   omega
 
+/-! ### Row-weighted bound (council hunt/2026-12-14-1512, run-1510-1214, Celestia executor)
+Need (quoted from pnp hunt row 2b81cc2f9037, AG25 transport piece 3 of 4, og show 2026-12-14
+15:1x CET): `let c := fun P : R => Finset.univ.filter fun j => ∀ i ∈ P, z i j`,
+`let g := fun P : R => (∑ i ∈ P, f i) + ∑ j ∈ c P, ∑ i ∈ P, w i j`, conjunct `∀ P, g P ≤ 3000`
+over all 2^25 row sets. English: `g` adds a per-row term to the block sum of `(P, c P)`; both are
+monotone in the rows while the columns stay `c P`, and `cl P` has the same columns, so `g P ≤ g (cl P)`
+and the conjunct needs checking only on closed row sets. It does NOT give `f`, `w` and does NOT
+prove the row. BREAK: with signed `f` or `w` the step fails (a row of `cl P \ P` can lower `g`). -/
+
+/-- The row's `g`, verbatim shape: per-row term plus block sum over `(P, c P)`. -/
+theorem rowBlock_le_closed (f : α → ℕ) (w : α → β → ℕ) (P : Finset α) :
+    (∑ i ∈ P, f i) + ∑ j ∈ univ.filter (fun j => ∀ i ∈ P, z i j), ∑ i ∈ P, w i j ≤
+      (∑ i ∈ cl z P, f i) +
+        ∑ j ∈ univ.filter (fun j => ∀ i ∈ cl z P, z i j), ∑ i ∈ cl z P, w i j := by
+  have hc : univ.filter (fun j => ∀ i ∈ cl z P, z i j) = univ.filter (fun j => ∀ i ∈ P, z i j) :=
+    cols_cl z P
+  rw [hc]
+  apply Nat.add_le_add
+  · exact sum_le_sum_of_subset (subset_cl z P)
+  · exact sum_le_sum fun j _ => sum_le_sum_of_subset (subset_cl z P)
+
+/-- **The brick** for row 2b81cc2f9037's conjunct `∀ P, g P ≤ b`: checking it on the closed row
+sets (`cl z A = A`) gives it for every row set. -/
+theorem rowBlock_bound_of_closed (f : α → ℕ) (w : α → β → ℕ) (b : ℕ)
+    (h : ∀ A : Finset α, cl z A = A →
+      (∑ i ∈ A, f i) + ∑ j ∈ univ.filter (fun j => ∀ i ∈ A, z i j), ∑ i ∈ A, w i j ≤ b) :
+    ∀ P : Finset α,
+      (∑ i ∈ P, f i) + ∑ j ∈ univ.filter (fun j => ∀ i ∈ P, z i j), ∑ i ∈ P, w i j ≤ b :=
+  fun P => le_trans (rowBlock_le_closed z f w P) (h (cl z P) (cl_idem z P))
+
+/-- BREAK witness: with a signed per-row term the monotone step fails. On one row and one column
+with `z` true everywhere, `P = ∅` has `g = 0` while its closure (the full row set) has `g = -1`. -/
+theorem rowBlock_signed_breaks :
+    let z : Fin 1 → Fin 1 → Prop := fun _ _ => True
+    let f : Fin 1 → ℤ := fun _ => -1
+    cl z (∅ : Finset (Fin 1)) = univ ∧
+      (∑ i ∈ (∅ : Finset (Fin 1)), f i) > ∑ i ∈ (univ : Finset (Fin 1)), f i := by
+  intro z f
+  refine ⟨?_, ?_⟩
+  · ext i
+    simp [cl, cols, z]
+  · simp [f]
+
 end BlockWeight
 
 #print axioms BlockWeight.bound_of_closed
 #print axioms BlockWeight.closed_maxRow
 #print axioms BlockWeight.closed_maxCol
+#print axioms BlockWeight.rowBlock_bound_of_closed
+#print axioms BlockWeight.rowBlock_signed_breaks

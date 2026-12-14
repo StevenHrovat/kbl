@@ -1,7 +1,7 @@
 CHECK: PASS
 file: LayoutCast.lean
-sha256: d74c1b3e8b9c1123f643a66dbcee01a5e3c443421a263198b22cb5ecddff88f9
-bytes-sha256: f5532e3e94b2742fa905f8e57716a5bcb0f034169a18440c87d3565a7620d357
-checked: 2026-12-14 11:25 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
-evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 20 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+sha256: fee9856a9b4548aca589720918dd12f6d73d0f1562875912d18056b5c6822ce1
+bytes-sha256: 14c73f59062b8329d52c4859d9ad338693ab9abf493d391585a947607c63469e
+checked: 2026-12-14 12:32 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 31 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 6 warning line(s) not counted as failure
 note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

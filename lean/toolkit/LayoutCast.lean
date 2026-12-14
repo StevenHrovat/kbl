@@ -15,7 +15,9 @@ English: `fit`, `run` and the score are built from sums and products only, so an
 (ℤ → ℚ, ℤ → ℝ) carries an integer common fit to a common fit over the bigger ring, with every score
 mapped by the same map; injectivity keeps "score ≠ 0" exactly. Hence: no common fit over ℝ (or ℚ), even
 for ONE colour test alone, already proves the integer row. The converse (a rational fit gives an integer
-fit by clearing denominators) is NOT proved here; it is the open step for the "give a common fit" side.
+fit by clearing denominators) was the open step of README 2cf; it is proved at the end of this file
+(`good_int_of_rat`, `good_int_iff_rat`; council pnp/2026-12-14-1215, run-1213-1214, Celestia executor, no
+worker ask), so for this family a RATIONAL common fit settles the "give a common fit" side as well.
 
 DMP frame. COUNT: one ring map, three carried objects (fit, run, score), one injectivity use.
 WHY-LINKS: `fit_map` (sums, products, `if` are carried by any ring map), `run_map` (induction on the word,
@@ -166,5 +168,155 @@ theorem cast_zmod2_kills : (2 : ℤ) ≠ 0 ∧ (Int.castRingHom (ZMod 2)) 2 = 0 
   refine ⟨by norm_num, ?_⟩
   simp
   decide
+
+/-! ### The converse (README 2cf open step): a rational common fit gives an integer common fit.
+English: clear denominators by one positive integer `D` per object, then scale: `A ↦ D⁴·A`, `u, v ↦ D²·u, D²·v`,
+`a_k ↦ D³·a_k, b_k ↦ D·b_k` for `k < p c` and `a_k ↦ D·a_k, b_k ↦ D³·b_k` otherwise, `h ↦ D·h`. Every fit equation is
+the old one times `D⁴` (each `h_k` sits in only ONE factor of the third equation, since its two ranges `p c ≤ k`
+and `k < p c` are disjoint, so `h_k` can absorb one `D`); `run` scales by `D⁴^|w|·D`, the score by a nonzero
+constant, so `score ≠ 0` is unchanged. -/
+
+/-- One positive integer clears the denominators of finitely many rationals. -/
+theorem exists_den {ι : Type*} [Fintype ι] (f : ι → ℚ) :
+    ∃ D : ℕ, 0 < D ∧ ∀ i, ∃ z : ℤ, (D : ℚ) * f i = z := by
+  refine ⟨∏ i, (f i).den, Finset.prod_pos (fun i _ => (f i).den_pos), fun i => ?_⟩
+  obtain ⟨m, hm⟩ := Finset.dvd_prod_of_mem (fun i => (f i).den) (Finset.mem_univ i)
+  refine ⟨m * (f i).num, ?_⟩
+  rw [hm]; push_cast
+  rw [mul_comm ((f i).den : ℚ) _, mul_assoc, Rat.den_mul_eq_num]
+
+theorem int_dvd {q : ℚ} {d D : ℕ} (h : ∃ z : ℤ, (d : ℚ) * q = z) (hd : d ∣ D) (n : ℕ) :
+    ∃ z : ℤ, (D : ℚ) ^ (n + 1) * q = z := by
+  obtain ⟨z, hz⟩ := h
+  obtain ⟨m, rfl⟩ := hd
+  refine ⟨(d * m : ℕ) ^ n * m * z, ?_⟩
+  push_cast; rw [← hz]; ring
+
+/-- The integer that a rational equals (0 if none). -/
+def zl (q : ℚ) : ℤ := q.num
+
+theorem zl_spec {q : ℚ} (h : ∃ z : ℤ, q = z) : ((zl q : ℤ) : ℚ) = q := by
+  obtain ⟨z, rfl⟩ := h; simp [zl]
+
+theorem int_of {q : ℚ} {d D : ℕ} (h : ∃ z : ℤ, (d : ℚ) * q = z) (hd : d ∣ D) (n : ℕ) :
+    ((zl ((D : ℚ) ^ (n + 1) * q) : ℤ) : ℚ) = (D : ℚ) ^ (n + 1) * q := by
+  obtain ⟨z, hz⟩ := int_dvd h hd n
+  exact zl_spec ⟨z, hz⟩
+
+/-- A rational fit, scaled by `D⁴`, is an integer fit. -/
+theorem fit_int {A : L → I → I → ℚ} {r p : Fin 3 → ℕ} (hA : fit A r p) :
+    ∃ (D : ℕ) (A' : L → I → I → ℤ), 0 < D ∧ (∀ e i j, (A' e i j : ℚ) = (D : ℚ) ^ 4 * A e i j) ∧ fit A' r p := by
+  obtain ⟨u, v, h1, h2⟩ := hA
+  choose a b hh h3 using h2
+  obtain ⟨d1, p1, q1⟩ := exists_den (fun t : L × I × I => A t.1 t.2.1 t.2.2)
+  obtain ⟨d2, p2, q2⟩ := exists_den u
+  obtain ⟨d3, p3, q3⟩ := exists_den v
+  obtain ⟨d4, p4, q4⟩ := exists_den (fun t : Fin 3 × Fin 2 × I => a t.1 t.2.1 t.2.2)
+  obtain ⟨d5, p5, q5⟩ := exists_den (fun t : Fin 3 × Fin 2 × I => b t.1 t.2.1 t.2.2)
+  obtain ⟨d6, p6, q6⟩ := exists_den (fun t : Fin 3 × Fin 2 => hh t.1 t.2)
+  set D := d1 * d2 * d3 * d4 * d5 * d6 with hD
+  have hD0 : 0 < D := by positivity
+  have k1 : d1 ∣ D := ⟨d2 * d3 * d4 * d5 * d6, by rw [hD]; ring⟩
+  have k2 : d2 ∣ D := ⟨d1 * d3 * d4 * d5 * d6, by rw [hD]; ring⟩
+  have k3 : d3 ∣ D := ⟨d1 * d2 * d4 * d5 * d6, by rw [hD]; ring⟩
+  have k4 : d4 ∣ D := ⟨d1 * d2 * d3 * d5 * d6, by rw [hD]; ring⟩
+  have k5 : d5 ∣ D := ⟨d1 * d2 * d3 * d4 * d6, by rw [hD]; ring⟩
+  have k6 : d6 ∣ D := ⟨d1 * d2 * d3 * d4 * d5, by rw [hD]; ring⟩
+  have eA : ∀ e i j, ((zl ((D : ℚ) ^ (3 + 1) * A e i j) : ℤ) : ℚ) = (D : ℚ) ^ (3 + 1) * A e i j :=
+    fun e i j => int_of (q1 (e, i, j)) k1 3
+  have eu : ∀ i, ((zl ((D : ℚ) ^ (1 + 1) * u i) : ℤ) : ℚ) = (D : ℚ) ^ (1 + 1) * u i :=
+    fun i => int_of (q2 i) k2 1
+  have ev : ∀ i, ((zl ((D : ℚ) ^ (1 + 1) * v i) : ℤ) : ℚ) = (D : ℚ) ^ (1 + 1) * v i :=
+    fun i => int_of (q3 i) k3 1
+  have ea : ∀ n c k i, ((zl ((D : ℚ) ^ (n + 1) * a c k i) : ℤ) : ℚ) = (D : ℚ) ^ (n + 1) * a c k i :=
+    fun n c k i => int_of (q4 (c, k, i)) k4 n
+  have eb : ∀ n c k i, ((zl ((D : ℚ) ^ (n + 1) * b c k i) : ℤ) : ℚ) = (D : ℚ) ^ (n + 1) * b c k i :=
+    fun n c k i => int_of (q5 (c, k, i)) k5 n
+  have eh : ∀ c k, ((zl ((D : ℚ) ^ (0 + 1) * hh c k) : ℤ) : ℚ) = (D : ℚ) ^ (0 + 1) * hh c k :=
+    fun c k => int_of (q6 (c, k)) k6 0
+  refine ⟨D, fun e i j => zl ((D : ℚ) ^ (3 + 1) * A e i j), hD0, fun e i j => eA e i j, ?_⟩
+  refine ⟨fun i => zl ((D : ℚ) ^ (1 + 1) * u i), fun i => zl ((D : ℚ) ^ (1 + 1) * v i),
+    fun i j => ?_, fun c => ?_⟩
+  · apply Int.cast_injective (α := ℚ)
+    simp only [Int.cast_add, Int.cast_mul, eA, eu, ev]
+    rw [h1 i j]; ring
+  · refine ⟨fun k i => zl ((D : ℚ) ^ ((if k.val < p c then 2 else 0) + 1) * a c k i),
+      fun k i => zl ((D : ℚ) ^ ((if k.val < p c then 0 else 2) + 1) * b c k i),
+      fun k => zl ((D : ℚ) ^ (0 + 1) * hh c k), fun i j => ⟨?_, ?_⟩⟩
+    · apply Int.cast_injective (α := ℚ)
+      simp only [Int.cast_add, Int.cast_mul, Int.cast_sum, Int.cast_ite, Int.cast_zero, eA, ea, eb,
+        Fin.sum_univ_two]
+      rw [(h3 c i j).1]
+      simp only [Fin.sum_univ_two]
+      split_ifs <;> (try simp only [Fin.val_zero, Fin.val_one, Fin.isValue] at *) <;> first | ring1 | (exfalso; omega)
+    · apply Int.cast_injective (α := ℚ)
+      simp only [Int.cast_add, Int.cast_mul, Int.cast_sum, Int.cast_ite, Int.cast_zero, eA, ea, eb, eh, eu, ev,
+        Fin.sum_univ_two]
+      rw [(h3 c i j).2, (h3 c i j).1]
+      simp only [Fin.sum_univ_two]
+      split_ifs <;> (try simp only [Fin.val_zero, Fin.val_one, Fin.isValue] at *) <;> first | ring1 | (exfalso; omega)
+
+theorem run_scale (A : L → I → I → ℚ) (x : I → ℚ) (lam mu : ℚ) (w : List L) :
+    run (fun e i j => lam * A e i j) (fun i => mu * x i) w = fun i => lam ^ w.length * mu * run A x w i := by
+  induction w generalizing x mu with
+  | nil => funext i; simp [run]
+  | cons e w ih =>
+    change run (fun e i j => lam * A e i j) (fun i => ∑ j, lam * A e i j * (mu * x j)) w
+      = fun i => lam ^ (w.length + 1) * mu * run A (fun i => ∑ j, A e i j * x j) w i
+    have hx : (fun i => ∑ j, lam * A e i j * (mu * x j)) = fun i => (lam * mu) * ∑ j, A e i j * x j := by
+      funext i; rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun j _ => by ring)
+    rw [hx, ih]; funext i; ring
+
+/-- **The converse of `not_good_int_of_rat`**: a rational common fit gives an integer one. -/
+theorem good_int_of_rat {rA pA rB pB : Fin 3 → ℕ} {W : List L → Prop}
+    (g : Good ℚ rA pA rB pB W) : Good ℤ rA pA rB pB W := by
+  obtain ⟨A, B, x, y, C, hA, hB, hw⟩ := g
+  obtain ⟨DA, A', hDA, eA, fA⟩ := fit_int hA
+  obtain ⟨DB, B', hDB, eB, fB⟩ := fit_int hB
+  obtain ⟨dx, px, qx⟩ := exists_den x
+  obtain ⟨dy, py, qy⟩ := exists_den y
+  obtain ⟨dC, pC, qC⟩ := exists_den (fun t : Fin 3 × I × I => C t.1 t.2.1 t.2.2)
+  have ex : ∀ i, ((zl ((dx : ℚ) ^ (0 + 1) * x i) : ℤ) : ℚ) = (dx : ℚ) ^ (0 + 1) * x i :=
+    fun i => int_of (qx i) dvd_rfl 0
+  have ey : ∀ i, ((zl ((dy : ℚ) ^ (0 + 1) * y i) : ℤ) : ℚ) = (dy : ℚ) ^ (0 + 1) * y i :=
+    fun i => int_of (qy i) dvd_rfl 0
+  have eC : ∀ c i j, ((zl ((dC : ℚ) ^ (0 + 1) * C c i j) : ℤ) : ℚ) = (dC : ℚ) ^ (0 + 1) * C c i j :=
+    fun c i j => int_of (qC (c, i, j)) dvd_rfl 0
+  refine ⟨A', B', fun i => zl ((dx : ℚ) ^ (0 + 1) * x i), fun i => zl ((dy : ℚ) ^ (0 + 1) * y i),
+    fun c i j => zl ((dC : ℚ) ^ (0 + 1) * C c i j), fA, fB, fun w hW c => ?_⟩
+  rw [← hw w hW c]
+  have key : ((score A' B' (fun i => zl ((dx : ℚ) ^ (0 + 1) * x i)) (fun i => zl ((dy : ℚ) ^ (0 + 1) * y i))
+      (fun c i j => zl ((dC : ℚ) ^ (0 + 1) * C c i j)) w c : ℤ) : ℚ)
+      = ((dC : ℚ) ^ (0 + 1) * (((DA : ℚ) ^ 4) ^ w.length * (dx : ℚ) ^ (0 + 1)) *
+          (((DB : ℚ) ^ 4) ^ w.reverse.length * (dy : ℚ) ^ (0 + 1))) * score A B x y C w c := by
+    have hs := score_map (Int.castRingHom ℚ) A' B' (fun i => zl ((dx : ℚ) ^ (0 + 1) * x i))
+      (fun i => zl ((dy : ℚ) ^ (0 + 1) * y i)) (fun c i j => zl ((dC : ℚ) ^ (0 + 1) * C c i j)) w c
+    simp only [Int.coe_castRingHom] at hs
+    rw [← hs]
+    simp only [eA, eB, ex, ey, eC]
+    unfold score
+    rw [run_scale, run_scale]
+    rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun j _ => ?_)
+    ring
+  have hne : ((dC : ℚ) ^ (0 + 1) * (((DA : ℚ) ^ 4) ^ w.length * (dx : ℚ) ^ (0 + 1)) *
+          (((DB : ℚ) ^ 4) ^ w.reverse.length * (dy : ℚ) ^ (0 + 1))) ≠ 0 := by
+    have : (0:ℚ) < DA := by exact_mod_cast hDA
+    have : (0:ℚ) < DB := by exact_mod_cast hDB
+    have : (0:ℚ) < dx := by exact_mod_cast px
+    have : (0:ℚ) < dy := by exact_mod_cast py
+    have : (0:ℚ) < dC := by exact_mod_cast pC
+    positivity
+  constructor
+  · intro h0 h1; apply h0; apply Int.cast_injective (α := ℚ); rw [key, h1]; simp
+  · intro h0 h1; apply h0
+    have := congrArg (fun z : ℤ => (z : ℚ)) h1
+    simp only [key, Int.cast_zero] at this
+    exact (mul_eq_zero.mp this).resolve_left hne
+
+/-- So for this family "give a common fit" and "prove exclusion" can both be argued over ℚ. -/
+theorem good_int_iff_rat {rA pA rB pB : Fin 3 → ℕ} {W : List L → Prop} :
+    Good ℤ rA pA rB pB W ↔ Good ℚ rA pA rB pB W :=
+  ⟨good_map (Int.castRingHom ℚ) Int.cast_injective, good_int_of_rat⟩
 
 end LayoutCast

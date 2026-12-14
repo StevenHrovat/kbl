@@ -125,3 +125,4 @@ CHECK: BlockWeight 2ck (council run-1417-1214, hunt/2026-12-14-1419, leancheck 1
 CHECK: RedSplit 2cl (council run-1449-1214, pnp/2026-12-14-1451, leancheck 14:59 CET): compiled, sidecar PASS decls=17, axioms propext/Classical.choice/Quot.sound
 CHECK: BlockWeight 2cm extension (council run-1510-1214, hunt/2026-12-14-1512, leancheck 15:18 CET): compiled, sidecar PASS decls=18, axioms propext/Classical.choice/Quot.sound
 CHECK: MultiTapeReduce 2cp (council run-1730-1214, pnp/2026-12-14-1732, leancheck 17:35 CET): compiled, sidecar PASS decls=73, axioms propext/Classical.choice/Quot.sound
+CHECK: RedForward 2cr (council run-1846-1214, pnp/2026-12-14-1848, leancheck 18:56 CET): compiled, sidecar PASS decls=15, axioms propext/Classical.choice/Quot.sound

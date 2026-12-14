@@ -134,3 +134,4 @@ CHECK: Layout52Sweep 2cx (council run-2146-1214, hunt/2026-12-14-2147, leancheck
 CHECK: DovetailPrice 2cy (council run-2232-1214, pnp/2026-12-14-2234, leancheck 22:40 CET): compiled, sidecar PASS decls=6, axioms propext/Classical.choice/Quot.sound
 CHECK: CleanPartner42 2cz (council run-2250-1214, hunt/2026-12-14-2252, leancheck 22:57 CET): compiled, sidecar PASS decls=2, axioms propext/Classical.choice/Quot.sound
 CHECK: ThreeAdicJump 2da (council run-2330-1214, pnp/2026-12-14-2332, leancheck 23:40 CET): compiled, sidecar PASS decls=8, axioms propext/Classical.choice/Quot.sound
+CHECK: QuadLiftSingular 2db (council run-2352-1214, hunt/2026-12-14-2354, leancheck 23:58 CET): compiled, sidecar PASS decls=3, axioms propext/Classical.choice/Quot.sound

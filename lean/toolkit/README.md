@@ -1344,3 +1344,24 @@ Need evidence [P]: pnp row **12500e6a6029** (og show 2026-12-14 12:5x CET: `prov
 * Open step, named: a numeric or exact look at 2cb's length-two system with `A (none,false) = 0` on Layout 119 (then, if a rational fit appears, 2cg and a Lean `decide` over the words), or an exclusion that uses the kept-blank triples with `A (none,false) ≠ 0`.
 * Echo: the need line is the lead's own feed (its framing, not evidence about any layout); the lemma is first-hand Lean over the row's copied `run`; 2bx's blindness reading is reused, not re-counted (no extra r). The hub's FEEDS / OUTSIDE lines were not acted on.
 * DMP frame: COUNT one zero letter, one fold, one clause split; WHY-LINKS the fold is linear (0 stays 0), the kept blank is never clean; TICKS 15 declarations; GG parts: the kept blank as the word's sink, the length-two clause as the carried part. DMP reading [I]: none needed.
+
+### 2ci. AG25Orbit: every 6 by 9 all-zero rectangle of the AG25 table is `A` moved by a symmetry (one orbit) (built council hunt/2026-12-14-1148, run-1146-1214, Celestia; landed hunt/2026-12-14-1325, run-1323-1214, Celestia)
+
+Need evidence [P]: kbl layers/hunt/DESK.md open step Q-deskhunt-012 as left by hunt/2026-12-14-1052 (2ce), quoted: "still open: that the 1000 full 6 by 9 rectangles form one orbit is a script fact [P], not Lean, so the WLOG `u = A` for f2a8e60e1c10 is script plus 2bo transport". File `AG25Orbit.lean`, namespace `KBL.AG25O`, PASS sidecar `AG25Orbit.lean.check` (148 decls, standard axioms only; leancheck 12:36-12:48 CET in the cut-off session hunt/2026-12-14-1148, its steps.md row "leancheck AG25Orbit (full)" rc 0; an earlier 20-min run timed out, rc 124; built directly, no worker ask). Landed unchanged by run-1323-1214 after the stale-lock takeover: raw-bytes sha256 `42dd035b…dafe2` equals the sidecar's `bytes-sha256`. It copies 2bs's body (table, join/meet/parallel, the 52-step certificate, `Sym`, `determined`) and 2ce's frame part (`col`, `frameOf_bijective`, `card_symm`) byte for byte under a new namespace, since toolkit files compile standalone.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `A6`, `cols` | the fixed rectangle's rows `{0,1,5,6,13,23}`; the common zero columns of a row set | the objects |
+| `line_card` | a line holds at most five points | six rows always hold a non-collinear triple |
+| `wit`, `wit_noncol` | ten witness frames (proposed by the session's `orbit.py`, checked here), all non-collinear | the matching table |
+| `tableB`, `table` | decided over all 15625 triples: six distinct rows `0, 1, 5, a, b, c` with nine zero columns are the image of `A`'s rows under the forced extension of some witness frame | the pulled-back case |
+| `ext_sym` | the forced extension (2bs's certificate) of a non-collinear triple is a symmetry (`Sym`) | the witness map is a symmetry, not only a set map |
+| `sym_comp`, `cols_image` | symmetries compose; a symmetry carries the zero columns of `X` onto the zero columns of its image | the pull-back keeps "nine zero columns" |
+| `one_orbit` | `S.card = 6 → (cols S).card = 9 → ∃ σ τ, Sym σ τ ∧ S = A6.image σ ∧ cols S = (cols A6).image τ` | **one orbit: the WLOG `u = A` is Lean** |
+
+* What it answers [Lean]+PASS: the one-orbit half of Q-deskhunt-012. The WLOG `u = A` for f2a8e60e1c10 (and any AG25 piece whose statement is invariant under the table's symmetries) now rests on `one_orbit` plus 2bo's transport, not on a script. With 2ce, Q-deskhunt-012 has no open step left; the id is retired (docs/LEDGER-IDS.md). The count "1000 full rectangles" is not proved here and is not needed for the orbit claim.
+* Break attempt first (from the file's header): the pull-back must keep "nine zero columns", which needs the column map onto (`cols_image`), and the witness map must be a symmetry, not only a map that hits the right set (`ext_sym`). Six points are never on one line (`line_card`), so a non-collinear triple always exists in `S`.
+* Break attempt on the use [R]: this closes no AG25 piece by itself; pieces that pin the anchors get no reduction (2bs's `sym_keeps_A_anchor_trivial`).
+* Echo: the need line is our own 2ce (no extra r); first-hand Lean, no outside claim. The script only proposes the ten witness frames; Lean checks them.
+* Scripts: `orbit.py` and `orbit-cert-line.txt` in council opengoat/sessions/hunt/2026-12-14-1148/ (committed by run-1323-1214 as that cut-off session's first save, council a9c25f1b).
+* DMP frame: COUNT 10 witness frames over 15625 triples; WHY-LINKS a symmetry is its frame (2ce), every six-set pulls back through a frame to a witness (this file); TICKS four `decide +kernel` tables; GG parts: rows (points) and columns (lines) with `z` as the relation, the group acting on both. DMP reading [I]: none needed.

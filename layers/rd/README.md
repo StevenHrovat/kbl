@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L236–L237** (rd/2026-12-14-0547, run-0546-1214): hop 1, candidate route mHTT → FBXW7 → KLF7 → p21 (Q-rdhunt-003). Own [R] reading of the Mätlik 2024 supplementary tables (PMID 38291334, workbook already on the box): in human post-mortem FANS MSN nuclei FBXW7 mRNA is down, KLF7 up and CDKN1A up (L236; wiring-consistent, opposite to the route's HD input and to L33); in the relayed mouse MSN TRAP data (Lee 2020) Fbxw7 falls with Cdkn1a, Klf7 flat in dMSNs (L237; wiring not held). Co-occurrence only; Q-rdhunt-003 narrowed, still open; folded into the L33 chain hop-1 row. Previous L235 entry: git history.
+Latest hunt add: **L238–L239** (rd/2026-12-14-0629, run-0628-1214): hop 3, potassium arm (Q-rdhunt-021). Own [R] reading of the open Handsaker 2025 astrocyte donor-metacell counts (PMID 39824182, NeMO, 50 HD vs 53 control caudate donors): KCNJ10/Kir4.1 mRNA is lower in HD astrocytes (fold 0.83, 0.73–0.96) while AQP4, GJA1 and GFAP rise (L238; not astrocyte content); across donors KCNJ10 co-varies inversely with astrocyte CDKN1A but not distinctively among genes (L239; co-occurrence, not a join). Q-rdhunt-021 narrowed, still open; folded into the L33 chain hop-3 row and the Kir4.1 row. Previous L236–L237 entry: git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -602,3 +602,28 @@ Steven [A] (t2127u, 09:48 CET): "Approved as is with the explicit offered readin
 ## 17. Changelog: addendum Notebook and page
 * New sections 16 and 17 only. No earlier text changed. Steven's [A] lines t2116u, t2118u, t2119u (offered reading) and t2120u (direction) recorded; Notebook and page taken in with `DEF NOT_WRITTEN`; existing hooks for Ek ids, the GG ring, vAPI access and ids-only vETM units pointed at, with citations; four open items added (20-23).
 * Approved by Steven, t2127u (09:48 CET), "as is", with his explicit offered reading of "IDs" as "Ideas" recorded in 16.2 (offered, not a definition).
+
+## 18. Notebook page: offered template (addendum, 2026-12-14, forward-only)
+
+Steven [A] (t2128u, 09:51 CET): "One offered template:
+ https://share.google/YgARRkHeHoKQIBxKh"
+
+Steven [A] (t2129u, 09:52 CET): "Yes please do!" and "It also shows a possible tie in for idea based payment, just like we imagined with ONE and observability based economies way back!"
+
+### 18.1 The link, resolved [P]
+* Checked with `curl` on 2026-12-14 at 09:53 CET. https://share.google/YgARRkHeHoKQIBxKh answers HTTP 302 to https://www.google.com/share.google?q=YgARRkHeHoKQIBxKh, which redirects (301, then 302) to the Tagesspiegel Plus subscription page https://abo.tagesspiegel.de/digitalangebote/tspd-nu11 (page title "Tagesspiegel Plus - Der Tagesspiegel | Tagesspiegel Abo"). Its `source` parameter names the article https://www.tagesspiegel.de/internationales/fabrik-in-serbien-explodiertwenn-jemand-ein-interesse-hatte-dann-vor-allem-um-nachschub-fur-die-ukraine-zu-schwachen-16402006.html (Tagesspiegel, Internationales, content id 16402006).
+* **Paywall:** the article page's own metadata says `"isAccessibleForFree":false` and `"page_paywall_shown":"true"`, with the paywalled part marked `.paywalled-content`.
+* **Headline**, from the article page's `<title>`, `og:title` and `<h1>`: "Fabrik in Serbien explodiert: „Wenn jemand ein Interesse hätte, dann vor allem, um Nachschub für die Ukraine zu schwächen“".
+* **The article body was not read.** Nothing about its contents is recorded here.
+
+### 18.2 Recorded, not defined
+* The link is recorded as Steven's **offered template** for a Notebook page (offered, not a definition). What makes it a template is not written [open]. Notebook and page stay `DEF NOT_WRITTEN` (16.2).
+* t2129u is recorded as his **offered reading**: the template "also shows a possible tie in for idea based payment, just like we imagined with ONE and observability based economies way back". "ONE", "idea based payment" and "observability based economies" are kept as written and not expanded.
+* **Sourced references in kbl:** none found for "ONE", "idea based payment" or "observability based economies" (scoped `rg`, kbl main, 2026-12-14). The only "observability" hit is unrelated in wording: `docs/DECISIONS.md` line 395 quotes gravity `docs/findings.md` F8, "CMB is Black Hole's observability layer", which says nothing about economies.
+* [R] only: the words "idea based" may connect to the t2127u offered reading of "IDs" as "Ideas" (16.2). Steven did not say so; this is a reading, not a recorded tie.
+
+### 18.3 New open item (id provisional until committed; `harness/ledger-ids next pdl` gave Q-pdl-024 on 2026-12-14)
+24. **Notebook page template:** what a Notebook page template is, what makes the offered link one, and how idea-based payment ties in (t2128u, t2129u, offered). Offered to the desks. {Q-pdl-024}
+
+## 19. Changelog: addendum Notebook page, offered template
+* New sections 18 and 19 only. No earlier text changed. Steven's [A] lines t2128u (offered template) and t2129u (offered tie-in) recorded; the link resolved and cited [P], article body not read; one open item added (24).

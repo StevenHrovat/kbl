@@ -120,3 +120,4 @@ CHECK: ReaderBlindBilinear (council run-0921-1214, pnp/2026-12-14-0923, leanchec
 CHECK: LayoutCast (council run-1112-1214, pnp/2026-12-14-1114, leancheck 11:25 CET): compiled, sidecar PASS decls=20, axioms propext/Classical.choice/Quot.sound
 CHECK: LayoutCast + converse 2cg (council run-1213-1214, pnp/2026-12-14-1215, leancheck 12:32 CET): compiled, sidecar PASS decls=31, axioms propext/Classical.choice/Quot.sound
 CHECK: KeptBlank (council run-1250-1214, pnp/2026-12-14-1252, leancheck 12:5x CET): compiled, sidecar PASS decls=15, axioms propext/Classical.choice/Quot.sound
+CHECK: RankCompress 2cj (council run-1337-1214, pnp/2026-12-14-1339, leancheck 13:5x CET): compiled, sidecar PASS decls=9, axioms propext/Classical.choice/Quot.sound

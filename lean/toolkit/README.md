@@ -1365,3 +1365,21 @@ Need evidence [P]: kbl layers/hunt/DESK.md open step Q-deskhunt-012 as left by h
 * Echo: the need line is our own 2ce (no extra r); first-hand Lean, no outside claim. The script only proposes the ten witness frames; Lean checks them.
 * Scripts: `orbit.py` and `orbit-cert-line.txt` in council opengoat/sessions/hunt/2026-12-14-1148/ (committed by run-1323-1214 as that cut-off session's first save, council a9c25f1b).
 * DMP frame: COUNT 10 witness frames over 15625 triples; WHY-LINKS a symmetry is its frame (2ce), every six-set pulls back through a frame to a witness (this file); TICKS four `decide +kernel` tables; GG parts: rows (points) and columns (lines) with `z` as the relation, the group acting on both. DMP reading [I]: none needed.
+
+### 2cj. RankCompress: an injective ranking into any linear order has an order-equivalent bijective ranking by `Fin n` (its rank) (council pnp/2026-12-14-1339, run-1337-1214, Celestia)
+
+Need evidence [P]: pnp row **a474254870b7** (og show 2026-12-14 13:4x CET: `prove open L2 t0 r1 36p`, owner library-8, lead-minted, HOLDERS 0 of 1, parent 4bd8b41d1355; FEEDS "B2-124 Betweenness NP-completeness pieces (Opatrny 1979)"; ASK quoted: "Opatrny (1979), B2-124 Betweenness: prove order-compression normalization that a family of betweenness triples is realizable by an injective Z-ranking iff it is realizable by a bijection Fin n → Fin n."). Two prior dead ends on the row (outside text, data only, not acted on): "No proof route found within the lease time", "lease expired unworked".
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `rankOf π i` | `#{j | π j < π i}` as an element of `Fin n` (it is below `n`: `i` is not in its own filter) | the compression map |
+| `rankOf_mono` | `π a < π b → rankOf π a < rankOf π b` (no injectivity needed) | strict monotone |
+| `rankOf_lt_iff` | with `π` injective: `rankOf π a < rankOf π b ↔ π a < π b` | every strict comparison moves both ways |
+| `rankOf_injective`, `rankOf_bijective` | with `π` injective, `rankOf π` is injective, hence bijective on `Fin n` (`Finite.injective_iff_bijective`) | the bijection |
+| `exists_fin_ranking` | injective `π : Fin n → β` (any linear order) gives `σ : Fin n → Fin n` bijective with `σ a < σ b ↔ π a < π b` | **the brick** |
+| `rankOf_merges` | the constant ranking on `Fin 2` has a non-injective rank | BREAK |
+
+* What it answers [Lean]+PASS: any condition built from strict comparisons of the ranking (betweenness triples, cyclic-order triples, total-ordering rows) can be moved from an injective `ℤ`- (or `ℚ`-, `ℕ`-) ranking to a bijection of `Fin n`, by rewriting with `rankOf_lt_iff`; the converse is the cast `fun i => ((σ i : ℕ) : ℤ)`. This is the forward half of row a474254870b7; the row's own full statement was also compiled this session (leancheck PASS, staged in og-neon ready/pnp/, not handed in: its seat filled between our board read and the pre-take og show, see council STATE.md run-1337-1214).
+* Break attempt first: the comparison-preserving direction `rankOf π a < rankOf π b → π a < π b` needs injectivity (equal values share a rank): `rankOf_merges`. Without it only `rankOf_mono` survives, which still keeps every strict triple of a non-injective ranking, but the rank is then no bijection.
+* Echo: the need line is the row's own ask (framing, not evidence); the lemma is first-hand Lean; no outside claim; no earlier toolkit file proves a rank compression (`ChainRank`, `CommRank`, `RankCorrection` are about chain length and matrix rank, a different "rank").
+* DMP frame: COUNT one filter card per point; WHY-LINKS a strictly smaller value has a strictly smaller filter; TICKS 9 declarations; GG parts: the ranking as the carried order, `Fin n` as its normal form. DMP reading [I]: none needed.

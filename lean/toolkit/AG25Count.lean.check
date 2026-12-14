@@ -1,0 +1,7 @@
+CHECK: PASS
+file: AG25Count.lean
+sha256: f30b39943260ff87685d9a7087d7286980b04e17b79ef1a3e5a02d73ce902ee4
+bytes-sha256: 8ee6d3d21c13ae11c61fdcd3cb2a70efbaece4d5fe794abd6aaa6f5fef9c1f2b
+checked: 2026-12-14 11:03 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 125 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

@@ -1,0 +1,7 @@
+CHECK: PASS
+file: FieldBoundLift33.lean
+sha256: b6eb7bedf0073119675aa34919c39c79787623505d81f9b7e908a5f9172613c9
+bytes-sha256: 6dbd55debe3ac0addd992a5e903850ea911dfd521ae146be6bae7e025f464627
+checked: 2026-12-15 00:50 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 8 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 2 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

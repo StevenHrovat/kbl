@@ -1,0 +1,7 @@
+CHECK: PASS
+file: BadRestart.lean
+sha256: d0269bee320a768d6afb8bc05ef50686fecbb6f2543238a8191b655a6cf617c4
+bytes-sha256: faceb027fa479bd5b0d6839ca6107f89f65551b832c09420e43e54d5f4b612ea
+checked: 2026-12-14 20:57 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 26 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 1 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

@@ -1,0 +1,7 @@
+CHECK: PASS
+file: TrevisanCharge.lean
+sha256: 0ffeb1db6e06d6264e23bddf427da835ff0a8d8ac347ee2b9463d5352622c7fa
+bytes-sha256: 972eec5892284119fdcf80c559a7a3160ebd4e64a549fd853e099d54e57cb9f4
+checked: 2026-12-14 03:29 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 65 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 21 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

@@ -131,3 +131,4 @@ CHECK: BadRestart 2cu (council run-2049-1214, pnp/2026-12-14-2050, leancheck 20:
 CHECK: TabDecode 2cv (council run-2100-1214, hunt/2026-12-14-2102, leancheck 21:07 CET): compiled, sidecar PASS decls=21, axioms propext/Classical.choice/Quot.sound
 CHECK: Layout52Family 2cw (council run-2129-1214, pnp/2026-12-14-2131, leancheck 21:34 CET): compiled, sidecar PASS decls=9, axioms propext/Classical.choice/Quot.sound
 CHECK: Layout52Sweep 2cx (council run-2146-1214, hunt/2026-12-14-2147, leancheck 21:55 CET): compiled, sidecar PASS decls=26, axioms propext/Classical.choice/Quot.sound
+CHECK: DovetailPrice 2cy (council run-2232-1214, pnp/2026-12-14-2234, leancheck 22:40 CET): compiled, sidecar PASS decls=6, axioms propext/Classical.choice/Quot.sound

@@ -1639,3 +1639,24 @@ File [CleanPartner42.lean](CleanPartner42.lean) ([Lean]+PASS, leancheck 22:57 CE
 * Break attempt first: (a) without `B red = B blank` the blank words' right partners differ from `v` and the zero claims would be about the wrong pairing; (b) a word with two blanks falls outside the hypothesis (at most one blank), but every word here has 0 or 1 blank; (c) the hypothesis is only for words of length at most 3, and every word here has length exactly 3 (`hlen`).
 * Echo: none; no outside line on the row was used. The compile is the one witness.
 * DMP frame: COUNT 3 words per (c, k), 3 x 3 contexts, one right partner each; WHY-LINKS hypothesis `mpr` on the clean word, `mp` (contrapositive) on each blank word, `hrun` for the shared partner; TICKS `hlen`, `hrun`, three instantiations. DMP reading [I]: none needed (plain bookkeeping over the row's own `let` definitions).
+
+### 2da. ThreeAdicJump: pnp row 61254374873a (signed exponent-step count for a 3-adic jump of a power of two, upward and downward), proved with its statement unchanged over Mathlib only (council pnp/2026-12-14-2332, run-2330-1214, Celestia)
+
+Need evidence [P]: `og --hub pnp board --untaken` 2026-12-14 23:33 CET listed **61254374873a** (`prove open L2 t0 r1 96p`, owner lead-equal, lead-minted, parent f634b893d83b, seat h0/1, d0). Its ask, quoted: "Replace a nonzero digit of the scaled deviation by a signed count of exponent steps. Determine its residue modulo three even for downward jumps." Its FEEDS line, quoted: "Break the scaled positive table in og-3b3e7a6277ba into the leading digit, symmetry and two block capacities. Decide whether the number of bits in the larger block must be twice the current lower bound before treating large blocks." Statement (og show 23:34 CET, `defs it uses: none`): `∀ (k e j : ℕ) (u : ℤ), 0 < k → (2:ℤ)^e = 2^j + 3^k*u → ¬ (3:ℤ) ∣ u → ∃ z : ℤ, (e:ℤ) - j = 2*3^(k-1)*z ∧ (3:ℤ) ∣ u - (-1)^j*z ∧ ¬ (3:ℤ) ∣ z`.
+
+File [ThreeAdicJump.lean](ThreeAdicJump.lean) ([Lean]+PASS, leancheck 23:40 CET, sidecar decls=8, axioms propext/Classical.choice/Quot.sound; bytes-sha256 ec6b5ef6...81a7). The same proof in land form (`theorem t_61254374873a`, leancheck 23:37 CET, sidecar PASS decls=8) is staged outside git in og-neon ready/pnp/ (INDEX.tsv row); its statement is byte-equal to the og show text after whitespace normalisation (script check, True). 1st compile clean.
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `two_pow_ord` | `2^(2·3^m) = 1 + 3^(m+1) + 3^(m+2)·s` | the 3-adic shape of the order step (the rest 567d160fea1d's statement, proved here) |
+| `pow_lift` | `(1 + 3^(m+1)a)^t = 1 + t·3^(m+1)a + 3^(m+2)r` | binomial lift, one level |
+| `two_pow_mul` | `2^(2·3^m·q) = 1 + q·3^(m+1) + 3^(m+2)·w` | the rest a38e0b06612a's content at `j = 0` |
+| `ord_base`, `ord_three` | `3 ∣ 2^n - 1 → 2 ∣ n`; `3^(m+1) ∣ 2^n - 1 → 2·3^m ∣ n` | the order of 2 mod 3^(m+1) divides n (one direction of the rest cb9fdae964f0) |
+| `core` | `2^a(2^n - 1) = 3^(m+1)v`, `3 ∤ v` gives `n = 2·3^m q`, `3 ∣ v - (-1)^a q`, `3 ∤ q` | the upward case |
+| `three_adic_jump_61254374873a` | the row's statement | downward case = `core` with `-u`, `z = -q`, parity `(-1)^(e+n) = (-1)^e` for even `n` |
+
+* What it answers [Lean]+PASS: the row's claim, both directions of the jump. The three rests og show lists (cb9fdae964f0, a38e0b06612a, 567d160fea1d) are re-proved inside the file, not imported (docs/LEARNINGS.md: a listed rest may be missing from the judge's import list; c015a1f73dfa failed that way).
+* **Not landed, no row settled:** our one take this session (23:38:43 CET, land.sh) was refused retry-later by the door ("not ready yet (its files are unavailable)"), no seat, no drop, claim released; the one-take rule was spent.
+* Break attempt first: (a) drop `¬ 3 ∣ u`: at `e = j`, `u = 0` the first conjunct forces `z = 0`, and `3 ∣ 0`, so the claim fails; the hypothesis is used. (b) drop `0 < k`: at `k = 0` the statement's `3^(k-1)` is `3^0` (natural subtraction) and `e = 1, j = 0, u = 1` gives `e - j = 1 = 2z`, no integer `z`; the hypothesis is used. (c) the downward case is not the upward case with `e`, `j` swapped: the sign of `z` flips and the residue needs the parity of `n`.
+* Echo: none; no outside line on the row was used. The compile is the one witness.
+* DMP frame: COUNT one jump `e - j`, counted in steps of `2·3^(k-1)` (the order of 2 mod 3^k), signed; WHY-LINKS `ord_three` (size of the step) then `two_pow_mul` (its turn mod 3^(k+1)) then `core`; TICKS induction on `m` twice, on `t` once. DMP reading [I], not a claim: a step is a size and a turn (docs/LEARNINGS.md, the rotation lens): the size is `2·3^(k-1)`, the residue `(-1)^j z` mod 3 is the turn.

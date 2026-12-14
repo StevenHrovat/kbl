@@ -1,0 +1,7 @@
+CHECK: PASS
+file: ThreeAdicJump.lean
+sha256: 869bdf6db04e5dedcc6676ef4bc3faba9f34a4e8502924689a2e6c5b02741193
+bytes-sha256: ec6b5ef6f42208d4072d4471aa1fc90e4fe87a20327168e03708499ecb7781a7
+checked: 2026-12-14 23:40 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 8 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

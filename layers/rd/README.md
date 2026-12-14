@@ -1,6 +1,6 @@
 # Layer `rd`: KBL's first knowledge layer (rare-disease reading links)
 
-Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-14-0050, highest link **L232**; desk tidy rd/2026-12-13-2217). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
+Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-14-0137, highest link **L232**; rd/2026-12-14-0137 narrowed Q-rdhunt-038 with a counted no, no new link; desk tidy rd/2026-12-13-2217). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
 
 Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
 

@@ -1,0 +1,7 @@
+CHECK: PASS
+file: MultiTapeReduce.lean
+sha256: dbf3baa6bd0b68201875037568f9b9ba4a16430ed552251c57f8aeff24b74eef
+bytes-sha256: bdbe812b3f5f2a429845421400a845c7be1c4d8d761f1030f60023427b1857ff
+checked: 2026-12-14 17:35 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 73 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

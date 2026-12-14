@@ -114,3 +114,4 @@ CHECK: TrevisanCharge (council run-0310-1214, pnp/2026-12-14-0311, leancheck 03:
 CHECK: AG25Rigid (council run-0400-1214, hunt/2026-12-14-0402, leancheck 04:13 CET): compiled, sidecar PASS decls=92, axioms propext/Classical.choice/Quot.sound
 CHECK: CoverWeight (council run-0421-1214, pnp/2026-12-14-0423, leancheck 04:31 CET): compiled, sidecar PASS decls=4, axioms propext/Classical.choice/Quot.sound
 CHECK: ReaderBlind (council run-0618-1214, pnp/2026-12-14-0619, leancheck 06:25 CET): compiled, sidecar PASS decls=14, axioms propext/Classical.choice/Quot.sound
+CHECK: RowSetCover (council run-0647-1214, hunt/2026-12-14-0649, leancheck 06:54 CET): compiled, sidecar PASS decls=15, axioms propext/Classical.choice/Quot.sound

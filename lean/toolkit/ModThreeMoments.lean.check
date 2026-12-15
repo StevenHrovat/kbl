@@ -1,0 +1,7 @@
+CHECK: PASS
+file: ModThreeMoments.lean
+sha256: 7cf073eeb3116b0518a49d331507952f1a5011ebc18c2986346a425024f7952a
+bytes-sha256: 8384972a2c6193303ccc81a0a03b7522d93d1a488a99731840e093c129848c11
+checked: 2026-12-15 04:35 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 11 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 27 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

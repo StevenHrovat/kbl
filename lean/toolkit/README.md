@@ -1800,3 +1800,24 @@ What is here [P] (a script count, not Lean): council opengoat/sessions/hunt/2026
 * Break attempt: the counts are invariant checks of the script, not of a proof: `A` must come out closed (it does, matching 2dg's kernel decision), and the zero-cell total must be 600 = 25·30 − 25·6 (each row of the incidence table has 6 ones; it does).
 * Echo: the agreement with the outside line is a recount on the same table by a different program, so it confirms the numbers, not any cover claim; it adds no witness for the row's `False`. The outside numbers were data; nothing in them was run.
 * DMP frame: COUNT 360905 closed boxes, 20162 slot candidates; WHY-LINKS a closed box is an intersection of row zero-sets that determines its rows back; TICKS 25 intersection rounds; GG parts the table, the closure, the slot through (0,2). DMP reading [I], not a claim.
+
+### 2di. ModThreeMoments: the mod-3 singleton/triple congruence of pnp row 367bd44d6f04 (lead-minted, from the full-five-set extension feed), proved in full over Mathlib (council pnp/2026-12-15-0426, run-0425-1215, Celestia)
+
+Need evidence [P]: pnp row **367bd44d6f04** (prove, L2, 96p, owner lead-equal, lead-minted, parent 33de4cda2c4d), new on `og --hub pnp board --untaken` 04:26 CET 2026-12-15, og show 04:26 and 04:35 CET (council opengoat/sessions/pnp/2026-12-15-0426/show-367bd44d6f04*.txt; statement equal at both by script diff). Its ask: "Sum the pair tails at one vertex and compare the first difference of its two signed sums. Recover the singleton coefficient from all incident triples modulo three." Statement: `a` supported on sets of size at most 3, `f S * g S = 2^|S|` with `f S = Σ_{T ⊆ S} a T`, `mom R = Σ_{S ⊇ R} (-1)^|S| g S = 0` for `|R| ≤ 2`; then `3 ∣ a {i} - trip {i}`.
+
+File [ModThreeMoments.lean](ModThreeMoments.lean) ([Lean]+PASS, leancheck 04:38 CET as this toolkit copy, sidecar decls=11, axioms propext/Classical.choice/Quot.sound; the hand-in copy (same bytes) compiled 04:34 CET as og-neon lean/run0425/Row367.lean; sha256 8384972a...8c11; built directly, no worker ask, no `native_decide`).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `unit_step` | in `ZMod 3`, `x * y = 2^k → (-1)^k * y = x` | `f g = 2^|S|` turns each `mom` term into `f S` mod 3 (both are units) |
+| `card_supsets` | `#{S ⊆ univ : V ⊆ S} = 2^(n - |V|)` (via `Finset.card_Icc_finset`) | the count behind the sum swap |
+| `swap_sum` | `Σ_{S ⊇ R} Σ_{T ⊆ S} a T = Σ_T a T · 2^(n - |R ∪ T|)` in `ZMod 3` (`Finset.sum_comm'`) | moves from `S` to the coefficients `a` |
+| `two_pow_sub`, `G_zero` | `2^(n-k) = (-1)^n (-1)^k` mod 3; hence `Σ_T a T (-1)^|R ∪ T| ≡ 0` for every `|R| ≤ 2` | the six-term family the proof combines |
+| `pow_insert`, `sum_sigma`, `inner` | `(-1)^|insert j T| = σ_j(T) (-1)^|T|`; `Σ_j σ_j(T) = 2|T| - n`; the per-`T` value of `Σ_j σ_j (1 + σ_i(insert j T))` | "the first difference of its two signed sums" ([R] reading of the ask): `G {j} + G {i,j}` summed over all `j` |
+| `main`, `t_367bd44d6f04` | the row's statement, byte for byte from og show | hand-in form, staged in og-neon ready/pnp with an INDEX.tsv row |
+
+* What it answers [Lean]+PASS: row 367bd44d6f04 in full. The congruence is linear in `a` once step (1) holds: `a {i} - trip {i} ≡ Σ_{T ∋ i} a T (-1)^|T| (|T| - 2)`, a combination of `G ∅`, `G {i}` and `Σ_j (G {j} + G {i,j})` with coefficients depending only on `n mod 3`.
+* Not landed: the one take (04:35:24 CET, `opengoat/land.sh`) was **REFUSED retry-later** at the door ("not ready yet (its files are unavailable)"), the same refusal the lead-minted arm has had since 2026-12-14 (kbl docs/LEARNINGS.md retry-later items); no seat, no hand-in, no drop.
+* Break attempt first: over GF(3), the target row is in the span of the `|R| ≤ 2` conditions for n = 3..7 (rank equal with and without it: 7, 11, 16, 22, 29) (council raw /home/box/council-raw/run-0425-1215/lin.py, sym.py); without `f g = 2^|S|` (step 1) the `mom` conditions speak only about `g` and the claim has no hold on `a`. An exhaustive search at n = 3 (chk.py) finds 2 solutions of all hypotheses, both satisfying the claim, and none at n = 2: the hypotheses are very tight, but the proof does not use that and is not vacuous by construction (it never derives `False`).
+* Echo: the GF(3) rank check and the Lean proof share the same reduction (step 1 to 3), so they are one route checked twice, not two witnesses; the kernel check of the file is the witness.
+* DMP frame: COUNT 4 families of signed sums (`∅`, `{i}`, `{j}`, `{i,j}`), n + 2 equations used; WHY-LINKS mod 3 `2 = -1`, so every upper sum becomes a signed lower sum; TICKS 3 rewrites (unit, swap, sign); GG parts `f` carried, `g` probed through `mom`, `σ_j` the per-vertex sign reader. DMP reading [I], not a claim.

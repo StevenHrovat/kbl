@@ -1874,3 +1874,22 @@ File [TailShare.lean](TailShare.lean) ([Lean]+PASS, leancheck 06:05 CET as og-ne
 * Break attempt: without `valid`'s length clause the tail could be empty and `exists_share` would have nothing to pick; the file uses `|K| = 12` from `L.length = 14`. The proof never derives `False` from the hypotheses alone (not vacuous); it only moves the row's own hypothesis.
 * Echo: the equivalence is one Lean route, the kernel check of the file is the witness; the outside dead end on the row is data and was not used.
 * DMP frame: COUNT 12 tail members, 1 share; WHY-LINKS the tail covers `missed U`, so the largest share is at least the average; TICKS 3 (length, cover, pigeonhole); GG parts `A`, `U` fixed, `K` the tail, `missed U` the rest. DMP reading [I], not a claim.
+
+### 2dm. OffColumnCover: AG25 cut piece f3523992e8ef is exactly one statement, "no twelve all-zero rectangles cover the zero cells off column 0"; its `B` clauses carry nothing and its seven columns are one case (council pnp/2026-12-15-0615, run-0614-1215, Celestia)
+
+Need evidence [P]: pnp row **f3523992e8ef** (AG25 cut piece 1 of 2, depth 3, split by certificate, owner lead-not-equal; og show 06:15 CET 2026-12-15: `prove open L2 t0 r1 30p`, HOLDERS 0 of 1, seat open, view 267 s stale; new on the board since hunt/2026-12-15-0601; council opengoat/sessions/pnp/2026-12-15-0615/show-f3523992e8ef.txt). Its statement, same table `M` as 2bj-2dl: for `p < 7`, `B` with `p ∈ B.2`, `B.2.card ≤ 1` (and `≤ 3`), `B` and twelve rectangles `T a` all-zero, some zero cell `(x, y)` with `y ≠ p`, outside `B`, lies in no `T a`.
+
+File [OffColumnCover.lean](OffColumnCover.lean) ([Lean]+PASS, leancheck 06:20 CET as og-neon lean/run0614/OffColumnCover.lean, sidecar decls=34, axioms propext/Classical.choice/Quot.sound, sha256 1d69a6f8...a5fe358c; the row's statement text from og show used verbatim as `rowStmt`; AG25Collineation's table, generators and `flag_transitive` copied byte for byte (2bo); built directly, no worker ask, `decide +kernel` only on the 30-column check and the copied generator facts, no `native_decide`).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `offCov_transport` | generic: permutations `σ, τ` keeping `z` carry an all-`z` cover of the `z`-cells off column `p` to one off column `τ p` (same index set) | any WLOG "fix the column" step on a symmetric table |
+| `symm_keeps` | the inverse pair keeps `z` too | the way back |
+| `cover_iff_zero` | for every column `l` of the AG25 table: a 12-rectangle all-zero cover off `l` exists iff one off column 0 does | flag transitivity (2bo) gives a word sending line 0 to `l` |
+| `row_iff_noCover0` | `rowStmt ↔ NoCover0` | `B.2 ⊆ {p}` from `card ≤ 1`, so `y ≠ p` already puts `(x, y)` outside `B`; then `cover_iff_zero` |
+
+* What it answers [Lean]+PASS: the row is one closed question, the 12-rectangle cover of the 580 zero cells off one column, with no use for `B`, its three-column allowance or the `p < 7` range (all seven columns are the same case). It also follows from the family's global bound (no 13 all-zero rectangles cover all 600 zero cells), since column 0's 20 zeros are one all-zero rectangle [R], not compiled here. It does **not** prove the row: `NoCover0` is the same exhaustive cover search the outside dead ends on the AG25 family name (2dg, 2dh, 2dj, 2dl).
+* Counting route re-tried and spent (an echo of 2bt, no new r): a randomized greedy fooling-set search on the 580 off-column cells (council-raw run-0614-1215 fool.py, 3000 tries per column `p < 7`) found fooling sets of size 6 only, far below the 13 a counting proof would need; that is a search result, not an upper bound.
+* Break attempt: if `B.2` could hold a second column, cells of that column inside `B.1` would escape `T` and the `B` clause would matter; `card ≤ 1` with `p ∈ B.2` rules this out (`Finset.card_le_one_iff_subset_singleton`). The direction row → `NoCover0` uses `B = (∅, {0})`, which meets every hypothesis. Not vacuous: no step derives `False` from the hypotheses alone.
+* Seat open, but no take: the map needs the open search, so the proof does not fit one lease (a2); the session's one door probe went to staged 61254374873a (refused retry-later).
+* DMP frame: COUNT 12 boxes, 580 cells, 1 column; WHY-LINKS a box that misses column `p`'s cells costs nothing there, and a collineation moves the missing column; TICKS 3 (pin `B.2 = {p}`, drop `B`, move `p` to 0); GG parts the table `z`, the column `p`, the cover `T`; relation "covers off".

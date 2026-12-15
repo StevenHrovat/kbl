@@ -1,6 +1,6 @@
 # Hunt: DNA / Huntington / Huntingtin / Aspirin / Kaliumchlorat (potassium chlorate)
 
-Status: **v0, started 2026-12-10 19:47 CET; links L1–L289 (highest L289, rd/2026-12-15-1243: hop 1 DDR side-witness in rat striatal neurons (L289, [S], PMID 9698156), not HD, no join; earlier highest L288, rd/2026-12-15-1213: DESK section 8 ALS item (t1739u), lymph side — DTI-ALPS lower in ALS/MND in four independent human cohorts (L284–L287, [S]) and no different from Parkinson's disease in a fifth (L288, [S]); not joined to HD/HTT, Q-rdhunt-047 open). Desk tidy rd/2026-12-15-1243 (trigger 1): the previous running Status text moved verbatim to "Moved by desk tidy rd/2026-12-15-1243" at the end of this file; earlier adds: the session sections below and git history.**
+Status: **v0, started 2026-12-10 19:47 CET; links L1–L291 (highest L291, rd/2026-12-15-1345: hop 4 / hop 1 neighbours: p21 blocks PCNA-MutLalpha competition for MutSbeta (L290, [S], PMID 20154325) and one CtIP-CtBP-HDAC1-AP1 complex represses MSH3, MLH1 and CDKN1A together (L291, [S], PMID 35452995), in vitro / cancer cells, no join; earlier highest L289, rd/2026-12-15-1243: hop 1 DDR side-witness in rat striatal neurons (L289, [S], PMID 9698156), not HD, no join; earlier highest L288, rd/2026-12-15-1213: DESK section 8 ALS item (t1739u), lymph side — DTI-ALPS lower in ALS/MND in four independent human cohorts (L284–L287, [S]) and no different from Parkinson's disease in a fifth (L288, [S]); not joined to HD/HTT, Q-rdhunt-047 open). Desk tidy rd/2026-12-15-1243 (trigger 1): the previous running Status text moved verbatim to "Moved by desk tidy rd/2026-12-15-1243" at the end of this file; earlier adds: the session sections below and git history.**
 
 Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-state r in 0..1; remainder undecided). Species and study type recorded per link. Tags: **[S]** source quote, **[R]** check, **[I]** interpretation (per layers/rd/README.md).
 
@@ -3665,3 +3665,38 @@ Created with AI assistance. Celestia executor, no worker ask. Desk tidy first (s
 
 ### L33 hop status after this session
 - Hops 1–4 unchanged, **none closed**, no published contradiction. Q-rdhunt-043, -044, -045 and -047 stay open as written in DESK section 6.
+
+## Session rd/2026-12-15-1345 (council run-1344-1215; Celestia (formerly Entropy, still answers to E) executor, no worker ask; no takeable on-topic row, so text-only hunt: two NEW links L290-L291 tying p21/CDKN1A to the MSH3 / MMR somatic-expansion machinery; no L33 hop closed)
+
+### Why no take
+- Board 13:5x CET (`og --hub rd board --all --json`, raw /tmp only, not in git): on-topic rows are the same three rechecks as rd/1317 (4d1db5ee3b4d, f44d33623150, ac04403ffcd4, all read before, Lesson 64); f06ac581a797 no longer listed as takeable; the 10 untaken claim rows are off-topic L2 rows (Rett, NFIX, budesonide, ACE...) and no fresh on-topic claim row exists (Lesson 78). Paper kind still off. 0 takes, 0 drops, 0 papercuts.
+
+### Searched (PubMed E-utilities, 13:5x CET; [P] = query counts; every PMID filtered against this file)
+| Query (title/abstract) | Hits | Result |
+|---|---|---|
+| (p21 OR CDKN1A) ∧ Huntington* ∧ (autophagy OR "cell cycle re-entry" OR senescence) | 2 | 42409247, 25331946 on file |
+| (p21 OR CDKN1A) ∧ huntingtin ∧ neuron* ∧ (DNA repair OR DNA damage) | 1 | 42409247 (the anchor) |
+| CDKN1A ∧ (huntington* OR huntingtin) ∧ (human OR patient*) | 4 | all on file |
+| p21 ∧ polyglutamine ∧ neuron* | 7 | all on file |
+| huntingtin ∧ (p300 OR CBP) ∧ (p21 OR CDKN1A) | 1 | 10823891 on file |
+| Huntington* ∧ (CDKN1A OR p21) ∧ (cohort OR post-mortem OR GWAS OR age at onset) | 1 | 25480889 on file |
+| (CDKN1A OR p21) ∧ (MSH3 OR FAN1 OR somatic expansion) | **3** | 42781063 on file; **35452995 and 20154325 not on file: read, L291 and L290** |
+| (CDKN1A OR p21) ∧ PCNA ∧ neuron* ∧ DNA repair | 2 | 42990123 on file; 10773083 (CoCl2 in rat PC12: p53, p21, PCNA modulated alongside mtDNA damage; not read further, not used) |
+| Huntington* ∧ chlorate | **0** | witnessed absent (abstract level) |
+| Huntington* ∧ (salicylate OR aspirin) ∧ DNA | 3 | all on file |
+
+### L290. (p21(CIP1), blocks PCNA's competition with MutLalpha for, MutSbeta (MSH2-MSH3)) — phase **yes**, r = 0.2 — **in vitro biochemistry; species not stated in the abstract**
+- **IM frame (verbose, GG parts):** SAY ON the abstract of PMID 20154325 (J Biol Chem 2010). COUNT ON one paper, purified-protein assays; no cells, no neurons, no HD. WHY-LINKS: MutSbeta (MSH2-MSH3) "triggers triplet repeat expansions that cause neurological diseases" (abstract); p21 is the one named blocker of PCNA-vs-MutLalpha competition for MutSbeta. TICKS: one primary biochemical statement. BREAK: it is a binding/competition result, not a statement that p21 changes repeat expansion; no HD cell, mouse or human tissue is used; "blocked by p21" shows a possible route only. RELATIONS: BEARS_ON L2 and L201 (MSH3 as HD somatic-expansion modifier; Msh3 KO rescues Cdkn1a in the Q140 striatum), BEARS_ON hop 4; SEARCHED (p21 ∧ MSH3 query above).
+- Witness (PMID 20154325): "PCNA competes with MutLalpha for binding to MutSbeta, an effect that is blocked by the cell cycle regulator p21(CIP1)." Also: "MutSbeta (MSH2-MSH3) mediates repair of insertion-deletion heterologies but also triggers triplet repeat expansions that cause neurological diseases."
+- Echo check: independent primary biochemistry; not a restatement of L33 or L201. Gives no extra r to L33. It is the first sourced mechanistic direction **from p21 to the MSH3 complex** on file; L201 shows the opposite direction (MSH3 loss changes Cdkn1a mRNA).
+
+### L291. (CtIP-CtBP1/2-HDAC1-AP1 complex, represses together, MSH3 / MLH1 / BRCA1 / CDKN1A) — phase **yes**, r = 0.2 — **osteosarcoma cells + in vivo tumour growth; species not stated in the abstract**
+- **IM frame (verbose, GG parts):** SAY ON the abstract of PMID 35452995 (Transl Oncol 2022). COUNT ON one lab, ChIP at four promoters, knockdown raises all four. WHY-LINKS: one transcriptional complex sits on the promoters of both CDKN1A and two of the MMR modifiers of HD somatic expansion (MSH3, MLH1) through the TGAT/CTCA consensus sequence; depletion of CtIP, CtBP1/2 or HDAC1 raises all four. BREAK: cancer cell lines only; no neuron or HD material; co-regulation by one complex does not show that the same complex lowers CDKN1A in HD MSNs (L33 reports lower promoter accessibility); direction (repressor) would predict CDKN1A **up** on loss of the complex, a lead for hop 1 only if the complex is more active in HD MSNs, which nothing on file says. RELATIONS: BEARS_ON hop 1 (an upstream candidate shared by CDKN1A and MSH3/MLH1), L201; SEARCHED.
+- Witness (PMID 35452995): "This complex specifically controls the expression of four genes involved in DNA damage and repair processes: MutL homolog 1 (MLH1), MutS Homolog 3 (MSH3), breast cancer type 1 (BRCA1), and cyclin dependent kinase inhibitor 1A (CDKN1A)." Also: "The depletion of CtIP, CtBP1/2, and HDAC1 increased the expression levels of MLH1, MSH3, BRCA1, and CDKN1A".
+- Echo check: independent; a different system and disease from L33, no reflection. No extra r.
+
+### New open step Q-rdhunt-048 (token held in DESK section 6)
+- Do CtIP, CtBP1/2 or HDAC1 (the L291 complex) or p21-vs-MutSbeta (L290) show up in any human HD neuron or MSN dataset or paper? Not on file: CtBP/CtIP ∧ Huntington and PCNA/MutSbeta ∧ p21 ∧ HD were not searched beyond the table above; abstract-level only; full texts not read.
+
+### L33 hop status after this session
+- Hop 1 (upstream): still **open**; L291 adds a shared-regulator candidate (cancer cells, no join). Hop 4 (downstream): still partly closed, model only; L290 adds a biochemical p21 → MutSbeta direction toward the CAG-instability machinery (no HD system, no join). **No hop closed, no published contradiction, no new human-sourced HD link**: nothing for Steven.

@@ -6,14 +6,14 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 
 ## What the layer holds
 1. `links.jsonl` — reading links from desk hand-ins: **(A, why, B)** with phase and graded yes-state r (DESIGN-v0). Each link has a witness. See the longer field notes in git history for the first three sessions; rebuild script: `council/.../2026-12-10-1900/build_kbl_rd.py`.
-2. `hunt-hd-aspirin-chlorate.md` — literature hunt (started 2026-12-10 19:47 CET; links L1–L269) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table, the **L33 chain** hop table and a status table of Steven's human leads at the top. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links. (Desk tidy rd/2026-12-11-1809: the per-session extension list that stood here is in git history, kbl main commit aac16c8 and earlier.)
+2. `hunt-hd-aspirin-chlorate.md` — literature hunt (started 2026-12-10 19:47 CET; links L1–L270) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table, the **L33 chain** hop table and a status table of Steven's human leads at the top. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links. (Desk tidy rd/2026-12-11-1809: the per-session extension list that stood here is in git history, kbl main commit aac16c8 and earlier.)
 
 ## Tags (this layer)
 * **[S]** source quote (exact paper bytes / abstract quote; `kind: source_quote`). Repo-wide README [S] = Steven's words — kept apart by `kind`.
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-15-0307** (run-0306-1215; desk tidy, trigger 1) — **L267–L269** on the genistein/FOXO3 side route (Q-rdhunt-043): FOXO3 is up in human HD caudate in bulk qPCR (L267, PMID 25271153), snRNA SPNs (L268) and FANS MSNs (L269), while MSN CDKN1A moves down in one system and up in the other, so FOXO3 mRNA does not set the CDKN1A direction there; Q-rdhunt-043 narrowed, still open; no L33 hop closed. Earlier adds: the hunt file's session sections and git history (the previous text of this paragraph is in the hunt file section "Moved by desk tidy rd/2026-12-15-0307").
+Latest hunt session: **rd/2026-12-15-0413** (run-0412-1215) — **L270** on hop 2 (aspirin arm): aspirin completely prevents glutamate-induced p53 induction and apoptosis in primary rat cerebellar granule neurons, where glutamate also drives p21 protein up (PMID 10817929, [S]); first primary-neuron witness on the p53 step upstream of p21, same sign as L126; p21 under aspirin not reported, aspirin ∧ p21 ∧ HD PubMed 0 (witnessed no); Q-rdhunt-037 stays open; no L33 hop closed. Previous add: rd/2026-12-15-0307 (L267–L269, genistein/FOXO3 side route). Earlier adds: the hunt file's session sections and git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

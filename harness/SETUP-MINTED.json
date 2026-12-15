@@ -1,18 +1,18 @@
 {
- "mint": 257,
- "id": "mint-257-99ff27bfbfc3",
- "previous": "mint-256-ee428d2bb1a7",
+ "mint": 258,
+ "id": "mint-258-419f21de7fdc",
+ "previous": "mint-257-99ff27bfbfc3",
  "kinds": [
-  "SHAPE"
+  "WITNESS"
  ],
- "step": "SHAPE",
+ "step": "WITNESS",
  "delta": {
-  "+G": 1
+  "+L": 5
  },
- "kbl_commit": "bdba1761d399ef8df2459647e3d2df08900eddce",
- "minted_at": "2026-12-15T21:50:48+0100",
- "manifest_sha256": "99ff27bfbfc3522e17a66cc553b29e5ca5e2a5b2b4ccaa99455971584e9c491d",
- "manifest_atoms": 17505,
+ "kbl_commit": "40f59cbf2beb69898d4d861a1e70245c44501563",
+ "minted_at": "2026-12-15T22:27:23+0100",
+ "manifest_sha256": "419f21de7fdc2ffd09e885206e281d8c64e4ba274946b36adf7e97db92ba52aa",
+ "manifest_atoms": 17510,
  "manifest_format": 2,
  "checks": [
   {
@@ -37,37 +37,37 @@
    "check": "desk-state-count",
    "desk": "pnp",
    "pass": true,
-   "detail": "state block says 0, counted 0"
+   "detail": "state block says 1, counted 1"
   },
   {
    "check": "desk-state-count",
    "desk": "hunt",
    "pass": true,
-   "detail": "state block says 4, counted 4"
+   "detail": "state block says 0, counted 0"
   },
   {
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 3, counted 3"
+   "detail": "state block says 4, counted 4"
   },
   {
    "check": "desk-tidy-trigger-1",
    "desk": "pnp",
    "pass": true,
-   "detail": "0 sessions since last tidy (session 2026-12-15-2143, 2026-12-15-2143); trigger fires at >= 5"
+   "detail": "1 sessions since last tidy (session 2026-12-15-2143, 2026-12-15-2143); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
    "desk": "hunt",
    "pass": true,
-   "detail": "4 sessions since last tidy (session 2026-12-15-1848, 2026-12-15-1848); trigger fires at >= 5"
+   "detail": "0 sessions since last tidy (session 2026-12-15-2200, 2026-12-15-2200); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "3 sessions since last tidy (session 2026-12-15-2019, 2026-12-15-2019); trigger fires at >= 5"
+   "detail": "4 sessions since last tidy (session 2026-12-15-2019, 2026-12-15-2019); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -2665,6 +2665,7 @@
   "L:56b3f0fd267b",
   "L:56bc62afaed2",
   "L:56c5008d11ea",
+  "L:56fd343bf8ee",
   "L:57052c0fd43e",
   "L:570ce617bd22",
   "L:57259367f6be",
@@ -2880,6 +2881,7 @@
   "L:66d4ddac3f81",
   "L:66e483b147fc",
   "L:66e8fe0c5165",
+  "L:670847ec4aef",
   "L:6713f3193edc",
   "L:6748f7297818",
   "L:67551081c0d4",
@@ -3400,6 +3402,7 @@
   "L:8c363cb1162c",
   "L:8c4490ee832e",
   "L:8c4e3d9fc3df",
+  "L:8c5b26d479bf",
   "L:8c7eceb95216",
   "L:8c84ce6afc2c",
   "L:8c84d4b98dbe",
@@ -3453,6 +3456,7 @@
   "L:90189687472e",
   "L:902b018b4055",
   "L:902f1b95f585",
+  "L:9039f6f408df",
   "L:903d12956455",
   "L:90495e4ddd97",
   "L:9050d8dc70ae",
@@ -3913,6 +3917,7 @@
   "L:a4066150dd14",
   "L:a41572b15d5d",
   "L:a41bb4faa2ab",
+  "L:a41c03dcb740",
   "L:a426d14c5869",
   "L:a42f3370bb81",
   "L:a44094b6abf9",

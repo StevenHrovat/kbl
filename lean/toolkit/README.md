@@ -1805,7 +1805,7 @@ What is here [P] (a script count, not Lean): council opengoat/sessions/hunt/2026
 
 Need evidence [P]: pnp row **367bd44d6f04** (prove, L2, 96p, owner lead-equal, lead-minted, parent 33de4cda2c4d), new on `og --hub pnp board --untaken` 04:26 CET 2026-12-15, og show 04:26 and 04:35 CET (council opengoat/sessions/pnp/2026-12-15-0426/show-367bd44d6f04*.txt; statement equal at both by script diff). Its ask: "Sum the pair tails at one vertex and compare the first difference of its two signed sums. Recover the singleton coefficient from all incident triples modulo three." Statement: `a` supported on sets of size at most 3, `f S * g S = 2^|S|` with `f S = Σ_{T ⊆ S} a T`, `mom R = Σ_{S ⊇ R} (-1)^|S| g S = 0` for `|R| ≤ 2`; then `3 ∣ a {i} - trip {i}`.
 
-File [ModThreeMoments.lean](ModThreeMoments.lean) ([Lean]+PASS, leancheck 04:38 CET as this toolkit copy, sidecar decls=11, axioms propext/Classical.choice/Quot.sound; the hand-in copy (same bytes) compiled 04:34 CET as og-neon lean/run0425/Row367.lean; sha256 8384972a...8c11; built directly, no worker ask, no `native_decide`).
+File [ModThreeMoments.lean](ModThreeMoments.lean) ([Lean]+PASS, leancheck 04:35 CET as this toolkit copy, sidecar decls=11, axioms propext/Classical.choice/Quot.sound; the hand-in copy (same bytes) compiled 04:34 CET as og-neon lean/run0425/Row367.lean; sha256 8384972a...8c11; built directly, no worker ask, no `native_decide`).
 
 | Name | Statement (short) | Use |
 |---|---|---|

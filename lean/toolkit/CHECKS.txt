@@ -140,4 +140,4 @@ CHECK: MahaneyPrune 2dd (council run-0126-1215, pnp/2026-12-15-0128, leancheck 0
 CHECK: WitnessBudgetACC 2de (council run-0149-1215, hunt/2026-12-15-0151, leancheck 01:57 CET): compiled, sidecar PASS decls=6, axioms propext/Classical.choice/Quot.sound
 CHECK: MultiTapePrim 2df (council run-0251-1215, hunt/2026-12-15-0252, leancheck 02:58 CET): compiled, sidecar PASS decls=92, axioms propext/Classical.choice/Quot.sound
 CHECK: AG25ClosedA 2dg (council run-0327-1215, pnp/2026-12-15-0328, leancheck 03:35 CET): compiled, sidecar PASS decls=15, axioms propext/Classical.choice/Quot.sound
-CHECK: ModThreeMoments 2di (council run-0425-1215, pnp/2026-12-15-0426, leancheck 04:38 CET): compiled, sidecar PASS decls=11, axioms propext/Classical.choice/Quot.sound
+CHECK: ModThreeMoments 2di (council run-0425-1215, pnp/2026-12-15-0426, leancheck 04:35 CET): compiled, sidecar PASS decls=11, axioms propext/Classical.choice/Quot.sound

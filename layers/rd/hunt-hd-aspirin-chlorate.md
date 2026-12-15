@@ -3838,6 +3838,7 @@ Board 19:41 CET: three fresh on-topic **claim** takes (hardest first), 3 hand-in
 
 ### L33 hop status after rd/2026-12-15-1941
 - Hops 1–5 unchanged, **none closed**, no published contradiction, no new human-sourced HD CDKN1A link. L298 is SBMA/PC12 transcriptome only. Q-rdhunt-043 … -048 stay open; Q-rdhunt-049 partly answered as above. Nothing for Steven.
+- **Echo/replication recheck, rd/2026-12-15-2050 (council run-2050-1215, Celestia; text only, nothing downloaded) [S]:** NCBI elink `pubmed_pubmed_citedin` for 42409247 = **0**; Europe PMC `MED/42409247/citations` hitCount **0**; NCBI elink pubmed→pmc for 42409247 returns no PMC link (20:5x CET 2026-12-15). L33 is still uncited and still not in PMC, although PubMed marks it "Free article"; the open step "L33 full text fetch 403, not in PMC" (DESK.md ledger id Q-deskrd-004) is unchanged. Web search (3 queries: CDKN1A/p21 ∧ HD MSNs 2026; p21 ∧ huntingtin patient-derived neurons; FBXW7 ∧ KLF7 ∧ p21 ∧ Huntington) surfaced only L33 itself and PMID 41184269 (already on file, line "[S] PMID 41184269"). Witnessed no; hops unchanged; nothing for Steven.
 
 
 ## Moved by rd/2026-12-15-1741 (trigger 3 fold; verbatim, nothing deleted)

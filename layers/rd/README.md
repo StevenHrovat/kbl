@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-15-1835** (run-1834-1215) — three fresh on-topic **claim** rows taken and handed in (6cf291cf3cdd HTT ~ bradyopsia, b893d3222050 cytosine ~ HD, ea6f56dcd639 potassium ~ Pelizaeus-Merzbacher-like disease; all not_stated, og check PASS, queued for readers); NEW **L297** (PMID 40834973, mouse eNSC-derived developing neurons: heat-induced DSBs → p53 → Cdkn1a up, a sign contrast to L33, not HD). CDKN1A/p21 ∧ HD at title/abstract scope: all 25 PubMed hits already on file. No L33 hop closed. (Previous text of this line: council opengoat/sessions/rd/2026-12-15-1835/PREV-STATE.md.)
+Latest hunt session: **rd/2026-12-15-1941** (run-1939-1215) — three fresh on-topic **claim** rows taken and handed in (1bf7fef60ccb HTT ~ fallopian tube cancer, b4cdc96a1f67 CPS1 ~ HD, 29eff7286e4d cariprazine ~ HD; two not_stated, one stated treats/positive; og check PASS, queued); NEW **L298** ([P], GSE267802 raw counts: Cdkn1a high in AR112Q+DHT PC12, Q-rdhunt-049 part b; AR10Q absent from the series). No L33 hop closed. (Previous text of this line: council opengoat/sessions/rd/2026-12-15-1941/PREV-README-latest.md.)
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

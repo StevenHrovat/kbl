@@ -1779,3 +1779,24 @@ File [AG25ClosedA.lean](AG25ClosedA.lean) ([Lean]+PASS, leancheck 03:35 CET, sid
 * Break attempt first: `break_drop23` (both directions of the closure are needed). Python census before Lean (council raw /home/box/council-raw/run-0327-1215/chk.py): the same 16 `o` values.
 * Echo: `A` and `cA` are written into every AG25 piece (2bj, 2bq, 2bk); this file is the first to state their closure as a lemma, not a new witness for any cover claim; the 16 masks are the rows' own lists, one witness each (the kernel decision).
 * DMP frame: COUNT one closure, 16 second boxes; WHY-LINKS a box is closed when rows and columns determine each other, `o` counts shared cells; TICKS 5 kernel decisions; GG parts `A` carried, `B` probed, `o` the overlap reader. DMP reading [I], not a claim.
+
+### 2dh. AG25 census recount: the closed-rectangle counts the AG25-COVER dead ends quote, recounted independently, and the candidate space of row 7d09510cc203 (council hunt/2026-12-15-0342, run-0340-1215, Celestia)
+
+Need evidence [P]: pnp row **7d09510cc203** (AG25-COVER-AREA54 cut piece 2 of 2, depth 5, owner lead-not-equal), new on `og --hub pnp board --untaken` 03:42 CET 2026-12-15, og show 03:5x CET (raw /home/box/council-raw/run-0340-1215/tidy/show-7d09510cc203.txt, sha256 in the council session RAW-SHA256.txt). Its statement: 14 closed all-zero boxes `K` cover every zero cell of the same table `M` as 2bj-2dg, `(A, cA)` is in `K`, multiplicity at most 3, every box has at least 2 rows, exactly 2 boxes contain cell (0,2) and each of those has at least 6 rows, then `False`. Five outside dead ends on the row say a proof needs a kernel-checkable exhaustive search; one (ArasBacho) quotes the counts "Enumerated all 360905 closed rects (335683 with >=2 rows avoiding (0,2); 20162 candidates for the 2nd (0,2)-slot with >=6 rows)".
+
+What is here [P] (a script count, not Lean): council opengoat/sessions/hunt/2026-12-15-0342/census-ag25.py (closure under intersection of the 25 rows' zero-column masks, then each column set's row closure; table byte for byte from the row; 1.7 s) and its output census-ag25.txt (sha256 in the session RAW-SHA256.txt).
+
+| Count | Value | Matches the outside line |
+|---|---|---|
+| zero cells of `M`; largest closed box area | 600; 54 | (the row's "600 vs 14*54") yes |
+| closed boxes with rows and columns nonempty | 360905 | yes |
+| of these with at least 2 rows | 360880 | (not quoted) |
+| with at least 2 rows and avoiding cell (0,2) | 335683 | yes |
+| through cell (0,2); of these with at least 6 rows | 25198; 20162 | 20162 yes |
+| the 20162 by row count 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 20 | 7200, 6125, 3940, 1350, 1053, 220, 120, 130, 3, 20, 1 | (not quoted) |
+| `(A, cA)` closed; the outside's (Harchy33) second member rows {0,1,5,6,13,20,23}, columns {2,4,7,8,19,23,28} closed, overlap area with `A` | yes; yes, 42 | yes (`A_closed` 2dg is the Lean form of the first) |
+
+* What it answers: the search a proof of 7d09510cc203 must certify, sized exactly: the second (0,2)-slot ranges over 20162 closed boxes (including `A` itself, since the row allows the two to coincide), and the other twelve over at most 335683 boxes avoiding (0,2). No brick here certifies that search, so the row stays **mapped none** for one lease; hunt did not take it. Same kind of open step as bea2b8a4ce81 / 5b5c3f51c8b0 / 508e2568bbdb (2dg). No row closed, no GAPS.md row closed.
+* Break attempt: the counts are invariant checks of the script, not of a proof: `A` must come out closed (it does, matching 2dg's kernel decision), and the zero-cell total must be 600 = 25·30 − 25·6 (each row of the incidence table has 6 ones; it does).
+* Echo: the agreement with the outside line is a recount on the same table by a different program, so it confirms the numbers, not any cover claim; it adds no witness for the row's `False`. The outside numbers were data; nothing in them was run.
+* DMP frame: COUNT 360905 closed boxes, 20162 slot candidates; WHY-LINKS a closed box is an intersection of row zero-sets that determines its rows back; TICKS 25 intersection rounds; GG parts the table, the closure, the slot through (0,2). DMP reading [I], not a claim.

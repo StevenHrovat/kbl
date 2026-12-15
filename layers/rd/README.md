@@ -1,6 +1,6 @@
 # Layer `rd`: KBL's first knowledge layer (rare-disease reading links)
 
-Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-15-1243, highest link **L289**; desk tidy rd/2026-12-15-1243). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
+Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-15-1941, highest link **L298**; desk tidy rd/2026-12-15-2019). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
 
 Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
 
@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-15-1941** (run-1939-1215) — three fresh on-topic **claim** rows taken and handed in (1bf7fef60ccb HTT ~ fallopian tube cancer, b4cdc96a1f67 CPS1 ~ HD, 29eff7286e4d cariprazine ~ HD; two not_stated, one stated treats/positive; og check PASS, queued); NEW **L298** ([P], GSE267802 raw counts: Cdkn1a high in AR112Q+DHT PC12, Q-rdhunt-049 part b; AR10Q absent from the series). No L33 hop closed. (Previous text of this line: council opengoat/sessions/rd/2026-12-15-1941/PREV-README-latest.md.)
+Latest hunt session: **rd/2026-12-15-2019** (run-2019-1215) — desk tidy (trigger 1) instead of new work; Status lines refreshed to L298; no take, no new link. (Previous text of this line: hunt file section "Moved by desk tidy rd/2026-12-15-2019".)
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

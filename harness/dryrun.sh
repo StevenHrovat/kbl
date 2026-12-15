@@ -148,6 +148,16 @@ PY
   $HERE/lean-sidecar $SC/Bad.lean >/dev/null; ok $? 1 "(s3) compile error: refused"
   $HERE/lean-sidecar $SC/Axiom.lean >/dev/null; ok $? 1 "(s4) file with its own axiom: refused"
   ls $SC | grep -c "check$" | { read n; ok "$n" 1 "(s5) only the clean file got a sidecar (Sorry, Bad, Axiom wrote nothing)"; }
+  # (s6) --module mode (pnp/2026-12-15-1450, Q-decisions-015): a core-Lean file (no import Lean) and one importing it
+  SM=$T/sidecar-mod; mkdir -p $SM
+  printf 'namespace CoreA\ntheorem ca (n : Nat) : n + 0 = n := rfl\nend CoreA\n' > $SM/CoreA.lean
+  printf 'import CoreA\ntheorem cb (n : Nat) : n + 0 = n := CoreA.ca n\n' > $SM/CoreB.lean
+  printf 'theorem cs : 1 = 2 := by sorry\n' > $SM/CoreS.lean
+  $HERE/lean-sidecar $SM/CoreA.lean --module >/dev/null; ok $? 0 "(s6) core-only file, --module: sidecar written"
+  $HERE/lean-sidecar $SM/CoreB.lean --module > $SM/b.txt; ok $? 0 "(s6) file importing a sibling module, --module: sidecar written"
+  ok "$(grep -c 'decls=1,' $SM/b.txt)" 1 "(s6) only the file's own declarations are counted (decls=1)"
+  $HERE/lean-sidecar $SM/CoreS.lean --module >/dev/null; ok $? 1 "(s6) sorry under --module: refused"
+  ok "$(ls $SM | grep -c 'check$')" 2 "(s6) CoreS wrote no sidecar"
 else
   echo "SKIP (s1-s5) podman or the judge image is not available here; lean-sidecar needs it (it never writes a sidecar without a real run)"
 fi

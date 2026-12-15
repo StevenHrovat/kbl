@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """harness/lean-sidecar: write the D-008 check log (<File>.lean.check) from a REAL Lean check run, or nothing.
 
-  lean-sidecar <file.lean> [--out <sidecar>] [--dry]
+  lean-sidecar <file.lean> [--out <sidecar>] [--dry] [--module]
+
+--module: compile the file as its own module (plus same-folder modules it imports) and run the axiom probe in a second
+file importing it; only that module's declarations are counted. For files that cannot take the appended probe.
 
 It compiles a COPY of the file with the judge image's pinned Lean + Mathlib (the same podman command as
 /workspace/og-neon/bin/leancheck), with one extra command appended to the copy that collects the axioms every
@@ -31,6 +34,28 @@ elab "council_axioms_report" : command => do
     councilCount := councilCount + 1
     let councilAxs ← collectAxioms councilName
     for councilAx in councilAxs do
+      if !councilUnion.contains councilAx then councilUnion := councilUnion.push councilAx
+  Lean.logInfo m!"COUNCIL_AXIOMS decls={councilCount} union={councilUnion}"
+
+council_axioms_report
+"""
+
+# --module mode (pnp/2026-12-15-1450, Q-decisions-015): files that cannot take the appended probe (they start with
+# "prelude", or "import Lean" may not follow their own declarations) are compiled AS A MODULE, and the probe runs in a
+# second file that imports Lean and that module, counting only the declarations whose module is that one.
+MODPROBE = """import Lean
+import %s
+open Lean Elab Command in
+elab "council_axioms_report" : command => do
+  let env ← getEnv
+  let some councilIdx := env.getModuleIdx? `%s | throwError "module not loaded"
+  let mut councilUnion : Array Name := #[]
+  let mut councilCount : Nat := 0
+  for (councilName, _) in env.constants.map₁.toList do
+    if councilName.isInternal then continue
+    if env.getModuleIdxFor? councilName != some councilIdx then continue
+    councilCount := councilCount + 1
+    for councilAx in (← collectAxioms councilName) do
       if !councilUnion.contains councilAx then councilUnion := councilUnion.push councilAx
   Lean.logInfo m!"COUNCIL_AXIOMS decls={councilCount} union={councilUnion}"
 
@@ -68,10 +93,30 @@ def main(argv):
         return fail("%s declares an axiom itself; this tool only passes files that use Lean's standard axioms. Nothing written." % os.path.basename(src))
     d = tempfile.mkdtemp(prefix="lean-sidecar-")
     try:
-        open(os.path.join(d, "Probe.lean"), "w", encoding="utf-8").write(text.rstrip("\n") + "\n" + PROBE)
-        os.chmod(d, 0o755); os.chmod(os.path.join(d, "Probe.lean"), 0o644)
+        run = RUN
+        if "--module" in argv:
+            mod = os.path.splitext(os.path.basename(src))[0]
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", mod):
+                return fail("--module needs a plain module file name, got " + mod, 2)
+            order, seen = [], set()
+            def deps(path):
+                for m2 in re.findall(r"^import\s+([A-Za-z_][A-Za-z0-9_]*)\s*$", open(path, encoding="utf-8").read(), re.M):
+                    sib = os.path.join(os.path.dirname(path), m2 + ".lean")
+                    if os.path.isfile(sib) and m2 not in seen:
+                        seen.add(m2); deps(sib); order.append(m2)
+                        shutil.copy(sib, os.path.join(d, m2 + ".lean"))
+            deps(src)
+            open(os.path.join(d, mod + ".lean"), "wb").write(raw)
+            open(os.path.join(d, "Probe.lean"), "w", encoding="utf-8").write(MODPROBE % (mod, mod))
+            for fn in os.listdir(d): os.chmod(os.path.join(d, fn), 0o644)
+            comp = "".join("lean -o %s.olean %s.lean && " % (m2, m2) for m2 in order + [mod])
+            run = SETUP.replace('export LEAN_PATH="${LP#:}"', 'export LEAN_PATH="/w:${LP#:}"') + "cd /w && " + comp + "lean Probe.lean"
+        else:
+            open(os.path.join(d, "Probe.lean"), "w", encoding="utf-8").write(text.rstrip("\n") + "\n" + PROBE)
+            os.chmod(os.path.join(d, "Probe.lean"), 0o644)
+        os.chmod(d, 0o777 if "--module" in argv else 0o755)
         cmd = ["podman", "run", "--rm", "--network", "none", "--memory", os.environ.get("LEAN_SIDECAR_MEM", "12g"), "-v", d + ":/w:Z",
-               "--entrypoint", "/bin/sh", IMAGE, "-c", RUN]
+               "--entrypoint", "/bin/sh", IMAGE, "-c", run]
         t0 = datetime.datetime.now().astimezone()
         try:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT + 60)
@@ -107,7 +152,7 @@ def main(argv):
         "bytes-sha256: %s\n"
         "checked: %s by harness/lean-sidecar on the box (%s)\n"
         "evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; "
-        "axiom probe over %d declarations of the file: union = [%s] (standard axioms only); %d warning line(s) not counted as failure\n"
+        "axiom probe" + (" (module mode)" if "--module" in argv else "") + " over %d declarations of the file: union = [%s] (standard axioms only); %d warning line(s) not counted as failure\n"
         "note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.\n"
     ) % (os.path.basename(src), norm_hash(raw), hashlib.sha256(raw).hexdigest(), t0.strftime("%Y-%m-%d %H:%M %Z"), ver.splitlines()[0] if ver else "Lean version unknown",
          ndecl, ", ".join(union) or "none", warns)

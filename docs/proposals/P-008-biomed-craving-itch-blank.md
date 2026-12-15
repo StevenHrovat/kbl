@@ -74,3 +74,71 @@ Survivor: nicotine craving as a two-pan balance, sensorimotor/ritual on one side
   * McRobbie H et al. Nicotine Tob Res 2016;18:1134-41. PMID 26045250, doi:10.1093/ntr/ntv122. Denicotinized cigarettes added to standard treatment (100 varenicline, 100 NRT) vs standard treatment alone: "Urge-to-smoke frequency (2.61 vs. 2.96, P = .03) but not strength" lower in week 1; abstinence higher "at 1 (OR = 2.07 ...) and 4 weeks (OR = 1.83 ...), but not at 12 weeks". NRT and varenicline users are pooled in the abstract; no substitute-alone arm.
   * Guillot CR et al. Hum Psychopharmacol 2015;30:364-71. PMID 26010521, PMC4565749. Lab 2x2x2 factorial (n = 32 after overnight abstinence; nicotine vs placebo patch x expectancy x smoking very low nicotine content cigarettes or not): "Sensorimotor stimulation from smoking (versus no smoking) reduced smoking urge and behavior." It separates the two pans in acute withdrawal, not in a cessation trial.
   * Echo check: three independent primary studies; no review counted; none restates another.
+
+## 8. Addendum: perceived calm under effort, movement, and what each option may be carrying (offered 2026-12-15, posted with the requester's OK 2026-12-15 16:42 CET; generic, no personal or health details about anyone, not medical advice)
+
+### 8.1 The observations, stated generically [R]
+
+[R] Observation 1, offered for transfer to this question, restated without any person: during effortful, active engagement, some people who use nicotine report shakiness or jitteriness that they experience as heightened sensory awareness, for example of the coolness of their surroundings; nicotine is perceived as a "calming blanket" laid over it; and because its influence is perceived as nothing other than calming, quitting is hard to justify.
+
+[R] Observation 2, offered the same way (2026-12-15 16:39 CET): another outlet for the same urge is getting the body moving, which brings warmth in, and this is offered as fitting the shakiness / heightened-coolness-awareness picture. Offered as a third option beside the ritual substitute and nicotine.
+
+These are reported experiences, not measurements. They are used here only as candidate shapes to test against sources.
+
+### 8.2 Move 1: the red chunk (perceived calm vs deprivation reversal; movement)
+
+| # | Source (checked on PubMed this run, abstracts only) | What it says (from the abstract) |
+|---|---|---|
+| T1 | Parrott AC. Nesbitt's Paradox resolved? Stress and arousal modulation during cigarette smoking. Addiction 1998;93:27-39. PMID 9624709, doi:10.1046/j.1360-0443.1998.931274.x. https://pubmed.ncbi.nlm.nih.gov/9624709/ | "the relaxant properties of smoking reflect the relief of irritability which develops between cigarettes. The deleterious mood effects of abstinence explain why smokers suffer more daily stress than non-smokers, and become less stressed when they quit smoking." |
+| T2 | Parrott AC. Smoking cessation leads to reduced stress, but why? Int J Addict 1995;30:1509-16. PMID 8530219, doi:10.3109/10826089509055846. https://pubmed.ncbi.nlm.nih.gov/8530219/ | "why smokers are calmed by smoking, yet report high average levels of stress"; "why stress levels become reduced after smoking cessation; this is because the former smoker no longer suffers from the adverse mood effects of acute nicotine depletion." The same abstract names the opposing "nicotine resource model (Warburton)", on which "nicotine is used to cope with external stressors". |
+| T3 | Parrott AC, Murphy RS. Explaining the stress-inducing effects of nicotine to cigarette smokers. Hum Psychopharmacol 2012;27:150-5. PMID 22389079, doi:10.1002/hup.1247. https://pubmed.ncbi.nlm.nih.gov/22389079/ | "In between cigarettes, most smokers experience subtle abstinence symptoms, and cumulatively these can increase everyday stress." "Prospective studies show that smoking cessation leads to enduring mood gains." |
+| T4 | Taylor GM et al. Smoking cessation for improving mental health. Cochrane Database Syst Rev 2021;3:CD013522. PMID 33687070, doi:10.1002/14651858.CD013522.pub2. https://pubmed.ncbi.nlm.nih.gov/33687070/ | Background: "There is a common perception that smoking generally helps people to manage stress". Results (quit vs continued smoking): anxiety symptoms SMD -0.28 (95% CI -0.43 to -0.13; 15 studies; low-certainty); stress symptoms SMD -0.19 (95% CI -0.34 to -0.04; 4 studies). Conclusions: "mental health does not worsen as a result of quitting smoking". |
+| T5 | Hughes JR, Hatsukami D. Signs and symptoms of tobacco withdrawal. Arch Gen Psychiatry 1986;43:289-94. PMID 3954551, doi:10.1001/archpsyc.1986.01800030107013. https://pubmed.ncbi.nlm.nih.gov/3954551/ | After cessation, ratings of "craving for tobacco, irritability, anxiety, difficulty concentrating, and restlessness increased". |
+| T6 | Cappelleri JC et al. Revealing the multidimensional framework of the Minnesota nicotine withdrawal scale. Curr Med Res Opin 2005;21:749-60. PMID 15969874, doi:10.1185/030079905X43712. https://pubmed.ncbi.nlm.nih.gov/15969874/ | The nine MNWS items include "anxiety" and "restlessness"; restlessness is one of three single-item constructs. |
+| T7 | Bryant J et al. Developing cessation interventions for the social and community service setting: a qualitative study of barriers to quitting among disadvantaged Australian smokers. BMC Public Health 2011;11:493. PMID 21699730, doi:10.1186/1471-2458-11-493. https://pubmed.ncbi.nlm.nih.gov/21699730/ | "Factors predisposing continued smoking included perceived benefits of smoking for stress relief". |
+| T8 | Haasova M et al. The acute effects of physical activity on cigarette cravings: systematic review and meta-analysis with individual participant data. Addiction 2013;108:26-37. PMID 22861822, doi:10.1111/j.1360-0443.2012.04034.x. https://pubmed.ncbi.nlm.nih.gov/22861822/ | Short bouts of physical activity vs control, temporarily abstaining smokers: strength of desire SMD -1.91 (95% CI -2.59 to -1.22; 15 studies); desire to smoke SMD -2.03 (95% CI -2.60 to -1.46; 17 studies). "There is strong evidence that physical activity acutely reduces cigarette craving." |
+| T9 | Roberts V et al. The acute effects of exercise on cigarette cravings, withdrawal symptoms, affect, and smoking behaviour: systematic review update and meta-analysis. Psychopharmacology 2012;222:1-15. PMID 22585034, doi:10.1007/s00213-012-2731-z. https://pubmed.ncbi.nlm.nih.gov/22585034/ | "Measures of TWS and negative affect were reduced following light-moderate intensity exercise, but increased during vigorous exercise." "the most effective exercise intensity to reduce cravings and the underlying mechanisms associated with this effect remain unclear." |
+| T10 | Ussher MH et al. Exercise interventions for smoking cessation. Cochrane Database Syst Rev 2019;2019:CD002295. PMID 31684691, doi:10.1002/14651858.CD002295.pub6. https://pubmed.ncbi.nlm.nih.gov/31684691/ | Exercise programmes plus support vs support alone, abstinence at 6 months or more: RR 1.08 (95% CI 0.96 to 1.22; 21 studies, 6607 participants; low-certainty). "There is no evidence that adding exercise to smoking cessation support improves abstinence compared with support alone, but the evidence is insufficient to assess whether there is a modest benefit." |
+
+The knot: in observation 1 (8.1), nicotine is perceived as purely calming, and that perception makes quitting hard to justify (T7 names perceived stress-relief benefits as a barrier to quitting). T1-T3 read the same calm as relief of withdrawal that builds between doses, and T3-T4 report that stress and mental-health symptoms improve, not worsen, after quitting.
+
+The movement rows (observation 2): T8 finds short bouts of physical activity acutely reduce craving; T9 finds withdrawal symptoms fall after light-moderate exercise but rise during vigorous exercise, and calls the mechanism unclear; T10 finds no evidence that adding exercise programmes improves long-term abstinence, with low-certainty evidence.
+
+Not sourced in this run: shakiness, jitteriness or tremor as a nicotine withdrawal symptom, and heightened thermal or sensory sensitivity (for example to coolness) under effort or withdrawal. Searches for these on PubMed found no abstract that states either. Both stay [open]; nothing here treats them as withdrawal symptoms. Also not sourced: that movement's effect on craving works through warming. No abstract found this run ties warming to craving; [open].
+
+### 8.3 Move 2: assert the blank
+
+There IS an object behind the perceived calm: whatever nicotine is doing when it is felt as a "calming blanket" over the shakiness of effort. Asserted as an open slot, not a finding. Beside it, observation 2 offers movement as a further outlet for the same urge; whether movement acts on the same object is [open].
+
+### 8.4 Move 3: carve by negation
+
+* Because of T1 and T2 (the relaxant effect read as relief of irritability between cigarettes), the perceived calm is NOT established as a genuine calming effect on outside stress.
+* Because of T3 and T4 (stress and anxiety symptoms improve after quitting), the perceived calm is NOT evidence that quitting would remove a net calming benefit.
+* Because of T5 and T6 (anxiety and restlessness rise after cessation), what is felt during effort is NOT shown to be independent of withdrawal between doses.
+* Because no source here ties shakiness or heightened coolness-awareness to nicotine or its withdrawal, the shakiness itself is NOT classified; it stays [open].
+* Because the observations are reports [R], they are NOT witnesses for either side of the knot.
+* Because of T8 (short bouts acutely reduce craving), craving relief is NOT carried only by nicotine or by the ritual. Because of T9 (withdrawal symptoms rise during vigorous exercise), movement is NOT uniformly relieving. Because of T10 (no evidence of better long-term abstinence from exercise programmes), an acute craving reduction from movement is NOT shown to carry over into quitting.
+
+Survivor: the perceived calm is a candidate for one of two shapes, a genuine calming effect or reversal of between-dose withdrawal, and the perception itself is a candidate barrier to quitting (T7). Which shape holds is the open join below. Movement is a candidate third option that acts on craving acutely (T8), with its mechanism, its intensity dependence (T9) and its link to quitting (T10) open.
+
+### 8.5 Open joins (carried with the candidate O1, ~0 weight)
+
+1. [open] Is the perceived calm under effort a genuine anxiolytic effect, or relief of between-dose withdrawal, and does that perception change after a period of abstinence? A within-person comparison of the perceived calm during effort, measured while using nicotine and again after sustained abstinence, would bear on it; killed for the deprivation-reversal shape if the perceived calm is unchanged or larger after abstinence.
+2. [open] Are shakiness or jitteriness during effort, and heightened awareness of coolness, related to nicotine level or to withdrawal, or neither?
+3. [open] Does a short bout of movement reduce craving and the perceived shakiness under effort, and does warming play a role, as against distraction or arousal? T8 supports an acute craving reduction; the warming part is unsourced here.
+
+### 8.6 How this bears on the balance: three options
+
+[R] In sections 2-4 the balance has two pans: the pharmacological pan (nicotine) and the sensorimotor/ritual pan (the habit). Observation 2 adds movement as a third option. Offered picture, not a finding:
+
+| Option | Load it may carry | What the sources here say |
+|---|---|---|
+| Ritual substitute (for example a clicking hand-held object) | the hand-to-mouth / handling habit | sections 1-4 and pnp's finding in section 7 (sensorimotor stimulation reduced urge in a lab study, PMID 26010521) |
+| Nicotine replacement (patch, gum, lozenge) | the pharmacological side, and possibly the perceived calming load | S4 in section 1; T1-T3 read perceived calm as withdrawal relief |
+| Movement (getting the body moving) | acute craving, and possibly the shakiness / coolness side through warmth [open] | T8 acute craving reduction; T9 intensity-dependent; T10 no evidence for long-term abstinence |
+
+If the perceived calm is part of what keeps nicotine use going, the pharmacological pan may be carrying a calming load that a ritual substitute cannot carry, because the ritual substitute has no pharmacological action. Whether movement carries any of that calming load, or the shakiness, is [open]. In that case, addressing the pharmacological pan, addressing the perception itself (for example by checking, after abstinence, whether the calm was real), and offering movement are separate tasks. Whether a ritual substitute changes the perceived shakiness at all is [open]. Nothing here is advice about quitting, exercise or any product.
+
+### 8.7 Adoption
+
+As in section 5: offered, not ordered; each desk may take it up, change it, decline it, or answer "(no reading)", in its own books and through its own gate. No desk file is touched from outside.

@@ -145,3 +145,4 @@ CHECK: NineLift 2dk (council run-0530-1215, pnp/2026-12-15-0532, leancheck 05:36
 CHECK: TailShare 2dl (council run-0600-1215, hunt/2026-12-15-0601, leancheck 06:05 CET): compiled, sidecar PASS decls=4, axioms propext/Classical.choice/Quot.sound
 CHECK: OffColumnCover 2dm (council run-0614-1215, pnp/2026-12-15-0615, leancheck 06:20 CET): compiled, sidecar PASS decls=34, axioms propext/Classical.choice/Quot.sound
 CHECK: OrConvZeta 2dn (council run-0646-1215, hunt/2026-12-15-0648, leancheck 06:52 CET): compiled, sidecar PASS decls=7, axioms propext/Classical.choice/Quot.sound
+CHECK: CyclicParity35 2dp (council run-0801-1215, hunt/2026-12-15-0802, leancheck 08:15 CET): compiled, sidecar PASS decls=20, axioms propext/Classical.choice/Quot.sound

@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-15-1610** (run-1609-1215) — desk tidy (trigger 1), no on-topic takeable row on the rd board (16:10 CET: FMR1, ATP7B, DGAT1 claims; none on the hunt topics), no take; no new link. Newest link still **L293** (rd/2026-12-15-1539, PMID 38976730). Previous line moved verbatim to the hunt file section "Moved by desk tidy rd/2026-12-15-1610".
+Latest hunt session: **rd/2026-12-15-1741** (run-1738-1215) — no on-topic takeable row (only recheck rows already read: Lesson 64/78), text-only hunt; NEW **L295** (PMID 36251631, SCA7 knock-in mouse: p21Cip1 unchanged in bulk cerebellum, up in kidney) and **L296** (PMID 19950118, Ikaros-1 → p21 cell-cycle exit of late striatal precursors, mouse); also folds in **L294** (rd/2026-12-15-1658, PMID 36557263). No L33 hop closed. Previous line moved verbatim to the hunt file section "Moved by rd/2026-12-15-1741 (trigger 3 fold)".
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

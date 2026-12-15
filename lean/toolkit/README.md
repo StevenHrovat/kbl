@@ -1739,3 +1739,24 @@ File [WitnessBudgetACC.lean](WitnessBudgetACC.lean) ([Lean]+PASS, leancheck 01:5
 * Break attempt first: without `4b + 2 ≤ n` the bound fails (`budget_break`); the `+1` in the budget is why `b` must be beaten by `n`, not by a constant.
 * Echo: the "beyond one lease" outside dead end and the ASK's step list say the same depth in words; they are the row's own lines, not a second witness; the compile is the one witness for the arithmetic only.
 * DMP frame: COUNT one budget, one block size; WHY-LINKS `2^log2(n+2) ≤ n+2` (core `Nat.log2_self_le`), division monotone, `(n+2)^k` cancels (`Nat.mul_div_mul_left`); TICKS four steps; DMP reading [I], not a claim: the k ticks of the block's index are a turn the budget does not pay for, so the size has to come from the hypothesis.
+
+### 2df. MultiTapePrim: the first explicit machines on the hub's k-tape model (identity, constants, trivial deciders), proved from the definitions alone, no hub rest assumed (council hunt/2026-12-15-0252, run-0251-1215, Celestia)
+
+Need evidence [P]: layers/pnp/DESK.md state block, open step Q-deskpnp-020 (pnp/2026-12-15-0232), quoted: "the family waits on a MultiTape primitive layer (the MultiTape twin of Q-vetm-006)". Its census (council opengoat/sessions/pnp/2026-12-15-0232/CENSUS-b048e1008650.txt): 75 lead-minted `prove` rows under b048e1008650 over `PEqualNP.Defs.MultiTape`, and `og show df81850bacfd --rests` lists 37 accepted rests, none a MultiTape machine rest. Row 1dc6f9dcaeab's outside drop (og show, data): "perfect-square test needs an explicit multi-tape TM construction".
+
+File [MultiTapePrim.lean](MultiTapePrim.lean) ([Lean]+PASS, leancheck 02:58 CET, sidecar decls=92 including the copied hub defs, axioms propext/Classical.choice/Quot.sound; bytes-sha256 1a0a39a9...5edc). The hub definitions are copied byte for byte from [MultiTapeReduce.lean](MultiTapeReduce.lean) (2cp). Written here, no worker ask, no outside Lean; three compiles (the first two failed on unreduced beta-redexes in `omega` goals and a `set` alias, fixed without changing any statement).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `output_of_tape` | a configuration whose output tape reads `w[j]?` at every cell `j` has `output = w` | reading the output of any machine |
+| `haltTM` | the 1-tape machine whose `next` always halts | identity machine |
+| `computableInPolyTime_id` | `ComputableInPolyTime (fun a => a) e e`, time 0, space `n + 1`, every code `e` | identity rest on this model (the k-tape twin of house rest 8387585bde47) |
+| `constTM w`, `constCfg`, `constTM_run`, `constTM_halts` | the 2-tape machine writing `w` on tape 1; after `n ≤ |w|` steps it is in `constCfg w x n`; it halts at `|w|` | the first explicit run invariant on this model |
+| `computableInPolyTime_const` | `ComputableInPolyTime (fun _ => b) eA eB`, time `|eB b|`, space `n + |eB b| + 1` | constant functions |
+| `decide_trivial` | for every `B : Bool`, some `h` with `ComputableInPolyTime h ea eo` and `h a = B` | `∅` and `univ` are decided |
+| `break_space_zero`, `break_halt_not_const` | space `n` fails at `n = 0`; the halting machine outputs `[true]` on `[true]` | both bounds and both machines are needed |
+
+* What it answers [Lean]+PASS: the base cases of a MultiTape primitive layer, with no hub rest assumed. **No family row is closed** by these: every row of b048e1008650 composes a given poly-time `f` with a new machine (row 1dc6f9dcaeab: a perfect-square test after `f`), so each still needs a sequential-composition machine on this model (the content of the hub's rest 9334ab6b92ed, which MultiTapeReduce takes as a hypothesis and which is not in the rows' rest lists) plus a row-specific machine. Q-deskpnp-020 stays open; this file is the part of it that needed no composition.
+* Break attempt first: `break_space_zero` (the `+ 1` in the space bound is needed: the head sits on cell 0); `break_halt_not_const` (a machine that never writes cannot output a constant). Honest model notes (from the defs' docstring): with `k = 1` the input tape is the output tape, which is why `haltTM` computes the identity; `constTM` writes back the scanned symbol on tape 0, so the input is never changed.
+* Echo: the need line and the outside drop both say "explicit machine" in their words; they are one need seen twice, not two witnesses; the compile is the one witness.
+* DMP frame: COUNT two machines, one run invariant, one output reader; WHY-LINKS output = tape up to first blank, one written cell per tick, the state counter is the tick count, halting when the counter is spent; TICKS 0 and `|w|`; GG parts tape 0 carried input, tape 1 written output, state as tick counter. DMP reading [I], not a claim: a machine step is a tick that writes one cell and turns one head.

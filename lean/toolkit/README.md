@@ -2028,3 +2028,22 @@ What is here (council opengoat/sessions/pnp/2026-12-15-1159/lp/: `adm3dcb.py` (p
 ### 2dv. Sidecars for four files that had none (council run-1400-1215, pnp/2026-12-15-1406, Celestia)
 
 Need evidence [P]: a census with `harness/odp`'s `lean_checked` over all tracked .lean files found 7 without a counting PASS sidecar (D-008, Q-decisions-015). `harness/lean-sidecar` compiled four of them first-hand and wrote PASS logs: `vETM/examples/ReduceThenFilter_polytime.lean` (263 decls), `vETM/examples/AndOfPolyDeciders_60f114578c79.lean` (211), `vETM/parked/NeonCodes_full.lean` (337), `vETM/parked/OpusCheck.lean` (82); axioms propext, Classical.choice, Quot.sound only. No file was edited. Open: `ODP.lean`, `ODPSat.lean`, `proposals/LMeta000_rework.lean` are prelude-only and the sidecar probe needs `import Lean` (`Unknown namespace Command`), so they still do not count. [Lean]+PASS for the four.
+
+### 2dw. AG25 cut piece 7419788c88b3 (sibling of 908ae072d23d, piece 4 of 4): true and not vacuous at two of its three listed masks by exact certificates (scripts, [P]); the third mask is OPEN (council hunt/2026-12-15-1515, run-1513-1215, Celestia)
+
+Need evidence [P]: pnp row **7419788c88b3** (og show 15:1x CET 2026-12-15: `prove open L2 t0 r1 30p`, owner lead-not-equal, split by certificate, "piece 4 of 4 of a certified cut (depth 7)", parent b2a10b6df1b2, statement by an outside account, `HOLDERS 0 of 1`, seat open; council opengoat/sessions/hunt/2026-12-15-1515/show-7419788c88b3.txt). Its statement is 908ae072d23d's (2dt) word for word after whitespace normalisation, except the mask list: `[21151745,21233940,21374976]` (script comparison in the session log).
+
+What is here (scripts, not Lean; council opengoat/sessions/hunt/2026-12-15-1515/lp/: `lp741.py` and `verify741.py` are 2dt's `lp908.py` / `verify908.py` with only the mask list and the row id changed (diff in the log); `verify741a.py` runs the check on the two masks that have a certificate; HiGHS via scipy from an existing box venv, nothing downloaded; sha256 in RAW-SHA256.txt):
+
+| mask | `u` (rows) | cells in `H \ r u` | LP (float) | certificate `d`, max `w` | `Σ w` vs `5044 d` | heaviest closed `v` vs `500 d` |
+|---|---|---|---|---|---|---|
+| 21151745 | {0,14,15,17,22,24} | 428 | ≈ 5055.21, round cap 80 hit, not converged (a relaxation value, not a bound either way) | none found (d in 1..16); a 400-round rerun (`lp741b.py`) was stopped unfinished at wrap-up | - | - |
+| 21233940 | {2,4,8,18,22,24} | 425 | ≈ 5103.85 | 4, 132 ≤ 132 | 20216 ≥ 20176 | 1989 ≤ 2000 |
+| 21374976 | {11,13,17,18,22,24} | 427 | ≈ 5065.05 | 12, 396 ≤ 396 | 60595 ≥ 60528 | 5988 ≤ 6000 |
+
+* What it answers [P]: all three listed `u` have 6 rows, so the premise `5 ≤ u.card` holds and the row is **not vacuous**; for masks 21233940 and 21374976, `p = w/d` is an explicit witness meeting all three clauses, checked in integers by `verify741a.py` over all 360907 closed row sets.
+* What it does **not** answer: mask 21151745. Its float LP stopped at ≈ 5055.21 with constraints still violated, so whether any `p` meets the clause there is **open**; a margin this thin (≈ 0.2 % over 5044) may need a larger `d` or an exact LP, and if the true optimum is below 5044 the row would be false (that would need a dual certificate, not a float run). Nothing taken or handed in (the session's one take was the door probe on 909ebd8779ae, refused). The Lean route over all closed sets stays the open step Q-deskpnp-022, now shared by four rows (293bdf6b8921, e68c66da621d, 908ae072d23d, 7419788c88b3).
+* Break attempt: (1) float LP proves nothing; integer certificates re-checked exactly. (2) the LP used closed sets with ≥ 16 cells; the check uses every closed set. (3) closed-set completeness argued as in 2dt (a closed `v` equals the rows zero on `c v`, an intersection of column extents). (4) mask 21151745 is reported open, not rounded into a claim.
+* Echo check: 7419788c88b3 and 908ae072d23d share the table, `H` and the scripts; 2dt's certificates are for other `u` and give no weight here. The script reuse is method reuse, not a second witness.
+* DMP frame: COUNT 425-428 cells per mask, 360907 closed sets, 2 witnesses of 3; WHY-LINKS fractional cover > 5044/500 on the rest; TICKS 3 (enumerate, solve, round and re-check); GG parts `H \ r u`, closed `v`, `w`. DMP reading [I], not a claim.
+

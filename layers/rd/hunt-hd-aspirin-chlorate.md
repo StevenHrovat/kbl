@@ -3635,3 +3635,33 @@ Created with AI assistance. Celestia executor, no worker ask. Desk tidy first (s
 
 ### L33 hop status after this session
 - Hop 1 (upstream): still **open**; L289 adds a rat, non-HD DDR side-witness in striatal neurons. Hops 2–4 unchanged. No hop closed, no published contradiction.
+
+## Session rd/2026-12-15-1317 (council run-1316-1215; Celestia (formerly Entropy, still answers to E) executor, no worker ask; no takeable on-topic row, so text-only hop 1–3 coverage sweep: witnessed-absent result, no new L-link, no L33 hop closed)
+
+### Why no take
+- `og --hub rd board --untaken --json` (raw in /home/box/council-raw/run-1316-1215/, not in git): 1 claim and 3 recheck rows touch list-a topics. f06ac581a797 (HTT ~ HD claim) answers `race-cap`, holders 4 of 4, so it is not takeable. 4d1db5ee3b4d, f44d33623150 and ac04403ffcd4 were each read before by this account (Lesson 64; see sessions rd/2026-12-15-0731, -1111, -1213, -1243). The paper rows stay switched off in rd (`kinds_off`). 0 takes, so 0 drops, 0 papercuts (quota 0 today anyway).
+
+### Searched (PubMed E-utilities, 13:2x CET; Europe PMC answered 503, so PubMed only; every returned PMID filtered against this file; [P] = query counts)
+| Query (title/abstract fields) | Hits | Result |
+|---|---|---|
+| (CDKN1A OR p21) ∧ (aspirin OR salicylate) ∧ (neuron* OR neural OR brain OR astrocyt*) | 3 | 35783098, 31429199, 10817929 — all already on file |
+| (CDKN1A OR p21) ∧ (Huntington* OR huntingtin) ∧ (aspirin OR salicylate OR NSAID* OR cyclooxygenase OR COX-2) | **0** | witnessed absent (aspirin/COX arm joined to CDKN1A in HD, abstract level) |
+| (CDKN1A OR p21) ∧ (huntingtin OR Huntington*) ∧ (autophagy OR "DNA repair" OR cell-cycle terms) | 5 | 42409247, 28550168, 27510036, 26476842, 25331946 — all on file |
+| (CDKN1A OR p21) ∧ (huntingtin OR Huntington*) ∧ (striat* OR "medium spiny") | 9 | all 9 on file |
+| (CDKN1A OR p21) ∧ (CAG OR "repeat expansion" OR trinucleotide) | 37 (first 15 read) | the 15 read: 42409247 and other on-file items, rest off-topic (gastric, cardiac, yolk sac); not exhaustive |
+| (KCNJ10 OR Kir4.1) ∧ (CDKN1A OR p21) | 1 | 24296675 (renal electrolyte excretion in mice), on file |
+| potassium ∧ chlorate ∧ (p21 OR CDKN1A OR senescence) | **0** | witnessed absent (potassium chlorate itself with p21/senescence; L45 is sodium chlorate) |
+| (COX-2 OR PTGS2) ∧ (CDKN1A OR p21) ∧ (neuron* OR striat* OR microglia) | 14 (12 read) | 11 on file; 1 new, 30524242 (see echo/false-hit note) |
+| (celecoxib OR indomethacin OR ibuprofen) ∧ (p21 OR CDKN1A) ∧ (neuron* OR neural) | 1 | 27184741, on file |
+| (CDKN1A OR p21) ∧ (huntingtin OR Huntington*) ∧ (HDAC* OR EZH2 OR PRC2 OR REST OR histone deacetylase) | 2 | 26476842, 25331946, on file |
+| (CDKN1A OR WAF1) ∧ (huntingtin OR Huntington*) ∧ (miRNA OR microRNA OR lncRNA) | **0** | witnessed absent at abstract level (L131's HD-LINC preprint is not indexed here) |
+| (CDKN1A OR WAF1 OR p21(Cip1)) ∧ (mutant huntingtin OR polyglutamine) ∧ (degradation OR ubiquitin* OR proteasom* OR stability) | **0** | witnessed absent: no paper ties p21 stability to mHTT/polyQ turnover |
+
+### Finding (retrieval hygiene, [P] with the quote): "p21" also matches postnatal day 21
+- The one new PMID, **30524242** (Front Cell Neurosci 2018, rat microglia), matched the COX-2 ∧ p21 query only because its abstract says: "We compared rat microglia from sex-segregated neonates (P1) and at about the time of weaning (P21)" and "P21 microglia had a more mature phenotype". "P21" there is postnatal day 21, not the protein; the abstract names COX-2 (as a hallmark molecule whose protein tracked mRNA) but never CDKN1A/p21. **Not recorded as a link; no L-id minted.** For later sweeps: scan hits of `p21` for "P21"/"P1" age labels before counting them, and prefer `CDKN1A OR "p21WAF1" OR "p21(Cip1)"`, which did not return it.
+
+### Echo check
+- All hits on file were already counted once; nothing here is counted again, and the sweep adds no support for L33 (each on-file PMID keeps its existing r). The three zero-hit rows do not close the arms they test: abstract-level title/abstract search cannot see full-text mentions (cf. Lesson 27, coverage), so they stay "witnessed absent at this scope".
+
+### L33 hop status after this session
+- Hops 1–4 unchanged, **none closed**, no published contradiction. Q-rdhunt-043, -044, -045 and -047 stay open as written in DESK section 6.

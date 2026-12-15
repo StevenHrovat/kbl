@@ -1773,7 +1773,7 @@ File [AG25ClosedA.lean](AG25ClosedA.lean) ([Lean]+PASS, leancheck 03:35 CET, sid
 | `break_drop23` | without row 23 neither half holds (row 23 is zero on `cA`; rows {0,1,5,6,13} are zero on column 29 too) | break attempt |
 | `bea2_second_boxes` | both masks of bea2b8a4ce81 give an arc `B` (6 rows, 9 columns) with `o A B = 1` | the row's last hypothesis `o A B = 1` holds for every mask: no vacuous close |
 | `b5c3_second_boxes` | all 14 masks of 5b5c3f51c8b0 give an arc with `o A B = 2` | same for `o A B = 2` |
-| `t_52df7378db9d` | the row's statement, byte for byte from og show (script diff equal) | the hand-in copy is staged in og-neon ready/hunt (INDEX.tsv row) |
+| `t_52df7378db9d` | the row's statement, byte for byte from og show (script diff equal) | the hand-in copy was staged in og-neon ready/hunt (INDEX.tsv row) and moved to ready/stale at 03:38 CET, when og show had the row `answered` by its seat holder |
 
 * What it answers [Lean]+PASS: row 52df7378db9d in full; for bea2b8a4ce81 and 5b5c3f51c8b0 a witnessed **no** for the one-line shortcut (their `o A B` hypothesis is met by every listed mask, so each needs the search over the twelve further boxes `K`, which no brick here certifies). 508e2568bbdb was og show'n and not mapped beyond its statement (pins on `b h e` plus a nine-box `T`; same search kind). No take: 52df7378db9d was seated by another account between 03:29 and 03:33 CET (og show 03:33:30 CET: `taken`, 1 of 1, race-cap); the hand-in copy compiled 03:33:09 CET, so no take was possible; the other three have no proof.
 * Break attempt first: `break_drop23` (both directions of the closure are needed). Python census before Lean (council raw /home/box/council-raw/run-0327-1215/chk.py): the same 16 `o` values.

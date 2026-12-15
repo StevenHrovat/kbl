@@ -66,7 +66,7 @@ One line: the one question this Sub-Desk holds, in the desk's own words, with th
 | id | home Sub-Desk | why cross-listed |
 
 ## Open steps
-- <existing text of the open step, unchanged> {Q-...-nnn}
+- <existing text of the open step, unchanged> Q-...-nnn
 - New questions get the next free id from `harness/ledger-ids next <scope>`; ids are never reused.
 
 ## Grounding sources
@@ -108,7 +108,7 @@ Every id and PMID below was checked in kbl files (`layers/rd/hunt-hd-aspirin-chl
 | L75 | 33310753 | mHTT cleared from brain extracellular space into CSF via glymphatic clearance, mouse | lymph, HTT itself |
 | L76 | 42929318 | high brain urea impairs glymphatic clearance, mouse Parkinson's model, not HD | lymph, side |
 
-Open step, as recorded in the "Where the chain stands" row: **{Q-rdhunt-046}**, "meeting point at HTT: not found", because no source follows the same HTT pool from brain ISF/CSF into blood, or measures CSF mHTT and plasma-EV HTT in one HD cohort/system.
+Open step, as recorded in the "Where the chain stands" row: **Q-rdhunt-046**, "meeting point at HTT: not found", because no source follows the same HTT pool from brain ISF/CSF into blood, or measures CSF mHTT and plasma-EV HTT in one HD cohort/system.
 
 ### 5a. Suggested clusters (offered, not decided)
 
@@ -150,7 +150,7 @@ DESK section 8: where the blood-side and lymphatic-side links meet at HTT (P4285
 | L281 | p42858-blood-side | named by rd/2026-12-15-0952 as the blood side at HTT itself (mouse neuronal origin) |
 
 ## Open steps
-- meeting point at HTT: not found {Q-rdhunt-046}
+- meeting point at HTT: not found Q-rdhunt-046
 
 ## Grounding sources
 - [S] PMID 35628406 (L280), PMID 40777434 (L281, preprint), PMID 33310753 (L75), as quoted in the hunt file.
@@ -171,10 +171,10 @@ DESK section 8: where the blood-side and lymphatic-side links meet at HTT (P4285
 ## 6. How hunt and pnp could use the same shape
 
 * Members are hub row ids (12-hex) instead of L-links.
-* Key 1: the `{Q-deskhunt-nnn}` / `{Q-deskpnp-nnn}` token of the state-block item a row sits in. Key 2: the cut or assembly the row belongs to ("piece k of n of ..."), as MAP.md records it. Key 3: the `lean/toolkit/README.md` 2xx brick section that names the row.
+* Key 1: the `Q-deskhunt-nnn` / `Q-deskpnp-nnn` token of the state-block item a row sits in. Key 2: the cut or assembly the row belongs to ("piece k of n of ..."), as MAP.md records it. Key 3: the `lean/toolkit/README.md` 2xx brick section that names the row.
 * Grounding sources use [Lean] with the PASS log, [P] for counted script or `og show` output, [R] for a map.
-* Example from the helper output (section 7): pnp rows under `{Q-deskpnp-021}` (f3523992e8ef) and `{Q-deskpnp-022}` (293bdf6b8921) are single-row items, so each alone is below the lower bound of 2 and would stay unassigned unless joined to a neighbour by key 2 or 3. README 2dm names both 61254374873a and f3523992e8ef, which is a key-3 pair.
-* Hunt's state block puts 76 rows under one token `{Q-deskhunt-002}` in the helper's reading; that token marks "measured rows, each with its named open step", so it is a bucket, not one question. For hunt, keys 2 and 3 look more useful than key 1. [R]
+* Example from the helper output (section 7): pnp rows under `Q-deskpnp-021` (f3523992e8ef) and `Q-deskpnp-022` (293bdf6b8921) are single-row items, so each alone is below the lower bound of 2 and would stay unassigned unless joined to a neighbour by key 2 or 3. README 2dm names both 61254374873a and f3523992e8ef, which is a key-3 pair.
+* Hunt's state block puts 76 rows under one token `Q-deskhunt-002` in the helper's reading; that token marks "measured rows, each with its named open step", so it is a bucket, not one question. For hunt, keys 2 and 3 look more useful than key 1. [R]
 
 ## 7. Read-only helper: `subdesk_suggest.py`
 
@@ -221,7 +221,7 @@ What this shows [R]:
 
 Lexical view (`out-rd-lex.txt`): 45 link records contain one of the listed words in heading or body; 28 match in the heading itself: L9, L12, L27, L69, L72, L73, L75, L76, L79, L83, L85, L89, L90, L101, L102, L115, L137, L139, L142, L149, L158, L161, L194, L208, L229, L232, L280, L281. L74 is found through its body text only. The list includes false friends for this question (for example L9 and L12 "extracellular K+", L229 "lymphoblastoid", L139 "CTG repeats"), so it is a reading aid, not a cluster.
 
-hunt and pnp (`out-hunt.txt`, `out-pnp.txt`): rows grouped by the Q token of the state-block segment they sit in, and by README 2xx section. pnp gives groups of 1 to 11 rows under 9 tokens; hunt gives 76 rows under `{Q-deskhunt-002}` (see section 6). The segment split is rough: a state-block line is long and its punctuation varies, so row-to-token assignment needs a human read.
+hunt and pnp (`out-hunt.txt`, `out-pnp.txt`): rows grouped by the Q token of the state-block segment they sit in, and by README 2xx section. pnp gives groups of 1 to 11 rows under 9 tokens; hunt gives 76 rows under `Q-deskhunt-002` (see section 6). The segment split is rough: a state-block line is long and its punctuation varies, so row-to-token assignment needs a human read.
 
 ## 8. How the desks adopt it (their own gate only)
 

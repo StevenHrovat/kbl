@@ -1,6 +1,6 @@
 # Layer `rd`: KBL's first knowledge layer (rare-disease reading links)
 
-Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-15-0548, highest link **L274**; desk tidy rd/2026-12-15-0307). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
+Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-15-0629, highest link **L276**; desk tidy rd/2026-12-15-0307). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
 
 Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
 
@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-15-0548** (run-0546-1215) — hop 1 promoter-factor node: **L272** Sp1 loses promoter binding at HD-downregulated genes in human HD brain, HD mouse brain and striatal HD cells, NF-Y binding unchanged (PMID 16442295, [S], Cha lab); **L273** mHTT aggregates sequester NF-Y at the HSP70 promoter in HD mouse brain (PMID 18288205, [S]; recorded tension with L272's NF-Y clause); **L274** p21 binds NF-YA and represses PLK1 (PMID 24407240, [S], hop 4 side-witness, not neural); with L97 a possible Sp1-off → CDKN1A-down route of L33's sign, not joined (CDKN1A not named; NF-Y ∧ HD ∧ p21 PubMed 0, witnessed no); new open step Q-rdhunt-044; no L33 hop closed. Previous add: rd/2026-12-15-0510 (L271, p53 node). Earlier adds: the hunt file's session sections and git history.
+Latest hunt session: **rd/2026-12-15-0629** (run-0628-1215) — hop 1 Sp1/NF-Y RNA side: **L275** SP1 mRNA slightly up and not co-varying with CDKN1A in human HD caudate SPNs (PMID 39824182, [R]); **L276** SP1 not called DE in FANS MSNs where CDKN1A is up, NFYB down (PMID 38291334, [R]); Q-rdhunt-044 occupancy join stays open; 3 hunt-topic reading hand-ins; no L33 hop closed. Previous add: rd/2026-12-15-0548 (L272–L274). Earlier adds: the hunt file's session sections and git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -1,18 +1,18 @@
 {
- "mint": 261,
- "id": "mint-261-748d1f86d50b",
- "previous": "mint-260-09200abc9e20",
+ "mint": 262,
+ "id": "mint-262-612e7835fd84",
+ "previous": "mint-261-748d1f86d50b",
  "kinds": [
-  "SHAPE"
+  "WITNESS"
  ],
- "step": "SHAPE",
+ "step": "WITNESS",
  "delta": {
-  "+S": 3
+  "+L": 2
  },
- "kbl_commit": "dee277ed2315127cac30a8ad2f08f8e768d771ea",
- "minted_at": "2026-12-16T00:02:31+0100",
- "manifest_sha256": "748d1f86d50b6a4f850ba47c52fb87573690332caa156e555035135e1072a705",
- "manifest_atoms": 17530,
+ "kbl_commit": "bda0d3037350d606e3c188ee94abd142ae3e308c",
+ "minted_at": "2026-12-16T00:25:53+0100",
+ "manifest_sha256": "612e7835fd8419d5a401f261b808fdcbb7968bd43062bf5d39525afce09432a9",
+ "manifest_atoms": 17532,
  "manifest_format": 2,
  "checks": [
   {
@@ -37,13 +37,13 @@
    "check": "desk-state-count",
    "desk": "pnp",
    "pass": true,
-   "detail": "state block says 4, counted 4"
+   "detail": "state block says 0, counted 0"
   },
   {
    "check": "desk-state-count",
    "desk": "hunt",
    "pass": true,
-   "detail": "state block says 3, counted 3"
+   "detail": "state block says 4, counted 4"
   },
   {
    "check": "desk-state-count",
@@ -55,13 +55,13 @@
    "check": "desk-tidy-trigger-1",
    "desk": "pnp",
    "pass": true,
-   "detail": "4 sessions since last tidy (session 2026-12-15-2143, 2026-12-15-2143); trigger fires at >= 5"
+   "detail": "0 sessions since last tidy (session 2026-12-16-0024, 2026-12-16-0024); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
    "desk": "hunt",
    "pass": true,
-   "detail": "3 sessions since last tidy (session 2026-12-15-2200, 2026-12-15-2200); trigger fires at >= 5"
+   "detail": "4 sessions since last tidy (session 2026-12-15-2200, 2026-12-15-2200); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -2158,6 +2158,7 @@
   "L:2f85a3bceba4",
   "L:2f8c1291cd44",
   "L:2f8d481365dd",
+  "L:2fb759a637fa",
   "L:2fbb444f0af8",
   "L:2fedd5f874f9",
   "L:2fff2808b523",
@@ -3726,6 +3727,7 @@
   "L:Q-deskpnp-021",
   "L:Q-deskpnp-022",
   "L:Q-deskpnp-023",
+  "L:Q-deskpnp-024",
   "L:Q-deskrd-001",
   "L:Q-deskrd-002",
   "L:Q-deskrd-003",

@@ -137,3 +137,4 @@ CHECK: ThreeAdicJump 2da (council run-2330-1214, pnp/2026-12-14-2332, leancheck 
 CHECK: QuadLiftSingular 2db (council run-2352-1214, hunt/2026-12-14-2354, leancheck 23:58 CET): compiled, sidecar PASS decls=3, axioms propext/Classical.choice/Quot.sound
 CHECK: FieldBoundLift33 2dc (council run-0042-1215, hunt/2026-12-15-0043, leancheck 00:50 CET): compiled, sidecar PASS decls=8, axioms propext/Classical.choice/Quot.sound
 CHECK: MahaneyPrune 2dd (council run-0126-1215, pnp/2026-12-15-0128, leancheck 01:35 CET): compiled, sidecar PASS decls=16, axioms propext/Classical.choice/Quot.sound
+CHECK: WitnessBudgetACC 2de (council run-0149-1215, hunt/2026-12-15-0151, leancheck 01:57 CET): compiled, sidecar PASS decls=6, axioms propext/Classical.choice/Quot.sound

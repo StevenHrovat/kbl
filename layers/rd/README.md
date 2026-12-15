@@ -1,6 +1,6 @@
 # Layer `rd`: KBL's first knowledge layer (rare-disease reading links)
 
-Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-15-0007, highest link **L264**; desk tidy rd/2026-12-14-2214). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
+Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-15-0100, highest link **L264**; desk tidy rd/2026-12-14-2214). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
 
 Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
 
@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session and add: **L262–L264** (rd/2026-12-15-0007, run-0006-1215): the genistein side route of the L33 chain — genistein raises CDKN1A in healthy human fibroblasts (L262, PMID 26003441) and SK-N-MC neuroblastoma (L264, PMID 17706963) and lowers mHTT in HD patient fibroblasts (L263, PMID 30850940), but no source measures CDKN1A under genistein in an HD system (witnessed no at the join), so no L33 hop closed; Q-rdhunt-043. Earlier: L261 (rd/2026-12-14-2114).
+Latest hunt session: **rd/2026-12-15-0100** (run-0059-1215) — no new L-link: 3 hub readings landed (HTT~HD stated/causes; NLRP3~HD not_stated; potassium~KCNJ13 not_stated, all from Europe PMC 35219323 / 37561581) and the SATB1/NLRP3-in-HD literature witnessed-no was re-scoped on the L132 hop-1 open step (SATB1 ∧ striat*/MSN = 0, ∧ CAG/polyQ = 0; NLRP3 ∧ (CDKN1A OR p21) ∧ huntington* = 0). Previous add: **L262–L264** (rd/2026-12-15-0007, run-0006-1215): the genistein side route of the L33 chain — genistein raises CDKN1A in healthy human fibroblasts (L262, PMID 26003441) and SK-N-MC neuroblastoma (L264, PMID 17706963) and lowers mHTT in HD patient fibroblasts (L263, PMID 30850940), but no source measures CDKN1A under genistein in an HD system (witnessed no at the join), so no L33 hop closed; Q-rdhunt-043. Earlier: L261 (rd/2026-12-14-2114).
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

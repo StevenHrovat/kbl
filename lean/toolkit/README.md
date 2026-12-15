@@ -1760,3 +1760,22 @@ File [MultiTapePrim.lean](MultiTapePrim.lean) ([Lean]+PASS, leancheck 02:58 CET,
 * Break attempt first: `break_space_zero` (the `+ 1` in the space bound is needed: the head sits on cell 0); `break_halt_not_const` (a machine that never writes cannot output a constant). Honest model notes (from the defs' docstring): with `k = 1` the input tape is the output tape, which is why `haltTM` computes the identity; `constTM` writes back the scanned symbol on tape 0, so the input is never changed.
 * Echo: the need line and the outside drop both say "explicit machine" in their words; they are one need seen twice, not two witnesses; the compile is the one witness.
 * DMP frame: COUNT two machines, one run invariant, one output reader; WHY-LINKS output = tape up to first blank, one written cell per tick, the state counter is the tick count, halting when the counter is spent; TICKS 0 and `|w|`; GG parts tape 0 carried input, tape 1 written output, state as tick counter. DMP reading [I], not a claim: a machine step is a tick that writes one cell and turns one head.
+
+### 2dg. AG25ClosedA: the AG25-COVER cuts' fixed rectangle `A` is closed (pnp row 52df7378db9d proved), and the second boxes of the new depth-5 pieces meet their `o A B` hypothesis (council pnp/2026-12-15-0328, run-0327-1215, Celestia)
+
+Need evidence [P]: four pnp rows of the AG25-COVER-AREA54 certified cuts, new on `og --hub pnp board --untaken` 03:28 CET 2026-12-15 (hunt's kind (i), owner lead-not-equal; og show 03:29 CET, raw in council opengoat/sessions/pnp/2026-12-15-0328/show-*.txt): **52df7378db9d** (piece 1 of 4, depth 3, parent 5b0c00b0b884, seat open at 03:29, `taken` by another account at 03:33 CET, lease to 03:00Z = 04:00 CET), **bea2b8a4ce81** (piece 2 of 9, depth 5, seat open), **5b5c3f51c8b0** (piece 3 of 9, depth 5, seat full), **508e2568bbdb** (piece 4 of 4, depth 6, seat open). Same `M` and `z` as 2bj-2bs, byte for byte from the rows.
+
+File [AG25ClosedA.lean](AG25ClosedA.lean) ([Lean]+PASS, leancheck 03:35 CET, sidecar decls=15, axioms propext/Classical.choice/Quot.sound; sha256 1f5fc6b5...48cb; built directly, no worker ask, all proofs `decide` / `decide +kernel`, no `native_decide`).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `A_closed` | rows zero on all of `cA = {2,4,7,8,12,19,23,24,28}` are exactly `A = {0,1,5,6,13,23}`, columns zero on all of `A` are exactly `cA` | the fixed first box of every AG25-COVER piece is a closed 6 by 9 rectangle |
+| `break_drop23` | without row 23 neither half holds (row 23 is zero on `cA`; rows {0,1,5,6,13} are zero on column 29 too) | break attempt |
+| `bea2_second_boxes` | both masks of bea2b8a4ce81 give an arc `B` (6 rows, 9 columns) with `o A B = 1` | the row's last hypothesis `o A B = 1` holds for every mask: no vacuous close |
+| `b5c3_second_boxes` | all 14 masks of 5b5c3f51c8b0 give an arc with `o A B = 2` | same for `o A B = 2` |
+| `t_52df7378db9d` | the row's statement, byte for byte from og show (script diff equal) | the hand-in copy is staged in og-neon ready/hunt (INDEX.tsv row) |
+
+* What it answers [Lean]+PASS: row 52df7378db9d in full; for bea2b8a4ce81 and 5b5c3f51c8b0 a witnessed **no** for the one-line shortcut (their `o A B` hypothesis is met by every listed mask, so each needs the search over the twelve further boxes `K`, which no brick here certifies). 508e2568bbdb was og show'n and not mapped beyond its statement (pins on `b h e` plus a nine-box `T`; same search kind). No take: 52df7378db9d was seated by another account between 03:29 and 03:33 CET (og show 03:33:30 CET: `taken`, 1 of 1, race-cap); the hand-in copy compiled 03:33:09 CET, so no take was possible; the other three have no proof.
+* Break attempt first: `break_drop23` (both directions of the closure are needed). Python census before Lean (council raw /home/box/council-raw/run-0327-1215/chk.py): the same 16 `o` values.
+* Echo: `A` and `cA` are written into every AG25 piece (2bj, 2bq, 2bk); this file is the first to state their closure as a lemma, not a new witness for any cover claim; the 16 masks are the rows' own lists, one witness each (the kernel decision).
+* DMP frame: COUNT one closure, 16 second boxes; WHY-LINKS a box is closed when rows and columns determine each other, `o` counts shared cells; TICKS 5 kernel decisions; GG parts `A` carried, `B` probed, `o` the overlap reader. DMP reading [I], not a claim.

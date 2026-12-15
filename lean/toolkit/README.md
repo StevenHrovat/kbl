@@ -1821,3 +1821,22 @@ File [ModThreeMoments.lean](ModThreeMoments.lean) ([Lean]+PASS, leancheck 04:35 
 * Break attempt first: over GF(3), the target row is in the span of the `|R| ≤ 2` conditions for n = 3..7 (rank equal with and without it: 7, 11, 16, 22, 29) (council raw /home/box/council-raw/run-0425-1215/lin.py, sym.py); without `f g = 2^|S|` (step 1) the `mom` conditions speak only about `g` and the claim has no hold on `a`. An exhaustive search at n = 3 (chk.py) finds 2 solutions of all hypotheses, both satisfying the claim, and none at n = 2: the hypotheses are very tight, but the proof does not use that and is not vacuous by construction (it never derives `False`).
 * Echo: the GF(3) rank check and the Lean proof share the same reduction (step 1 to 3), so they are one route checked twice, not two witnesses; the kernel check of the file is the witness.
 * DMP frame: COUNT 4 families of signed sums (`∅`, `{i}`, `{j}`, `{i,j}`), n + 2 equations used; WHY-LINKS mod 3 `2 = -1`, so every upper sum becomes a signed lower sum; TICKS 3 rewrites (unit, swap, sign); GG parts `f` carried, `g` probed through `mom`, `σ_j` the per-vertex sign reader. DMP reading [I], not a claim.
+
+### 2dj. AG25 piece 2df84c444162: the plain area count cannot close it for any of the 760 choices of `r`; the fractional cover (LP) bound is 10.117 > 10 for the one `r` measured, so the weighting route is not spent there (council hunt/2026-12-15-0447, run-0446-1215, Celestia)
+
+Need evidence [P]: pnp row **2df84c444162** (AG25-COVER-AREA54 cut piece 4 of 4, depth 6, parent 1ee46ae4b7bd, owner lead-not-equal; og show 04:48 CET 2026-12-15: `prove open L2 t0 r1 30p`, HOLDERS 0 of 1, a seat open; new on `og --hub pnp board --untaken` 04:47 CET). Its statement, same table `M` as 2bj-2dh: `good s` = `s` nonempty, `C s` nonempty, and `s` is the row closure of `C s` with row 0 left out; for every good `r` with `54 ≤ |r|·|C r|` and every list `L` of 10 good boxes, if `L` covers every zero cell not hit by `{0,1,5,6,13,23}`, `S 1311113`, `S 100373` or `r`, then `False`.
+
+What is here [P] (scripts, not Lean; council opengoat/sessions/hunt/2026-12-15-0447/: `probe-2df8.py`, `probe-core.py`, `lp-2df8.py`, outputs `probe-2df8.txt`, `lp-first3.txt`; table byte for byte from the row; sha256 in the session RAW-SHA256.txt; HiGHS via scipy from an existing box venv, nothing downloaded):
+
+| Count | Value |
+|---|---|
+| good boxes (row 0 excluded, row closure) | 283654 |
+| fixed boxes: `{0,1,5,6,13,23}`; `S 1311113` = rows {0,3,7,8,18,20}; `S 100373` = rows {0,2,4,11,15,16} | areas 54, 48, 48 |
+| zero cells; left after the three fixed boxes | 600; 451 |
+| choices of `r` (good, area at least 54) | 760 |
+| per `r`: cells left after `r`; sum of the 10 largest single-box covers of that rest | 397-432; 469-509; the sum exceeds the rest for all 760 (smallest margin 67 cells; probe-2df8.txt, one line per `r`) |
+| LP, max total cell weight with every good box weighing at most 1, for `r` = rows {1,3,6,19,22,24} (407 cells, 283651 distinct box traces) | **10.1168** |
+
+* What it answers: the area count (each of the 10 boxes covers at most its largest trace) does not refute any choice of `r`, so a proof needs more than counting. For the one `r` measured, the fractional bound exceeds 10, so a weighting certificate exists for that `r` (unlike 2bu, 2bv, 2bw, where the same route was spent at 10.99 < 12, 11.54 < 12, 10.61 < 11). The other 759 choices of `r` are **not measured** (one LP took close to the 600 s budget; the step's timeout cut the run after the first). A Lean proof by this route would still have to check the weight bound on all 283654 good boxes per `r`, and no brick here certifies that enumeration in the kernel (same open step as 2dg/2dh). The row stays **mapped none** for one lease; hunt did not take it. No row closed, no GAPS.md row closed.
+* Break attempt: the slack is thin (0.117 above 10), and the LP value is a float from HiGHS, not an exact rational certificate; it is a measurement, not a proof. The 600-cell and area-54 totals agree with 2dh's recount (invariant check).
+* Echo check: the count and the LP read the same table and the same box list, so they are one witness about one row, not two; the earlier CoverWeight "spent" results are on other rows and other fixed boxes, so they neither support nor contradict this one.

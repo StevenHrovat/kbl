@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-15-2258** (run-2258-1215) — desk tidy (trigger 1) instead of new work; Status line refreshed (still L298; four witnessed-no rechecks since rd/2026-12-15-2019 named); no take, no new link. (Previous text of this line: hunt file section "Moved by desk tidy rd/2026-12-15-2258".)
+Latest hunt session: **rd/2026-12-15-2259** (run-2258-1215) — desk tidy (trigger 1) instead of new work; Status line refreshed (still L298; four witnessed-no rechecks since rd/2026-12-15-2019 named); no take, no new link. (Previous text of this line: hunt file section "Moved by desk tidy rd/2026-12-15-2259".)
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

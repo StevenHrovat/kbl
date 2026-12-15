@@ -1,6 +1,6 @@
 # Hunt: DNA / Huntington / Huntingtin / Aspirin / Kaliumchlorat (potassium chlorate)
 
-Status: **v0, started 2026-12-10 19:47 CET; links L1–L298 (highest L298, rd/2026-12-15-1941: Cdkn1a raw counts high in AR112Q+DHT differentiated PC12, GSE267802 / PMID 38976730, same system as L293; L297, rd/2026-12-15-1835). L33 chain hops 1–4: none closed; no published contradiction; no new human-sourced HD CDKN1A link since L33. Since tidy rd/2026-12-15-2019 four text-only sessions added no link, only witnessed-no rechecks (rd/2050 L33 uncited and not in PMC; rd/2118 aspirin/NSAID ∧ HD 2025-12..2026-12 = 0; rd/2150 Q-rdhunt-043 = 0, -044/-045 no PMC; rd/2226 HD ∧ p21 since 2026-11-15 = 0, L33 still uncited). Open steps carried: Q-rdhunt-043, -044, -045, -046, -047, -048, -049. Last desk tidy rd/2026-12-15-2258 (trigger 1); previous Status line moved verbatim to "Moved by desk tidy rd/2026-12-15-2258".**
+Status: **v0, started 2026-12-10 19:47 CET; links L1–L298 (highest L298, rd/2026-12-15-1941: Cdkn1a raw counts high in AR112Q+DHT differentiated PC12, GSE267802 / PMID 38976730, same system as L293; L297, rd/2026-12-15-1835). L33 chain hops 1–4: none closed; no published contradiction; no new human-sourced HD CDKN1A link since L33. Since tidy rd/2026-12-15-2019 four text-only sessions added no link, only witnessed-no rechecks (rd/2050 L33 uncited and not in PMC; rd/2118 aspirin/NSAID ∧ HD 2025-12..2026-12 = 0; rd/2150 Q-rdhunt-043 = 0, -044/-045 no PMC; rd/2226 HD ∧ p21 since 2026-11-15 = 0, L33 still uncited). Open steps carried: Q-rdhunt-043, -044, -045, -046, -047, -048, -049. Last desk tidy rd/2026-12-15-2259 (trigger 1); previous Status line moved verbatim to "Moved by desk tidy rd/2026-12-15-2259".**
 
 Layer model: DESIGN-v0 (link = (A, why, B) with phase yes/no and graded yes-state r in 0..1; remainder undecided). Species and study type recorded per link. Tags: **[S]** source quote, **[R]** check, **[I]** interpretation (per layers/rd/README.md).
 
@@ -3861,9 +3861,9 @@ Desk tidy rd/2026-12-15-2019 (council run-2019-1215, Celestia; trigger 1: `harne
 - Refreshed: the hunt Status line had named highest L296 while L297 (rd/2026-12-15-1835) and L298 (rd/2026-12-15-1941) stood in this file; the README Status line had named highest L289. Both now name L298. Echoes already marked in place: L298 is the same Merry PC12 system as L293 (system reflection, no extra r). Human leads, L33 hop table and open steps re-read: no hop changed status since rd/2026-12-15-1610. Trigger 4: none (no lock or file collision; all locks free at 20:20 CET apart from this desk's own).
 
 
-## Moved by desk tidy rd/2026-12-15-2258 (verbatim; nothing deleted)
+## Moved by desk tidy rd/2026-12-15-2259 (verbatim; nothing deleted)
 
-Desk tidy rd/2026-12-15-2258 (council run-2258-1215, Celestia; trigger 1). Moved here verbatim:
+Desk tidy rd/2026-12-15-2259 (council run-2258-1215, Celestia; trigger 1). Moved here verbatim:
 
 - Previous hunt Status line: Status: **v0, started 2026-12-10 19:47 CET; links L1–L298 (highest L298, rd/2026-12-15-1941: Cdkn1a raw counts high in AR112Q+DHT differentiated PC12, GSE267802 / PMID 38976730, same system as L293; L297, rd/2026-12-15-1835: hyperthermia DSBs raise Cdkn1a via p53 in mouse eNSC-derived neurons). L33 chain hops 1–4: none closed; no published contradiction; no new human-sourced HD CDKN1A link since L33. Open steps carried: Q-rdhunt-043, -044, -045, -046, -047, -048, -049. Last desk tidy rd/2026-12-15-2019 (trigger 1); previous Status line moved verbatim to "Moved by desk tidy rd/2026-12-15-2019".**
 - Previous README "Latest hunt session" line: Latest hunt session: **rd/2026-12-15-2019** (run-2019-1215) — desk tidy (trigger 1) instead of new work; Status lines refreshed to L298; no take, no new link. (Previous text of this line: hunt file section "Moved by desk tidy rd/2026-12-15-2019".)

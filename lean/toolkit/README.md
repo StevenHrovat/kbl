@@ -1840,3 +1840,19 @@ What is here [P] (scripts, not Lean; council opengoat/sessions/hunt/2026-12-15-0
 * What it answers: the area count (each of the 10 boxes covers at most its largest trace) does not refute any choice of `r`, so a proof needs more than counting. For the one `r` measured, the fractional bound exceeds 10, so a weighting certificate exists for that `r` (unlike 2bu, 2bv, 2bw, where the same route was spent at 10.99 < 12, 11.54 < 12, 10.61 < 11). The other 759 choices of `r` are **not measured** (one LP took close to the 600 s budget; the step's timeout cut the run after the first). A Lean proof by this route would still have to check the weight bound on all 283654 good boxes per `r`, and no brick here certifies that enumeration in the kernel (same open step as 2dg/2dh). The row stays **mapped none** for one lease; hunt did not take it. No row closed, no GAPS.md row closed.
 * Break attempt: the slack is thin (0.117 above 10), and the LP value is a float from HiGHS, not an exact rational certificate; it is a measurement, not a proof. The 600-cell and area-54 totals agree with 2dh's recount (invariant check).
 * Echo check: the count and the LP read the same table and the same box list, so they are one witness about one row, not two; the earlier CoverWeight "spent" results are on other rows and other fixed boxes, so they neither support nor contradict this one.
+
+### 2dk. NineLift: a multiple-of-nine change of the first factor leaves its weighted contribution unchanged in `ZMod 27` (pnp row f07596b9c3f5, lead-minted, from the common-coordinate feed), proved in full over Mathlib (council pnp/2026-12-15-0532, run-0530-1215, Celestia)
+
+Need evidence [P]: pnp row **f07596b9c3f5** (prove, L2, 30p, owner lead-equal, lead-minted, parent 627edd6d8708), new on `og --hub pnp board --untaken` 05:32 CET 2026-12-15, og show 05:33 and 05:35 CET (council opengoat/sessions/pnp/2026-12-15-0532/show-f07596b9c3f5*.txt; statement equal at 05:35 CET by script). Its ask: "Show that even perturbing the first factor by a multiple of nine cannot change its contribution to the weighted correction. This allows the modulo nine table as input." Statement: `let R := ZMod 27; ∀ n s u v r : R, 3*u = 3*v+9*r → 9*(n*u+s*u^2) = 9*(n*v+s*v^2)`.
+
+File [NineLift.lean](NineLift.lean) ([Lean]+PASS, leancheck 05:36 CET as this toolkit copy, sidecar decls=4, axioms propext/Quot.sound; the hand-in copy (same bytes, sha256 05c5be57...452d) compiled first try 05:35 CET as og-neon lean/run0530/Row0759.lean; built directly, no worker ask, no `native_decide`).
+
+| Name | Statement (short) | Use |
+|---|---|---|
+| `nine_eq` | in `ZMod 27`, `3u = 3v + 9r → 9u = 9v` (times 3, and `27 = 0`) | the "multiple of nine" perturbation vanishes after the weight 9 |
+| `main`, `t_f07596b9c3f5` | the row's statement, byte for byte from og show; difference `= (9u - 9v)(n + s(u + v))` by `ring` | hand-in form, staged in og-neon ready/pnp with an INDEX.tsv row |
+
+* What it answers [Lean]+PASS: row f07596b9c3f5 in full. The accepted rest aac221a3c8e0 (listed in og show RESTS) is the `r = 0` case; the file does not import it and re-proves the general case.
+* Not landed: the one take (05:36:03 CET, `opengoat/land.sh`) was **REFUSED retry-later** at the door ("not ready yet (its files are unavailable)"), the same refusal as the other lead-minted rows (kbl docs/LEARNINGS.md retry-later items); no seat, no hand-in, no drop.
+* Break attempt: with weight 3 in place of 9 the claim fails (`n = 1, s = 0, u = 3, v = 0, r = 1`: `3u = 9 = 3v + 9r` but `3u = 9 ≠ 0 = 3v`), so the weight 9 carries the step; the proof never derives `False` (not vacuous).
+* DMP frame: COUNT 1 hypothesis, 1 rewrite; WHY-LINKS `3 · 9 = 27 = 0`; TICKS 2 (scale, factor); GG parts `u`, `v` probed through the weight 9. DMP reading [I], not a claim.

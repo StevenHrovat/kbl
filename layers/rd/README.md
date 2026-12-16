@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-16-0552** (run-0551-1216) — text only; new link L300 (PMID 41491108 / PMC12823413, VIBRANT-HD: oral branaplam lowers CSF mHTT and blood HTT mRNA in the same HD carriers; blood mHTT collected, not reported in the main text; Q-rdhunt-046 stays open). No take (only on-topic recheck race-cap). Previous: rd/2026-12-16-0450 L299
+Latest hunt session: **rd/2026-12-16-0726** (run-0725-1216) — desk tidy (trigger 1: 4 rd sessions since rd/2026-12-16-0418, this folder made 5; trigger 3: L301 not yet folded here) plus one new link L302 (PMID 12538492: aspirin raises MMR proteins MLH1/PMS2/MSH2/MSH6 in human colon cancer cells; open step Q-rdhunt-050, the sign question against L5). Folded: rd/0450 L299, rd/0552 L300, rd/0630 L301 (see hunt Status line). No take. (Previous text of this line: hunt file section "Moved by desk tidy rd/2026-12-16-0726".)
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

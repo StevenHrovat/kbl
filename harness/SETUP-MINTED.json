@@ -1,23 +1,20 @@
 {
- "mint": 338,
- "id": "mint-338-4404515e07a1",
- "previous": "mint-337-c8cb6bbe2798",
+ "mint": 339,
+ "id": "mint-339-b0fe35e2d881",
+ "previous": "mint-338-4404515e07a1",
  "kinds": [
   "RESOLVE",
-  "SHAPE",
   "WITNESS"
  ],
  "step": "RESOLVE",
  "delta": {
-  "+S": 7,
-  "+G": 4,
-  "+L": 4,
+  "+L": 3,
   "-L": 1
  },
- "kbl_commit": "fb0b9e6cf6d9840328e88ac45cbcb706952af3e0",
- "minted_at": "2026-12-16T23:26:14+0100",
- "manifest_sha256": "4404515e07a114013b4ed03e8dc02efb49d2652af952854fe6feb1423eec54d0",
- "manifest_atoms": 19330,
+ "kbl_commit": "c98b4f7749953ee3339c886c3b1e41015ac4ae5b",
+ "minted_at": "2026-12-16T23:33:59+0100",
+ "manifest_sha256": "b0fe35e2d881f05dad95d2824a1d42a5ddf29af559c1044cd8694cc6d5d47983",
+ "manifest_atoms": 19332,
  "manifest_format": 2,
  "checks": [
   {
@@ -42,7 +39,7 @@
    "check": "desk-state-count",
    "desk": "pnp",
    "pass": true,
-   "detail": "state block says 4, counted 4"
+   "detail": "state block says 0, counted 0"
   },
   {
    "check": "desk-state-count",
@@ -60,7 +57,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "pnp",
    "pass": true,
-   "detail": "4 sessions since last tidy (session 2026-12-16-2000, 2026-12-16-2000); trigger fires at >= 5"
+   "detail": "0 sessions since last tidy (session 2026-12-16-2331, 2026-12-16-2331); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -2745,6 +2742,7 @@
   "L:47c1e421fb13",
   "L:47cb704edf01",
   "L:47d15c23992b",
+  "L:47e31fe545b8",
   "L:47e5fb6d4d54",
   "L:47ea8e42875f",
   "L:480616777be1",
@@ -3936,6 +3934,7 @@
   "L:91d04cd27ca5",
   "L:91d10e92214b",
   "L:91e2f135bf8f",
+  "L:91f9f2564bcc",
   "L:9238347b93ef",
   "L:9242c3e6320f",
   "L:9246356573c8",
@@ -4601,6 +4600,7 @@
   "L:b0b35be6af69",
   "L:b0cb56485455",
   "L:b0d33ec6ddcd",
+  "L:b0d8ee328b26",
   "L:b0e309c9bdf7",
   "L:b0e422762c89",
   "L:b0eb637e3dfe",
@@ -5727,7 +5727,6 @@
   "L:f7c84a6d3698",
   "L:f7d44ea90c8c",
   "L:f7d54f604e3f",
-  "L:f7e1e5466f83",
   "L:f805cf3b0886",
   "L:f80e949a7aea",
   "L:f819ddb3193c",

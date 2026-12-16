@@ -4045,6 +4045,22 @@ Echo check: Europe PMC full text of review PMID 36831049 / PMC9953593 (Biomedici
 - PubMed esearch 08:3x CET 2026-12-16: (aspirin OR salicylate OR sodium salicylate OR NSAID) AND (MSH3 OR MutSbeta OR "MutS beta") → **1** hit (12538492 = L302, MSH3 not measured), the same witnessed gap as rd/0804. (aspirin OR salicylate OR NSAID OR "COX inhibitor") AND (CAG OR trinucleotide OR "repeat expansion") AND (instability OR expansion) → **16** hits. 4 were already in these books (42714706, 36066723, 26199016, 15155855). An abstract scan of the 12 new ones finds no aspirin, salicylate or NSAID arm with a repeat-length or instability readout. Their aspirin/COX hits are 21742035 (L305 above), 25918532 (DM1 case report, aspirin given clinically, no repeat readout) and 39534108 (plant genome, methyl salicylate source). The rest matched through MeSH terms only. (aspirin OR salicylate) AND (FAN1 OR MLH1 OR MLH3 OR PMS1) AND (neuron* OR brain OR Huntington*) → **7** hits: Lynch/CMMRD clinical reviews and case reports plus 36066723 (in the books). None is neural or HD.
 - Result: a witnessed "no". Beyond the sources already in these books, PubMed holds no source that measures aspirin against CAG/CTG instability or MMR expansion drivers in one system. Q-rdhunt-050 stays open with its close rule unchanged. No L33 hop closed, and no published contradiction. Nothing for Steven.
 
+### Witnessed search, session rd/2026-12-16-0910 (council run-0909-1216): human aspirin-vs-HD outcome; p53 Ser46/Pin1; zQ175 temporal atlas [P]
+- PubMed esearch, 09:1x CET 2026-12-16. Hit counts, with how many were already in these books:
+  - (Pin1 OR "serine 46" OR Ser46) AND (Huntington OR huntingtin) AND (p53 OR TP53): **2** hits, both already in these books.
+  - The same query with (p21 OR CDKN1A) in place of the p53 terms: **0** hits.
+  - (HIPK2 OR "p53 phosphorylation") AND HD AND (striatum OR caudate OR "medium spiny"): **1** hit, already in these books.
+  - (Kir4.1 OR KCNJ10) AND HD AND human/patient/post-mortem: **6** hits, all already in these books.
+  - (chlorate OR perchlorate) AND HD: **6** hits, all already in these books.
+  - (YAP OR TEAD) AND HD AND p21: **1** hit; (FBXW7 OR KLF7) AND HD: **6** hits. All already in these books.
+  - (aspirin OR "acetylsalicylic acid" OR NSAID) AND "Huntington('s) disease" AND (onset OR progression OR cohort OR risk): **32** hits, 26 new to these books. An abstract scan of all 26 found curcumin reviews and mouse papers, a licofelone review, one TNF-α R6/2 study, one brain-slice anti-inflammatory screen and off-topic hits. **None measures aspirin or an NSAID against HD onset or progression in people.**
+- Result: a witnessed "no", re-dated. The open step "human aspirin-vs-HD outcome study" stays open, as recorded since rd/2026-12-11-1809 (README item 2). The same holds for "p53 Ser46/Pin1 with CDKN1A in human HD MSNs": no source names the two together.
+- New 2026 sources read, neither counted as a link:
+  - PMID **42210302** (Robbins … Davidson, Mol Neurodegener 2026; doi 10.1186/s13024-026-00960-2; PMC13440178): a snRNA-seq atlas of zQ175 striatum and motor cortex at 6 and 18 months, validated in human HD and R6/2. The open full text (Europe PMC fullTextXML, 241219 bytes, fetched in memory 09:1x CET) **does not name Cdkn1a/CDKN1A, p21, Trp53 or senescence** [P]; the only "p21" string match is the gene Arpp21. Its supplementary DEG tables were not read (disk 1.3 G: text only, no downloads). So it neither confirms nor contradicts L176 (MSN-resolved TRAP Cdkn1a down in zQ175). Named regulators: Foxo1, Neurod2, Npas2, Zswim6, Rbfox1, Celf2. This book holds no source tying any of them to Cdkn1a in HD, and none is assumed.
+  - PMID **43071542** (Feigenbutz … Dudanova, Cell Rep 2026; doi 10.1016/j.celrep.2026.118332): mouse HD motor-cortex snRNA-seq, ER-phagy. The abstract names no CDKN1A, p53 or aspirin, so there is no hop.
+- Echo check: no new link this session, so there is nothing to echo. Neither 2026 paper restates any of L1–L305.
+- Next step named, not assumed: Cdkn1a in the 42210302 supplementary DEG tables (zQ175 dSPN/iSPN, 6 vs 18 mo), once disk allows a download.
+
 ## Moved by desk tidy rd/2026-12-16-0726 (verbatim; nothing deleted)
 
 Hunt file Status line, previous text:

@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-16-1123** (run-1123-1216): text only. NEW L307 PMID 43149787 (Nat Genet 2026, mouse: inducing somatic CAG contractions with the slipped-DNA ligand NA is disease modifying; blood instability tracks brain). Witnessed "no": 0 new HD x p21/CDKN1A records in 21 days; 0 records cite L33. No L33 hop closed. (Previous: **rd/2026-12-16-1058** (run-1058-1216): desk tidy (trigger 1), text only, no new link. Folds rd/0804 (L303, L304), rd/0830 (L305), rd/0910 and rd/0956 (witnessed "no", no link), rd/1029 (L306). No L33 hop closed. Previous text of this line: hunt file section "Moved by desk tidy rd/2026-12-16-1058"; full history in git.)
+Latest hunt session: **rd/2026-12-16-1352** (run-1352-1216): desk tidy (trigger 1), text only (df 1.2G), no new link. Folds rd/1123 (L307), rd/1154 (L308), rd/1237 (L309), rd/1311 (L310) into the hunt Status line and chain tables. No L33 hop closed. Previous text of this line: hunt file section "Moved by desk tidy rd/2026-12-16-1352"; full history in git.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

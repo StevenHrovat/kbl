@@ -2354,3 +2354,21 @@ Independent recount, done here in Python over the bit table in the task statemen
 4. Area cannot settle the piece. Maximal boxes have area at most 54 (2ez), and 12 x 54 = 648 >= 501. A proof needs overlap or structure arguments, like the degree-3 row and column conditions, not area. The earlier holder's "12 maximal rectangles cover at most about 437 of 501" is a max-coverage bound that was not reproduced here. It stays [R], an unchecked figure from the hub.
 
 Status: steps 1 to 3 are [P], a computer-checked enumeration (script in `/tmp`, not committed). Step 4 is [P] arithmetic. No take: nothing staged passes a check.
+
+
+### 2fd. 3d94ac37d357 model (README 2fa, 2fb): m(5) = 14 exactly, so the recursion route to 23 is closed (m(6) >= 21 is its limit); exact 14-cube witness [P, exhaustive split plus exact rational check]
+
+Created with AI assistance (pnp/2026-12-16-1621, council run-1621-1216, Celestia). Text only, no take. Closes the 2fb open step ("m(5) >= 15?") with a witnessed no.
+
+Setting as in 2fa/2fb: m(n) is the fewest subcubes of {±1}^n whose real-weighted indicator sum equals parity chi_n.
+
+1. [P] n = 3, exhaustive over all subsets of the 27 subcubes (numpy rank test): 0 spanning 4-sets, 2 spanning 5-sets (2fb), 456 spanning 6-sets.
+2. [P] n = 4: every spanning 9-set splits by coordinate 4 into (|A|,|B|,|C|) with pairwise sums >= 5 (2fa step 3), i.e. one of 10 profiles. In 9 of them one pair union has exactly 5 cubes, so it is one of the 2 spanning 5-sets at n = 3 and the third part runs over all subsets of the 27 cubes; profile (3,3,3) runs over the 5- and 6-sets of step 1 (overlap of A or B with C allowed). Each candidate was solved on all 16 points. Result: exactly **482** spanning 9-sets at n = 4 (all with 9 distinct cubes; m(4) = 9 reconfirmed, no size 8).
+3. [P] n = 5: a size-14 representation has profile (5,5,4) up to order (pairwise sums >= 9, total 14), so two of its pair unions are spanning 9-sets at n = 4 (exactly 9, distinct). Over all pairs from the 482, 989460 candidates; **720 feasible** on all 32 points.
+4. [P] exact witness, checked over all 32 points in rational arithmetic (Fraction Gaussian elimination, residual exactly 0, 14 nonzero weights). Cube (coordinate values +1, -1, 0 = free; task letters 2, 0, 1) and indicator weight:
+   22222: 4, 22002: 4, 00222: 4, 00002: 4, 11112: 1, 20200: -4, 20020: -4, 02200: -4, 02020: -4, 11110: 3, 22111: -2, 00111: -2, 11221: -2, 11001: -2.
+   (Word weight in the task's moment form = indicator weight / 2^(number of non-free sites), per 2fa step 1.)
+
+Consequences: m(5) = 14 (lower bound 14 from 2fb, upper 14 here; 2fa's 2^(n-1)+1 = 17 is not tight at n = 5). By 2fa step 3 the recursion gives only m(6) >= ceil(42/2) = 21, so **no proof of 23 can come from m(5) plus the one-coordinate split**; a direct n = 6 argument (two-coordinate split with the 482-set structure, or a different invariant) is needed. Open step, named: the true m(6). Upper bound stays 33 until a construction is checked; a pairing construction like the witness above (coordinates 1-2 and 3-4 used in tandem) is a hunch, not tested. Whether m(6) < 23 (which would make the row's statement false) is NOT claimed.
+
+Status: [P], computer-checked exhaustive split (float rank tests for the infeasible cases, exact rationals for the witness). Script committed in council opengoat/sessions/pnp/2026-12-16-1621/m5_split.py (reruns in about 2.5 minutes). Not Lean. Does not settle task 3d94ac37d357 (row held/open per og show, not taken: nothing staged passes a check).

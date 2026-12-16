@@ -1,0 +1,7 @@
+CHECK: PASS
+file: KrylovRun.lean
+sha256: 9956a58fb3e2f1ed123e5b9fec05fe1094ba834a731b0ad85e66f852b7c079bf
+bytes-sha256: 5215c2734aa43abf2b452de84df06df2a5fa1179e05be1c6c3058437da7db09a
+checked: 2026-12-16 21:18 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 51 declarations of the file: union = [propext, Quot.sound, Classical.choice] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

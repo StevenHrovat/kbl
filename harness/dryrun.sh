@@ -215,11 +215,26 @@ COUNCIL_SESSIONS=$ODPT/sessions COUNCIL_LOCK_DIR=$ODPT/locks ODP_MINT_FILE=$ODPT
 ok "$(test -e $ODPT/SETUP-MINTED.json && echo 1 || echo 0)" 0 "no mint file written on refusal"
 $HERE/odp og setup > /dev/null; ok $? 3 "odp og prints and exits 3"
 ok "$(grep -cE "\[\"og\"|'og'|og-neon/bin/og" $HERE/odp)" 0 "odp source starts no og process"
+echo; echo "## 9p. odp pin-check-gate (Q-rootchain-007 c): a broken pin fails odp, the real tree passes"
+PG=$T/odppin; mkdir -p $PG/harness $PG/e0 $PG/layers/x; cp $HERE/odp $HERE/pin-check $PG/harness/
+printf 'EK x OVER E0 @nosuch HASH <not-computed> {\n}\n' > $PG/layers/x/ek.pdl
+ok "$(python3 - "$PG/harness/odp" "$PG" <<'PYG'
+import importlib.machinery, importlib.util, sys
+l = importlib.machinery.SourceFileLoader("odpm", sys.argv[1]); s = importlib.util.spec_from_loader("odpm", l); m = importlib.util.module_from_spec(s); l.exec_module(m)
+m.KBL = sys.argv[2]; print(m.pins_check()[0])
+PYG
+)" False "(g1) EK over an undeclared E0 token: pin-check-gate fails"
+ok "$(python3 - "$HERE/odp" <<'PYG'
+import importlib.machinery, importlib.util, sys
+l = importlib.machinery.SourceFileLoader("odpm", sys.argv[1]); s = importlib.util.spec_from_loader("odpm", l); m = importlib.util.module_from_spec(s); l.exec_module(m)
+print(m.pins_check()[0])
+PYG
+)" True "(g2) real tree: pin-check-gate passes (Ek HASH <not-computed> is OPEN, not FAIL)"
 echo; echo "## 9b. odp self-mint: (a) refuse while pressing, (b) no-op on unchanged manifest, (c) new mint on changed manifest"
 # a scratch git copy of the kbl repo root, so the manifest can be changed without touching the real repo
 OT=$T/odpgreen; mkdir -p $OT/root/harness $OT/sessions $OT/locks
 cp -r $HERE/../docs $HERE/../layers $HERE/../e0 $OT/root/ 2>/dev/null
-cp $HERE/odp $HERE/setup.json $OT/root/harness/
+cp $HERE/odp $HERE/setup.json $HERE/pin-check $OT/root/harness/
 (cd $OT/root && git init -q && git add -A && git -c user.name=dryrun -c user.email=dryrun@example.invalid commit -qm seed)
 # green state: every desk tidy is recent (0 sessions newer), routine names the desks, locks stale or absent
 for d in pnp hunt rd; do

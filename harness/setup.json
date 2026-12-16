@@ -19,6 +19,9 @@
      "undo": "read-only"},
     {"name": "decisions-log", "scope": "global", "kind": "file_exists", "path": "docs/DECISIONS.md",
      "evidence": "docs/CHARTER.md section 8: \"Decisions get an id and a dated entry in docs/DECISIONS.md\"",
+     "undo": "read-only"},
+    {"name": "pin-check-gate", "scope": "global", "kind": "pins",
+     "evidence": "docs/GAPS.md row Q-rootchain-007: \"Code plus a dryrun.sh test; no outside source is needed. Rules stay as written (no rule change).\", still open part \"(c) odp wiring\"; docs/HOWTO-ROOT-CHAIN.md 1a (dmp 00-preamble.md): \"A copy that no longer matches its pin is refused by the gate\"",
      "undo": "read-only"}
   ]
 }

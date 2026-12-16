@@ -22,6 +22,7 @@ Rule (Steven, 2026-12-11, t1443u): the MINTED harness never runs og; it may prin
 This file starts no subprocess except read-only `git log` / `git ls-files` / `git show` / `git rev-parse` on the kbl repo and a read-only
 `git ls-files` on the council repo (COUNCIL_ROOT), whose committed verdict snapshots and knowledge files feed
 the artifact-set manifest (D-005).
+The global check pin-check-gate loads harness/pin-check in-process (a module, not a subprocess; read-only, no --copy).
 Python 3 standard library only. Created with AI assistance.
 """
 import hashlib, json, os, re, subprocess, sys, time
@@ -152,6 +153,8 @@ def run_check(c, d):
     if k == "file_exists":
         ok = os.path.exists(os.path.join(KBL, c["path"]))
         return ok, c["path"] + (" present" if ok else " missing")
+    if k == "pins":
+        return pins_check()
     f = desk_file(d)
     if not os.path.exists(f):
         return False, "layers/%s/DESK.md missing" % d
@@ -178,6 +181,34 @@ def run_check(c, d):
     if k == "lock_quiet":
         return lock_state(d)
     return False, "unknown kind " + k
+
+
+def pins_check():
+    """Q-rootchain-007 (c), odp wiring: run harness/pin-check in-process (loaded as a module, no subprocess, read-only,
+    no --copy, so nothing is hashed or downloaded). Passes iff pin-check exits 0: no malformed E0 PIN, no pin declared
+    twice, no EK over an undeclared E0 token. An EK with HASH <not-computed> is OPEN in pin-check, not a failure
+    (PDL 13e undecided), so this check gates only what pin-check already calls FAIL. Added pnp/2026-12-16-0437."""
+    import importlib.machinery, importlib.util, io, contextlib
+    p = os.path.join(HERE, "pin-check")
+    if not os.path.exists(p):
+        return False, "harness/pin-check missing"
+    dwb, sys.dont_write_bytecode = sys.dont_write_bytecode, True   # no __pycache__ next to pin-check (it would enter git ls-files and the manifest)
+    try:
+        l = importlib.machinery.SourceFileLoader("pincheck", p)
+        sp = importlib.util.spec_from_loader("pincheck", l); m = importlib.util.module_from_spec(sp); l.exec_module(m)
+    finally:
+        sys.dont_write_bytecode = dwb
+    buf, prev = io.StringIO(), os.environ.get("KBL_ROOT")
+    os.environ["KBL_ROOT"] = KBL
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc = m.main([])
+    finally:
+        if prev is None: os.environ.pop("KBL_ROOT", None)
+        else: os.environ["KBL_ROOT"] = prev
+    lines = [x for x in buf.getvalue().splitlines() if x.strip()]
+    fails = [x for x in lines if x.startswith("FAIL")]
+    return rc == 0, "pin-check exit %d: %s%s" % (rc, lines[-1] if lines else "no output", ("; first: " + fails[0][:120]) if fails else "")
 
 
 def evaluate():

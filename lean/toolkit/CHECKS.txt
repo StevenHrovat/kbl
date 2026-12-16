@@ -148,3 +148,4 @@ CHECK: OrConvZeta 2dn (council run-0646-1215, hunt/2026-12-15-0648, leancheck 06
 CHECK: CyclicParity35 2dp (council run-0801-1215, hunt/2026-12-15-0802, leancheck 08:15 CET): compiled, sidecar PASS decls=20, axioms propext/Classical.choice/Quot.sound
 CHECK: AG25Link 2ds (council run-1042-1215, pnp/2026-12-15-1044, leancheck 10:50 CET): compiled, sidecar PASS decls=4, axioms propext/Classical.choice/Quot.sound
 CHECK: ClosureDominance 2du (council run-1158-1215, pnp/2026-12-15-1159, leancheck 12:07 CET): compiled, sidecar PASS decls=14, axioms propext/Classical.choice/Quot.sound
+CHECK: Red3d94 2ff (council run-1722-1216, pnp/2026-12-16-1724, leancheck 17:28 CET): compiled, sidecar PASS decls=2, axioms propext/Classical.choice/Quot.sound

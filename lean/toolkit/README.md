@@ -2235,3 +2235,15 @@ What is here [P] (scripts, not Lean): council opengoat/sessions/hunt/2026-12-15-
 * What it does not answer: whether any of the 160 triples, or the n5 = 1 branch, extends to a full 14-rectangle system meeting all the other hypotheses (weights, area 664, pair bounds, B, T, L). That needs the global certificate the dead ends name. Not taken (it does not fit one lease). Text only (df 1.2G).
 * DMP frame: COUNT 4320 / 160 / 85526; WHY-LINKS in the all-(6,8) branch, row 3's 24 columns must split exactly into 3 × 8; TICKS 1 show plus 1 script; GG parts table, rectangles, row 3; relation "covers". DMP reading [I].
 
+
+### 2ep. 8a983828058f (AG25 cover family, piece 4 of 4, depth 8, parent 30cd11d2f130): the four keyed v are closed 10 × 4 rectangles and u is a closed 16 × 2, so `ok v` gives no vacuous route ([P] script; council hunt/2026-12-16-1133)
+* Source: og show 11:3x CET 2026-12-16 (raw /home/box/council-raw/run-1133-1216/show-8a983828058f.txt). Parked, seat open. The statement was read in full here (2ej summarised its clauses).
+* Fact [P] (python over the M list and keys in the statement): u = (rows clear at columns 0 and 25, {0,25}) has rows {6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24}, 16 rows. Their common clear columns are exactly {0,25}, so u is closed, with area 32. Each key decodes to a 10-row set whose column set has 4 columns, and each is closed both ways, area 40:
+  * 15198: rows {1,2,3,4,6,8,9,11,12,13}, columns {0,10,28,29}
+  * 221854: rows {1,2,3,4,7,9,13,14,16,17}, columns {0,5,15,29}
+  * 406110: rows {1,2,3,4,6,9,12,13,17,18}, columns {0,10,15,29}
+  * 487454: rows {1,2,3,4,12,13,14,16,17,18}, columns {0,15,26,29}
+  So `ok v` holds for all four keys. Every v contains rows 1–4 and columns 0 and 29, shares 6 rows with u, and meets u's column set only in column 0.
+* What it does not answer: the 10-rectangle list R (area sum ≥ 496, one rectangle of area 54, per-rectangle bound with b, the ReflTransGen separation) was not searched. No proof was attempted. Not taken. Text only (df 1.2G).
+* DMP frame: COUNT 4 keys, 4 closed, 0 vacuous; WHY-LINKS the refutation must come from the R search, not from v; TICKS 1 show plus 1 script; GG parts u, v, R; relation "covers". DMP reading [I].
+

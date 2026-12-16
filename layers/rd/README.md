@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-16-1755** (run-1754-1216): text only, no new link; Q-rdhunt-051 worked (19118173 full text not open; review 23949221 restates L316, echo; L33 cited-by 0); hunt file section "Session rd/2026-12-16-1755". Before: **rd/2026-12-16-1714** (run-1712-1216): desk tidy (trigger 1), text only (df 1.2G), no new link. Folds rd/1427 (L311), rd/1502 (L312), rd/1539 (L313), rd/1610 (L314, L315), rd/1651 (L316–L318) into the hunt Status line and chain tables; open steps of rd/1427 and rd/1502 get ids Q-rdhunt-052 and Q-rdhunt-053. No L33 hop closed. Previous text of this line: hunt file section "Moved by desk tidy rd/2026-12-16-1714"; full history in git.
+Latest hunt session: **rd/2026-12-16-1840** (run-1840-1216): text only, NEW L319–L321 (PMID 32944220 Sp1 ChIP off ZnT3 under mHTT; PMID 11839795 Sp1↔mHTT + Sp1 off NGFR; PMID 11988536 Sp1 DNA binding down in human HD brain); Q-rdhunt-044 narrowed, not closed; no L33 hop. Before: **rd/2026-12-16-1755** (run-1754-1216): text only, no new link; Q-rdhunt-051 worked (19118173 full text not open; review 23949221 restates L316, echo; L33 cited-by 0); hunt file section "Session rd/2026-12-16-1755".
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

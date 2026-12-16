@@ -2221,3 +2221,10 @@ What is here [P] (scripts, not Lean): council opengoat/sessions/hunt/2026-12-15-
 * What it does not answer: the 8 free blocks, the cover and the quota of at least 3 per row and column (`finish`) were not searched. No proof was attempted. Not taken (no brick fits inside one lease). Text only (df /workspace 1.2G).
 * DMP frame: COUNT 2 fixed blocks checked, both closed; WHY-LINKS a fixed block that is not closed would have refuted the existential for free, but these are closed; TICKS 1 show plus 1 script; GG parts table, blocks, quota; relation "covers". DMP reading [I].
 
+
+### 2en. ddb912510dac (lead-minted "shorten a leak" lemma for og-3ea118c93328, d1, 36p): the open gap is 35 against 31/29, named ([R] read of og show; council hunt/2026-12-16-1110)
+* Source: og show 11:1x CET 2026-12-16 (raw /home/box/council-raw/run-1110-1216/show-ddb912510dac.txt). The seat was full (1 of 1, "a lease ends at 10:40Z unless renewed", which is 11:40 CET), so it could not be taken. Parent 3ea118c93328. FEEDS name the checked shortening lemma og-86decd93560c.
+* Statement shape [R]: 3 letters plus a blank, a keep bit, V = Fin 9 → ℚ, two parity-alternating linear transition families. `adm` = at most 1 blank, and (length ≤ 3 or at most 2 keeps). The claim: under `pass` (exact readout on admissible words up to length 32), a leak through a bad letter `a` shortens to sublists p, q with |p ++ a :: q| ≤ 31, or ≤ 29 when `a` is the blank.
+* Read, not checked: one outside dead end (data) argues that `adm` and "not good" pass to any sublist that contains `a`. Each of blanks, length and keeps can only drop, so this is consistent with the definitions [R]. A prefix-span argument over dimension 18 (V0 ⊕ V1) gives 17 + 1 + 17 = 35, not 31 or 29. The open step is therefore to cut 4 (or 6) letters, presumably by using `pass` or og-86decd93560c. Not verified here, and nothing was proved.
+* DMP frame: COUNT gap 35 − 31 = 4 (blank: 6); WHY-LINKS a sublist closure plus a span bound gets 35 by itself, and `pass` must supply the rest; TICKS 1 show; GG parts letters, parity, span; relation "shortens". DMP reading [I].
+

@@ -1,23 +1,18 @@
 {
- "mint": 341,
- "id": "mint-341-e07e669d8cde",
- "previous": "mint-340-ca64a8cd1a5e",
+ "mint": 342,
+ "id": "mint-342-f830d5a90c16",
+ "previous": "mint-341-e07e669d8cde",
  "kinds": [
-  "RESOLVE",
-  "SHAPE",
-  "WITNESS"
+  "SHAPE"
  ],
- "step": "RESOLVE",
+ "step": "SHAPE",
  "delta": {
-  "+L": 4,
-  "+S": 10,
-  "+G": 4,
-  "-L": 1
+  "+S": 3
  },
- "kbl_commit": "abb3a864fdff3eca82b89a6d60e449658b000e68",
- "minted_at": "2026-12-16T23:53:00+0100",
- "manifest_sha256": "e07e669d8cde57952e8fd66c92173abe1ccddfd14cc87f8c1415d0b3063711b3",
- "manifest_atoms": 19376,
+ "kbl_commit": "c11c0441521d2878f5f94e14671acc5641278d31",
+ "minted_at": "2026-12-16T23:59:37+0100",
+ "manifest_sha256": "f830d5a90c16846088fcb1b2f08e1b7cb52e9301067312f3c2a1b4d749068f16",
+ "manifest_atoms": 19379,
  "manifest_format": 2,
  "checks": [
   {
@@ -42,7 +37,7 @@
    "check": "desk-state-count",
    "desk": "pnp",
    "pass": true,
-   "detail": "state block says 0, counted 0"
+   "detail": "state block says 1, counted 1"
   },
   {
    "check": "desk-state-count",
@@ -60,7 +55,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "pnp",
    "pass": true,
-   "detail": "0 sessions since last tidy (session 2026-12-16-2331, 2026-12-16-2331); trigger fires at >= 5"
+   "detail": "1 sessions since last tidy (session 2026-12-16-2331, 2026-12-16-2331); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -6028,6 +6023,7 @@
   "S:031e7aa26d30",
   "S:031ec68870dc",
   "S:032bf39624ea",
+  "S:03371e724813",
   "S:033833ad7843",
   "S:0340c80dba32",
   "S:034340a966b5",
@@ -12478,6 +12474,7 @@
   "S:7de1690907bc",
   "S:7dec7861280a",
   "S:7df02c35ee2a",
+  "S:7df77fa90eb9",
   "S:7df80b0ce7dd",
   "S:7dfc0561aef6",
   "S:7dfeea5b5e54",
@@ -14311,6 +14308,7 @@
   "S:a18571b277bf",
   "S:a18e838b0199",
   "S:a194c8e6e4b3",
+  "S:a195bf8de9eb",
   "S:a196a625df3c",
   "S:a1999c06e8fe",
   "S:a1a4fd378de0",

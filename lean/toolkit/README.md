@@ -2430,3 +2430,23 @@ Counted (plain python, in memory, script text in council opengoat/sessions/hunt/
 * Closed boxes avoiding row 18 through cell (10, j): 25198 for j ∈ {3,5,12,21,28} (the five j on a line through 18), 17758 for {15,16,17,18}, 17530 for {4,9,14,24,25}, 17526 for the rest. Area-54 boxes among them: 90, 70, 64, 66 respectively (2fg's counts). So ten tops all through (10, j) are area-feasible for every j: the area and 4-hit clauses together exclude no j.
 
 What this gives a prover: a case split on j can be cut to 14 cases by the involution, but the transport of the whole statement under a collineation is not in Lean (AG25Orbit.lean moves 6 × 9 rectangles to A, not a with 10 and 18 fixed), so it is a route, not a lemma. The contradiction, if it comes, must use cover, separation or the degree clause; next named step: test separation with q = 10 (every row p ≠ 10, 18 lies in two boxes missing row 10) against the four hit boxes per class. Block map: none.
+
+### 2fj. 3d94ac37d357 model (README 2fa to 2ff): m(6) = 23 exactly. A 23-cube representation of chi_6 exists, so the hub rest's bound 23 (c0290fcdbbaa) is tight [P, exact rational check of the witness]
+
+Created with AI assistance (pnp/2026-12-16-1859, council run-1858-1216, Celestia). Text only (df /workspace 793 M free at start), no take, no worker ask. Closes the 2ff open step Q-deskpnp-027 ("the true m(6), which is 23, 24 or 25") with a witness.
+
+Setting as in 2fa: m(n) is the fewest subcubes of {±1}^n whose real-weighted indicator sum equals parity chi_n.
+
+1. [P] Construction (2fa step 3 read backwards). Split on coordinate 6: A = cubes fixed to +1, B = fixed to -1, C = free. If a·1_A + c·1_C = chi_5 and b·1_B + c·1_C = -chi_5 on {±1}^5 with the SAME weights c on C, then the 6-cubes give chi_6, with |A| + |B| + |C| cubes. Take R1 and R2 two 14-cube representations of chi_5 (2fd), negate R2's weights (a representation of -chi_5), and let C be the cubes common to both whose weights satisfy w1 = -w2. The size is 28 - |C|.
+2. [P] Search (council opengoat/sessions/pnp/2026-12-16-1859/m6_pair14.py, about 4 min; uses the 2fb/2fd split of m5_split.py): there are exactly **720 distinct 14-cube representations of chi_5**, all of rank 14 (unique weights). Over all 518400 ordered pairs, the |C| histogram is {0: 394560, 1: 69120, 2: 42960, 3: 8160, 4: 3120, 5: 480}. So |C| = 5 occurs (480 ordered pairs), giving 23 cubes.
+3. [P] Exact witness (m6_witness23.py, Fraction Gaussian elimination over all 64 points: rank 23, 23 nonzero weights, 0 mismatches; re-checked by an independent evaluation of the printed list, 0 mismatches). Cube (task letters: 2 = +1, 0 = -1, 1 = free) and indicator weight:
+   202022: 4, 200222: 4, 111122: -2, 022022: 4, 020222: 4, 222202: -4, 220002: -4, 002202: -4, 000002: -4, 222220: -4, 220020: -4, 002220: -4, 000020: -4, 202000: 4, 200200: 4, 111100: -2, 022000: 4, 020200: 4, 221111: 2, 112211: 2, 001111: 2, 110011: 2, 111111: -1.
+   (Word weight in the task's moment form = indicator weight / 2^(number of non-free sites), per 2fa step 1.)
+4. [P] A witnessed miss for comparison: a generic sparse search (m6_sparse.py, IRLS with p in {0.1, 0.3, 0.5} and greedy pruning, 2210 random starts in 240 s) found nothing below 35 cubes. Generic sparse recovery does not find the structured optimum here; the split structure does.
+
+Consequences: **m(6) = 23** (lower bound: the hub-judged rest c0290fcdbbaa, 2ff step 1; upper bound: the witness above). So row 3d94ac37d357's bound is exactly tight: its statement is true and cannot be raised to 24. Values so far: m(1..6) = 2, 3, 5, 9, 14, 23. The product bound of 2ff (25) is beaten by 2, as 15 was beaten by 14 at n = 5. This witness does not land 3d94ac37d357: that row asks for the lower bound, and our only route is still a self-contained proof of m(6) >= 23 (2fh, council Lesson 82). Whether the pairing construction is optimal in general (m(7) <= 14 + 23 - |C| for reps of chi_6) is NOT claimed; it is an open question, not a named step.
+
+Status: [P], computer-checked (float rank tests in the search, exact rationals for the witness). Scripts and outputs committed in council opengoat/sessions/pnp/2026-12-16-1859/. Not Lean.
+
+DMP frame: COUNT 720 reps at n = 5, 480 ordered pairs with |C| = 5, 23 cubes, bounds 23 / 23; WHY-LINKS: the coordinate split of 2fa step 3 is also a construction when the free part's weights agree; TICKS: 3 scripts (about 4, 4 and 4 min), 2 og status; BREAK: the generic search stalls at 35, the product at 25; relation "shared free part". DMP reading [I].
+

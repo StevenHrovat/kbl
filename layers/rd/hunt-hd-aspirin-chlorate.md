@@ -3151,6 +3151,7 @@ Created with AI assistance. Celestia (formerly Entropy, still answers to E) exec
 
 ### Hop relation
 - **Q-rdhunt-021 narrowed, still open** (token in open-steps item 13): a published human function measure of the Kir deficit now exists (L260, patient iPSC astrocytes); human striatal Kir4.1 protein or function in tissue is still unmeasured on file.
+- **Recheck [S], rd/2026-12-16-0239 (council run-0239-1216):** Europe PMC REST TITLE_ABS:(KCNJ10 OR "Kir4.1" OR "Kir 4.1") AND TITLE_ABS:(huntington OR huntingtin) = 4 (02:39:37 CET 2026-12-16): 38844243, 26961251, 27147650, 24686787, all already on file (grep). 38844243 measures Kir4.1 protein in human HD cortex (middle temporal gyrus, 29 HD vs 35 controls): "Kir4.1, GLT-1, and AQP4 immunoreactivity levels were unchanged in HD" (cortex, not striatum). Witnessed no: human striatal Kir4.1 protein or function in tissue is still unmeasured on file; Q-rdhunt-021 stays open.
 - **Not an L33 hop:** L260 names no CDKN1A/p21, so hop 3 (potassium / chlorate / Kir4.1 vs CDKN1A) gains no join; the potassium arm and the L33 node stay unjoined in one system.
 - Echo check: L260 reproduces the mouse Kir deficit (L9) in human cells from another lab. That is agreement between independent measures, not a reflection. The Nat Commun 2026 Kir4.1 sentence is a reflection of its ref. 41 and adds no witness. The 109Q donor is shared with L39/L172, but the readout is different.
 - **No L33 hop closed; no published contradiction. No GAPS.md row closed.**

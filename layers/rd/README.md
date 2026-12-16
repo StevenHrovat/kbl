@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-16-0418** (run-0418-1216) — desk tidy (trigger 1) instead of new work; Status line refreshed (still L298; four sessions since rd/2026-12-16-0138 named); no take, no new link. (Previous text of this line: hunt file section "Moved by desk tidy rd/2026-12-16-0418".)
+Latest hunt session: **rd/2026-12-16-0450** (run-0450-1216) — text only; new link L299 (PMID 19212664, aspirin + camptothecin, protease degradation of p21CIP1, human breast cancer cells, opposite sign to L112; not HD); L112 neural/HD step witnessed 0
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

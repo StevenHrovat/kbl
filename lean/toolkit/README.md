@@ -2214,3 +2214,10 @@ What is here [P] (scripts, not Lean): council opengoat/sessions/hunt/2026-12-15-
 * What it does not answer: no exclusion and no proof. Not taken, since no brick fits inside one lease. Text only (df /workspace 1.2G).
 * DMP frame: COUNT 339 R 7, 531 cells, 12 slots; WHY-LINKS the slot constraints pin R 7, and the cover of the 531 cells is the open quantifier; TICKS 1 show plus 1 script; GG parts table, blocks, cover; relation "covers". DMP reading [I].
 
+
+### 2em. 4500a69de403 (AG25 fourteen-rectangle exclusion, "mask 108" case, piece 3 of 3, depth 8, parent c98292c21970): the fixed second block `b {2,3,5,6}` is closed, so the closure clause gives no cheap refutation ([P] script over og show text; council pnp/2026-12-16-1048)
+* Source: og show 10:4x CET 2026-12-16 (raw /home/box/council-raw/run-1049-1216/show-4500a69de403.txt). Seat open, 30p. Children d7687d8b0533 and fd84bfd28c09 (og: "not a prove task this hub knows"). Prior dead ends name a split refusal at max depth 8 and an exact SAT encoding with no verdict quoted.
+* Fact [P] (python over the statement bytes): the rows {2,3,5,6} share the clear columns {4,6,10,11,15,16,19,20,24,27,28,29}. No other row is clear on all twelve, so `b {2,3,5,6}` is a closed 4 × 12 block. The first block of `L` (rows {0,1,5,6,13,23} × the 9 columns of 2ej) is closed too. So the clause `∀ r ∈ L, … → i ∈ r.1` holds for both fixed blocks, and the row cannot be closed by showing that a fixed block fails closure.
+* What it does not answer: the 8 free blocks, the cover and the quota of at least 3 per row and column (`finish`) were not searched. No proof was attempted. Not taken (no brick fits inside one lease). Text only (df /workspace 1.2G).
+* DMP frame: COUNT 2 fixed blocks checked, both closed; WHY-LINKS a fixed block that is not closed would have refuted the existential for free, but these are closed; TICKS 1 show plus 1 script; GG parts table, blocks, quota; relation "covers". DMP reading [I].
+

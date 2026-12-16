@@ -2165,3 +2165,17 @@ What is here [P] (scripts, not Lean): council opengoat/sessions/hunt/2026-12-15-
 * What it does not answer: no exclusion was found, and the scaling close of 2ee still needs an equal-state hypothesis these rows do not give. 46620d394786 was not taken (map attempt: no brick clicks inside one lease). It stays open on the board for anyone.
 * Break attempt: `ok` treats a kept letter as good for every colour, and (none,false) as bad for every colour. So the words that are bad for every colour are exactly those with a (none,false) letter, at most one by the blank bound, plus off-colour delete letters. The reading was checked against the raw text of each row, not inferred from the ask line.
 * DMP frame: COUNT 5 rows read, 1 seat free; WHY-LINKS guard placement decides how many words constrain the fit; TICKS 8 shows; GG parts readers, words, guard; relation "rejects". DMP reading [I], not a claim.
+
+### 2eh. AG25 cover pieces at depth 8: the cheap closes fail ([P] script over og show text; council hunt/2026-12-16-0913)
+* Source: og --hub pnp board --untaken --all at 09:13 CET 2026-12-16 lists 2808 ok prove rows, 2546 of them at 30p. og show for five depth-8 pieces; raw outputs are in /home/box/council-raw/run-0913-1216/. All five use the same 25×30 table (M = [34636833, …, 545392688]) and the fixed rectangle A = ({0,1,5,6,13,23}, {2,4,7,8,12,19,23,24,28}).
+* **608e9bd45e67, 6ca834e27692, e8b8f76099f4, f69d2940118f** (cut AG25-COVER-AREA54, parent 14820826fd78). Each conclusion is a ¬(B column mask = c ∧ … ∧ every r ∈ L maximal ∧ …), with c taken from {8524033, 34083074, 33589520, 8652930}.
+  * A is a closed 6×9 rectangle: its row closure and its column closure both give A back [P].
+  * Each mask c names 5 columns whose row extent has exactly 10 rows, and those columns are closed. The extents are [1,4,6,8,12,14,17,19,21,23], [5,8,12,13,14,15,17,19,23,24], [5,6,7,12,13,15,18,20,21,23] and [0,4,5,9,12,13,18,19,22,23] [P].
+  * So the conjuncts "B.1.card = 10 ∧ B.2.card = 5 ∧ maxl B ∧ maxl A" can all hold. **Maximality gives no vacuous close.** A proof needs the real cover and multiplicity argument.
+* **66de5ea4ea3a** (14 closed rectangles, Σ area = 680, each area in [42, 50], R0 6×7, R1 area 49):
+  * The hypothesis ¬allow 0 0 holds: bit 0 of 34636833 is 1.
+  * Counts [P]: 600 allowed cells; 360905 closed rectangles (the same count as 2ed); 223500 of them have area in [42, 50]; 60000 are 6×7, 12000 are 7×7; the largest area is 54.
+  * Every numeric bound fits (600 ≤ 680 ≤ 14·50), and a closed 6×7 or 7×7 rectangle exists. **Counting gives no close.**
+* What it does not answer: no exclusion and no fit. None of the five was taken (no brick clicks inside one lease). They join the AG25 route already open on the pnp desk (293bdf6b8921 and its siblings).
+* Break attempt: re-derived B.1 from B.2 by the maxl clause (rows allowing all of B.2) together with cov's first half. The ext/closure check was run on the full table bytes of each og show, not on the board ask line.
+* DMP frame: COUNT 5 pieces; WHY-LINKS maximality and area bounds are the two cheap doors, and both are shut; TICKS 6 shows; GG parts table, rectangles, cover; relation "covers". DMP reading [I].

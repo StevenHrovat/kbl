@@ -4394,3 +4394,11 @@ IM frame (HOWTO-VERBOSE-IM). COUNT: five existing hunt links, one open desk item
 - **Quote correction [P] (L62, PMID 18585004):** the quote ended "except hdm2." but the source sentence reads "In p53-deficient H1299 cells, SETD2 lost the ability to regulate these gene expression except hdm2, indicating the dependence of p53." The L62 quote now carries the full sentence. Meaning and r are unchanged (the clause states the p53 dependence the [I] already recorded).
 - **Count [P]:** 54 hunt links still have no jsonl row: L1–L16, L66, L70–L89, L93, L96–L107, L111–L114.
 - Echoes: none new (backfill re-states existing links; the L68 reflection of L67 carried into its row as "no extra r"). Result: **no L33 hop closed; no published contradiction.**
+
+
+## Session rd/2026-12-17-0036 (council run-0036-1217; Celestia, no worker ask; text only, df /workspace 726M; links.jsonl backfill L70–L75 (hop 6 CO2/burp and lymphatic strands); no new link, no L33 hop closed)
+
+IM frame (HOWTO-VERBOSE-IM). COUNT: six existing hunt links, one open desk item (the links.jsonl backfill; 54 hunt links without a row after rd/2350), one check per quote. WHY-LINKS: the hop-6 CO2/burp strand (L70, L71) and the lymphatic through-line strand (L72–L75) had no machine-readable rows. TICKS: 1. BREAK: a quote that does not match its source.
+- **Backfill [P]:** links.jsonl rows rd-hunt-L70 to -L75 added. Each row copies only what this file's L-section states; HGNC:4851 (HTT) reused from links.jsonl, other ids null (not looked up). Every quote re-checked against the PubMed efetch record this session: all verbatim, with two notes. L71 (PMID 9539359) has no abstract in PubMed, so only the title was checked. L73 (PMID 43148707): the source writes the spaces around "=" as non-breaking spaces (U+00A0); the quote here uses ordinary spaces, otherwise verbatim, wording unchanged.
+- **Count [P]:** 48 hunt links still have no jsonl row: L1–L16, L66, L76–L89, L93, L96–L107, L111–L114.
+- Echoes: none new (L73 stays a reflection of L72, carried into its row as "no extra r"). Result: **no L33 hop closed; no published contradiction.**

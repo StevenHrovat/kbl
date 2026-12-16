@@ -6,14 +6,14 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 
 ## What the layer holds
 1. `links.jsonl` — reading links from desk hand-ins: **(A, why, B)** with phase and graded yes-state r (DESIGN-v0). Each link has a witness. See the longer field notes in git history for the first three sessions; rebuild script: `council/.../2026-12-10-1900/build_kbl_rd.py`.
-2. `hunt-hd-aspirin-chlorate.md` — literature hunt (started 2026-12-10 19:47 CET; links L1–L293) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table, the **L33 chain** hop table and a status table of Steven's human leads at the top. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links. (Desk tidy rd/2026-12-11-1809: the per-session extension list that stood here is in git history, kbl main commit aac16c8 and earlier.)
+2. `hunt-hd-aspirin-chlorate.md` — literature hunt (started 2026-12-10 19:47 CET; links L1–L300) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table, the **L33 chain** hop table and a status table of Steven's human leads at the top. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links. (Desk tidy rd/2026-12-11-1809: the per-session extension list that stood here is in git history, kbl main commit aac16c8 and earlier.)
 
 ## Tags (this layer)
 * **[S]** source quote (exact paper bytes / abstract quote; `kind: source_quote`). Repo-wide README [S] = Steven's words — kept apart by `kind`.
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-16-0450** (run-0450-1216) — text only; new link L299 (PMID 19212664, aspirin + camptothecin, protease degradation of p21CIP1, human breast cancer cells, opposite sign to L112; not HD); L112 neural/HD step witnessed 0
+Latest hunt session: **rd/2026-12-16-0552** (run-0551-1216) — text only; new link L300 (PMID 41491108 / PMC12823413, VIBRANT-HD: oral branaplam lowers CSF mHTT and blood HTT mRNA in the same HD carriers; blood mHTT collected, not reported in the main text; Q-rdhunt-046 stays open). No take (only on-topic recheck race-cap). Previous: rd/2026-12-16-0450 L299
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

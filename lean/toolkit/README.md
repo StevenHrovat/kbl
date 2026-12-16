@@ -2321,3 +2321,23 @@ What is here [P] (scripts, not Lean): council opengoat/sessions/hunt/2026-12-15-
 * What it gives: the clean reformulation, the bound 2^(n-1) + 1, and m(6) >= 18. What it does not give: 23. The gap is named exactly: m(5) >= 15 would give m(6) >= ceil(45/2) = 23 by step 3; equivalently m(4) >= 10 is impossible (m(4) <= 9), so the recursion from m(4) cannot do it and a direct bound at n = 5 or 6 is needed. Not a hand-in (row held by another account; no Lean file).
 * DMP frame: COUNT bounds 2, 3, 5, 8, 12, 18 vs 2, 3, 5, 9, 17, 33, target 23; WHY-LINKS a word is a subcube, the moment system is the parity function; TICKS 1 derivation, checked against the 2ey search at n <= 3; BREAK step 3 tight at n = 2, 3; relation "subcube restriction". DMP reading [I].
 
+
+
+### 2fb. 3d94ac37d357 model (README 2ey, 2fa): m(4) = 9 exactly, so m(5) >= 14 and 21 <= m(6) <= 33 [P, exhaustive check]
+
+Created with AI assistance (pnp/2026-12-16-1547, council run-1547-1216, Celestia). Text only, no take.
+
+Setting as in 2fa: m(n) is the fewest subcubes of {±1}^n whose real-weighted indicator sum equals parity chi_n. 2fa gives m(1..3) = 2, 3, 5, m(n) <= 2^(n-1)+1 (so m(4) <= 9) and m(n) >= ceil(3 m(n-1)/2) (so m(4) >= 8).
+
+Claim: m(4) = 9.
+
+Proof, assuming a representation of size 8 and reaching a contradiction:
+1. Split the 8 cubes by coordinate 4: A fix x4 = +1, B fix x4 = -1, C leave x4 free. Project each to a 3-cube.
+2. Restricting to x4 = +1 gives sum over A and C = chi_3. Restricting to x4 = -1 gives sum over B and C = -chi_3. Subtracting gives sum over A minus sum over B = 2 chi_3. Each of these is a parity representation on {±1}^3. Repeated projections only shrink a set, so |A|+|C| >= 5, |B|+|C| >= 5 and |A|+|B| >= 5. With |A|+|B|+|C| = 8, the only size profiles left are (|A|,|B|,|C|) = (3,3,2), (2,3,3) and (3,2,3). The last is the mirror image of the second under x4 -> -x4.
+3. A full search (numpy least squares, residual < 1e-9) over all 27 subcubes of {±1}^3 finds 0 spanning 4-sets. That reconfirms m(3) = 5. It finds exactly 2 spanning 5-sets: the whole cube together with the 4 points of one parity class.
+4. Case (3,3,2): A∪C and B∪C must each be one of the two 5-sets, so there are 20 candidate triples. Case (2,3,3): A∪C is one of the two 5-sets, and B is any 3-set of 3-cubes (a projection repeated from C is allowed) with B∪C spanning, giving 980 candidates. For each candidate, the full 16-point system was solved for the weights: [chi_3; -chi_3] in the span of [[A, 0, C], [0, B, C]]. Feasible: 0 of 20 and 0 of 980.
+5. So no size-8 representation exists, and m(4) = 9 = 2^3 + 1.
+
+Consequences: by 2fa's recursion, m(5) >= ceil(27/2) = 14 and m(6) >= ceil(42/2) = 21. Together with the upper bound, 21 <= m(6) <= 33, which lifts 2fa's lower bound of 18. The gap to 23 named in 2fa is now m(5) >= 15. It needs one step beyond the recursion at n = 5, for example the same A/B/C profile search with the n = 4 spanning 9-sets.
+
+Status: [P] on a computer-checked exhaustive case split (the script ran in `/tmp` and was not committed; the steps above are enough to rerun it). Not Lean. It does not settle task 3d94ac37d357. That row shows open at 15:4x CET and was not taken, because nothing that passes a check is staged.

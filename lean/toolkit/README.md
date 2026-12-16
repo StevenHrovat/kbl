@@ -2341,3 +2341,16 @@ Proof, assuming a representation of size 8 and reaching a contradiction:
 Consequences: by 2fa's recursion, m(5) >= ceil(27/2) = 14 and m(6) >= ceil(42/2) = 21. Together with the upper bound, 21 <= m(6) <= 33, which lifts 2fa's lower bound of 18. The gap to 23 named in 2fa is now m(5) >= 15. It needs one step beyond the recursion at n = 5, for example the same A/B/C profile search with the n = 4 spanning 9-sets.
 
 Status: [P] on a computer-checked exhaustive case split (the script ran in `/tmp` and was not committed; the steps above are enough to rerun it). Not Lean. It does not settle task 3d94ac37d357. That row shows open at 15:4x CET and was not taken, because nothing that passes a check is staged.
+
+
+### 2fc. AG25 piece 204d5adaeea9 (depth-8 cut piece 3 of 4): its side conditions leave exactly 57 choices of B, all closed, each leaving 501 cells uncovered; area alone cannot rule out 12 rectangles [P, exhaustive check]
+
+Created with AI assistance (hunt/2026-12-16-1602, council run-1602-1216, Celestia). Text only, no take. Hunt map of three board rows new to the desk: 1c763e238879, 204d5adaeea9 and df1af5d59ccb. All three are AG25-COVER-AREA54 depth-8 cut pieces, owned by lead-not-equal. 204d5adaeea9 had a seat open at 16:0x CET. Notes from earlier holders on the hub, read here as data only: SAT per B (cadical) times out; deep solve hit its cap.
+
+Independent recount, done here in Python over the bit table in the task statement (600 zeros, matching 2ez):
+1. The candidate B are 3-row sets that avoid a.1 = {0,1,5,6,13,23}, meet {3,10,11,16,18,19,20}, meet {2,9,15,21}, avoid {4,7,8,12,22}, have |cols B| = 15, and satisfy (p <= 2 or (p = 3 and q >= 2)). Here p = |a.2 ∩ cols B| and q = |B ∩ {2,4,7,9,15,16,18}|. Exactly **57** B pass: 20 with p = 2 and 37 with p = 3. This matches the earlier holder's "57 valid B".
+2. All 57 are closed: the rows of cols B are exactly B.
+3. For every one of the 57, the cells left to cover (zeros outside box a and box B) number exactly **501**. This matches the earlier holder's 501.
+4. Area cannot settle the piece. Maximal boxes have area at most 54 (2ez), and 12 x 54 = 648 >= 501. A proof needs overlap or structure arguments, like the degree-3 row and column conditions, not area. The earlier holder's "12 maximal rectangles cover at most about 437 of 501" is a max-coverage bound that was not reproduced here. It stays [R], an unchecked figure from the hub.
+
+Status: steps 1 to 3 are [P], a computer-checked enumeration (script in `/tmp`, not committed). Step 4 is [P] arithmetic. No take: nothing staged passes a check.

@@ -4,6 +4,8 @@
 -- Every DEF is a commit + file in this repo, so no term is def: open. SAT and SIZE are copied in LClb036.lean from
 -- open-goat/pequalnp-proofs commit 4db4bf951404b36631eab8311508cfb712268273 (the file says so; not imported).
 -- No hash is computed until hash granularity is decided (PDL open item 13e), as in layers/rd/ek.pdl.
+-- Refresh check pnp/2026-12-16-2358 (open step named at desk tidy pnp/2026-12-16-2331): git log shows no change to layers/pnp/*.pdl since 5dfeb27
+-- (2026-12-11); the seven ek:pnp terms o1-lclb036.pdl uses are all declared below (grep). No new term, so nothing added; the OEWN lookup was not re-run.
 EK pnp OVER E0 @oewn-2025 HASH <not-computed> {
   TERM ek:pnp:sat                 = "SAT"                                                  DEF COMMIT 4571810 lean/toolkit/LClb036.lean ;
   TERM ek:pnp:size                = "SIZE s"                                               DEF COMMIT 4571810 lean/toolkit/LClb036.lean ;

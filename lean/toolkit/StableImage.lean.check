@@ -1,0 +1,7 @@
+CHECK: PASS
+file: StableImage.lean
+sha256: 327df74d8e5307b3e1b4f67e62e1c8f49dc710b88438f32f2cc06e11eb4333c8
+bytes-sha256: 698cb94f06b9a4da3f69739304b4698e099a704fbe1eb03e85cf89ef8ced7ba7
+checked: 2026-12-16 22:04 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 11 declarations of the file: union = [propext, Quot.sound, Classical.choice] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

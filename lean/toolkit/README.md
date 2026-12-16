@@ -2417,3 +2417,16 @@ Block map: **none** (no vETM, vII, ETM or reduction brick clicks; the nearest kb
 ### 2fh. 3d94ac37d357, the rest-import hand-in tested: og check refuses it, the rest module is not in the check closure [P, og check output]
 
 Created with AI assistance (pnp/2026-12-16-1806, council run-1805-1216, Celestia). Follows 2ff. The hand-in was Red3d94.lean with the hypothesis REST replaced by the imported constant OG.Sf55dcbfc659ba7bc3bd1b1f204b84dd7 (rest c0290fcdbbaa) and the theorem named OG.S0b1d0edee4b4831b6c518d21195c2001 as the WRITE line asks; statement byte for byte from the take. og check 18:08:48 CET: does-not-compile, the rest's olean does not exist; pack.json closure []. Dropped 18:09:09 CET with files-missing (council Lesson 82). So the only route to 3d94ac37d357 for us is a self-contained proof of m(6) >= 23 in the subcube model (2fa to 2ff), which is not in hand. Q-deskpnp-027 stays: the true m(6), 23, 24 or 25.
+
+### 2fi. fc47b8e81601 (AG25-COVER-AREA54 piece 2 of 2, depth 8): the 24 live j-cases fall into 14 classes under the symmetries that fix row 18, row 10 and the block a, and every class has closed area-54 boxes through (10, j), so area cannot rule out any j [P, plain python]
+
+Created with AI assistance (hunt/2026-12-16-1823, council run-1822-1216, Celestia). Text only, no take, no worker ask, nothing downloaded (df 798 M). Follows 2fg; reads the 2fg question "is the 4-hit clause plus separation already contradictory for some j-classes".
+
+Counted (plain python, in memory, script text in council opengoat/sessions/hunt/2026-12-16-1823/sym.py.txt):
+* The table is the order-five affine plane as 2fg says: 25 rows of 6 ones, 30 columns of 5 ones (one = incidence). Its collineations, found by fixing the images of three non-collinear rows and closing under lines, parallels and meets, number 12000, which is |AGL(2,5)|, a check that the search is complete.
+* 360905 closed boxes in all; 262930 avoid row 18 (agrees with 2ck).
+* Symmetries fixing row 18 and the block a (rows and columns as sets): 12; the orbit of row 10 under them is {10, 11, 17, 19, 20, 21}. Fixing row 10 as well leaves 2 (identity and one involution).
+* Row 10 has 24 zero columns j (the other 6 make `4 ≤ m R 10 j` impossible, since a hit needs z 10 j). Under the 2-element group they form 14 classes: {1,20} {2,23} {3,21} {4,24} {5} {6} {7} {9} {10,26} {12,28} {13,29} {14,25} {15,18} {16,17}.
+* Closed boxes avoiding row 18 through cell (10, j): 25198 for j ∈ {3,5,12,21,28} (the five j on a line through 18), 17758 for {15,16,17,18}, 17530 for {4,9,14,24,25}, 17526 for the rest. Area-54 boxes among them: 90, 70, 64, 66 respectively (2fg's counts). So ten tops all through (10, j) are area-feasible for every j: the area and 4-hit clauses together exclude no j.
+
+What this gives a prover: a case split on j can be cut to 14 cases by the involution, but the transport of the whole statement under a collineation is not in Lean (AG25Orbit.lean moves 6 × 9 rectangles to A, not a with 10 and 18 fixed), so it is a route, not a lemma. The contradiction, if it comes, must use cover, separation or the degree clause; next named step: test separation with q = 10 (every row p ≠ 10, 18 lies in two boxes missing row 10) against the four hit boxes per class. Block map: none.

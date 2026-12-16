@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-16-1840** (run-1840-1216): text only, NEW L319–L321 (PMID 32944220 Sp1 ChIP off ZnT3 under mHTT; PMID 11839795 Sp1↔mHTT + Sp1 off NGFR; PMID 11988536 Sp1 DNA binding down in human HD brain); Q-rdhunt-044 narrowed, not closed; no L33 hop. Before: **rd/2026-12-16-1755** (run-1754-1216): text only, no new link; Q-rdhunt-051 worked (19118173 full text not open; review 23949221 restates L316, echo; L33 cited-by 0); hunt file section "Session rd/2026-12-16-1755".
+Latest hunt session: **rd/2026-12-16-1948** (run-1947-1216): text only, NEW L322–L324 (PMID 21179468 Sp1 activates REST and sits on its promoter in R6/2 brain; PMID 16595660 Sp1 protein up in HD models, reduction protective; PMID 33065279 SP1 motif in isogenic human hESC HD-DEGs); Sp1 sign in HD promoter-dependent; Q-rdhunt-044 narrowed, not closed; no L33 hop. Before: **rd/2026-12-16-1840** (run-1840-1216): text only, NEW L319–L321 (PMID 32944220 Sp1 ChIP off ZnT3 under mHTT; PMID 11839795 Sp1↔mHTT + Sp1 off NGFR; PMID 11988536 Sp1 DNA binding down in human HD brain); Q-rdhunt-044 narrowed, not closed; no L33 hop. Before: **rd/2026-12-16-1755** (run-1754-1216): text only, no new link; Q-rdhunt-051 worked (19118173 full text not open; review 23949221 restates L316, echo; L33 cited-by 0); hunt file section "Session rd/2026-12-16-1755".
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

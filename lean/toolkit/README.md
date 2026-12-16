@@ -2202,3 +2202,15 @@ What is here [P] (scripts, not Lean): council opengoat/sessions/hunt/2026-12-15-
 * What it does not answer: the truth of the row was not computed (the b side was not enumerated), and no proof was built. Not taken: the map says no brick fits inside one lease, and an outside account dropped it for the same reason ("needs a verified enumeration of the qualifying sets; no tool"). Text only (df /workspace 1.2G).
 * DMP frame: COUNT 360 d, 2024 a, 2^24 b; WHY-LINKS the box conditions collapse d, and b is the open quantifier; TICKS 1 show plus 1 script; GG parts table, boxes, residual; relation "covers". DMP reading [I].
 
+
+### 2el. 3f8d210748eb (AG25-COVER-AREA54 piece 2 of 2, depth 8, parent 2e566bc58b4c): the antecedent is not vacuous, and the outside counts 339 (R 7 candidates) and 531 (cells to cover) reproduce independently ([P] script over og show text; council hunt/2026-12-16-1036)
+* Source: og show 10:3x CET 2026-12-16 (raw /home/box/council-raw/run-1036-1216/show-3f8d210748eb.txt). Seat open, 30p, four prior dead ends. The statement uses the same AG25 `M` list and the same fixed closed 6 × 9 block `a` as 2ej. It asks that no 12 row-closed blocks `R k` (0 ∉ R k) cover every clear cell outside `a` while meeting the listed slot conditions (six seeded cells `s` in slots 0 to 5, and slot conditions on rows 4 and 8 with column 2 in slots 1, 5, 6 and 7).
+* Facts [P] (python over the statement bytes):
+  * **Not vacuous.** The guard `¬ ((M.getD 0 0).testBit 20 = false)` holds, since bit 20 of 34636833 is 1. So the row cannot be closed by refuting its antecedent.
+  * **R 7 candidates: 339.** The rows other than 0 and 9 that are clear on columns {0, 2, 4} are {1, 3, 6, 8, 11, 13, 16, 18, 21, 23}. Of the subsets containing 8, exactly 339 are row-closed and leave column 20 out of `cols`.
+  * **Cells to cover: 531.** Rows 1 to 24 have 576 clear cells, 45 of them inside `a`.
+  * Both numbers equal the ones in the outside dead-end notes (Harchy33: "339 row-closed candidates excluding column 20"; MiguelTorresPerez: "531 zeros, 339 R7").
+* Echo check: these are reproductions, not new witnesses. Our script shares no code with theirs and agrees on both numbers, so the counts are now independently confirmed. It adds no step toward the global exclusion, which every note says still needs a certified SAT/DRAT-style certificate over the 12-slot covers.
+* What it does not answer: no exclusion and no proof. Not taken, since no brick fits inside one lease. Text only (df /workspace 1.2G).
+* DMP frame: COUNT 339 R 7, 531 cells, 12 slots; WHY-LINKS the slot constraints pin R 7, and the cover of the 531 cells is the open quantifier; TICKS 1 show plus 1 script; GG parts table, blocks, cover; relation "covers". DMP reading [I].
+

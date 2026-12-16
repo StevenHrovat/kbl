@@ -2110,3 +2110,12 @@ What is here [P] (scripts, not Lean): council opengoat/sessions/hunt/2026-12-15-
 * Echo check: the weights are the row author's. The count is ours, so this is one witness, not a restatement of the outside thread.
 * DMP frame: COUNT 360907 classes, 480 high; WHY-LINKS g is constant on column classes; TICKS 1 script; GG parts rows, columns, cells, nibbles; relation "a high class forces a large cover". DMP reading [I], not a claim.
 
+
+
+### 2eb. AG25 cut piece f490735bccda: the head hypotheses can all hold together, so there is no cheap vacuous close ([P], council pnp/2026-12-16-0618)
+* Statement (og show 06:2x CET 2026-12-16, raw sha256 prefix 584a427d45d2299c; outside author, piece 1 of 2 of a certified cut, depth 8, seat open): fourteen row sets `R i`, each closed (`∀ p, (∀ j ∈ C i, z p j) → p ∈ R i`) with 5 ≤ x i ≤ 9 and y i ≤ 10, together with cover, multiplicity, separation, two numeric (LP-style) inequalities, a counting inequality and a ∀ J D clause, plus `8 ≤ r`, give False.
+* Check (council opengoat/sessions/pnp/2026-12-16-0618/f490-head.py): `R 0 = {0,1,5,6,13,23}` is closed (9 common zero columns, closure is itself). Under the per-slot bounds, each slot has **322505** closed candidates (the (x,y) table is in the script output: 6600 of shape 5×10, 1000 of shape 6×9). **1320** closed 5×10 sets contain row 10, so `x 1 = 5 ∧ y 1 = 10` together with `10 ∈ R 1` (from `P 10 = {1,2,3}`) can hold. The head hypotheses do not contradict each other, so any proof has to go through the cover, separation and counting clauses.
+* Block clicks: **none** for a vacuous or closure-only route. The cover search covers 14 slots over 322505 candidates each, the same family as 2dx, 2ea and Q-deskpnp-022. Not taken.
+* Break attempt: (1) closedness makes `C i` the exact common zero columns, so closed sets are the right space. (2) 10 ∉ R 0 holds, consistent with P 10. (3) Only the head hypotheses were tested, not the later ones.
+* DMP frame: COUNT 322505 candidates per slot, 1320 for slot 1; WHY-LINKS closure fixes C i from R i; TICKS 1; GG parts rows, columns, rectangles; relation "covers". DMP reading [I], not a claim.
+

@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **desk tidy rd/2026-12-17-0106** (trigger 1). Since rd/2026-12-16-2208 (full texts of L326 and L58: no p21, witnessed no): no new link; links.jsonl backfill of L30–L35, L61, L62, L67–L75 with quotes re-checked against PubMed (rd/2026-12-16-2322, -2350, rd/2026-12-17-0036); 48 hunt links still without a row. The previous text of this line is in the hunt file section "Moved by desk tidy rd/2026-12-17-0106".
+Latest hunt session: **desk tidy rd/2026-12-17-0400** (trigger 1). Since rd/2026-12-17-0106: no new link; links.jsonl backfill of L76, L77, L79–L84, L88, L89, L93, L96–L107, L111–L114 with quotes re-checked against PubMed (rd/2026-12-17-0142, -0210, -0240, -0320); L112 full text read, no neural/HD system (witnessed no); 28 hunt links still without a row. The previous text of this line is in the hunt file section "Moved by desk tidy rd/2026-12-17-0400".
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -1,22 +1,18 @@
 {
- "mint": 414,
- "id": "mint-414-850758e7f748",
- "previous": "mint-413-f6f86b46f95e",
+ "mint": 415,
+ "id": "mint-415-276f35c06840",
+ "previous": "mint-414-850758e7f748",
  "kinds": [
-  "AUTHOR",
-  "SHAPE",
-  "WITNESS"
+  "SHAPE"
  ],
- "step": "AUTHOR",
+ "step": "SHAPE",
  "delta": {
-  "+S": 15,
-  "+L": 8,
-  "+A": 1
+  "+G": 1
  },
- "kbl_commit": "35dd620f24356409668f368845c7096d6b64e242",
- "minted_at": "2026-12-17T19:03:31+0100",
- "manifest_sha256": "850758e7f7483a1320df47301932275e237470845ac25227a8c852188e5f4624",
- "manifest_atoms": 20734,
+ "kbl_commit": "610e077a570cfad9097530dd79eddfe742d88f97",
+ "minted_at": "2026-12-17T19:22:29+0100",
+ "manifest_sha256": "276f35c0684030e9d4d3b643f1369eff7b640b35041e6cb75dfb58b6f6e74729",
+ "manifest_atoms": 20735,
  "manifest_format": 2,
  "checks": [
   {
@@ -41,7 +37,7 @@
    "check": "desk-state-count",
    "desk": "pnp",
    "pass": true,
-   "detail": "state block says 0, counted 0"
+   "detail": "state block says 1, counted 1"
   },
   {
    "check": "desk-state-count",
@@ -53,13 +49,13 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 0, counted 0"
+   "detail": "state block says 1, counted 1"
   },
   {
    "check": "desk-tidy-trigger-1",
    "desk": "pnp",
    "pass": true,
-   "detail": "0 sessions since last tidy (session 2026-12-17-1829, 2026-12-17-1829); trigger fires at >= 5"
+   "detail": "1 sessions since last tidy (session 2026-12-17-1829, 2026-12-17-1829); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -71,7 +67,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "0 sessions since last tidy (session 2026-12-17-1842, 2026-12-17-1842); trigger fires at >= 5"
+   "detail": "1 sessions since last tidy (session 2026-12-17-1842, 2026-12-17-1842); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -1364,6 +1360,7 @@
   "G:b24f136858de",
   "G:b25fb2a06b2a",
   "G:b28b766ecd3a",
+  "G:b28f50dd3bc1",
   "G:b2a42ec71cd0",
   "G:b33df3ea6914",
   "G:b3b03d633592",

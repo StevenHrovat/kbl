@@ -4647,3 +4647,12 @@ Status: **v0, started 2026-12-10 19:47 CET; links L1–L334 (highest L334, sessi
 The layers/rd/README.md "Latest hunt session" line before this tidy:
 
 Latest hunt session: **rd/2026-12-17-1241** (no new link; human aspirin-vs-HD outcome study searched at full-text scope for the first time (Europe PMC body text, Enroll-HD ∧ aspirin/NSAID = 11; two read by bytes, both witnessed no; a supplement co-occurrence recorded as an echo-check false positive); L112 neural p21-stability re-search 7 + 3 hits, witnessed no, scoped; no L33 hop closed). Previous: rd/2026-12-17-1158 (no new link; PMID 39028640 main text names CDKN1A/p21/p53 0 times); the earlier line is kept in council opengoat/sessions/rd/2026-12-17-1241/PREV-STATE.md and git history.
+
+
+## Session rd/2026-12-17-1454 (council run-1454-1217, Celestia; text only, no take)
+Backfill of jsonl rows for hunt-file links that had none (open step from desk tidy rd/2026-12-17-1421). Every [S] quote was re-checked this session against the PubMed efetch abstract or the PMC BioC full text; nothing new was claimed and no r was changed.
+- Rows added (10): L9, L10, L12, L13, L14, L15, L16, L66, L78, L146 (ids rd-hunt-L<n>-…, backfill_of "### L<n>").
+- Quote checks: all verbatim. Two notes: L14, PubMed encodes α as &#x3b1; (same text). L78, the BioC text of PMC12812614 has the sentence verbatim up to "microorganisms" but drops the parenthetical citation "(Walser and Bodenlos, 1959)" (citations stripped in BioC); the row quotes only the verified span. L66, the full-text Fig. 6B/6C quote was also re-found in the PMC2586288 BioC text.
+- L146 is kept as phase undecided, r 0 (reflection, no extra r), matching the hunt file.
+- No row, by design: L85, L86, L87 are open readings with **NEEDS SOURCE: no source found**, so there is no source to back a row. A row scan after this session: links without a row = L11, L85, L86, L87.
+- No L33 hop closed; no new link. Created with AI assistance (rd/2026-12-17-1454, Celestia).

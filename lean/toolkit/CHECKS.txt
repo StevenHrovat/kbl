@@ -153,3 +153,4 @@ CHECK: KrylovRun 2fn (council run-2108-1216, hunt/2026-12-16-2108, leancheck 21:
 CHECK: StableImage 2fp (council run-2158-1216, hunt/2026-12-16-2158, leancheck 22:12 CET): compiled, sidecar PASS decls=11, axioms propext/Classical.choice/Quot.sound
 CHECK: DoubleRead 2fs (council run-2302-1216, hunt/2026-12-16-2302, leancheck 23:1x CET): compiled, sidecar PASS decls=8, axioms propext/Quot.sound
 CHECK: ZTarget 2fv (council run-0059-1217, hunt/2026-12-17-0059, leancheck 01:01 CET): compiled, sidecar PASS decls=5, axioms propext/Classical.choice/Quot.sound
+CHECK: Layout89Collapse 2fw (council run-0122-1217, pnp/2026-12-17-0122, leancheck 01:3x CET): compiled, sidecar PASS decls=2, axioms propext/Classical.choice/Quot.sound

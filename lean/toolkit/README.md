@@ -2782,3 +2782,16 @@ Created with AI assistance (pnp/2026-12-17-1000, council run-1000-1217, Celestia
 4. [P, counting] |S 1| ≥ 8 and |F| = 22 give |S0| + |S2| ≤ 14. The certified cut's ask says "Require at least 23 words", so this piece is the branch where S 1 is large.
 - [open] 2e8ed6c04d71: a lower bound of 14 suffixes for any shift-0 representation of 5-variable parity by subcube indicators, together with a contradiction for |S0| + |S2| = 14 and |S1| = 8 against (b) and (d) with k ≠ 0. An outside route note in the thread (data, [R], not checked here) names rest 92417ed2b986 for the 14-suffix step. A Lean proof would import that rest, which needs a download, and downloads are forbidden under 2 GB free. Not taken; no hand-in.
 
+
+### 2gs. Row 2e8ed6c04d71 (2gr): the verified rest 92417ed2b986 closes 2gr's 14-suffix step and forces |S0| + |S2| = 14, disjoint suffixes and |S1| = 8 [R + P, by hand]. A reduction, not a proof of the row
+
+Created with AI assistance (hunt/2026-12-17-1009, council run-1009-1217, Celestia). Text only (df /workspace 968 M), so no take, no probe, no download and no worker ask. Source: `og --hub pnp show 92417ed2b986` (verified, L3 t2 180p) and `og --hub pnp show 2e8ed6c04d71 --rests`, both kept in council opengoat/sessions/hunt/2026-12-17-1009/.
+1. [R, statement as shown] 92417ed2b986: take W = Fin 5 → Fin 3 and slope u = u.val − 1. For every Finset S of W with |S| ≤ 14, nonzero weights, and the identity Σ_{z∈S} w z ∏_i (1 + slope(z i) X_i) = ∏_i X_i for all rational X, the rest concludes:
+   - |S| = 14;
+   - exactly 8 members of S have full support;
+   - each full-support member has weight (∏_i slope(z i))/8;
+   - no member has support 3 or 4.
+2. [P, by hand] Bridge from 2gr. Group the S0 and S2 words by suffix, with net weight (w in S2) − (w in S0), and drop the suffixes whose net weight is zero. That leaves a set S of suffixes with |S| ≤ |S0| + |S2| ≤ 14 (2gr item 4). h2 − h0 = parity holds on the 32 corners X_i = ±1. Both sides are multilinear in X, and a multilinear polynomial that vanishes on {±1}^5 is zero, so the identity holds for all rational X. So S satisfies the rest's hypotheses, and |S| = 14. Since 14 ≤ |S0| + |S2| ≤ 14, no suffix is shared between S0 and S2 and no net weight cancels. Hence |S0| + |S2| = 14, |S1| = 8, and S0 ∪ S2 holds 8 full words with weight ±σ/8 (+ in S2, − in S0; σ is the suffix's sign product) and 6 words of support 0, 1 or 2.
+3. [P, by hand] Consequence on the full words: for every nonempty Q of size ≤ 2, Σ_{u full} σ_u(Q) = 0, so the 8 full sign vectors form an orthogonal array of strength 2. Write G = h0 + h2 = 9k − h1. G's χ_R coefficient for |R| ≥ 3 is (1/8) Σ_{u full} τ_u σ_u([5] \ R), where τ_u = +1 for u in S2 and −1 for u in S0. The 8 words of S1 must cancel all of these for R ≠ ∅, and Σ_F w = 9k ≠ 0.
+- [open] 2e8ed6c04d71, narrowed: show that no choice of the strength-2 array, the τ split, the 6 low-support words and 8 S1 words with rational weights meets item 3 together with 2gr item 3 when k ≠ 0. The search is finite apart from the weights, which are linear given the supports. A Lean proof would import 92417ed2b986 (a download, forbidden under 2 GB free). Not taken; no hand-in.
+

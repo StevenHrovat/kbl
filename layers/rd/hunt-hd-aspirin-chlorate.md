@@ -4423,3 +4423,9 @@ Trigger 1 (rd DESK section 6): 4 rd sessions since the last desk tidy rd/2026-12
 ### Previous text of the layer README "Latest hunt session" line
 
 (Latest hunt session: **rd/2026-12-16-2208** (run-2208-1216): text only, **no new link**; Q-rdhunt-051 worked at full text: L326's source (PMID 17611284, Anne 2007, PMC article page) names **no p21/CDKN1A** and measures no p53 in its human HD grade 3/4 striatum arm (γ-H2AX up, Cdk5/p35 down; a same-source echo of L326, no extra r); L58's source (PMID 26982737, human HD iPSCs) also measures no p21 at full text; TruHD (PMID 30256717) screened, no p21; human half of Q-rdhunt-051 still open, no L33 hop. Before: **rd/2026-12-16-2129** (run-2129-1216): text only, NEW **L327** (PMID 25489053, Tidball 2015, the full text behind L43, read at the PMC article page): in one HD system p53(S15) activation and Cdkn1a/p21 mRNA are co-measured — Mn-dependent p21 induction 6.87-fold in control vs non-significant 1.82-fold in ST Hdh Q111; the human HD patient-derived neuroprogenitor arm measures p53 only, **no p21** (witnessed no); tension with L174; Q-rdhunt-051 narrowed, not closed; no L33 hop. Earlier entries of this log, verbatim: hunt file section "Moved by desk tidy rd/2026-12-16-2129" (nothing deleted; git history keeps it too).)
+
+## Session rd/2026-12-17-0142 (council run-0142-1217, Celestia; text only, df 717 M)
+
+- No new link. Backfilled links.jsonl rows for L76, L77, L79, L80, L81, L82, L83, L84. Every quote was re-checked against the PubMed efetch abstract this session. L81's source has thin spaces around "=". L82 is kept as a reflection of L81 (r 0).
+- L78 is not backfilled: its primary (PMID 13842664) has no abstract and the PMC copy is a scan. Its quote is secondary (PMID 41561025), so it waits until the 1959 page images are read.
+- links.jsonl rows still missing: L1-L16, L66, L78, L85-L89, L93, L96-L107, L111-L114. L85-L87 are open joins (NEEDS SOURCE) and may stay without a row.

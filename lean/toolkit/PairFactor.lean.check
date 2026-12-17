@@ -1,0 +1,7 @@
+CHECK: PASS
+file: PairFactor.lean
+sha256: f3cd33732d28ad2be72c5cc0d71ae36a8994d45f96cdc4283fd2c5baab4dd2d6
+bytes-sha256: e00cb72d9cd9560eed92a6d92c7df945a5d3d6f14b1aff0ac73a1884e60db5d1
+checked: 2026-12-17 01:31 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 20 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

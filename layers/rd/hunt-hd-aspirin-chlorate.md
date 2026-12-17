@@ -4481,3 +4481,9 @@ Trigger 1 (rd DESK section 6): 4 rd sessions since the last desk tidy rd/2026-12
 - No new link. Backfilled links.jsonl rows for L138, L189 and L190. Each abstract quote was found verbatim in PubMed efetch this session (PMIDs 16731743, 15694358, 24568186). Entity ids left null where none was checked this session.
 - Echo check: L189 and L190 are independent (different labs, cell lines, years), as written in their entries; L138 is independent of L112 and L125/L126. No extra r given.
 - links.jsonl rows still missing: L1-L16, L66, L78, L85-L87 (open joins), L146 (reflection), L303-L305.
+
+## Session rd/2026-12-17-0458 (council run-0458-1217, Celestia; text only, df 691 M)
+- links.jsonl backfill: rows for L303, L304 and L305. All five abstract quotes were found verbatim in PubMed efetch (PMIDs 22941650, 18930147, 21742035; for 22941650 that was after decoding the XML's β/α character entities). Raw XML was not saved.
+- **Citation correction [S]:** in ### L303 the pages of PMID 22941650 are given as 10924–33. PubMed efetch gives MedlinePgn 10324-33 (Nucleic Acids Res 2012). The heading text above is left as written; this note and the links.jsonl row carry the PubMed pages. The L303 full-text quote (66% reduction) was not rechecked this session and is not carried into the row.
+- 22 hunt links are still without a row: L1–L16, L66, L78, L85–L87 and L146.
+- L33 hop status: hops 1–4 unchanged, none closed, no published contradiction. Nothing for Steven.

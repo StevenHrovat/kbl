@@ -2890,3 +2890,12 @@ Read from og show (15:0x CET, session folder pnp/2026-12-17-1504). No takes. All
 3. e6c768c72051 (piece 1 of 2, depth 6, parent 302f38dca3a8): m = 2, n = 2. 902353233f9a (piece 2 of 2, depth 7, parent 9aa0bd834404): m = 2, n ≠ 2. Not mapped further. [open]
 4. 807913dbfa23 (piece 3 of 3, depth 8, parent 18d00f6173ea): a statement over a literal number table (let table : List ℕ := […]); its FEEDS line says it decides og-3f76527aceb7. Not mapped further. [open]
 Created with AI assistance (pnp/2026-12-17-1504, council run-1505-1217, Celestia).
+
+### 2hf. The 2hc product cover is not enough: 31-sets with no pair cover (hunt/2026-12-17-1514) [P/R]
+Follows 2hc item 2(d) for the cc3f9fec76c7 pair (ad3a477d7dbe, 8abe9f7ba95a). Setting as there: points t ∈ [8]^5 (X = Fin 3 → ZMod 2 written as 0..7), T of 31 distinct points.
+1. [P] A product distribution p = ⊗ π_i has E_p[M t] = 0 for all t ∈ T exactly when T has a pair cover (a pair {α_i, β_i} per coordinate i such that each t ∈ T has t_i in its pair for some i). One direction is 2hc(c). For the other: E_p[M t] = ∏_i (1 − 2·π_i(t_i)) vanishes only if π_i(t_i) = 1/2 for some i; at most two values per coordinate can carry mass 1/2, and enlarging a coordinate's set of half-mass values to a pair only covers more points.
+2. [R] Bad sets exist. A local search (C, minimising the number of covering pair choices; source and the sets kept in council opengoat/sessions/hunt/2026-12-17-1514) found 31-sets with no pair cover from 4 of 4 seeds. Re-checked independently in numpy by full search over all 28^5 pair choices. One of them (seed 1):
+   36131 42615 23274 64140 30756 26377 16625 74052 53575 12033 56500 53416 00670 35511 43013 72331 70424 03327 55403 47266 22225 11664 04506 71703 01751 15307 67112 57430 06032 07543 41462
+   Seed 1 and seed 2 sets both have 0 adjacent pairs (no two points agree off one coordinate). So on the piece whose hypothesis is "no adjacent pair", 2hc(c) does not settle every case.
+3. [open] With an adjacent pair: 120 random one-point edits of the two bad sets that create an adjacent pair all became coverable; no bad adjacent set found yet. Still open: the general case by non-product (mixture) probability vectors or the exact LP named in 2hc(d), and whether a bad set with an adjacent pair exists.
+Created with AI assistance (hunt/2026-12-17-1514, Celestia).

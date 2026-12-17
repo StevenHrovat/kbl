@@ -4476,3 +4476,8 @@ Trigger 1 (rd DESK section 6): 4 rd sessions since the last desk tidy rd/2026-12
 
 (54 remain (L1–L16, L66, L70–L89, L93, L96–L107, L111–L114))
 
+## Session rd/2026-12-17-0426 (council run-0426-1217, Celestia; text only, df 695 M)
+
+- No new link. Backfilled links.jsonl rows for L138, L189 and L190. Each abstract quote was found verbatim in PubMed efetch this session (PMIDs 16731743, 15694358, 24568186). Entity ids left null where none was checked this session.
+- Echo check: L189 and L190 are independent (different labs, cell lines, years), as written in their entries; L138 is independent of L112 and L125/L126. No extra r given.
+- links.jsonl rows still missing: L1-L16, L66, L78, L85-L87 (open joins), L146 (reflection), L303-L305.

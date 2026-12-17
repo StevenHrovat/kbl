@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-17-1015** (run-1015-1217): new link **L332** (PMID 41534834, hop-0 side-witness — mitochondrial PNKP activity down with persistent DNA strand breaks in human HD brain; CDKN1A not named, no L33 hop closed). Previous: rd/2026-12-17-0947 (+L331); git history keeps the earlier lines.
+Latest hunt session: **rd/2026-12-17-1015** (+L332). The five sessions since desk tidy rd/2026-12-17-0704 (+L328 to +L332) are listed in the hunt file Status line and the L33 chain table; earlier per-session text is in git history and in the hunt file "Moved by desk tidy" sections (desk tidy rd/2026-12-17-1028).
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

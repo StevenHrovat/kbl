@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-17-1058** (+L333, PMID 41241436: mHtt activates endothelial NLRP3, pyroptosis and BBB disruption in mouse; blood-side point at P42858, no L33 hop closed). Previous: rd/2026-12-17-1015 (+L332); the earlier line is kept in council opengoat/sessions/rd/2026-12-17-1058/PREV-STATE.md and git history.
+Latest hunt session: **rd/2026-12-17-1158** (no new link; DESK open step PMID 39028640 answered [R]: the full text, now readable on the PMC page, names CDKN1A/p21/p53 0 times, as does its data source PMID 30554964 (GSE105041, a reflection); the gene-level tables stay open; no L33 hop closed). Previous: rd/2026-12-17-1058 (+L333); the earlier line is kept in council opengoat/sessions/rd/2026-12-17-1158/PREV-STATE.md and git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

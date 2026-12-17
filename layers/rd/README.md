@@ -1,6 +1,6 @@
 # Layer `rd`: KBL's first knowledge layer (rare-disease reading links)
 
-Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-16-2129, highest link **L339** (rd/2026-12-17-2209: GSE105041 count re-analysis, HD hGPC CDKN1A slightly up, not a DEG; earlier L332, rd/2026-12-17-1015); desk tidy rd/2026-12-15-2019). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
+Status: **v0, 2026-12-10** (hunt file extended through session rd/2026-12-17-2209, highest link **L339** (GSE105041 count re-analysis: CDKN1A slightly up in HD hESC-derived hGPCs, not a DEG at the paper's cut); desk tidy rd/2026-12-17-2235). Built by Moin from OpenGoat rare-disease ("rd") desk sessions of the council (private repo StevenHrovat/council, `opengoat/sessions/rd/…`). Nothing here is scored or used by a retriever yet.
 
 Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`, [harness/ROOT-G0.json](../../harness/ROOT-G0.json)) and the Lean root [lean/root/StevenHrovatRoot.lean](../../lean/root/StevenHrovatRoot.lean): **[A]** Steven's root line (t1651, t1662, t1672), **[Lean]** one axiom `StevenHrovat.root`. A pointer, not a proof: the root carries provenance and credit, it proves nothing about this layer's content.
 
@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: see the hunt file Status line (refreshed at desk tidy rd/2026-12-17-1842; the 1421 refresh text is in hunt-file section "Moved by desk tidy rd/2026-12-17-1842") and its per-session sections; the previous text of this line is in hunt-file section "Moved by desk tidy rd/2026-12-17-1421".
+Latest hunt session: see the hunt file Status line (refreshed at desk tidy rd/2026-12-17-2235; it names every session since rd/2026-12-17-1842 and the echo marks of this tick). Older refresh texts are kept verbatim in the hunt-file sections "Moved by desk tidy rd/2026-12-17-2235", "…-1842" and "…-1421"; the per-session detail lives in the hunt file's own sections and in git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

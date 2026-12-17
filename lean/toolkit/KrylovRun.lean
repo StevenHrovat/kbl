@@ -21,6 +21,14 @@ Need line (README 2fe, status): "Lean route open (would need a Krylov stabilizat
 
 This is a tool, not a proof of any row: the open content (dropping below `3 m n` while keeping
 two distinct `false` letters) is untouched.
+
+Added hunt/2026-12-17-0341 (council run-0340-1217, Celestia, with AI assistance; README 2gc):
+4. `run_bound_min`: the same run bound from the plain minimality form
+   `S a = S w → R i a ≠ 0 → w.length ≤ a.length`.
+5. `twin_2692489cf5f3_e2ed8e39c85a`: the og show statements of rows 2692489cf5f3 and
+   e2ed8e39c85a, copied verbatim as `Prop`s, are equivalent. e2ed8e39c85a's extra run hypothesis
+   (every `true` run `d h` of `w` has `h.length < m*n`) is redundant by `run_bound_min`. Neither row
+   is proved: the cutoff `3 m n` stays open (README 2fz).
 -/
 
 namespace KrylovRun
@@ -392,9 +400,147 @@ theorem df64bfe00549_length_redundant :
   rw [hS4'] at key
   exact key
 
+section twin
+variable {K : Type*} [Field K] {V W' : Type*} [AddCommGroup V] [Module K V]
+  [AddCommGroup W'] [Module K W'] {ι : Type*} [FiniteDimensional K V] [FiniteDimensional K W']
+
+/-- Run bound from the plain minimality form `S a = S w → R i a ≠ 0 → w.length ≤ a.length`
+(the form row e2ed8e39c85a uses, README 2gc): no `true` run of `w` has `dim V * dim W'` or more
+letters. Added hunt/2026-12-17-0341 (Celestia), with AI assistance. -/
+theorem run_bound_min (A : ι × Bool → V →ₗ[K] V) (B : ι × Bool → W' →ₗ[K] W') (x : V)
+    (y : W') (C : ι → V →ₗ[K] W' →ₗ[K] K)
+    (hB : ∀ (i j : ι) (t : W'), B (i, true) (B (j, true) t) = B (j, true) (B (i, true) t))
+    (hpos : 0 < finrank K V * finrank K W')
+    (pre : ι → List (ι × Bool)) (i : ι) (w : List (ι × Bool))
+    (hR : C i ((pre i ++ w).foldl (fun t a => A a t) x)
+      ((pre i ++ w).reverse.foldl (fun t a => B a t) y) ≠ 0)
+    (hmin : ∀ a, S a = S w → C i ((pre i ++ a).foldl (fun t a => A a t) x)
+      ((pre i ++ a).reverse.foldl (fun t a => B a t) y) ≠ 0 → w.length ≤ a.length) :
+    ∀ (p s : List (ι × Bool)) (r : List ι), w = p ++ r.map (fun k => (k, true)) ++ s →
+      r.length < finrank K V * finrank K W' := by
+  intro p s r hw
+  by_contra hge
+  push Not at hge
+  apply hR
+  have key := run_vanish A B x y (C i) hB (pre i ++ p) s ?_ r
+  · simpa [hw, List.append_assoc] using key
+  · intro a ha
+    by_contra hne
+    have hSa : S (p ++ a.map (fun k => (k, true)) ++ s) = S w := by
+      rw [hw, S_append, S_append, S_append, S_append, S_run, S_run]
+    have hle := hmin (p ++ a.map (fun k => (k, true)) ++ s) hSa
+      (by simpa [List.append_assoc] using hne)
+    have hwl : w.length = p.length + r.length + s.length := by
+      rw [hw]; simp only [List.length_append, List.length_map]
+    have hal : (p ++ a.map (fun k => (k, true)) ++ s).length = p.length + a.length + s.length := by
+      simp only [List.length_append, List.length_map]
+    rw [hwl, hal] at hle
+    have hN : finrank K V * finrank K W' ≤ r.length := hge
+    have ha' : a.length ≤ finrank K V * finrank K W' - 1 := ha
+    omega
+
+end twin
+
+/-- Row 2692489cf5f3, its statement as og show printed it (pnp/2026-12-17-0219), verbatim. -/
+def row2692489cf5f3 : Prop :=
+∀ m n : ℕ, ¬ (m = 2) → 2 ≤ m → m ≤ 3 → 2 ≤ n →
+∀ (K : Type) [Field K],
+  let V := Fin m → K
+  let W := Fin n → K
+  let I := Fin 3
+  let L := I × Bool
+  ∀ (A : L → Module.End K V) (B : L → Module.End K W) (x : V) (y : W)
+      (C : I → V →ₗ[K] W →ₗ[K] K) (f : I → V →ₗ[K] K) (u : I → V)
+      (g : I → W →ₗ[K] K) (v : W),
+    let F := fun (i : I) (w : List L) =>
+      C i (w.foldl (fun t a => A a t) x) (w.reverse.foldl (fun t a => B a t) y)
+    let d := fun z : List I => z.map fun i => (i,true)
+    (∀ i t, A (i,true) t = A (i,false) t + f i t • u i) →
+    (∀ i t, B (i,true) t = B (i,false) t + g i t • v) →
+    (∀ (i j : I) (t : V), A (i,true) (A (j,true) t) = A (j,true) (A (i,true) t)) →
+    (∀ (i j : I) (t : W), B (i,true) (B (j,true) t) = B (j,true) (B (i,true) t)) →
+∀ z : List I, z.length ≤ m+n-2 →
+  let P := fun t : V => (d z).foldl (fun b a => A a b) t
+  let Q := fun t : W => (d z).reverse.foldl (fun b a => B a b) t
+  (∀ i : I, ∀ t : V, ∃ b : V, P (A (i,true) (P b)) = P t) →
+  (∀ i : I, ∀ t : W, ∃ b : W, Q (B (i,true) (Q b)) = Q t) →
+  (∀ i : I, F i (d z ++ (i,false) :: d z) ≠ 0) →
+  let R := fun i w => F i (d z ++ (i,false) :: w)
+  let S := fun w : List L => w.filterMap fun a => if a.2 then none else some a.1
+  ∀ (i : I) (w : List L), (∃ j ∈ S w, i ≠ j) → (S w).length = 3 →
+  3*m*n ≤ z.length+1+w.length → w.length < (3 + 1)*(m*n) → R i w ≠ 0 →
+  (∀ t a, (∃ j ∈ S a, t ≠ j) →
+    ((S a).length < 3 ∨ t = i ∧ S a = S w ∧ a.length < w.length) → R t a = 0) →
+  (z.length = 0) → ∃ (i j : I) (w : List L), w.length < 3*m*n ∧ i ≠ j ∧ (i,false) ∈ w ∧ (j,false) ∈ w ∧ F i w ≠ 0
+
+/-- Row e2ed8e39c85a, its statement as og show printed it (hunt/2026-12-17-0341), verbatim. -/
+def rowe2ed8e39c85a : Prop :=
+∀ m n : ℕ, ¬ (m = 2) → 2 ≤ m → m ≤ 3 → 2 ≤ n →
+∀ (K : Type) [Field K],
+  let V := Fin m → K
+  let W := Fin n → K
+  let I := Fin 3
+  let L := I × Bool
+  ∀ (A : L → Module.End K V) (B : L → Module.End K W) (x : V) (y : W)
+      (C : I → V →ₗ[K] W →ₗ[K] K) (f : I → V →ₗ[K] K) (u : I → V)
+      (g : I → W →ₗ[K] K) (v : W),
+    let F := fun (i : I) (w : List L) =>
+      C i (w.foldl (fun t a => A a t) x) (w.reverse.foldl (fun t a => B a t) y)
+    let d := fun z : List I => z.map fun i => (i,true)
+    (∀ i t, A (i,true) t = A (i,false) t + f i t • u i) →
+    (∀ i t, B (i,true) t = B (i,false) t + g i t • v) →
+    (∀ (i j : I) (t : V), A (i,true) (A (j,true) t) = A (j,true) (A (i,true) t)) →
+    (∀ (i j : I) (t : W), B (i,true) (B (j,true) t) = B (j,true) (B (i,true) t)) →
+∀ z : List I, z.length ≤ m+n-2 →
+  let P := fun t : V => (d z).foldl (fun b a => A a b) t
+  let Q := fun t : W => (d z).reverse.foldl (fun b a => B a b) t
+  (∀ i : I, ∀ t : V, ∃ b : V, P (A (i,true) (P b)) = P t) →
+  (∀ i : I, ∀ t : W, ∃ b : W, Q (B (i,true) (Q b)) = Q t) →
+  (∀ i : I, F i (d z ++ (i,false) :: d z) ≠ 0) →
+  let R := fun i w => F i (d z ++ (i,false) :: w)
+  let S := fun w : List L => w.filterMap fun a => if a.2 then none else some a.1
+  ∀ (i : I) (w : List L), (∃ j ∈ S w, i ≠ j) → (S w).length = 3 →
+  3*m*n ≤ z.length+1+w.length → w.length < (3 + 1)*(m*n) → R i w ≠ 0 →
+  (∀ t a, (∃ j ∈ S a, t ≠ j) →
+    ((S a).length < 3) → R t a = 0) →
+  (z.length = 0) → (∀ a : List L, S a = S w → R i a ≠ 0 → w.length ≤ a.length) → (∀ (a b : List L) (h : List I), w = a ++ d h ++ b → h.length < m*n) → ∃ (i j : I) (w : List L), w.length < 3*m*n ∧ i ≠ j ∧ (i,false) ∈ w ∧ (j,false) ∈ w ∧ F i w ≠ 0
+
+/-- The two rows are the same task: a proof of either gives the other. The direction
+e2ed8e39c85a → 2692489cf5f3 needs `run_bound_min` (the run hypothesis of e2ed8e39c85a is
+redundant). Not a proof of either row. -/
+theorem twin_2692489cf5f3_e2ed8e39c85a : row2692489cf5f3 ↔ rowe2ed8e39c85a := by
+  constructor
+  · intro h m n a1 a2 a3 a4 K _ V W I L A B x y C f u g v F d h1 h2 h3 h4 z hz P Q hP hQ h6 R S
+      i w hS hS3 hlo hhi hR hmin hz0 hminE _
+    exact h m n a1 a2 a3 a4 K A B x y C f u g v h1 h2 h3 h4 z hz hP hQ h6 i w hS hS3 hlo hhi hR
+      (fun t a ha hor => by
+        rcases hor with h3' | ⟨rfl, hSa, hlt⟩
+        · exact hmin t a ha h3'
+        · by_contra hne
+          have := hminE a hSa hne
+          omega) hz0
+  · intro h m n a1 a2 a3 a4 K _ V W I L A B x y C f u g v F d h1 h2 h3 h4 z hz P Q hP hQ h6 R S
+      i w hS hS3 hlo hhi hR hmin hz0
+    have hminE : ∀ a : List L, S a = S w → R i a ≠ 0 → w.length ≤ a.length := by
+      intro a hSa hne
+      by_contra hlt
+      push Not at hlt
+      exact hne (hmin i a (hSa ▸ hS) (Or.inr ⟨rfl, hSa, hlt⟩))
+    have hpos : 0 < finrank K (Fin m → K) * finrank K (Fin n → K) := by
+      rw [Module.finrank_fin_fun, Module.finrank_fin_fun]; exact Nat.mul_pos (by omega) (by omega)
+    have hrun := run_bound_min (K := K) A B x y C h4 hpos (fun t => d z ++ [(t, false)]) i w
+      (by simpa [R, F, List.append_assoc] using hR)
+      (fun a hSa hne => hminE a hSa (by simpa [R, F, List.append_assoc] using hne))
+    rw [Module.finrank_fin_fun, Module.finrank_fin_fun] at hrun
+    exact h m n a1 a2 a3 a4 K A B x y C f u g v h1 h2 h3 h4 z hz hP hQ h6 i w hS hS3 hlo hhi hR
+      (fun t a ha h3' => hmin t a ha (Or.inl h3')) hz0 hminE
+      (fun a b hh hw => hrun a b hh hw)
+
 end KrylovRun
 
 #print axioms KrylovRun.act_mem_W_pred
 #print axioms KrylovRun.run_vanish
 #print axioms KrylovRun.row_length_bound_fin
 #print axioms KrylovRun.df64bfe00549_length_redundant
+#print axioms KrylovRun.run_bound_min
+#print axioms KrylovRun.twin_2692489cf5f3_e2ed8e39c85a

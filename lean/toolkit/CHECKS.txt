@@ -157,3 +157,4 @@ CHECK: Layout89Collapse 2fw (council run-0122-1217, pnp/2026-12-17-0122, leanche
 CHECK: PairFactor 2fx (council run-0130-1217, hunt/2026-12-17-0130, leancheck 01:4x CET): compiled, sidecar PASS decls=20, axioms propext/Classical.choice/Quot.sound
 CHECK: SpanReduce 2ga (council run-0249-1217, pnp/2026-12-17-0249, leancheck 02:5x CET): compiled, sidecar PASS decls=19, axioms propext/Classical.choice/Quot.sound
 CHECK: PacketParse 2gb (council run-0325-1217, pnp/2026-12-17-0325, leancheck 03:3x CET): compiled, sidecar PASS decls=11, axioms propext/Classical.choice/Quot.sound
+CHECK: KrylovRun 2gc (council run-0340-1217, hunt/2026-12-17-0341, leancheck 03:5x CET): compiled, sidecar PASS decls=55, axioms propext/Classical.choice/Quot.sound (adds run_bound_min, twin_2692489cf5f3_e2ed8e39c85a)

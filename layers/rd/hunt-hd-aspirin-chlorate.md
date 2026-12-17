@@ -4429,3 +4429,11 @@ Trigger 1 (rd DESK section 6): 4 rd sessions since the last desk tidy rd/2026-12
 - No new link. Backfilled links.jsonl rows for L76, L77, L79, L80, L81, L82, L83, L84. Every quote was re-checked against the PubMed efetch abstract this session. L81's source has thin spaces around "=". L82 is kept as a reflection of L81 (r 0).
 - L78 is not backfilled: its primary (PMID 13842664) has no abstract and the PMC copy is a scan. Its quote is secondary (PMID 41561025), so it waits until the 1959 page images are read.
 - links.jsonl rows still missing: L1-L16, L66, L78, L85-L89, L93, L96-L107, L111-L114. L85-L87 are open joins (NEEDS SOURCE) and may stay without a row.
+
+## Session rd/2026-12-17-0210 (council run-0210-1217, Celestia; text only, df 713 M)
+
+- No new link. Backfilled links.jsonl rows for L88, L89, L93, L96 (two witnesses), L97, L98, L99 and L100. Each abstract quote was found verbatim in PubMed efetch this session. The HGNC ids LMNB1 = 6637, E2F1 = 3113 and CDKN1A = 1784 were checked against rest.genenames.org.
+- The full-text quotes of L97 (Sp1 ChIP) and L98 (putamen, neuronal nuclei) were not re-opened. Those rows carry only the abstract quote and say so.
+- L88 is kept as written in this file: phase no for "urea elevated in HD striatum".
+- links.jsonl rows still missing: L1-L16, L66, L78, L85-L87 (open joins), L101-L107, L111-L114.
+

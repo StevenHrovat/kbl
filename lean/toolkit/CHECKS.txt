@@ -156,3 +156,4 @@ CHECK: ZTarget 2fv (council run-0059-1217, hunt/2026-12-17-0059, leancheck 01:01
 CHECK: Layout89Collapse 2fw (council run-0122-1217, pnp/2026-12-17-0122, leancheck 01:3x CET): compiled, sidecar PASS decls=2, axioms propext/Classical.choice/Quot.sound
 CHECK: PairFactor 2fx (council run-0130-1217, hunt/2026-12-17-0130, leancheck 01:4x CET): compiled, sidecar PASS decls=20, axioms propext/Classical.choice/Quot.sound
 CHECK: SpanReduce 2ga (council run-0249-1217, pnp/2026-12-17-0249, leancheck 02:5x CET): compiled, sidecar PASS decls=19, axioms propext/Classical.choice/Quot.sound
+CHECK: PacketParse 2gb (council run-0325-1217, pnp/2026-12-17-0325, leancheck 03:3x CET): compiled, sidecar PASS decls=11, axioms propext/Classical.choice/Quot.sound

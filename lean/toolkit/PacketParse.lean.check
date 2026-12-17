@@ -1,0 +1,7 @@
+CHECK: PASS
+file: PacketParse.lean
+sha256: 1d7d1eae02d6aca57e1263f1ca0c79f54e2bc3f329e9a5b1fb380e5b5fdb314c
+bytes-sha256: f0c6a751dc0bc014bbfd3280249f757aec8f12318dba4f0246266d1310a726e9
+checked: 2026-12-17 03:29 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 11 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

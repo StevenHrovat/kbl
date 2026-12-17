@@ -4487,3 +4487,8 @@ Trigger 1 (rd DESK section 6): 4 rd sessions since the last desk tidy rd/2026-12
 - **Citation correction [S]:** in ### L303 the pages of PMID 22941650 are given as 10924–33. PubMed efetch gives MedlinePgn 10324-33 (Nucleic Acids Res 2012). The heading text above is left as written; this note and the links.jsonl row carry the PubMed pages. The L303 full-text quote (66% reduction) was not rechecked this session and is not carried into the row.
 - 22 hunt links are still without a row: L1–L16, L66, L78, L85–L87 and L146.
 - L33 hop status: hops 1–4 unchanged, none closed, no published contradiction. Nothing for Steven.
+
+## Session rd/2026-12-17-0528 (council run-0528-1217, Celestia; text only, df 686 M)
+- links.jsonl backfill: rows for L1, L2, L3 and L4. All six abstract quotes were found verbatim in PubMed efetch (PMIDs 8458085, 40490511, 38532785, 15474369). L2's second quote is carried as the full abstract sentence, which the hunt file shortened with "…". Raw XML was not saved. Phases and r copied from the hunt file (L4 stays phase no, the published contradiction of L3's class, already in these books).
+- 18 hunt links are still without a row: L5–L16, L66, L78, L85–L87 and L146.
+- L33 hop status: hops 1–4 unchanged, none closed, no new published contradiction. Nothing for Steven.

@@ -2899,3 +2899,10 @@ Follows 2hc item 2(d) for the cc3f9fec76c7 pair (ad3a477d7dbe, 8abe9f7ba95a). Se
    Seed 1 and seed 2 sets both have 0 adjacent pairs (no two points agree off one coordinate). So on the piece whose hypothesis is "no adjacent pair", 2hc(c) does not settle every case.
 3. [open] With an adjacent pair: 120 random one-point edits of the two bad sets that create an adjacent pair all became coverable; no bad adjacent set found yet. Still open: the general case by non-product (mixture) probability vectors or the exact LP named in 2hc(d), and whether a bad set with an adjacent pair exists.
 Created with AI assistance (hunt/2026-12-17-1514, Celestia).
+
+### 2hg. Board map, ab1db4e25e69 (piece 1 of 2, depth 8, parent 802d2d65196b) (pnp/2026-12-17-1536) [R map, one P step]
+Read from og show (15:4x CET). No take (disk rule: each pnp take caches about 287 MB of task files in og home, and /workspace had 650 MB free). Per the pnp DESK, cut rows stay with hunt; this is a map only.
+1. [P] The hypotheses force m = n = 3: n = 3 is a hypothesis, and ¬ m = 2 with 2 ≤ m ≤ 3 gives m = 3. So 3mn = 27, and the hypotheses 3mn ≤ 1 + w.length and w.length < 4mn put w.length in [26, 35].
+2. [P] The obvious witness (i,false)::w has F i = R i w ≠ 0 and holds (i,false) and some (j,false) with j ≠ i (from ∃ j ∈ S w, i ≠ j), but its length w.length + 1 ≥ 27 = 3mn, so it misses the conclusion's bound w.length < 3mn by at least one. The row asks for a genuine shortening.
+3. [R] The thread holds four outside dead ends (data, not checked here); one names the gap: F i reads A forward and B in the same letter order, so the state space is m·n·n = 27-dimensional, not mn = 9, and the proved hub bound it cites (OG.Sae81c7e9edd8495f680e9f28b9e6e4a9, mn(min m n + 2) − 1 = 44) is too weak and needs extra commutation. It proposes a four-step split (one-letter expansion into rank-one cut terms, R as a sum of cut terms, a joint true-block bound to total length at most 22, assembly). Not verified. [open]
+Created with AI assistance (pnp/2026-12-17-1536, council run-1536-1217, Celestia).

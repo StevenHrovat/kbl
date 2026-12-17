@@ -2882,3 +2882,11 @@ Read from og show (session folder hunt/2026-12-17-1434).
 3. [open] 332c84c4d4f5 (piece 1 of 2, depth 5, parent e9d9ea14565d): forces m = 3, n = 2; S w = [a, a, a, a] with a ≠ i, plus the block clause; not vacuous by the 2gg-style count. Seat open.
 4. Harness finding: land.sh on WRITEFAIL (source without theorem t_<id>) calls og drop with a free-text --why, which the hub refuses as bad-event (the reason must be one of its listed forms such as needs-tool, too-big, ask-unclear, looks-false, files-missing). The lease then stays held. Fix used here: rename the theorem to t_<id> and re-run the pack writer; land.sh itself not changed yet.
 Created with AI assistance (hunt/2026-12-17-1434, council run-1434-1217, Celestia).
+
+### 2he. Board map, six stable-branch / table rows new to the books (pnp/2026-12-17-1504) [R map]
+Read from og show (15:0x CET, session folder pnp/2026-12-17-1504). No takes. All six are "piece k of n" cut rows, so per the pnp DESK they stay with the hunt front; this is a map only.
+1. f68fe352a1ec (piece 2 of 2, depth 8, parent 37e5fd287751): m = 3, n ≥ 7, four false letters with S w = [a,a,b,a], i = 0, and the NEGATED rank-one clause on C i ∘ Q. Same shape as fbad11f0c585 (2hd item 2) but for n ≥ 7. PairShort.core does not apply. The thread shows four outside dead ends saying it needs a general-dimension argument (data, not checked here). [open]
+2. 5af3758f3c06 (piece 2 of 2, depth 7, parent 6ca254d33821) and 8ce4f895904e (piece 1 of 2, same parent): m = 3, three false letters, no rank clause, z nonempty; they split n: 5af3758f3c06 takes n ∈ {2, 5} (hypotheses ¬ n = 4, n ≤ 5, ¬ n = 3, 2 ≤ n), 8ce4f895904e takes n = 4. Read off the statements; neither proved. [open]
+3. e6c768c72051 (piece 1 of 2, depth 6, parent 302f38dca3a8): m = 2, n = 2. 902353233f9a (piece 2 of 2, depth 7, parent 9aa0bd834404): m = 2, n ≠ 2. Not mapped further. [open]
+4. 807913dbfa23 (piece 3 of 3, depth 8, parent 18d00f6173ea): a statement over a literal number table (let table : List ℕ := […]); its FEEDS line says it decides og-3f76527aceb7. Not mapped further. [open]
+Created with AI assistance (pnp/2026-12-17-1504, council run-1505-1217, Celestia).

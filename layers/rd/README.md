@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-17-1015** (+L332). The five sessions since desk tidy rd/2026-12-17-0704 (+L328 to +L332) are listed in the hunt file Status line and the L33 chain table; earlier per-session text is in git history and in the hunt file "Moved by desk tidy" sections (desk tidy rd/2026-12-17-1028).
+Latest hunt session: **rd/2026-12-17-1058** (+L333, PMID 41241436: mHtt activates endothelial NLRP3, pyroptosis and BBB disruption in mouse; blood-side point at P42858, no L33 hop closed). Previous: rd/2026-12-17-1015 (+L332); the earlier line is kept in council opengoat/sessions/rd/2026-12-17-1058/PREV-STATE.md and git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

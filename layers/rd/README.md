@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: **rd/2026-12-17-1241** (no new link; human aspirin-vs-HD outcome study searched at full-text scope for the first time (Europe PMC body text, Enroll-HD ∧ aspirin/NSAID = 11; two read by bytes, both witnessed no; a supplement co-occurrence recorded as an echo-check false positive); L112 neural p21-stability re-search 7 + 3 hits, witnessed no, scoped; no L33 hop closed). Previous: rd/2026-12-17-1158 (no new link; PMID 39028640 main text names CDKN1A/p21/p53 0 times); the earlier line is kept in council opengoat/sessions/rd/2026-12-17-1241/PREV-STATE.md and git history.
+Latest hunt session: see the hunt file Status line (refreshed at desk tidy rd/2026-12-17-1421) and its per-session sections; the previous text of this line is in hunt-file section "Moved by desk tidy rd/2026-12-17-1421".
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

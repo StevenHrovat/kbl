@@ -158,3 +158,4 @@ CHECK: PairFactor 2fx (council run-0130-1217, hunt/2026-12-17-0130, leancheck 01
 CHECK: SpanReduce 2ga (council run-0249-1217, pnp/2026-12-17-0249, leancheck 02:5x CET): compiled, sidecar PASS decls=19, axioms propext/Classical.choice/Quot.sound
 CHECK: PacketParse 2gb (council run-0325-1217, pnp/2026-12-17-0325, leancheck 03:3x CET): compiled, sidecar PASS decls=11, axioms propext/Classical.choice/Quot.sound
 CHECK: KrylovRun 2gc (council run-0340-1217, hunt/2026-12-17-0341, leancheck 03:5x CET): compiled, sidecar PASS decls=55, axioms propext/Classical.choice/Quot.sound (adds run_bound_min, twin_2692489cf5f3_e2ed8e39c85a)
+CHECK: Hunt599755 2ge (council run-0417-1217, hunt/2026-12-17-0417, leancheck 04:2x CET): compiled, sidecar PASS decls=3, axioms propext/Classical.choice/Quot.sound (full proof of row 599755d7e2d5's verbatim statement)

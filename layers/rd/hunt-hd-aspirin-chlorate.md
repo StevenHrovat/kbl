@@ -4654,5 +4654,5 @@ Backfill of jsonl rows for hunt-file links that had none (open step from desk ti
 - Rows added (10): L9, L10, L12, L13, L14, L15, L16, L66, L78, L146 (ids rd-hunt-L<n>-…, backfill_of "### L<n>").
 - Quote checks: all verbatim. Two notes: L14, PubMed encodes α as &#x3b1; (same text). L78, the BioC text of PMC12812614 has the sentence verbatim up to "microorganisms" but drops the parenthetical citation "(Walser and Bodenlos, 1959)" (citations stripped in BioC); the row quotes only the verified span. L66, the full-text Fig. 6B/6C quote was also re-found in the PMC2586288 BioC text.
 - L146 is kept as phase undecided, r 0 (reflection, no extra r), matching the hunt file.
-- No row, by design: L85, L86, L87 are open readings with **NEEDS SOURCE: no source found**, so there is no source to back a row. A row scan after this session: links without a row = L11, L85, L86, L87.
+- No row, by design: L85, L86, L87 are open readings with **NEEDS SOURCE: no source found**, so there is no source to back a row. A row scan after this session: links without a row = L85, L86, L87 (a strict "### L<n>" scan also lists L11, but L11 is covered by the GEO re-analysis row whose scope resolves the Strand-2007 open step for L11).
 - No L33 hop closed; no new link. Created with AI assistance (rd/2026-12-17-1454, Celestia).

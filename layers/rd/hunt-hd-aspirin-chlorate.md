@@ -4437,3 +4437,10 @@ Trigger 1 (rd DESK section 6): 4 rd sessions since the last desk tidy rd/2026-12
 - L88 is kept as written in this file: phase no for "urea elevated in HD striatum".
 - links.jsonl rows still missing: L1-L16, L66, L78, L85-L87 (open joins), L101-L107, L111-L114.
 
+
+## Session rd/2026-12-17-0240 (council run-0240-1217, Celestia; text only, df 709 M)
+
+- No new link. Backfilled links.jsonl rows for L101, L102, L103, L104, L105, L106, L107 and L111. Each abstract quote was found verbatim in PubMed efetch this session (PMIDs 24364452, 39851443, 42696105, 36867535, 40026248, 15081595, 42449987, 22426400).
+- Full-text quotes: L102 re-checked in PMC11764106 (the source writes "3–13" with an en dash and "−0.7896" with a minus sign; this file has ASCII hyphens, words otherwise verbatim); L104 re-checked in PMC10128052. The L103 results-section quotes were not re-opened (PubMed elink gives no PMC record), so that row carries only the abstract quote and says so.
+- Echo check: L103 shares its author group with L33, so its row records it as a parallel path, not an independent join; L106 stays independent of L4 (different lab, drug, journal). No extra r given.
+- links.jsonl rows still missing: L1-L16, L66, L78, L85-L87 (open joins), L112-L114, L138, L146, L189, L190, L303-L305.

@@ -1,0 +1,7 @@
+CHECK: PASS
+file: OraclePBinOp.lean
+sha256: b5393127e6cc50fbb40e721118139de8772a1924464be09cc18927bd98d5d5d6
+bytes-sha256: 6d258ea1f3aa2acd258915092d86a07a3dc6bc747ee9f248b1ba7891ec76f16e
+checked: 2026-12-18 10:41 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 247 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 83 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

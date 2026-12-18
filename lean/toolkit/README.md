@@ -3083,3 +3083,13 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - Coefficient formula `K_eq`: `K R k x = ∑ a ∈ sph R k, χ_a x = ∑ j ≤ k, (-1)^j · C(wt x, j) · C(R - wt x, k - j)`, the binary Krawtchouk value, via `coeff_rhs` and binomial expansions `one_sub_X_pow`, `one_add_X_pow`.
 - **Hub note:** WIP started toward row `b56dfed124ac` (pure-Int Christoffel-Darboux MRRW1 binary code bound, L2 t0 r1 30p, defs none). The earlier `t3.lean` did not compile on re-check (unknown `Finset.prod_pow_eq_pow_card`, unfinished coefficient step); repaired and completed here. The full MRRW1 / Delsarte LP dual bound is NOT proved. `og show` 14:07 CET: `b56dfed124ac` held 1/1 full by another account; 0 door probes, 0 takes, 0 drops. Reusable for any binary Hamming scheme / Krawtchouk / Delsarte LP task.
 - Created with AI assistance.
+
+### 2ik. SignedHullSlices.lean — Signed width-k hull: k-closed coordinate slices, exact parity-bias slice decomposition (pnp/2026-12-18-1503, Celestia)
+- **[Lean]+PASS** (SignedHullSlices.lean.check, leancheck + lean-sidecar 2026-12-18 15:37 CET, decls=22, 0 warnings, standard axioms propext, Classical.choice, Quot.sound, 0 sorry, sha256 3e8eb21e, bytes-sha256 9632e737).
+- **What it proves (namespace SignedHullSlices, Cube n = Fin n → Bool):**
+  - KClosed k H: H is closed under agreement tests of size at most k (the hypothesis of pnp row 0a600078aa0f).
+  - bias_eq_even_sub_odd, natAbs_bias_eq: bias H = sum over x in H of (-1)^(wt x) equals even.card - odd.card, so |bias| is the hub's |even - odd|.
+  - slice_kClosed: for every coordinate i and bit b, the slice (slice i b H) of a k-closed H is again k-closed.
+  - bias_slice: exact decomposition bias H = bias (slice i false H) - bias (slice i true H) along any coordinate (via wt_ins, sgn_ins_false, sgn_ins_true).
+- **Not proved:** the bound |even - odd|^k ≤ 2^((k-1)·n) of 0a600078aa0f (hub thread notes: proved for k = 1, 2 and all n ≤ 2k, open for k ≥ 3, n > 2k), and the block-parity tightness construction (|bias|^k = 2^((k-1)·n) when k divides n): a draft of the latter was started in og-neon lean/pnp1503/ but did not compile within this session and is not included. Naive clause-branching induction is too loose (for w = k = 2, (2^w - 1)^k = 9 > 4 = 2^((k-1)·w)).
+- **Hub note:** 0 takes, 0 door probes, 0 drops on 0a600078aa0f this session. Created with AI assistance.

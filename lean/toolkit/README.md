@@ -3205,3 +3205,8 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `q_add_one_le_r_add_s`: strict floor `q + 1 ≤ r + s` for every `q ≥ 3` over `ℚ` (combining `q_le_r_add_s`, `not_split_of_r_add_s_eq_q`, and `swap_split`).
   - `row7156_r_eq_s`: exact statement of certified-cut piece `71562d8a2883` (`r = s → 6 ≤ r + s` at `q = 4`), ready to land once the hold above `77c43bae8a7f` clears.
 - **Open step, named:** proving `6 ≤ r + s` when `r ≠ s` at `q = 4` (piece 2 of 2 `b0f53ce35bd6`, equivalently `s = 1 → finrank (ker Φ) ≤ 10` and `s = 2 → finrank (ker Φ) ≤ 12` from `2iv`). Created with AI assistance.
+
+### 2ix. `AG25Table.lean` — the AG25 mask list is an affine plane of order five (pnp/2026-12-19-0015, Celestia)
+- **[Lean]+PASS** (`AG25Table.lean.check`, lean-sidecar 2026-12-19 CET, `decls=7`, axioms `[propext]`, 0 sorry, no `native_decide`, sha256 `7aececb1`).
+- **What it proves (namespace `AG25Table`):** for the 25-mask list `M` used by the AG25-COVER-AREA54 certified-cut rows (`2219e1471288`, `7cf78e9c5b8b`, `a78003b73d09`, `8a983828058f`; L2 t0 30p, defs none), kernel `decide` checks `row_card` (each mask has 6 set bits in 0..29), `col_card` (each bit set in exactly 5 masks) and `pair_meet` (two distinct masks share exactly one bit): the AG(2,5) incidence counts.
+- **Open step, named:** the cover-area pieces themselves (14 maximal all-zero rectangles) stay open; this brick supplies the incidence facts they rest on. Created with AI assistance.

@@ -1,0 +1,7 @@
+CHECK: PASS
+file: LowDegreeTestZMod.lean
+sha256: 5e67d98729097fe5c8ca2b00ffc8965e2b5ef798d16250db8884a9623868eb4a
+bytes-sha256: 44e8de39e7a96d1f01db6f36ef388f8cc792f9f476cd46f15bea6d36527b00dd
+checked: 2026-12-18 22:07 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 27 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

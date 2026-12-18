@@ -3160,3 +3160,12 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `not_split_zero_zero`: no split with `r = s = 0` when `1 ≤ q`.
 - **[open]** The `s ≤ r` half at `q = 4`; outside notes reduce it to no split with `(r, s) ∈ {(2,2), (3,2)}`. The `s ≤ 1` and `r ≤ 1` rests are not re-proved here. Nothing staged in `ready/`, nothing taken (0 door probes).
 - Created with AI assistance.
+
+### 2is. `LowDegreeTestZMod.lean` — D3 low-degree testing over `ZMod p` (Rubinfeld-Sudan 1996 / Friedl-Sudan 1995 / GLRSW 1991) (hunt/2026-12-18-2133, Celestia)
+- **[Lean]+PASS** (`LowDegreeTestZMod.lean.check`, lean-sidecar 2026-12-18 22:07 CET, `decls=27`, 0 warnings, standard axioms `propext`, `Classical.choice`, `Quot.sound`, 0 sorry, sha256 `5e67d987`, bytes-sha256 `44e8de39`).
+- **What it proves (namespace `LowDegreeTestZMod`, complete proof for pnp hub row `73cc683c30a7`, piece 2 of 2 of a certified cut depth 2, L2 t0 r1 30p, owner `library-4`, defs none):**
+  - `sum_lam_mul_eval`, `sum_lam_mul_pow_ne_zero`: Lagrange interpolation at `0` for degree `≤ d` univariate polynomials over `ZMod p`, and non-vanishing of `∑ j, lam j * (a j) ^ (d + 1)` via `W(X) = ∏ j, (X - a j)`.
+  - `mvPoly_eq_zero_of_eval_eq_zero`, `mvPoly_sum_eq_zero_of_eval_eq_zero`, `interpPoly`, `redExp`: reduced multivariate polynomial interpolation (`deg_{X_i} < p`) and uniqueness on `Fin n` and `Fin m ⊕ Fin m`.
+  - `univ_deg_le_of_sc`, `interpPoly_totalDegree_le`: univariate degree `≤ d` via `C(r, d + 1) ≢ 0 (mod p)` and multivariate `totalDegree ≤ d` extraction via reduced-in-`t` expansion of `P(x + t • h)`.
+  - `low_degree_test_zmod`: byte-for-byte statement match for pnp row `73cc683c30a7`. Plurality `g`, distance `p^m * #{x | f x ≠ g x} ≤ 2 * R`, pointwise 2-line collision GLRSW bound `p^m * #{h | sc f x h ≠ g x} ≤ 2 * (d + 1) * R`, 2D grid union bound for `sc g x h = g x` under `(2*(d+1)^2 + 3*(d+1)) * R < (p^m)^2`, and extraction of `P : MvPolynomial (Fin m) (ZMod p)` with `P.totalDegree ≤ d`.
+- **Hub note:** 1 take on `73cc683c30a7` after offline `leancheck` PASS; `og --hub pnp check 73cc683c30a7` PASS (fingerprint `7b4c2396`); `og --hub pnp submit 73cc683c30a7` HANDED IN (receipt `48ae3d64cfcd`, door seq 1, 21:04:31 UTC / 22:04:31 CET, queued); lease freed via `og drop` after hand-in so `HOLDING nothing`. 0 papercuts. Created with AI assistance.

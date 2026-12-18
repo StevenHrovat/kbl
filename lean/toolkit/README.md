@@ -3210,3 +3210,8 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
 - **[Lean]+PASS** (`AG25Table.lean.check`, lean-sidecar 2026-12-19 CET, `decls=7`, axioms `[propext]`, 0 sorry, no `native_decide`, sha256 `7aececb1`).
 - **What it proves (namespace `AG25Table`):** for the 25-mask list `M` used by the AG25-COVER-AREA54 certified-cut rows (`2219e1471288`, `7cf78e9c5b8b`, `a78003b73d09`, `8a983828058f`; L2 t0 30p, defs none), kernel `decide` checks `row_card` (each mask has 6 set bits in 0..29), `col_card` (each bit set in exactly 5 masks) and `pair_meet` (two distinct masks share exactly one bit): the AG(2,5) incidence counts.
 - **Open step, named:** the cover-area pieces themselves (14 maximal all-zero rectangles) stay open; this brick supplies the incidence facts they rest on. Created with AI assistance.
+
+### 2iy. `AG25Parallel.lean` — every line of the AG25 mask list has exactly four parallels (hunt/2026-12-19-0020, Celestia)
+- **[Lean]+PASS** (`AG25Parallel.lean.check`, lean-sidecar 2026-12-19 00:23 CET, `decls=5`, axioms `[propext]`, 0 sorry, no `native_decide`, sha256 `43211943`).
+- **What it proves (namespace `AG25Parallel`):** for the same 25-mask list `M` as `2ix`, kernel `decide` checks `parallel_count` (each of the 30 lines is disjoint from exactly 4 others: 6 parallel classes of 5) and `meet_or_parallel` (two distinct lines share at most one point). Serves the AG25-COVER-AREA54 cut pieces and B-case key rows (e.g. `8ea3c4770ad5`, key 33032 = B {3,8,15}: cols B has 15 columns, p = 4, so the 12-rectangle exclusion is the real open step).
+- **Open step, named:** the 12-rectangle completion exclusion per B key stays open. Created with AI assistance.

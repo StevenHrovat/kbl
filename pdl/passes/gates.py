@@ -1,0 +1,338 @@
+"""Form gates from PDL v0.4.1 section 4.4.
+
+The gate checks shape and provenance. It does not judge meaning, and it
+does not change a sign, a magnitude, or a PIQ. SAY, COUNT, ANSWER, and
+the GG envelope are the outer ring: they are recorded and then ignored
+by checks 1–6. Created with AI assistance.
+"""
+
+from __future__ import annotations
+
+from pdl.ir import add_finding
+from pdl.passes.ek_bind import embedding_for, term_status
+
+_GG = frozenset({"say", "count", "answer", "gg", "transition"})
+
+
+def gates(doc, ctx=None):
+    ctx = ctx or _Empty()
+    verbs = doc.meta.verbs or set()
+    for node in doc.walk():
+        if node.kind in _GG:
+            _mark_inert(node)
+            add_finding(
+                doc, "info", "gg-inert",
+                f"{node.kind.upper()} is GG-ring: it never changes a sign, "
+                "never collapses a PIQ, and is never a witness",
+                node,
+            )
+            # Check 7 keeps ANSWER out of checks 1–6. Check 8 still stamps it.
+            if node.kind == "answer":
+                _check_answer(doc, node)
+        elif node.kind == "link":
+            _check_link(doc, node, verbs, ctx)
+        elif node.kind == "piq":
+            _check_piq(doc, node)
+        elif node.kind == "searched":
+            add_finding(
+                doc, "info", "searched-absence",
+                "SEARCHED is scoped absence, not a sign and not a falsity",
+                node,
+            )
+        elif node.kind == "reading" and node.attrs.get("text_not_in_repo"):
+            node.meta.can_witness = False
+            add_finding(
+                doc, "info", "text-not-in-repo",
+                "TEXT_NOT_IN_REPO is a placeholder, never a witness",
+                node,
+            )
+        elif node.kind == "phase":
+            _check_phase(doc, node)
+        elif node.kind == "ek" and node.attrs.get("hash_open"):
+            add_finding(
+                doc, "open", "ek-hash-open",
+                f"EK {node.attrs.get('layer')} HASH {node.attrs.get('hash')}: "
+                "no hash until PDL open item 13e (hash granularity) is decided",
+                node,
+            )
+    _check_searched_not_falsity(doc)
+    return doc
+
+
+def _mark_inert(node):
+    node.meta.ring = "GG"
+    node.meta.can_change_sign = False
+    node.meta.can_collapse = False
+    node.meta.can_witness = False
+
+
+def _check_phase(doc, node):
+    sign = node.attrs.get("sign")
+    mag = node.attrs.get("magnitude")
+    if sign == "?":
+        return
+    if mag is None:
+        add_finding(doc, "error", "magnitude-bounds", "a signed phase needs a magnitude", node)
+        return
+    value = float(mag)
+    if value < 0 or value > 1:
+        add_finding(
+            doc, "error", "magnitude-bounds",
+            f"magnitude {mag} is outside [0, 1]",
+            node,
+        )
+    elif value == 0:
+        add_finding(
+            doc, "warning", "magnitude-zero",
+            "signed magnitude 0 is open (PDL question 9.14); the data writes '?'",
+            node,
+        )
+
+
+def _check_link(doc, node, verbs, ctx):
+    sign = node.attrs.get("sign")
+    mag = node.attrs.get("magnitude")
+    if sign in ("+", "-"):
+        if mag is None or not (0 <= float(mag) <= 1):
+            add_finding(
+                doc, "error", "magnitude-bounds",
+                f"{node.attrs.get('id')} magnitude {mag} is outside [0, 1]",
+                node,
+            )
+        elif float(mag) == 0:
+            add_finding(
+                doc, "warning", "magnitude-zero",
+                f"{node.attrs.get('id')} has a signed magnitude of 0",
+                node,
+            )
+    verb = node.attrs.get("verb")
+    if verb not in verbs:
+        add_finding(
+            doc, "error", "verb-undeclared",
+            f"{node.attrs.get('id')} uses {verb}, which is not a declared VERB",
+            node,
+        )
+    for endpoint in (node.attrs.get("subject"), node.attrs.get("object")):
+        status = term_status(doc, endpoint)
+        if status == "unresolved" and str(endpoint).startswith("ek:"):
+            severity = "error" if sign in ("+", "-") else "open"
+            add_finding(
+                doc, severity, "ek-unresolved",
+                f"{node.attrs.get('id')} endpoint {endpoint} is not in the layer Ek",
+                node,
+            )
+    witnesses = list(node.attrs.get("witnesses") or [])
+    for child in list(node.children) + list(node.insertions):
+        if child.kind in _GG:
+            add_finding(
+                doc, "error", "say-as-witness",
+                f"{child.kind.upper()} is attached to {node.attrs.get('id')} "
+                "but a GG-ring statement is never a witness",
+                node,
+            )
+    strong = [w for w in witnesses if w.get("tag") in ("P", "A")]
+    if sign in ("+", "-") and not strong:
+        add_finding(
+            doc, "error", "signed-needs-witness",
+            f"{node.attrs.get('id')} is signed and has no [P] or [A] witness; "
+            "[R] and [AI] alone can only make '?'",
+            node,
+        )
+    for witness in witnesses:
+        _check_witness(doc, node, witness, ctx)
+    echo = node.attrs.get("echo")
+    if echo and echo.get("form") == "reflection_of":
+        extra = echo.get("extra_r")
+        if extra is None or float(extra) != 0:
+            add_finding(
+                doc, "error", "echo-extra-r",
+                f"{node.attrs.get('id')} ECHO reflection_of requires EXTRA_R 0",
+                node,
+            )
+    _check_given(doc, node)
+
+
+def _check_witness(doc, link, witness, ctx):
+    tag = witness.get("tag")
+    kind = witness.get("kind")
+    source = witness.get("source")
+    text = witness.get("text")
+    if tag == "P" and not source:
+        add_finding(
+            doc,
+            "error" if kind == "source_quote" else "warning",
+            "p-source-required",
+            f"{link.attrs.get('id')} [P] {kind or 'witness'} has no source",
+            link,
+        )
+    if tag == "A" and (not source or not text):
+        add_finding(
+            doc, "error", "a-witness-source",
+            f"{link.attrs.get('id')} [A] witness needs a source and verbatim text",
+            link,
+        )
+    if text == "TEXT_NOT_IN_REPO":
+        add_finding(
+            doc, "error", "text-not-in-repo-witness",
+            "TEXT_NOT_IN_REPO is never a witness",
+            link,
+        )
+    span = witness.get("span_range")
+    corpus = getattr(ctx, "span_text", None) or {}
+    if span and source and source.get("form") == "commit":
+        key = (source.get("commit"), source.get("path"), tuple(span))
+        if key in corpus and corpus[key] != text:
+            add_finding(
+                doc, "error", "span-bytes",
+                f"{link.attrs.get('id')} witness span does not match the supplied text",
+                link,
+            )
+        elif key not in corpus:
+            add_finding(
+                doc, "info", "span-unchecked",
+                f"{link.attrs.get('id')} span @{span[0]}..{span[1]} was not byte-checked",
+                link,
+            )
+
+
+def _check_given(doc, node):
+    given = node.attrs.get("given")
+    if not given:
+        return
+    piq = doc.find_id(given)
+    if piq is None or piq.kind != "piq":
+        add_finding(
+            doc, "error", "given-missing",
+            f"{node.attrs.get('id')} is GIVEN {given}, which is not a PIQ in this document",
+            node,
+        )
+        node.meta.held = True
+        node.meta.voting_phase = "?"
+        return
+    released = _collapsed_positive(doc, piq)
+    if released:
+        node.meta.held = False
+        node.meta.voting_phase = node.attrs.get("sign")
+        add_finding(
+            doc, "info", "given-released",
+            f"{node.attrs.get('id')} is released with its written sign; "
+            f"{given} collapsed to +",
+            node,
+        )
+    else:
+        node.meta.held = True
+        node.meta.voting_phase = "?"
+        add_finding(
+            doc, "info", "held-at-question",
+            f"{node.attrs.get('id')} is held at ? for voting; {given} is not collapsed to +",
+            node,
+        )
+
+
+def _collapsed_positive(doc, piq):
+    target = piq.attrs.get("collapsed_to")
+    if not target:
+        return False
+    link = doc.find_id(target)
+    if link is None or link.kind != "link":
+        return False
+    return link.attrs.get("sign") == "+"
+
+
+def _check_piq(doc, node):
+    target = node.attrs.get("collapsed_to")
+    if not target:
+        if node.meta.piq_state is None:
+            node.meta.piq_state = "open"
+        return
+    link = doc.find_id(target)
+    if link is None or link.kind != "link":
+        add_finding(
+            doc, "error", "collapse-target",
+            f"{node.attrs.get('id')} COLLAPSED TO {target}, which is not a LINK here",
+            node,
+        )
+        return
+    if link.attrs.get("sign") not in ("+", "-"):
+        add_finding(
+            doc, "error", "collapse-target",
+            f"{node.attrs.get('id')} COLLAPSED TO {target}, which is not a signed LINK",
+            node,
+        )
+        return
+    node.meta.piq_state = "collapsed_true" if link.attrs.get("sign") == "+" else "collapsed_false"
+
+
+def _check_answer(doc, node):
+    piq = doc.find_id(node.attrs.get("of"))
+    if piq is None or piq.kind != "piq":
+        add_finding(
+            doc, "error", "answer-mismatch",
+            f"{node.attrs.get('id')} OF {node.attrs.get('of')} does not name a PIQ",
+            node,
+        )
+        return
+    if piq.attrs.get("collapsed_to") != node.attrs.get("link"):
+        add_finding(
+            doc, "error", "answer-mismatch",
+            f"{node.attrs.get('id')} LINK {node.attrs.get('link')} does not match "
+            f"{piq.attrs.get('id')} COLLAPSED TO {piq.attrs.get('collapsed_to')}",
+            node,
+        )
+    if piq.attrs.get("from_reading") and piq.attrs.get("from_reading") != node.attrs.get("from_reading"):
+        add_finding(
+            doc, "error", "answer-mismatch",
+            f"{node.attrs.get('id')} FROM READING does not match its PIQ",
+            node,
+        )
+    link = doc.find_id(node.attrs.get("link"))
+    if link is None or link.kind != "link":
+        add_finding(
+            doc, "error", "answer-mismatch",
+            f"{node.attrs.get('id')} names a missing LINK",
+            node,
+        )
+        computed = "UNRESOLVED"
+    else:
+        computed = embedding_for(doc, link.attrs.get("subject"), link.attrs.get("object"))
+    written = node.attrs.get("embedding")
+    node.meta.embedding = computed
+    if written is None:
+        add_finding(
+            doc, "info", "embedding-unstamped",
+            f"{node.attrs.get('id')} EMBEDDING is unstamped; the gate would write {computed}",
+            node,
+        )
+    elif written != computed:
+        add_finding(
+            doc, "error", "embedding-stamp",
+            f"{node.attrs.get('id')} says EMBEDDING {written}; the gate stamps {computed}",
+            node,
+        )
+
+
+def _check_searched_not_falsity(doc):
+    searched = []
+    for node in doc.walk():
+        if node.kind == "searched":
+            searched.append((node.attrs.get("subject"), node.attrs.get("verb"), node.attrs.get("object")))
+    if not searched:
+        return
+    for node in doc.walk():
+        if node.kind != "link" or node.attrs.get("sign") != "-":
+            continue
+        triple = (node.attrs.get("subject"), node.attrs.get("verb"), node.attrs.get("object"))
+        if triple not in searched:
+            continue
+        strong = [w for w in (node.attrs.get("witnesses") or []) if w.get("tag") in ("P", "A")]
+        if not strong:
+            add_finding(
+                doc, "error", "searched-not-falsity",
+                f"{node.attrs.get('id')} is '-' and rests on SEARCHED alone; "
+                "a zero hit count is scoped absence, not falsity",
+                node,
+            )
+
+
+class _Empty:
+    span_text = {}

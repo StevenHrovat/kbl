@@ -3215,3 +3215,7 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
 - **[Lean]+PASS** (`AG25Parallel.lean.check`, lean-sidecar 2026-12-19 00:23 CET, `decls=5`, axioms `[propext]`, 0 sorry, no `native_decide`, sha256 `43211943`).
 - **What it proves (namespace `AG25Parallel`):** for the same 25-mask list `M` as `2ix`, kernel `decide` checks `parallel_count` (each of the 30 lines is disjoint from exactly 4 others: 6 parallel classes of 5) and `meet_or_parallel` (two distinct lines share at most one point). Serves the AG25-COVER-AREA54 cut pieces and B-case key rows (e.g. `8ea3c4770ad5`, key 33032 = B {3,8,15}: cols B has 15 columns, p = 4, so the 12-rectangle exclusion is the real open step).
 - **Open step, named:** the 12-rectangle completion exclusion per B key stays open. Created with AI assistance.
+
+### 2iz. `AG25Closure.lean` — closure of AG25 rows 2, 3, 5, 6 (the fixed second block of 4500a69de403) (pnp/2026-12-19-0040, Celestia)
+- **[Lean]+PASS** (`AG25Closure.lean.check`, lean-sidecar 2026-12-19 CET, `decls=8`, axioms `[propext]`, 0 sorry, no `native_decide`, sha256 `60e531e3`).
+- **What it proves (namespace `AG25Closure`):** for the AG25 mask list, kernel `decide` checks `cols_2356` (columns zero on rows 2,3,5,6 are exactly [4,6,10,11,15,16,19,20,24,27,28,29]), `closed_2356` (rows zero on those 12 columns are exactly [2,3,5,6], so `b {2,3,5,6}` is closed) and `area_2356` (area 48). Feeds row `4500a69de403` (L2 t0 30p, defs none); not a hand-in.

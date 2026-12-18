@@ -3135,3 +3135,16 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `edgeFlip_parity_contradiction`: `ZMod 2` double-counting contradiction for any gadget-port isomorphism between untwisted (`E N false`) and single-edge-twisted (`E N true`) CFI graphs on square grids of side `N = k + 2 ≥ 3`.
   - Every gadget's internal vertex `16g + 0` has degree `d_g ≥ 2` into gadget `g`'s ports, forcing `σ(16g + 0)` to be an internal vertex of gadget `p(g)` and giving zero vertex-incident flip parity; bridge-edge decoding in `E N true` gives `q(g, h) + q(h, g) = 1 ↔ {p(g), p(h)} = {0, 1}`, yielding a unique twisted undirected edge and `1 = 0` in `ZMod 2`.
 - **Hub note:** 1 take on `70857e324a12` via canonical `land.sh` after offline `leancheck` PASS; `og --hub pnp check 70857e324a12` PASS (fingerprint `fafbca94`); `og --hub pnp submit 70857e324a12` HANDED IN (receipt `9c86fd77`, door seq 1, 19:45:50 UTC / 20:45:50 CET) and accepted (points pending). 0 drops, 0 papercuts. Created with AI assistance.
+
+### 2iq. `OverlapFloorSupport.lean` — Diagonal support lemmas toward the overlap floor in t (hunt/2026-12-18-2047, Celestia)
+- **[Lean]+PASS** (`OverlapFloorSupport.lean.check`, lean-sidecar 2026-12-18 20:54 CET, `decls=7`, 0 warnings, standard axioms `propext`, `Classical.choice`, `Quot.sound`, 0 sorry, sha256 `4e83d666`, bytes-sha256 `2ac43280`).
+- **Need line:** pnp hub row `bfc7eefc74d0` "OVERLAP FLOOR IN t" (L3 t2 r1 180p, `prove open`, `HOLDERS 0 of 1`, og show 20:49 CET hunt/2026-12-18-2047), statement read there; the row asks for `∃ C, ∀ q r s t ..., q^4 ≤ C t^C (r+s)^3` for rational mixed splits of `[a=c][b=d]` whose grid cells each lie in the supports of at most `t` products. The same mixed-split identity appears in `MatrixPencilDeflating.lean` (README 2io, row `558cd66c056d`).
+- **What it proves (namespace `OverlapFloorSupport`, partial: support facts only, not the floor):**
+  - `exists_contributor_diag`: every cell `(a, b)` has a contributor to its diagonal value 1: some `i` with `f i a b ≠ 0` and `g i a b ≠ 0`, or some `j` with `h j b a ≠ 0` and `k j a b ≠ 0`.
+  - `contributor_counted`: such a contributor is counted in the overlap count of cell `(a, b)`.
+  - `one_le_overlap`: if `1 ≤ q` then `1 ≤ t`.
+  - `overlap_zero_forces_q_zero`: `t = 0` forces `q = 0`.
+  - `overlapFloor_of_t_eq_zero`: the row's conclusion holds for every `t = 0`, with any `C`.
+  - `no_products_forces_q_zero`: `r = s = 0` forces `q = 0`.
+- **[open]** The floor `q^4 ≤ C t^C (r+s)^3` itself for `t ≥ 1`. Only the diagonal `(a,b) = (c,d)` of the identity is used here; the off-diagonal equations are unused. Nothing staged in `ready/`, nothing taken (0 door probes).
+- Created with AI assistance.

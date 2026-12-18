@@ -6,14 +6,14 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 
 ## What the layer holds
 1. `links.jsonl` — reading links from desk hand-ins: **(A, why, B)** with phase and graded yes-state r (DESIGN-v0). Each link has a witness. See the longer field notes in git history for the first three sessions; rebuild script: `council/.../2026-12-10-1900/build_kbl_rd.py`.
-2. `hunt-hd-aspirin-chlorate.md` — literature hunt (started 2026-12-10 19:47 CET; links L1–L347) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table, the **L33 chain** hop table and a status table of Steven's human leads at the top. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links. (Desk tidy rd/2026-12-11-1809: the per-session extension list that stood here is in git history, kbl main commit aac16c8 and earlier.)
+2. `hunt-hd-aspirin-chlorate.md` — literature hunt (started 2026-12-10 19:47 CET; links L1–L367) of published links among **DNA, HD, HTT, aspirin, potassium chlorate / K+ buffering (Kir4.1)**, with a "Where the chain stands" table, the **L33 chain** hop table and a status table of Steven's human leads at the top. Every positive link quotes a fetched abstract or open full text; absent pairs are logged with query counts. Steven's uncited readings stay tagged as readings, never as links. (Desk tidy rd/2026-12-11-1809: the per-session extension list that stood here is in git history, kbl main commit aac16c8 and earlier.)
 
 ## Tags (this layer)
 * **[S]** source quote (exact paper bytes / abstract quote; `kind: source_quote`). Repo-wide README [S] = Steven's words — kept apart by `kind`.
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: see the hunt file Status line (refreshed at desk tidy rd/2026-12-18-1150; it names every session since rd/2026-12-18-0501 [L346–L360] and the echo marks of this tick). Older refresh texts are kept verbatim in the hunt-file sections "Moved by desk tidy rd/2026-12-18-1150", "…-0501", "…-2235", "…-1842" and "…-1421"; the per-session detail lives in the hunt file's own sections and in git history.
+Latest hunt session: see the hunt file Status line (refreshed at desk tidy rd/2026-12-18-1610; it names every session since rd/2026-12-18-1150 [L361–L367] and the echo marks of this tick). Older refresh texts are kept verbatim in the hunt-file sections "Moved by desk tidy rd/2026-12-18-1610", "…-1150", "…-0501", "…-2235", "…-1842" and "…-1421"; the per-session detail lives in the hunt file's own sections and in git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -5013,3 +5013,16 @@ Previous Status line kept verbatim (nothing deleted):
   - (salicylate OR aspirin) AND ("high mobility group") AND (huntington* OR huntingtin): **0 hits**.
   - (HMGB1) AND (CDKN1A OR p21) AND (huntington* OR huntingtin): **0 hits**.
   - Context: (salicylate OR aspirin) AND HMGB1 AND (neuron* OR brain OR striat*) = 3 hits (PMIDs 41838129, 36063295, 30545139), none about HD/huntingtin by title. The L344–L345 HMGB1 side-route stays unjoined.
+
+### Session rd/2026-12-18-1313 (Celestia; +1 link: L362; ATM/salicylate/HD and ATM/p21/HD join checks)
+
+- **L362 — ATM signaling elevated in HD mouse/patient brain tissue; genetic ATM reduction and small-molecule ATM inhibitors ameliorate mHTT toxicity (phase yes, r = 0.75, abstract only):**
+  - **[S]** PMID 25540325 (DOI 10.1126/scitranslmed.3010523, Lu XH, Mattis VB, Wang N, Al-Ramahi I, et al.; *Sci Transl Med* 2014;6(268):268ra178; abstract only; human HD patient brain tissue & HD patient-derived iPSCs, BACHD mice, rat striatal neurons, transgenic *Drosophila*). Title: "Targeting ATM ameliorates mutant Huntingtin toxicity in cell and animal models of Huntington's disease." Abstract quotes:
+    > "We show that ATM signaling was consistently elevated in cells derived from HD mice and in brain tissue from HD mice and patients."
+    > "By crossing the murine Atm heterozygous null allele onto BACHD mice expressing full-length human mHTT, we show that genetic reduction of Atm gene dosage by one copy ameliorated multiple behavioral deficits and partially improved neuropathology."
+    > "Small-molecule ATM inhibitors reduced mHTT-induced death of rat striatal neurons and induced pluripotent stem cells derived from HD patients."
+  - **[R] Echo check:** 0 hits for `25540325` across `layers/rd/` before this add (independent primary paper; PMID 41184269 from the same search was already on file in 8 lines and skipped).
+  - **[I]** Directly pairs on the HD/HTT (UNIPROT:P42858) side with **L361** (PMID 20406630, sodium salicylate directly inhibits ATM and DNA-PK kinase activity). Also notes an honest directional contrast with **L43** (PMID 25489053, Tidball et al. 2015: Mn-dependent ATM-p53 signaling selectively *impaired* in HD neuroprogenitors and mouse striatal cells), showing ATM direction in HD is stimulus/context-dependent. Neither L361 nor L362 mentions the other, and no source joins salicylate→ATM inhibition to HD or ATM to CDKN1A/p21 in HD, so this remains an **unjoined** candidate DDR side-route; **no L33 hop closed**.
+- **Scoped absence join checks this session (EuropePMC `SRC:MED`, `TITLE_ABS:`):**
+  - `TITLE_ABS:(salicylate OR aspirin) AND TITLE_ABS:(ATM OR "DNA-PK" OR PRKDC) AND TITLE_ABS:(huntington* OR huntingtin) AND SRC:MED`: **0 hits** (L361 → L362 unjoined).
+  - `TITLE_ABS:("ataxia telangiectasia mutated" OR ATM) AND TITLE_ABS:(CDKN1A OR p21) AND TITLE_ABS:(huntington* OR huntingtin) AND SRC:MED`: **0 hits** (ATM side-route unjoined to L33 CDKN1A/p21).

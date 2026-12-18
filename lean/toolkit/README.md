@@ -3058,3 +3058,10 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `t_fac392faf12f` (L2 t0 r1 30p, defs none): centrality `X_w Y - Y X_w ∈ I` and idempotency `Y^2 - 3 • Y ∈ I`.
   - `t_c0028973cb75` (L2 t0 r1 30p, defs none): complementary literal laws `Y_p + Y_q - 3 • 1 ∈ I` and `Y_p * Y_q ∈ I`.
 - **Hub note:** both `fac392faf12f` and `c0028973cb75` were held 1/1 full until 10:52Z (11:52 CET); 0 door probes, 0 takes, 0 drops. Self-contained hand-in copies + sidecars staged in `ready/pnp/`.
+
+### 2ih. `LiftedNeqRankUpper.lean` — Lifted non-equality matrix rank upper bound over any field with `(K : F) ≠ 0` (pnp/2026-12-18-1249, Celestia)
+- **[Lean]+PASS** (`LiftedNeqRankUpper.lean.check`, lean-sidecar 2026-12-18 13:11 CET, `decls=3`, 0 warnings, axioms `propext`, `Classical.choice`, `Quot.sound`, sha256 `9aba42eb`, bytes-sha256 `c97561eb`).
+- **What it proves (any field `F` with `2 ≤ K`, `(K : F) ≠ 0`, `d ≤ N`):**
+  - `LiftedNeqRankUpper.lifted_neq_matrix_rank_upper` (verbatim statement of hub row `cc0202234e8f`, `LIFTED-NEQ-MATRIX-RANK-UPPER`, L2 t0 r1 30p, `defs: none`): if `g : (Fin N → Bool) → F` is orthogonal to all indicator monomials `∏ e ∈ S, 1_{z e = true}` of degree `|S| ≤ d`, then the lifted non-equality matrix `W_g x y = g (fun e => decide (x e ≠ y e)) * ∏ e, (if x e = y e then -1 else 1)` satisfies `W_g.rank ≤ ∑ w ∈ (Finset.range (N + 1)).filter (d + 1 ≤ ·), Nat.choose N w * (K - 1) ^ (N - w)`.
+  - **Method (explicit rank factorization `W_g = A * B`):** decomposes each coordinate matrix in the centered projection basis `P0 = K⁻¹ J` (rank 1) and `P1 = I - K⁻¹ J` (rank `K - 1`), shows `c(T) = 0` for `|T| ≤ d` by binomial expansion over `S ⊆ T`, factors `-P1 i j = ∑ a : Fin (K - 1), uVec a i * vVec a j` explicitly, and applies `Matrix.rank_mul_le_left` + `Matrix.rank_le_card_width`.
+- **Hub note:** row `cc0202234e8f` was held 1/1 full (lease until 12:30Z / 13:30 CET); 0 door probes, 0 takes, 0 drops. Self-contained hand-in copy + PASS sidecar staged in `ready/pnp/cc0202234e8f_celestia.lean`.

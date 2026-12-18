@@ -15,8 +15,12 @@ REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from pdl.audit import refuse_hard_delete
+from pdl.commands import Document, add_record, resource_name, retract, supersede
+from pdl.concurrency import document_etag
 from pdl.html_adapter import from_html, to_html
-from pdl.ir import CollapseError, ParseError
+from pdl.ir import SCHEMA_VERSION, CollapseError, Node, ParseError
+from pdl.problem import Problem
 from pdl.parser import parse, read_source
 from pdl.passes.ek_bind import ek_bind, resolve_label
 from pdl.passes.piq_collapse import apply_collapse
@@ -502,6 +506,8 @@ class HtmlTests(unittest.TestCase):
         self.assertIn('rel="pdl:g0"', page)
         self.assertIn("G0-b992de3723fa", page)
         self.assertIn("data-pdl=", page)
+        self.assertIn('data-pdl-version="1"', page)
+        self.assertIn("&quot;schema_version&quot;:&quot;pdl/v1&quot;", page)
         self.assertIn('typeof="pdl:Link"', page)
         self.assertIn('property="pdl:quote"', page)
         self.assertNotIn("data-mw", page)
@@ -576,8 +582,9 @@ class CliTests(unittest.TestCase):
         parsed = self.run_pdl("parse", "layers/rd/ek.pdl")
         self.assertEqual(parsed.returncode, 0, parsed.stderr)
         summary = json.loads(parsed.stdout)
-        self.assertEqual(summary[0]["kind"], "ek")
-        self.assertEqual(len(summary[0]["terms"]), 3)
+        self.assertEqual(summary["schema_version"], "pdl/v1")
+        self.assertEqual(summary["document"][0]["kind"], "ek")
+        self.assertEqual(len(summary["document"][0]["terms"]), 3)
         html = self.run_pdl("to-html", "e0/pin.pdl")
         self.assertEqual(html.returncode, 0, html.stderr)
         self.assertIn("typeof=\"pdl:E0pin\"", html.stdout)
@@ -601,6 +608,186 @@ class CliTests(unittest.TestCase):
             parse("LINK\n")
         self.assertIn(":1:", str(caught.exception))
         self.assertEqual(proc.returncode, 1)
+
+
+class ApiDesignTests(unittest.TestCase):
+    def fixture(self):
+        src = (
+            'READING rd:lens BY [A] steven "Author said \\"verbatim\\" here." ;\n'
+            'READING rd:next BY [P] paper "A later source." ;\n'
+            'PIQ PIQ:demo : "one proposition"\n'
+            '  FIXED "it exists today"\n'
+            '  SEEMS viable\n'
+            '  CHECK "one step"\n'
+            '  FROM READING rd:lens ;\n'
+        )
+        return parse(src), src
+
+    def witness(self, tag="P"):
+        return {
+            "tag": tag,
+            "kind": "source_quote" if tag == "P" else "author_words",
+            "text": "quoted later",
+            "source": {"form": "pmid", "pmid": "1"} if tag == "P" else {"form": "commit", "commit": "abc", "path": "n.md"},
+        }
+
+    def test_supersede_and_retract_keep_author_bytes(self):
+        doc, src = self.fixture()
+        author = doc.find_id("rd:lens")
+        raw = src[author.span[0]:author.span[1]]
+        self.assertIn(r'\"verbatim\"', raw)
+        done = supersede(
+            doc, "rd:lens", "rd:next", reason="a later source", witness=self.witness(),
+        )
+        self.assertFalse(done["replayed"])
+        self.assertEqual(author.meta.record_state, "superseded")
+        self.assertEqual(author.meta.superseded_by, "rd:next")
+        self.assertFalse(author.deleted)
+        self.assertFalse(author.dirty)
+        out = serialize(doc)
+        self.assertIn(raw, out)
+        self.assertIn("SUPERSEDE rd:lens WITH rd:next", out)
+        self.assertEqual(out.count("SUPERSEDE"), 1)
+        again = supersede(
+            doc, "rd:lens", "rd:next", reason="a later source", witness=self.witness(),
+        )
+        self.assertTrue(again["replayed"])
+        self.assertEqual(serialize(doc).count("SUPERSEDE"), 1)
+        # The original statement still parses, and the transition round-trips.
+        reparsed = parse(out)
+        self.assertEqual(serialize(reparsed), out)
+        analyse(reparsed, context_for(REPO / "e0" / "pin.pdl"))
+        self.assertEqual(reparsed.find_id("rd:lens").meta.record_state, "superseded")
+        held = retract(
+            doc, "rd:next", reason="withdrawn", witness=self.witness("A"),
+        )
+        self.assertEqual(held["record"].meta.record_state, "retracted")
+        self.assertIn(raw, serialize(doc))
+        self.assertIn("RETRACT rd:next", serialize(doc))
+
+    def test_hard_delete_is_refused(self):
+        doc, src = self.fixture()
+        raw = src[doc.find_id("rd:lens").span[0]:doc.find_id("rd:lens").span[1]]
+        with self.assertRaises(Problem) as caught:
+            refuse_hard_delete(doc.find_id("rd:lens"))
+        self.assertEqual(caught.exception.status, 409)
+        self.assertEqual(caught.exception.to_dict()["type"], "https://kbl.local/problems/audit-retained")
+        self.assertIn(raw, doc.source)
+        doc.find_id("PIQ:demo").deleted = True
+        from pdl.ir import mark_dirty
+        mark_dirty(doc)
+        with self.assertRaises(Problem):
+            serialize(doc)
+        self.assertIn(raw, doc.source)
+
+    def test_collapse_idempotency_does_not_duplicate(self):
+        doc, _src = self.fixture()
+        ek_bind(doc, context_for(REPO / "e0" / "pin.pdl"))
+        kwargs = dict(
+            piq="PIQ:demo", sign="+", magnitude=0.5, link_id="rd:collapsed",
+            subject="e0:a", verb="v:hold", object="e0:b",
+            witness={"tag": "P", "kind": "check", "text": "checked", "source": {"form": "pmid", "pmid": "9"}},
+            idempotency_key="collapse-1",
+        )
+        first = apply_collapse(doc, **kwargs)
+        second = apply_collapse(doc, **kwargs)
+        self.assertFalse(first["replayed"])
+        self.assertTrue(second["replayed"])
+        self.assertIs(first["link"], second["link"])
+        links = [s for s in doc.statements() if s.kind == "link" and s.attrs.get("id") == "rd:collapsed"]
+        answers = [s for s in doc.statements() if s.kind == "answer"]
+        self.assertEqual(len(links), 1)
+        self.assertEqual(len(answers), 1)
+        kwargs["magnitude"] = 0.2
+        with self.assertRaises(Problem) as caught:
+            apply_collapse(doc, **kwargs)
+        self.assertEqual(caught.exception.status, 409)
+        self.assertEqual(len([s for s in doc.statements() if s.kind == "link"]), 1)
+
+    def test_etag_conflict_blocks_the_write(self):
+        doc, src = self.fixture()
+        current = document_etag(doc)
+        again = document_etag(parse(src))
+        self.assertEqual(current, again)
+        self.assertTrue(current.startswith('"') and current.endswith('"'))
+        supersede(
+            doc, "rd:lens", "rd:next", reason="later", witness=self.witness(), if_match=current,
+        )
+        self.assertNotEqual(document_etag(doc), current)
+        with self.assertRaises(Problem) as caught:
+            retract(
+                doc, "rd:next", reason="no", witness=self.witness("A"), if_match=current,
+            )
+        self.assertEqual(caught.exception.status, 409)
+        self.assertEqual(caught.exception.to_dict()["title"], "Conflict")
+        self.assertIn("etag", caught.exception.to_dict())
+        self.assertEqual(doc.find_id("rd:next").meta.record_state, "active")
+        fresh = document_etag(doc)
+        with self.assertRaises(Problem) as blocked:
+            serialize(doc, if_none_match=fresh)
+        self.assertEqual(blocked.exception.status, 412)
+        self.assertEqual(serialize(doc, if_match=fresh), serialize(doc))
+
+    def test_add_record_key_replays(self):
+        doc, _src = self.fixture()
+        node = Node("reading")
+        node.attrs = {
+            "id": "rd:added", "tag": "R", "who": "moin", "text": "one more",
+            "at": None, "text_not_in_repo": False,
+        }
+        node.meta.tag = "R"
+        first = add_record(doc, node, idempotency_key="add-1")
+        second = add_record(doc, node, idempotency_key="add-1")
+        self.assertIs(first, second)
+        self.assertEqual(sum(1 for s in doc.statements() if s.attrs.get("id") == "rd:added"), 1)
+        self.assertEqual(resource_name(first), "Record")
+        self.assertEqual(resource_name(doc.find_id("PIQ:demo")), "PIQ")
+        wrapped = Document(doc)
+        self.assertEqual(wrapped.etag(), document_etag(doc))
+
+    def test_html_version_gate(self):
+        doc, _src = self.fixture()
+        page = to_html(doc)
+        self.assertIn('data-pdl-version="1"', page)
+        back = from_html(page)
+        self.assertEqual(back.meta.schema_version, SCHEMA_VERSION)
+        self.assertEqual(back.find_id("rd:lens").attrs["text"], 'Author said "verbatim" here.')
+        foreign = page.replace('data-pdl-version="1"', 'data-pdl-version="2"')
+        with self.assertRaises(Problem) as caught:
+            from_html(foreign)
+        self.assertEqual(caught.exception.status, 400)
+        body = caught.exception.to_dict()
+        self.assertEqual(body["schema_version"], "pdl/v1")
+        for key in ("type", "title", "status", "detail"):
+            self.assertIn(key, body)
+
+    def test_cli_problem_json(self):
+        import tempfile
+        bad = tempfile.NamedTemporaryFile("w", suffix=".pdl", delete=False, encoding="utf-8")
+        bad.write("LINK\n")
+        bad.close()
+        try:
+            proc = subprocess.run(
+                [sys.executable, "-m", "pdl", "parse", bad.name, "--format", "problem+json"],
+                cwd=REPO, capture_output=True, text=True,
+            )
+        finally:
+            Path(bad.name).unlink(missing_ok=True)
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        body = json.loads(proc.stdout)
+        self.assertEqual(body["schema_version"], "pdl/v1")
+        self.assertEqual(body["status"], 400)
+        self.assertEqual(body["title"], "PDL parse error")
+        self.assertIn("instance", body)
+        self.assertIn("span", body)
+        val = subprocess.run(
+            [sys.executable, "-m", "pdl", "validate", "layers/rd/ek.pdl", "--format", "json"],
+            cwd=REPO, capture_output=True, text=True,
+        )
+        self.assertEqual(val.returncode, 0, val.stdout + val.stderr)
+        report = json.loads(val.stdout)
+        self.assertEqual(report["schema_version"], "pdl/v1")
+        self.assertEqual(report["status"], 200)
 
 
 if __name__ == "__main__":

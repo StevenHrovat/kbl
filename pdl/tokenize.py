@@ -21,6 +21,7 @@ KEYWORDS = frozenset({
     "ANSWER", "OF", "EMBEDDING", "RESOLVED", "DEF_OPEN", "UNRESOLVED",
     "SEARCHED", "IN", "QUERY", "HITS", "LAYER", "USES", "GG", "TRUST", "TTL",
     "CARRIES", "PMID", "PMC", "COMMIT", "HAND_IN", "EXTRA_R",
+    "SUPERSEDE", "WITH", "RETRACT", "REASON",
     "independent_of", "reflection_of", "unchecked",
 })
 

@@ -27,12 +27,49 @@ def piq_collapse(doc, ctx=None):
 def apply_collapse(
     doc, *, piq, sign, magnitude, link_id, subject, verb, object,
     witness, answer_id=None, check=None, by=None, at=None,
+    idempotency_key=None, if_match=None, if_none_match=None,
 ):
-    """Collapse one PIQ. Refusals raise CollapseError before any edit."""
+    """Collapse one PIQ. A retry with the same body does not add another LINK or ANSWER."""
+    from pdl.concurrency import check_preconditions
+    from pdl.idempotency import begin_operation, commit_operation, fingerprint
+
+    check_preconditions(doc, if_match=if_match, if_none_match=if_none_match)
+    answer_id = answer_id or _default_answer_id(piq)
+    fp = fingerprint({
+        "op": "collapse",
+        "piq": piq,
+        "sign": sign,
+        "magnitude": magnitude,
+        "link_id": link_id,
+        "subject": subject,
+        "verb": verb,
+        "object": object,
+        "witness": witness,
+        "answer_id": answer_id,
+        "check": check,
+        "by": by,
+        "at": at,
+    })
+    store_key, prior = begin_operation(doc, idempotency_key, fp)
+    if prior:
+        return _replay(doc, prior["result"])
     node = _find_piq(doc, piq)
+    if node.attrs.get("collapsed_to"):
+        if (
+            node.attrs.get("collapsed_to") == link_id
+            and doc.find_id(link_id) is not None
+            and doc.find_id(answer_id) is not None
+        ):
+            result = {
+                "link_id": link_id,
+                "answer_id": answer_id,
+                "embedding": doc.find_id(answer_id).attrs.get("embedding"),
+            }
+            commit_operation(doc, store_key, fp, result)
+            return _replay(doc, result)
+        raise CollapseError(f"{node.attrs['id']} is already collapsed")
     _refuse_early(node, sign, magnitude, witness)
     emb = embedding_for(doc, subject, object)
-    answer_id = answer_id or _default_answer_id(node.attrs["id"])
     witness_attrs = {
         "tag": witness["tag"],
         "kind": witness.get("kind") or "check",
@@ -95,7 +132,11 @@ def apply_collapse(
         if reading is not None and reading.kind == "reading":
             reading.meta.provenance = dict(reading.meta.provenance or {})
             reading.meta.provenance["spent_as"] = answer_id
-    return {"link": link, "answer": answer, "embedding": emb}
+    result = {"link_id": link_id, "answer_id": answer_id, "embedding": emb}
+    commit_operation(doc, store_key, fp, result)
+    replay = _replay(doc, result)
+    replay["replayed"] = False
+    return replay
 
 
 def _find_piq(doc, piq):
@@ -105,9 +146,16 @@ def _find_piq(doc, piq):
     return node
 
 
+def _replay(doc, result):
+    return {
+        "link": doc.find_id(result.get("link_id")),
+        "answer": doc.find_id(result.get("answer_id")),
+        "embedding": result.get("embedding"),
+        "replayed": True,
+    }
+
+
 def _refuse_early(node, sign, magnitude, witness):
-    if node.attrs.get("collapsed_to"):
-        raise CollapseError(f"{node.attrs['id']} is already collapsed")
     if node.attrs.get("seems") != "viable":
         raise CollapseError("only a PIQ that SEEMS viable collapses")
     tag = (witness or {}).get("tag")

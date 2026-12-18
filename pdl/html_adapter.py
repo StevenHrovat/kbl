@@ -16,7 +16,8 @@ import json
 
 from html.parser import HTMLParser
 
-from pdl.ir import Node
+from pdl.ir import PDL_VERSION, SCHEMA_VERSION, Node, stamp_document
+from pdl.problem import Problem, problem_type
 
 _NS = "https://kbl.local/ns/pdl#"
 _VOID = frozenset({"meta", "link", "br", "img", "hr"})
@@ -25,7 +26,8 @@ _VOID = frozenset({"meta", "link", "br", "img", "hr"})
 def to_html(doc, title="PDL v1"):
     g0 = doc.meta.g0 or {}
     article = {
-        "pdl": "1",
+        "schema_version": SCHEMA_VERSION,
+        "pdl": PDL_VERSION,
         "g0": {
             "id": g0.get("id"),
             "sha256": g0.get("sha256"),
@@ -35,7 +37,7 @@ def to_html(doc, title="PDL v1"):
     }
     parts = [
         "<!DOCTYPE html>",
-        f'<html prefix="pdl: {_NS}">',
+        f'<html prefix="pdl: {_NS}" data-pdl-version="{PDL_VERSION}">',
         "<head>",
         '<meta charset="utf-8"/>',
         f"<title>{_esc(title)}</title>",
@@ -47,7 +49,7 @@ def to_html(doc, title="PDL v1"):
     parts.append("</head>")
     parts.append("<body>")
     parts.append(
-        f'<article typeof="pdl:Document" about="urn:pdl:doc" data-pdl="{_attr_json(article)}">'
+        f'<article typeof="pdl:Document" about="urn:pdl:doc" data-pdl-version="{PDL_VERSION}" data-pdl="{_attr_json(article)}">'
     )
     for stmt in _export_statements(doc):
         parts.append(_emit_statement(stmt))
@@ -65,7 +67,9 @@ def from_html(text):
     doc = Node("document", span=None)
     doc.source = ""
     doc.findings = []
+    stamp_document(doc)
     payload = _data(article) if article else {}
+    _require_version(article, payload)
     g0 = payload.get("g0") or {}
     doc.meta.g0 = {
         "id": g0.get("id"),
@@ -117,6 +121,10 @@ def _emit_statement(node):
         payload["embedding"] = node.meta.embedding
     if node.meta.def_open:
         payload["def_open"] = True
+    if node.meta.record_state not in (None, "active"):
+        payload["record_state"] = node.meta.record_state
+    if node.meta.superseded_by:
+        payload["superseded_by"] = node.meta.superseded_by
     typeof = "pdl:" + kind[:1].upper() + kind[1:]
     about = ""
     if payload.get("id"):
@@ -175,6 +183,9 @@ def _surface(node, payload):
             f'<p property="pdl:answer">OF {_esc(payload.get("of") or "")} '
             f'LINK {_esc(payload.get("link") or "")}</p>'
         ]
+    if kind == "transition":
+        label = f"{payload.get('op') or ''} {payload.get('target') or ''}".strip()
+        return [f'<p property="pdl:transition">{_esc(label)}</p>']
     if kind in ("entity", "verb", "e0pin", "layer", "count", "searched", "gg", "compact"):
         label = payload.get("id") or payload.get("token") or payload.get("layer") or kind
         return [f'<p property="pdl:label">{_esc(str(label))}</p>']
@@ -234,6 +245,10 @@ def _statement_from(section):
     node.meta.def_open = bool(payload.get("def_open"))
     node.meta.binding = payload.get("binding")
     node.meta.tag = payload.get("tag")
+    if payload.get("record_state"):
+        node.meta.record_state = payload["record_state"]
+    if payload.get("superseded_by"):
+        node.meta.superseded_by = payload["superseded_by"]
     node.meta.sign = payload.get("sign")
     node.meta.magnitude = payload.get("magnitude")
     attrs = {k: v for k, v in payload.items() if k not in ("kind", "ring", "g0", "binding", "piq_state", "held", "voting_phase")}
@@ -389,6 +404,19 @@ def _text(el):
         else:
             parts.append(_text(child))
     return "".join(parts).strip()
+
+
+def _require_version(article, payload):
+    attr = None if article is None else (article.get("attrs") or {}).get("data-pdl-version")
+    schema = payload.get("schema_version")
+    if attr not in (None, PDL_VERSION) or schema not in (None, SCHEMA_VERSION):
+        raise Problem(
+            type=problem_type("unsupported-version"),
+            title="Unsupported PDL version",
+            status=400,
+            detail=f"this parser reads {SCHEMA_VERSION} (data-pdl-version {PDL_VERSION})",
+            instance=attr or schema,
+        )
 
 
 def _data(el):

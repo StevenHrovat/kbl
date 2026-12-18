@@ -16,7 +16,10 @@ from pdl.ir import SelserError, fmt_mag, fmt_source, fmt_value, fmt_witness, mar
 _LEAVES = frozenset({"string", "phase", "id", "tag", "semi", "brace"})
 
 
-def serialize(doc):
+def serialize(doc, if_match=None, if_none_match=None):
+    if if_match is not None or if_none_match is not None:
+        from pdl.concurrency import check_preconditions
+        check_preconditions(doc, if_match=if_match, if_none_match=if_none_match)
     return _emit(doc, doc.source or "")
 
 
@@ -83,6 +86,9 @@ def add_witness(link, *, tag, kind, text, source=None, span_range=None):
 
 def _emit(node, src):
     if node.deleted:
+        from pdl.audit import is_audit_record, refuse_hard_delete
+        if is_audit_record(node):
+            refuse_hard_delete(node)
         return ""
     if node.replaced_by is not None:
         return _emit(node.replaced_by, src)
@@ -118,7 +124,11 @@ def _splice(node, src):
                     out.append(inserted.separator)
                 out.append(_emit(inserted, src))
         out.append(src[cursor:child.span[0]])
-        if not child.deleted:
+        if child.deleted:
+            from pdl.audit import is_audit_record, refuse_hard_delete
+            if is_audit_record(child):
+                refuse_hard_delete(child)
+        else:
             out.append(_emit(child, src))
         cursor = child.span[1]
     for inserted in node.insertions:
@@ -359,6 +369,20 @@ def _canon_gg(_node, attrs):
     )
 
 
+def _canon_transition(_node, attrs):
+    if attrs.get("op") == "supersede":
+        text = (
+            f"SUPERSEDE {attrs['target']} WITH {attrs['successor']} "
+            f"REASON {quote(attrs.get('reason') or '')}"
+        )
+    else:
+        text = f"RETRACT {attrs['target']} REASON {quote(attrs.get('reason') or '')}"
+    lines = [text]
+    for witness in attrs.get("witnesses") or []:
+        lines.append("  " + fmt_witness(witness))
+    return "\n".join(lines) + " ;"
+
+
 def _canon_compact(_node, attrs):
     phase = "?" if attrs.get("sign") == "?" else f"{attrs['sign']}{fmt_mag(attrs['magnitude'])}"
     if attrs.get("infix"):
@@ -399,4 +423,5 @@ _CANON = {
     "searched": _canon_searched,
     "gg": _canon_gg,
     "compact": _canon_compact,
+    "transition": _canon_transition,
 }

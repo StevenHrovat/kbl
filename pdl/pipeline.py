@@ -54,6 +54,8 @@ def analyse(doc, ctx=None):
 
 def postprocess(doc, ctx=None):
     doc.findings = []
+    from pdl.commands import reconcile_transitions
+    reconcile_transitions(doc)
     ek_bind(doc, ctx)
     g0_root(doc, ctx)
     piq_collapse(doc, ctx)

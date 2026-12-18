@@ -11,7 +11,7 @@ from __future__ import annotations
 from pdl.ir import add_finding
 from pdl.passes.ek_bind import embedding_for, term_status
 
-_GG = frozenset({"say", "count", "answer", "gg"})
+_GG = frozenset({"say", "count", "answer", "gg", "transition"})
 
 
 def gates(doc, ctx=None):

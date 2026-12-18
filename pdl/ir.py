@@ -12,6 +12,9 @@ from __future__ import annotations
 
 import re
 
+SCHEMA_VERSION = "pdl/v1"
+PDL_VERSION = "1"
+
 
 class ParseError(Exception):
     def __init__(self, message, source=None, index=None, filename=None):
@@ -84,6 +87,11 @@ class Meta:
         self.term_index = None
         self.verbs = None
         self.g0 = None
+        self.schema_version = None
+        self.record_state = "active"   # active, superseded, retracted
+        self.superseded_by = None
+        self.transition = None
+        self.idempotency = None        # document ledger; not surface text
 
     def to_dict(self):
         raw = {
@@ -100,6 +108,10 @@ class Meta:
             "held": self.held,
             "voting_phase": self.voting_phase,
             "provenance": self.provenance,
+            "schema_version": self.schema_version,
+            "record_state": None if self.record_state in (None, "active") else self.record_state,
+            "superseded_by": self.superseded_by,
+            "transition": self.transition,
         }
         return {k: v for k, v in raw.items() if v is not None}
 
@@ -167,6 +179,23 @@ _DEFINERS = frozenset({
     "link", "reading", "piq", "answer", "verb", "entity", "term",
     "ek", "layer", "e0pin",
 })
+
+
+def stamp_document(doc):
+    """Name the schema and make sure the idempotency ledger exists."""
+    doc.meta.schema_version = SCHEMA_VERSION
+    if doc.meta.idempotency is None:
+        doc.meta.idempotency = {}
+    if not doc.meta.record_state:
+        doc.meta.record_state = "active"
+    return doc
+
+
+def envelope(body):
+    """Versioned JSON object. `body` is the resource, not a second schema key."""
+    payload = {"schema_version": SCHEMA_VERSION}
+    payload.update(body)
+    return payload
 
 
 def mark_dirty(node):

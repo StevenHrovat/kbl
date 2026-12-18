@@ -17,10 +17,11 @@ import json
 import sys
 
 from pdl.html_adapter import from_html, to_html
-from pdl.ir import CollapseError, ParseError
+from pdl.ir import CollapseError, ParseError, envelope
 from pdl.parser import parse, read_source
 from pdl.passes.piq_collapse import apply_collapse
 from pdl.pipeline import analyse, context_for
+from pdl.problem import Problem, problem_from, validation_problem
 from pdl.selser import serialize
 
 
@@ -28,11 +29,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="pdl", description="PDL v1 parser, gate, and HTML adapter")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_parse = sub.add_parser("parse", help="print a JSON summary of the IR")
+    p_parse = sub.add_parser("parse", help="print a versioned JSON summary of the IR")
     p_parse.add_argument("file")
+    _add_format(p_parse, default="json")
 
     p_val = sub.add_parser("validate", help="run Ek binding, G0 check, and the form gates")
     p_val.add_argument("file")
+    _add_format(p_val, default="text")
     p_val.add_argument("--root", help="path to a G0 root record JSON")
     p_val.add_argument("--no-repo", action="store_true", help="do not load sibling Ek files or ROOT-G0.json")
 
@@ -65,6 +68,10 @@ def main(argv=None):
     p_col.add_argument("--answer-id")
     p_col.add_argument("--by")
     p_col.add_argument("--at")
+    p_col.add_argument("--idempotency-key")
+    p_col.add_argument("--if-match")
+    p_col.add_argument("--if-none-match")
+    _add_format(p_col, default="text")
 
     args = parser.parse_args(argv)
     try:
@@ -80,18 +87,40 @@ def main(argv=None):
             return _cmd_from_html(args)
         if args.cmd == "collapse":
             return _cmd_collapse(args)
-    except ParseError as exc:
-        print(str(exc), file=sys.stderr)
-        return 1
-    except CollapseError as exc:
-        print(str(exc), file=sys.stderr)
-        return 1
+    except (ParseError, CollapseError, Problem) as exc:
+        return _fail(args, exc)
     return 2
+
+
+def _add_format(parser, default):
+    parser.add_argument(
+        "--format",
+        choices=("text", "json", "problem+json"),
+        default=default,
+        help="text, a versioned JSON envelope, or RFC 9457 problem+json",
+    )
+
+
+def _fail(args, exc):
+    if getattr(args, "format", "text") == "problem+json":
+        sys.stdout.write(problem_from(exc).to_json())
+        return 1
+    print(str(exc), file=sys.stderr)
+    return 1
 
 
 def _cmd_parse(args):
     doc = parse(read_source(args.file), filename=args.file)
-    json.dump([_summary(s) for s in doc.statements()], sys.stdout, indent=2, ensure_ascii=False)
+    body = envelope({"document": [_summary(s) for s in doc.statements()]})
+    if args.format == "problem+json":
+        body = envelope({
+            "type": "about:blank",
+            "title": "OK",
+            "status": 200,
+            "detail": f"{len(body['document'])} statement(s)",
+            "document": body["document"],
+        })
+    json.dump(body, sys.stdout, indent=2, ensure_ascii=False)
     sys.stdout.write("\n")
     return 0
 
@@ -108,9 +137,23 @@ def _cmd_validate(args):
         from pdl.passes.g0_root import load_root
         ctx.root = load_root(args.root)
     analyse(doc, ctx)
+    errors = [f for f in doc.findings if f.severity == "error"]
+    if args.format in ("json", "problem+json"):
+        problem = validation_problem(doc, args.file)
+        if problem is not None and args.format == "problem+json":
+            sys.stdout.write(problem.to_json())
+            return 1
+        json.dump(envelope({
+            "status": 422 if errors else 200,
+            "title": "PDL validation failed" if errors else "OK",
+            "detail": f"{len(errors)} error(s)",
+            "instance": args.file,
+            "findings": [f.to_dict() for f in doc.findings],
+        }), sys.stdout, indent=2, ensure_ascii=False)
+        sys.stdout.write("\n")
+        return 1 if errors else 0
     for finding in doc.findings:
         print(finding.format())
-    errors = [f for f in doc.findings if f.severity == "error"]
     print(f"{len(doc.findings)} finding(s), {len(errors)} error(s)")
     return 1 if errors else 0
 
@@ -183,6 +226,9 @@ def _cmd_collapse(args):
         answer_id=args.answer_id,
         by=args.by,
         at=args.at,
+        idempotency_key=args.idempotency_key,
+        if_match=args.if_match,
+        if_none_match=args.if_none_match,
     )
     sys.stdout.write(serialize(doc))
     return 0

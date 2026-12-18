@@ -9,7 +9,7 @@ envelope out of `statement` (section 13). Created with AI assistance.
 
 from __future__ import annotations
 
-from pdl.ir import Node, ParseError
+from pdl.ir import Node, ParseError, stamp_document
 from pdl.tokenize import tokenize
 
 _NAME_KINDS = ("word", "keyword", "number", "placeholder")
@@ -18,7 +18,7 @@ _PATH_STOP = frozenset({
     "BEARS_ON", "GIVEN", "WITNESS", "ECHO", "SCOPE", "CONTEXT", "SOURCE",
     "FIXED", "SEEMS", "USES", "TERM",
 })
-_GG_RING = frozenset({"say", "count", "answer", "gg"})
+_GG_RING = frozenset({"say", "count", "answer", "gg", "transition"})
 
 
 def read_source(path):
@@ -95,7 +95,7 @@ class Parser:
         doc.findings = []
         while self.peek().kind != "eof":
             doc.adopt(self.parse_statement())
-        return doc
+        return stamp_document(doc)
 
     def parse_statement(self):
         token = self.peek()
@@ -113,6 +113,8 @@ class Parser:
             "COUNT": self.parse_count,
             "ANSWER": self.parse_answer,
             "GG": self.parse_gg,
+            "SUPERSEDE": self.parse_supersede,
+            "RETRACT": self.parse_retract,
         }
         if token.text in dispatch:
             return dispatch[token.text]()
@@ -998,6 +1000,60 @@ class Parser:
             "phase_node": phase,
         }
         node.meta.sign = "?"
+        return self.finish(node)
+
+
+    def parse_supersede(self):
+        kw = self.expect("SUPERSEDE")
+        target = self.parse_id()
+        self.expect("WITH")
+        successor = self.parse_id()
+        self.expect("REASON")
+        reason = self.take_string()
+        witnesses = []
+        while self.at("WITNESS"):
+            witnesses.append(self.parse_witness())
+        semi = self.parse_semi()
+        node = Node("transition", span=(kw.start, semi.span[1]))
+        node.adopt(target)
+        node.adopt(successor)
+        node.adopt(reason)
+        for witness in witnesses:
+            node.adopt(witness)
+        node.adopt(semi)
+        node.attrs = {
+            "op": "supersede",
+            "id": "supersede:" + target.attrs["text"],
+            "target": target.attrs["text"],
+            "successor": successor.attrs["text"],
+            "reason": reason.attrs["value"],
+            "witnesses": [_plain(w.attrs) for w in witnesses],
+        }
+        return self.finish(node)
+
+    def parse_retract(self):
+        kw = self.expect("RETRACT")
+        target = self.parse_id()
+        self.expect("REASON")
+        reason = self.take_string()
+        witnesses = []
+        while self.at("WITNESS"):
+            witnesses.append(self.parse_witness())
+        semi = self.parse_semi()
+        node = Node("transition", span=(kw.start, semi.span[1]))
+        node.adopt(target)
+        node.adopt(reason)
+        for witness in witnesses:
+            node.adopt(witness)
+        node.adopt(semi)
+        node.attrs = {
+            "op": "retract",
+            "id": "retract:" + target.attrs["text"],
+            "target": target.attrs["text"],
+            "successor": None,
+            "reason": reason.attrs["value"],
+            "witnesses": [_plain(w.attrs) for w in witnesses],
+        }
         return self.finish(node)
 
 

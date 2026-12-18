@@ -69,13 +69,38 @@ Ek `HASH` values that are not 64 lowercase hex digits stay open (PDL open item 1
 
 ## 6. HTML5 + RDFa
 
-`to-html` writes a document with `prefix="pdl: https://kbl.local/ns/pdl#"`. That URI is a placeholder for this proposal, not a registered namespace. The visible text is the claim or the quote. Sign, magnitude, tag, source, G0, ring, binding, and PIQ state are RDFa (`typeof`, `about`, `property`, `rel`, `resource`, `content`) plus one `data-pdl` JSON attribute per node. `from-html` rebuilds an IR from that. The quotes come back as decoded text. Original byte offsets are not recovered through HTML; that is what the selective serializer is for.
+`to-html` writes a document with `prefix="pdl: https://kbl.local/ns/pdl#"` and `data-pdl-version="1"`. That URI is a placeholder for this proposal, not a registered namespace. The visible text is the claim or the quote. Sign, magnitude, tag, source, G0, ring, binding, and PIQ state are RDFa (`typeof`, `about`, `property`, `rel`, `resource`, `content`) plus one `data-pdl` JSON attribute per node. `from-html` rebuilds an IR from that. The quotes come back as decoded text. Original byte offsets are not recovered through HTML; that is what the selective serializer is for.
 
 A flat `GG FROM … TO … TRUST … AT … TTL … CARRIES … ;` is accepted so an envelope can be parsed and round-tripped. PDL v0.4.1 section 13 keeps that envelope out of `statement`. It is a v1 extension, it is GG-ring, and it adds no gate check. A brace block inside the envelope is not accepted.
 
-## 7. What was run
+## 7. Resources and commands
 
-`python3 -m unittest pdl.tests.test_pdl_v1`: 28 tests, all passing.
+The core is resource-shaped. A **Document** holds **Record**s. An **Ek** is the layer vocabulary. A **PIQ** and a **Link** are records with their own commands. The commands are `validate`, `collapse`, `supersede`, and `retract` (`pdl/commands.py`). They are in-process hooks with the same refusal rules an HTTP handler would use. This proposal does not open a socket.
+
+Audit records — a `[A]`, `[P]`, `[R]`, or `[AI]` claim, and every `READING`, `WITNESS`, `LINK`, `ANSWER`, and `PIQ` — are not hard-deleted. `refuse_hard_delete` returns 409, and the serializer refuses to drop one that was flagged deleted. Forward motion is a new statement, so the old span stays byte-identical:
+
+```
+SUPERSEDE rd:lens WITH rd:next REASON "a later source"
+  WITNESS [P] source_quote PMID 1 "quoted later" ;
+RETRACT rd:next REASON "withdrawn"
+  WITNESS [A] author_words COMMIT abc n.md "quoted later" ;
+```
+
+`REASON` and an `[A]` or `[P]` witness are required. The target's `meta.record_state` becomes `superseded` or `retracted`. The bytes of the target, including an untouched `[A]` quote, are copied through. A second identical call returns the first transition and does not write another one. v0.4.1 does not have these two statements; they are a v1 extension, in the GG ring, and they do not change a sign.
+
+## 8. Version, idempotency, concurrency, problems
+
+Every document is stamped `schema_version` `pdl/v1`. JSON bodies from the CLI are envelopes with that field. HTML carries `data-pdl-version="1"` on the document, and the same version inside `data-pdl`. A fragment that says version `2` is a 400 problem. A document with no version attribute is read as v1, so the files already in the repo still round-trip.
+
+Mutations take an optional `idempotency_key`. The same key and the same body return the record that was created the first time, including a retried `collapse`: one `LINK`, one `ANSWER`. The same key with a different body is a 409. With no key, the operation is still deduped by a fingerprint of its body, and a `PIQ` that already collapsed to that same link is a replay rather than a second pair of nodes.
+
+`document_etag` is the quoted SHA-256 of the serialized text. `serialize`, `collapse`, `supersede`, `retract`, and `add_record` take `if_match` and `if_none_match`. A stale `If-Match` is a 409 conflict and does not write. An `If-None-Match` that hits the current tag is a 412 and does not write. `If-Match` here is reported as a conflict (409) so a desk can tell a lost update from a malformed request; RFC 9110 would use 412 for both.
+
+Parse errors, gate refusals, conflicts, and validation failures share one problem object: `type`, `title`, `status`, `detail`, and `instance`, plus `span` when the failure sits on a source offset, plus `schema_version`. The CLI flag is `--format problem+json` (or `json` for a versioned envelope). `validate --format problem+json` prints that object and exits 1 when the gate reported an error.
+
+## 9. What was run
+
+`python3 -m unittest pdl.tests.test_pdl_v1`: 35 tests, all passing.
 
 `harness/ledger-ids lint`: 208 distinct ids, 0 problems (this file's id is the new one).
 
@@ -93,9 +118,14 @@ The unit tests cover:
 * label collision versus `OVERRIDES`, and a G0 record that does not match its own hash;
 * compact `+0.9 glass brittleness` and infix `glass ? tasty`, and expansion that leaves a neighbouring `[A]` reading in place;
 * HTML export and import of `o1-lclb036.pdl` and `layers/rd/ek.pdl`;
-* the CLI: `parse`, `validate`, `roundtrip`, `to-html`, `from-html`.
+* the CLI: `parse`, `validate`, `roundtrip`, `to-html`, `from-html`, including a versioned JSON envelope and `--format problem+json`;
+* supersede and retract, which keep `[A]` bytes and refuse a second copy of the same transition;
+* a refused hard-delete of a `PIQ`;
+* collapse idempotency (one `LINK` and one `ANSWER` on retry; 409 when the same key is reused with another magnitude);
+* ETag stability, a stale `If-Match` that does not write, and `If-None-Match` 412;
+* HTML `data-pdl-version="1"`, and a 400 problem for version `2`.
 
-## 8. What this does not do
+## 10. What this does not do
 
 * It does not vendor OEWN, and it does not resolve a surface label against WordNet unless the caller passes a map.
 * It does not hash an Ek block, and it does not fetch a PMID to check quote bytes.

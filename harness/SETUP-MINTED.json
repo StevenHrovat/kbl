@@ -1,20 +1,18 @@
 {
- "mint": 468,
- "id": "mint-468-0540282940eb",
- "previous": "mint-467-92c057beee5a",
+ "mint": 469,
+ "id": "mint-469-423c2b4b083f",
+ "previous": "mint-468-0540282940eb",
  "kinds": [
-  "SHAPE",
-  "WITNESS"
+  "GROUND"
  ],
- "step": "SHAPE",
+ "step": "GROUND",
  "delta": {
-  "+L": 1,
-  "+S": 10
+  "+G": 1
  },
- "kbl_commit": "01ce8e232e2f3e9c0c7f6d309a0b8859313972d7",
- "minted_at": "2026-12-18T23:51:37+0100",
- "manifest_sha256": "0540282940eb18b97ac8b8ae589df07831e6a3fb87d07f2482ba7be6394bde46",
- "manifest_atoms": 21938,
+ "kbl_commit": "7d67d1ddc1a0a0f84112419340ca82844ffbd39e",
+ "minted_at": "2026-12-18T23:58:17+0100",
+ "manifest_sha256": "423c2b4b083fea226979ed95c7ac07c43adf05414be0e3e6cde3ee6d36aecd44",
+ "manifest_atoms": 21939,
  "manifest_format": 2,
  "checks": [
   {
@@ -51,7 +49,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 3, counted 3"
+   "detail": "state block says 4, counted 4"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -69,7 +67,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "3 sessions since last tidy (session 2026-12-18-2035, 2026-12-18-2035); trigger fires at >= 5"
+   "detail": "4 sessions since last tidy (session 2026-12-18-2035, 2026-12-18-2035); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -972,6 +970,7 @@
   "G:5fbf09648e22",
   "G:5fc0d4af38ca",
   "G:5fc5e4a0f585",
+  "G:601e99f93daa",
   "G:6040be99e530",
   "G:60a295d409e2",
   "G:60bae0c35060",

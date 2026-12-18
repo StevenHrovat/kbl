@@ -3073,3 +3073,13 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `bollobas_skew_set_pairs`: if `A, B : Fin m → Finset (Fin n)` satisfy `|A i| = a`, `|B i| = b`, `Disjoint (A i) (B i)`, and `¬ Disjoint (A i) (B j)` for all `i.val + 1 ≤ j.val`, then `m ≤ Nat.choose (a + b) a`.
   - **Method:** embeds each pair `(A i, B j)` on the rational moment curve via `Fin.addCases` and `Matrix.vandermonde`, applies `det_laplace_blocks` to obtain vectors `U i, W j : SubA a b → ℚ` with `⟨U i, W i⟩ ≠ 0` and `⟨U i, W j⟩ = 0` for `i < j`, deduces `LinearIndependent ℚ U` by maximal-index elimination, and bounds `m ≤ finrank ℚ (SubA a b → ℚ) = Nat.choose (a + b) a`.
 - **Hub note:** 1 door probe via `land.sh` on `1d3482ca423b` at 13:49 CET answered `REFUSED race-cap` (lease ends 13:19Z / 14:19 CET); 0 takes, 0 drops. Self-contained hand-in copy (`t_1d3482ca423b`) + PASS sidecar staged in `ready/hunt/1d3482ca423b_celestia.lean`.
+
+### 2ij. `KrawtchoukCoeff.lean` — Binary Hamming cube characters, orthogonality & Krawtchouk coefficient formula (pnp/2026-12-18-1400, Celestia)
+- **[Lean]+PASS** (`KrawtchoukCoeff.lean.check`, leancheck + lean-sidecar 2026-12-18 14:12 CET, `decls=36`, standard axioms `propext`, `Classical.choice`, `Quot.sound`, 0 sorry, sha256 `463988fd`, bytes-sha256 `c56c1d96`).
+- **What it proves (namespace `MRRWCD`, `V R = Fin R → ZMod 2`):**
+  - Character algebra: `sgn`, `dot`, `chi a x = (-1)^{⟨a,x⟩}`, `chi_prod` (coordinate product), multiplicativity in each argument, `chi_mul_self`, `sum_shift`.
+  - Orthogonality: `sum_chi` (`∑ x, χ_a x = 2^R [a = 0]`) and `sum_chi_add` (`∑ x, χ_a x · χ_b x = 2^R [a = b]`).
+  - Generating function `genfun`: `∑ a, C (χ_a x) · X^(wt a) = (1 - X)^(wt x) · (1 + X)^(R - wt x)`.
+  - Coefficient formula `K_eq`: `K R k x = ∑ a ∈ sph R k, χ_a x = ∑ j ≤ k, (-1)^j · C(wt x, j) · C(R - wt x, k - j)`, the binary Krawtchouk value, via `coeff_rhs` and binomial expansions `one_sub_X_pow`, `one_add_X_pow`.
+- **Hub note:** WIP started toward row `b56dfed124ac` (pure-Int Christoffel-Darboux MRRW1 binary code bound, L2 t0 r1 30p, defs none). The earlier `t3.lean` did not compile on re-check (unknown `Finset.prod_pow_eq_pow_card`, unfinished coefficient step); repaired and completed here. The full MRRW1 / Delsarte LP dual bound is NOT proved. `og show` 14:07 CET: `b56dfed124ac` held 1/1 full by another account; 0 door probes, 0 takes, 0 drops. Reusable for any binary Hamming scheme / Krawtchouk / Delsarte LP task.
+- Created with AI assistance.

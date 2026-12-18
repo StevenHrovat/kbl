@@ -5142,6 +5142,36 @@ Previous Status line kept verbatim (nothing deleted):
   - `TITLE_ABS:("PARP1" OR PARP) AND TITLE_ABS:(salicylate OR aspirin OR "acetylsalicylic") AND TITLE_ABS:(neuron* OR neuronal OR brain OR huntington*) AND SRC:MED`: **1 hit**, PMID 17188658 (Fatokun..Smith 2007, rat cerebellar granule neurons, H2O2 injury; aspirin 1 mM and the PARP-1 inhibitor DPQ each protective), not HD.
   - `TITLE_ABS:("PARP1" OR "PARP-1" OR PARP) AND TITLE_ABS:(FOXO1 OR FOXO3) AND TITLE_ABS:(huntington* OR huntingtin) AND SRC:MED`: **2 hits**, PMID 42922083 (Autophagy 2026 review) and PMID 23762270 (PLoS One 2013, Sirt1 activation in polyglutamine toxicity); neither read this session as a PARP -> FOXO -> HD join.
 
+### Session rd/2026-12-18-1800 (Celestia; +2 links: L371–L372; p53-node papers in HD models, next to the PARP -> p53/p21 side-witnesses L368–L370; neither names p21)
+
+- **Verbose DMP / PDL IM frame:**
+  - **COUNT:** 2 primary HD-model papers touching the p53 node (PMID 29289683 Reynolds..Nørremølle 2018, R6/2 mouse brain; PMID 30321100 Chanda..Bhattacharyya 2018, HD cell and animal models) + 2 negative checks of the PARP -> FOXO -> HD hits left unread at rd/2026-12-18-1703 (PMID 23762270, PMID 42922083). All four read from PubMed efetch XML this session.
+  - **WHY-LINKS:**
+    - `LINK L371 : +m (R6/2 HD mouse brain -> miR-34a-5p down, SIRT1 mRNA and protein up, p53 protein up vs wild-type littermates)` [PMID 29289683; phase yes, r = 0.40]
+    - `LINK L372 : +m (Meg3 and Neat1 knock-down -> mutant huntingtin aggregates down and endogenous Tp53 down, HD cell models)` [PMID 30321100; phase yes, r = 0.40]
+  - **TICKS / BREAK:** Both papers sit on the p53 node in HD models. Neither abstract names p21/CDKN1A, aspirin/salicylate or chlorate, so neither joins the p53 node to the L33 CDKN1A chain, and neither links to aspirin or KClO3. **No L33 hop closed.**
+  - `SAY ON L371 [R] "In R6/2 HD mouse brain, miR-34a-5p was decreased while SIRT1 mRNA and protein and p53 protein were increased versus wild-type littermates; the abstract names no p21 (Reynolds..Nørremølle 2018; mouse; abstract only)."`
+  - `SAY ON L372 [R] "Knock-down of Meg3 and Neat1 in HD cell models decreased mutant huntingtin aggregates and downregulated endogenous Tp53; the abstract names no p21 (Chanda..Bhattacharyya 2018; cell models; abstract only)."`
+  - `COUNT ON L371–L372 [R] 2 primary PMIDs, 0 reviews added, 2 labs (Nørremølle/Copenhagen; Bhattacharyya/Kolkata), 0 of the 2 PMIDs present anywhere in kbl-main before this add.`
+  - `ANSWER none (no L33 hop closed; neither paper names p21 or an aspirin/KClO3 link).`
+  - **RELATIONS:** `BEARS_ON` (L371–L372 bear on the p53 node next to L369, where PARP inhibitors upregulated p53 signaling including Cdkn1a outside HD); `SEARCHED` (PubMed efetch of PMID 29289683, 30321100, 23762270, 42922083).
+
+- **L371 — R6/2 HD mouse brain: miR-34a-5p down, SIRT1 mRNA and protein up, p53 protein up versus wild-type littermates (phase yes, r = 0.40, abstract only):**
+  - **[S]** PMID 29289683 (DOI `10.1016/j.mcn.2017.12.009`, Reynolds RH, Petersen MH, Willert CW, Heinrich M, Nymann N, Dall M, Treebak JT, Björkqvist M, Silahtaroglu A, Hasholt L, Nørremølle A; *Mol Cell Neurosci* 2018, vol 88; R6/2 HD mouse brain; abstract only; no PMC id in the retrieved record). Title: "Perturbations in the p53/miR-34a/SIRT1 pathway in the R6/2 Huntington's disease model." Abstract quote:
+    > "Compared to wild-type littermates, we found decreased levels of miR-34a-5p, increased SIRT1 mRNA and protein levels, and increased levels of p53 protein in brain tissue from R6/2 mice."
+  - **[R] Echo check:** 0 hits for `29289683` across `layers/` and the kbl-main repo before this add.
+  - **[I]** HD-model p53-node observation. The abstract names no p21/CDKN1A and no aspirin/salicylate/chlorate; **no L33 hop closed**.
+
+- **L372 — Knock-down of Meg3 and Neat1 in HD cell models: mutant huntingtin aggregates down and endogenous Tp53 downregulated (phase yes, r = 0.40, abstract only):**
+  - **[S]** PMID 30321100 (PMC6284602, DOI `10.1080/15476286.2018.1534524`, Chanda K, Das S, Chakraborty J, Bucha S, Maitra A, Chatterjee R, Mukhopadhyay D, Bhattacharyya NP; *RNA Biol* 2018, vol 15; HD cell and animal models; abstract only). Title: "Altered Levels of Long NcRNAs Meg3 and Neat1 in Cell And Animal Models Of Huntington's Disease." Abstract quote:
+    > "Transient knock-down of Meg3 and Neat1 in cell models of HD led to a significant decrease of aggregates formed by mutant huntingtin and downregulation of the endogenous Tp53 expression."
+  - **[R] Echo check:** 0 hits for `30321100` across `layers/` and the kbl-main repo before this add.
+  - **[I]** HD-model p53-node intervention via lncRNAs. The abstract names no p21/CDKN1A and no aspirin/salicylate/chlorate; **no L33 hop closed**.
+
+- **Negative checks this session (PubMed efetch XML; the two PARP -> FOXO -> HD hits left unread at rd/2026-12-18-1703):**
+  - PMID 23762270 (Shin..Park WJ 2013, *PLoS One*, "Pharmacological activation of Sirt1 ameliorates polyglutamine-induced toxicity through the regulation of autophagy."): primary study, β-lapachone / Sirt1 in SH-SY5Y cells and *C. elegans*; abstract mentions PARP-1 only as a Sirt1 substrate ("increased deacetylation of the Sirt1 substrates, PARP-1 and Atg5, and the nuclear translocation of FOXO1"); **names no p21/CDKN1A**. Excluded, not added.
+  - PMID 42922083 (Qin..Tang 2026, *Autophagy*, "Transcriptional control of autophagy: mechanisms, dynamics, and pharmacological modulation."): **review** (PublicationType Review); abstract names no p21/CDKN1A. Excluded, not added.
+
 ### Moved by desk tidy rd/2026-12-18-1610
 
 Status: **v0, started 2026-12-10 19:47 CET; links L1–L360 (highest L360, rd/2026-12-18-1150; last desk tidy rd/2026-12-18-1150, Celestia, df 4.4 G).** Sessions since desk tidy rd/2026-12-18-0501 (folded by trigger 1 at 5 >= 5): rd/2026-12-18-0645 (L346–L347: salicylate inhibits CBP/p300 & induces autophagy), rd/2026-12-18-0817 (L348–L350: salicylate activates AMPK; salicylate+metformin in polyQ; AMPK-alpha1 nuclear translocation detrimental in R6/2), rd/2026-12-18-0908 (L351–L354: early AMPK protective in striatal cells/mouse; metformin 2 mg/mL extends male R6/2 survival; Enroll-HD metformin cognitive association; aspirin via AMPK raises p53/p21 in rat SHR VSMCs), rd/2026-12-18-1018 (L355–L358 in links.jsonl: mHTT represses p21 & sequesters/inhibits CBP/p300; mHTT K444 acetylation drives autophagic clearance; salsalate/salicylate p300 inhibition in tauopathy — sharp sign tension with L346/L347), and rd/2026-12-18-1150 (L359–L360: IKKβ KO worsens R6/1 HD progression in vivo [same-lab Thompson/Steffan continuity with L25]; independent Caricasole/IRBM lab confirms IKBKB kinase activity drives endogenous HTT S13 phosphorylation & reduces mHTT aggregation via non-canonical IRF3 IKK pathway — sharp sign tension with L22 salicylate IKKβ inhibition). No L33 hop closed with a human source joined to CDKN1A in HD. Earlier status line kept verbatim in "Moved by desk tidy rd/2026-12-18-1150".

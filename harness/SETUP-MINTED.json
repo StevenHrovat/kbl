@@ -1,18 +1,19 @@
 {
- "mint": 441,
- "id": "mint-441-e1a54e8f07c4",
- "previous": "mint-440-984148f4ea38",
+ "mint": 442,
+ "id": "mint-442-18f5f31c25a4",
+ "previous": "mint-441-e1a54e8f07c4",
  "kinds": [
+  "GROUND",
   "SHAPE"
  ],
- "step": "SHAPE",
+ "step": "GROUND",
  "delta": {
-  "+S": 15
+  "+G": 5
  },
- "kbl_commit": "386a86ed65ed46a84ddef95838a3dd8b8d468d04",
- "minted_at": "2026-12-18T10:09:52+0100",
- "manifest_sha256": "e1a54e8f07c4982605abe073dbd028ea4a750fec9afcf4d28691d7948141284b",
- "manifest_atoms": 21253,
+ "kbl_commit": "b51fe8ae6103a6ab1c8da7714aa4c58e21c2ad41",
+ "minted_at": "2026-12-18T10:27:46+0100",
+ "manifest_sha256": "18f5f31c25a4f6c4f3633a59f8a2c906d6ce0b2c66a3fe9f870e3ed8d6ed751a",
+ "manifest_atoms": 21258,
  "manifest_format": 2,
  "checks": [
   {
@@ -49,7 +50,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 3, counted 3"
+   "detail": "state block says 4, counted 4"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -67,7 +68,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "3 sessions since last tidy (session 2026-12-18-0501, 2026-12-18-0501); trigger fires at >= 5"
+   "detail": "4 sessions since last tidy (session 2026-12-18-0501, 2026-12-18-0501); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -541,6 +542,7 @@
   "G:06f029bf74e7",
   "G:072c93e38993",
   "G:0734bcde189d",
+  "G:073561481cd6",
   "G:073b91238a8a",
   "G:0744cc4dd1a2",
   "G:0745f49fadb5",
@@ -782,6 +784,7 @@
   "G:3d6557b23a60",
   "G:3d6de84b1d39",
   "G:3d7dd3689124",
+  "G:3d8758eaeadc",
   "G:3d8ca37cf5db",
   "G:3de1f741f28b",
   "G:3e0eb0b543c2",
@@ -1069,6 +1072,7 @@
   "G:72ca35afd182",
   "G:72ccee3176d4",
   "G:72fd07aa2e45",
+  "G:732e3c50262d",
   "G:733e2b04f0da",
   "G:7347f26bfe6d",
   "G:7387c03fe7bb",
@@ -1095,11 +1099,13 @@
   "G:77d065bb6a60",
   "G:77db239b7826",
   "G:783c96da3cd3",
+  "G:7893ec1a1f48",
   "G:78c546078bdb",
   "G:78d029a99a65",
   "G:78dd765b5b69",
   "G:78e3a73ef53f",
   "G:78f306b18398",
+  "G:79382fc7d18e",
   "G:794216057f92",
   "G:795bcc950ed7",
   "G:79697275b9e6",

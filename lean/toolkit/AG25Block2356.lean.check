@@ -1,7 +1,7 @@
 CHECK: PASS
-file: AG25Closure.lean
-sha256: 60e531e368ba26692386ff3b943e235c9b88d56a3f88b638a4c7c53ee0af5acb
-bytes-sha256: d11762cfecf0162cae6830d53d1a3f03bc0adad6373d46fe6f816089941fadd5
-checked: 2026-12-19 00:41 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+file: AG25Block2356.lean
+sha256: f2e368e27ddc3dd080883b3b92bb212bc39cb0e0ff8d309f9bb3436d92350796
+bytes-sha256: 9ec4020f35c7bc996ae1d5846c43c80da7b5d33a720976c62bd97c69d6e23912
+checked: 2026-12-19 00:43 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
 evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 8 declarations of the file: union = [propext] (standard axioms only); 0 warning line(s) not counted as failure
 note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

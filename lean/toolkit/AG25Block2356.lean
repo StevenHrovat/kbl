@@ -19,7 +19,7 @@ Break attempt: the 12 count matches AG(2,5): 30 lines minus the lines through th
 Created with AI assistance.
 -/
 
-namespace AG25Closure
+namespace AG25Block2356
 
 def M : List ℕ := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,
   83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,
@@ -40,4 +40,4 @@ theorem closed_2356 :
 
 theorem area_2356 : rows.length * cols.length = 48 := by decide
 
-end AG25Closure
+end AG25Block2356

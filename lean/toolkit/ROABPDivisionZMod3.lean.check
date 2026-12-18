@@ -1,0 +1,7 @@
+CHECK: PASS
+file: ROABPDivisionZMod3.lean
+sha256: 002ddf9a3c871159ed01108c9fd5193528fafedc5d542736fde5ba258670f4ff
+bytes-sha256: e4a4d5127a1d05dd6e5b6e0e33d7593adcaa6a42e5765ba52042a26af8a2f182
+checked: 2026-12-18 06:22 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 4 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

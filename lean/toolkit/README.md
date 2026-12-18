@@ -3184,3 +3184,13 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `overlapFloor_of_s_eq_zero` and `overlapFloor_of_r_eq_zero`: settles the exact `bfc7eefc74d0` conclusion `(q : ℤ)^4 ≤ (C : ℤ) * (t : ℤ)^C * ((r : ℤ) + s)^3` for every `C ≥ 1` on both pure-split boundaries.
   - `sum_support_le_t_mul_q_sq`: double-counting the per-cell overlap cap `t` over `Fin q × Fin q` gives `∑ i, |supp(f i) ∪ supp(g i)| + ∑ j, |supp(h jᵀ) ∪ supp(k j)| ≤ t * q^2`.
 - **Open step, named:** the mixed case (`r ≥ 1`, `s ≥ 1`, `t ≥ 1`) of `q^4 ≤ C * t^C * (r + s)^3` stays open. Created with AI assistance.
+
+### 2iv. `MixedSplitKernel.lean` — matrix-operator kernel-dimension reduction toward `77c43bae8a7f` (pnp/2026-12-18-2313, Celestia)
+- **[Lean]+PASS** (`MixedSplitKernel.lean.check`, lean-sidecar 2026-12-18 23:22 CET, `decls=17`, 0 warnings, standard axioms `propext`, `Classical.choice`, `Quot.sound`, 0 sorry, sha256 `3c608cba`, bytes-sha256 `cd1b9472`).
+- **What it proves (namespace `MixedSplitKernel`):** extends brick `2ir` (`MixedSplitSwap.lean`) on pnp row `77c43bae8a7f` ("Four-symbol mixed-split lower bound 6 at most r + s over Q", L2 t0 r1 30p, defs none) by formalizing the matrix-operator kernel reduction:
+  - `residualOp`, `leftFactor`, `rightFactor`, `residualOp_eq_comp`: under `IsSplit q r s A B C D`, the linear operator `Y ↦ Yᵀ - ∑ j : Fin s, D j * Y * (C j)ᵀ` on `Matrix (Fin q) (Fin q) ℚ` factors through `Fin r → ℚ`.
+  - `q_sq_le_r_add_finrank_ker`: by rank-nullity on `Matrix (Fin q) (Fin q) ℚ`, `q ^ 2 ≤ r + Module.finrank ℚ (LinearMap.ker (residualOp q s C D))`.
+  - `q_sq_le_r_of_s_eq_zero`: pure-split boundary `s = 0` gives `q ^ 2 ≤ r`.
+  - `row77_of_kernel_bounds`: combines `swap_split` and `q_sq_le_r_add_finrank_ker` to reduce the full `q = 4` statement of `77c43bae8a7f` to just `s = 1 → finrank (ker Φ) ≤ 10` and `s = 2 → finrank (ker Φ) ≤ 12`.
+  - `symm_mem_ker_id`: sharpness witness at `s = 1` (`C 0 = D 0 = 1`, every symmetric matrix lies in `ker Φ`, so `≤ 10` is sharp at `q = 4`).
+- **Open step, named:** proving `finrank ℚ (ker (residualOp 4 1 C D)) ≤ 10` and `finrank ℚ (ker (residualOp 4 2 C D)) ≤ 12` over `ℚ`. Created with AI assistance.

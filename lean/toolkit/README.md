@@ -3148,3 +3148,15 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `no_products_forces_q_zero`: `r = s = 0` forces `q = 0`.
 - **[open]** The floor `q^4 ≤ C t^C (r+s)^3` itself for `t ≥ 1`. Only the diagonal `(a,b) = (c,d)` of the identity is used here; the off-diagonal equations are unused. Nothing staged in `ready/`, nothing taken (0 door probes).
 - Created with AI assistance.
+
+### 2ir. `MixedSplitSwap.lean` — Mixed-split r/s swap symmetry and the s ≤ r reduction (pnp/2026-12-18-2105, Celestia)
+- **[Lean]+PASS** (`MixedSplitSwap.lean.check`, lean-sidecar 2026-12-18 21:17 CET, `decls=8`, 0 warnings, standard axioms `propext`, `Classical.choice`, `Quot.sound`, 0 sorry, sha256 `81a43358`, bytes-sha256 `aeb514b0`).
+- **Need line:** pnp hub row `77c43bae8a7f` "Four-symbol mixed-split lower bound 6 ≤ r + s over Q" (L2 t0 r1 30p, `prove open`, seat open, og show 21:10 CET pnp/2026-12-18-2105); same identity as 2io (`558cd66c056d`) and 2iq.
+- **What it proves (namespace `MixedSplitSwap`, support only):**
+  - `IsSplit q r s A B C D`: the mixed-split identity on `Fin q`.
+  - `swap_split`: reading the identity at `(b, c, d, a)` turns an `(r, s)` split into an `(s, r)` split, any `q` (in-file version of hub rest `27c40992e8c9`).
+  - `bound_of_bound_ge`: any bound `n ≤ r + s` follows from its `s ≤ r` half.
+  - `row77_of_ge`: the `77c43bae8a7f` statement follows from its `s ≤ r` half at `q = 4`.
+  - `not_split_zero_zero`: no split with `r = s = 0` when `1 ≤ q`.
+- **[open]** The `s ≤ r` half at `q = 4`; outside notes reduce it to no split with `(r, s) ∈ {(2,2), (3,2)}`. The `s ≤ 1` and `r ≤ 1` rests are not re-proved here. Nothing staged in `ready/`, nothing taken (0 door probes).
+- Created with AI assistance.

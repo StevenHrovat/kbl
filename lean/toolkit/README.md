@@ -3219,3 +3219,12 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
 ### 2iz. `AG25Block2356.lean` — closure of AG25 rows 2, 3, 5, 6 (the fixed second block of 4500a69de403) (pnp/2026-12-19-0040, Celestia)
 - **[Lean]+PASS** (`AG25Block2356.lean.check`, lean-sidecar 2026-12-19 CET, `decls=8`, axioms `[propext]`, 0 sorry, no `native_decide`, sha256 `f2e368e2`).
 - **What it proves (namespace `AG25Block2356`):** for the AG25 mask list, kernel `decide` checks `cols_2356` (columns zero on rows 2,3,5,6 are exactly [4,6,10,11,15,16,19,20,24,27,28,29]), `closed_2356` (rows zero on those 12 columns are exactly [2,3,5,6], so `b {2,3,5,6}` is closed) and `area_2356` (area 48). Feeds row `4500a69de403` (L2 t0 30p, defs none); not a hand-in.
+
+### 2ja. `BalancedPolyFactor.lean` — multilinear factor bounds for `F * G = 2^|X|` (toward `d3cc2a9dd8f7`) (pnp/2026-12-19-0118, Celestia)
+- **[Lean]+PASS** (`BalancedPolyFactor.lean.check`, lean-sidecar 2026-12-19 01:25 CET, `decls=17`, axioms `[propext, Classical.choice, Quot.sound]`, 0 warnings, 0 sorry, no `native_decide`, sha256 `bbe23cb5`, bytes-sha256 `7c9731a9`).
+- **What it proves (namespace `BalancedPolyFactor`):** for any `a : ℕ`, `A : Finset (Fin (2 * a))` with `A.card = a`, and `u v : Finset (Fin (2 * a)) → ℤ` defining `F X = 2^(X ∩ A).card + ∑ R ∈ X.powersetCard a, u R` and `G X = 2^(X ∩ Aᶜ).card + ∑ R ∈ X.powersetCard a, v R` satisfying `Valid a A u v` (`0 < F X`, `0 < G X`, `F X * G X = 2^X.card`, `F X = 1 ↔ X ⊆ Aᶜ`, `G X = 1 ↔ X ⊆ A`):
+  - `u_A_eq_zero`, `v_A_eq_zero`, `u_Ac_eq_zero`, `v_Ac_eq_zero`: both corrections vanish on `A` and `Aᶜ`.
+  - `weighted_sum_nonneg`: for every `X`, `0 ≤ 2^(X ∩ Aᶜ).card * ∑ u + 2^(X ∩ A).card * ∑ v` (from `(2^s * F X - 2^r * G X)^2 ≥ 0`).
+  - `neg_u_bounds`: any `a`-set `T ⊈ A` with `u T < 0` satisfies `2 ≤ (T ∩ A).card ≤ a - 1` and `0 < v T`.
+  - `u_nonpos_of_inter_Ac_eq_one`: any `a`-set `R` with `(R ∩ Aᶜ).card = 1` satisfies `u R ≤ 0 ∧ 0 ≤ v R`.
+- **Open step, named:** closing `u T < 0 → False` for all `a ≥ 3` (row `d3cc2a9dd8f7`, piece 4 of 4 of certified cut `584ac8c5435e`, L2 t0 30p, defs none). Created with AI assistance.

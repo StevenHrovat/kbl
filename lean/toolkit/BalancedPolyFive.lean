@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Balanced multilinear factor rigidity at a = 5 (toward d3cc2a9dd8f7)
 
-Toolkit brick 2jf extending bricks 2jd (a = 3) and 2je (a = 4) for pnp row
+Toolkit brick 2jg extending bricks 2jd (a = 3) and 2je (a = 4) for pnp row
 d3cc2a9dd8f7 (piece 4 of 4 of certified cut 584ac8c5435e, L2 t0 30p, defs none).
 
 Given A : Finset (Fin 10) with A.card = 5 and u v : Finset (Fin 10) → ℤ

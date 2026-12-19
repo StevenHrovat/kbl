@@ -3277,8 +3277,8 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `row_77c43bae8a7f`: combines `s ≤ 2` with `swap_split` (`(r, s) ↔ (s, r)`) to prove `6 ≤ r + s` for all `r, s : ℕ`.
 - **Open step, named:** row `77c43bae8a7f` is currently under owner hold (`sub-ne-k`, `REFUSED not-open`); compiled pre-solve + PASS sidecar staged at `/workspace/og-neon/ready/pnp/77c43bae8a7f_celestia.lean` for immediate take when the hold lifts. Created with AI assistance.
 
-### 2jf. `BalancedPolyFive.lean` — complete `a = 5` rigidity proof via `F + 4 * G` linear invariant (toward `d3cc2a9dd8f7`) (hunt/2026-12-19-0357, Celestia)
-- **[Lean]+PASS** (`BalancedPolyFive.lean.check`, lean-sidecar 2026-12-19 04:09 CET, `decls=31`, axioms `[propext, Classical.choice, Quot.sound]`, 2 warning lines, 0 sorry, no `native_decide`, sha256 `6756a660`, bytes-sha256 `32787330`).
+### 2jg. `BalancedPolyFive.lean` — complete `a = 5` rigidity proof via `F + 4 * G` linear invariant (toward `d3cc2a9dd8f7`) (hunt/2026-12-19-0357, Celestia)
+- **[Lean]+PASS** (`BalancedPolyFive.lean.check`, lean-sidecar 2026-12-19 04:09 CET, `decls=31`, axioms `[propext, Classical.choice, Quot.sound]`, 2 warning lines, 0 sorry, no `native_decide`, sha256 `a78240ea`, bytes-sha256 `ac768816`).
 - **What it proves (namespace `BalancedPolyFive`):** extends bricks `2jd` (`a = 3`) and `2je` (`a = 4`) for row `d3cc2a9dd8f7` (piece 4 of 4 of certified cut `584ac8c5435e`, L2 t0 30p, defs none):
   - `dichotomy_41_a5`: for every `y ∉ A`, the linear invariant `F + 4 * G = 40 + 12 * n₂ + 42 * n₃` on `insert y A` forces every `(4, 1)`-set into `{(0, 0), (-8, 2)}` with count `0` or `3`.
   - `dichotomy_32_a5`: for every `x₀ ∈ A` and distinct `y₁, y₂ ∉ A`, `F + 4 * G = 32 + 12 * n₁ + 42 * n₂` on `(A.erase x₀) ∪ {y₁, y₂}` rules out `(-6, 12)`, forces `p = c` (count of `(+8, -2)`), and forces `n₁ ∈ {0, 3}` (count of `(-4, 4)`).

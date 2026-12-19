@@ -1,7 +1,7 @@
 CHECK: PASS
 file: BalancedPolyFive.lean
-sha256: 6756a66099c899cf2a94a4889e2d07fba8f68e101e3db1e4b5b2d12e4a63b1d1
-bytes-sha256: 32787330078ce7f18d2d81efb860ff238db6a36ffab70f1b0e1a93f661054490
-checked: 2026-12-19 04:09 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+sha256: a78240ea2c0f67ce7e2c5e09152873042b0191bd40c3d97d066d3ed280bcf3b1
+bytes-sha256: ac768816dd0417e0b6ba90996af2560803ee2b8ab976c601f5b6c3dfdcca9515
+checked: 2026-12-19 04:10 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
 evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 31 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 2 warning line(s) not counted as failure
 note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

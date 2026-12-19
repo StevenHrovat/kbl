@@ -3238,3 +3238,14 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `triple_arith`, `outer_triples_unsat`: on any 3-element set `{x, u, v}` with `d(S) = |S|` on proper subsets of `{u, v}`, the Möbius vanishing of `F` and `G` forces `2^{d(u,v)} + 2^{2 - d(u,v)} = 3` (contradicting `d(u,v) ∈ {0, 1, 2}`).
   - `a_ne_two`, `three_le_a`: closes the `a = 2` base case completely (`3 ≤ a`).
 - **Open step, named:** closing the `a ≥ 3` case of `3125e3b3ec2d` (constructing or ruling out the multilinear `F, G` degree-`a` polynomials with `IsException`, companion to `2ja` `BalancedPolyFactor.lean`). Created with AI assistance.
+
+### 2jc. `BalancedPolyMoebius.lean` — power-of-2 structure, multilinear Möbius expansion, and top Möbius identity `∑ u(R)*v(Rᶜ) = 0` (toward `d3cc2a9dd8f7`) (pnp/2026-12-19-0239, Celestia)
+- **[Lean]+PASS** (`BalancedPolyMoebius.lean.check`, lean-sidecar 2026-12-19 02:48 CET, `decls=22`, axioms `[propext, Classical.choice, Quot.sound]`, 0 warnings, 0 sorry, no `native_decide`, sha256 `324b8e32`, bytes-sha256 `e74381e3`).
+- **What it proves (namespace `BalancedPolyMoebius`):** extending brick 2ja (`BalancedPolyFactor.lean`) under `Valid a A u v` (`F X = 2^(X ∩ A).card + ∑ R ∈ X.powersetCard a, u R`, `G X = 2^(X ∩ Aᶜ).card + ∑ R ∈ X.powersetCard a, v R`, `0 < F X`, `0 < G X`, `F X * G X = 2^X.card`, `F X = 1 ↔ X ⊆ Aᶜ`, `G X = 1 ↔ X ⊆ A`):
+  - `exists_pow_two_F_G`: for every `X`, `∃ k ≤ X.card, F X = 2^k ∧ G X = 2^(X.card - k)`.
+  - `F_eq_sum_f`, `G_eq_sum_g`: exact degree-`≤ a` multilinear Möbius expansions `F X = ∑ R ∈ X.powerset, f R` and `G X = ∑ S ∈ X.powerset, g S`.
+  - `sum_u_mul_v_compl_eq_zero`: top Möbius identity at `Finset.univ`, `∑ R ∈ Finset.univ.powersetCard a, u R * v Rᶜ = 0`.
+  - `u_nonneg_of_inter_A_eq_one`: for any `a`-set `R` with `(R ∩ A).card = 1`, `0 ≤ u R ∧ v R ≤ 0`.
+  - `u_mul_v_compl_eq_zero_of_a_eq_three`: when `a = 3`, every 3-set `R` satisfies `0 ≤ u R * v Rᶜ` and hence `u R * v Rᶜ = 0`.
+- **Open step, named:** closing `u T < 0 → False` for all `a ≥ 3` (row `d3cc2a9dd8f7`, piece 4 of 4 of certified cut `584ac8c5435e`, L2 t0 30p, defs none). Created with AI assistance.
+

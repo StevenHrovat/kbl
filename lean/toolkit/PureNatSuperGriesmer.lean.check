@@ -1,0 +1,7 @@
+CHECK: PASS
+file: PureNatSuperGriesmer.lean
+sha256: b2180b27b10ff229f9075dc83f3a394c3633b122c69317ab06537dd0fe0eddf9
+bytes-sha256: 7a6790f01e07038c2762df49d6da257624cd497a21d0482e0bc5881b827fa34f
+checked: 2026-12-19 11:15 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 7 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L386** (rd/2026-12-19-0420, PMID 42735686: HTT CAG-CCG LOI modifier ↔ ~5-fold more MSNs with large somatic CAG expansions and fewer caudate MSNs, human post-mortem; no L33 hop closed). Latest desk tidy: **rd/2026-12-19-0512** (folded L382–L386 into the hunt file Status line; links.jsonl = 425 rows, known gap L85–L87). Older refresh texts are kept verbatim in the hunt-file sections "Moved by desk tidy rd/2026-12-19-0512", "…-0027", "…-2035", "…-1610", "…-1150", "…-0501", "…-2235", "…-1842" and "…-1421"; the per-session detail lives in the hunt file's own sections and in git history.
+Latest hunt add: **L392** (rd/2026-12-19-1049, PMC11943637: KCNJ10/Kir4.1 SNPs ↔ epilepsy risk, Saudi human case-control n=589, echo-marked; no L33 hop closed). Latest desk tidy: **rd/2026-12-19-1049** (folded L387–L392 into the hunt file Status line; links.jsonl = 431 rows, known gap L85–L87). Older refresh texts are kept verbatim in the hunt-file sections "Moved by desk tidy rd/2026-12-19-1049", "…-0512", "…-0027", "…-2035", "…-1610", "…-1150", "…-0501", "…-2235", "…-1842" and "…-1421"; the per-session detail lives in the hunt file's own sections and in git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

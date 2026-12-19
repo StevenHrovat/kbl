@@ -1,0 +1,7 @@
+CHECK: PASS
+file: Spider43Shape.lean
+sha256: 38497755f392ab341111c66861c454e20508baf8972a593ef47d6073266c8fc2
+bytes-sha256: 3a7ba9c3ccb8b250688f398a7ca86bc865b151d54085a11599e414e09ffe2e6a
+checked: 2026-12-20 00:51 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 7 declarations of the file: union = [propext] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

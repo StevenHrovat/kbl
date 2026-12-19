@@ -3286,3 +3286,14 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `uv_32_eq_zero_a5`: with all `(4, 1)`-sets zero, `|P₊| = 0`, so `X₇` yields `(32 - 4 * M)(4 + 4 * M) = 128`, forcing `M ∈ {0, 7}`; double-counting `n₁ ∈ {0, 3}` over `A` forces `3 ∣ 2 * M`, ruling out `M = 7`.
   - `all_zero_of_a_eq_five` and `no_neg_u_of_a_eq_five`: combining with `valid_symm` settles `d3cc2a9dd8f7` completely at `a = 5`.
 - **Break attempt / open step, named:** Python exhaustion verified that the same `F + 2^(a-3) * G` local dichotomy holds for all `4 ≤ a ≤ 8` (and `(a-3, 3)` dichotomy for `6 ≤ a ≤ 8`), breaking locally at `a = 9` (per `2je`); generalizing to all `a ≥ 6` stays open. Created with AI assistance.
+
+### 2jh. `BalancedPolySix.lean` — complete `a = 6` rigidity proof via `F + 8 * G` linear invariant and `(3, 3)` symmetry (toward `d3cc2a9dd8f7`) (hunt/2026-12-19-0451, Celestia)
+- **[Lean]+PASS** (`BalancedPolySix.lean.check`, lean-sidecar 2026-12-19 05:04 CET, `decls=34`, axioms `[propext, Classical.choice, Quot.sound]`, 0 warning lines, 0 sorry, no `native_decide`, sha256 `63d5e602`, bytes-sha256 `3c36b20d`).
+- **What it proves (namespace `BalancedPolySix`):** extends bricks `2jd` (`a = 3`), `2je` (`a = 4`), and `2jg` (`a = 5`) for row `d3cc2a9dd8f7` (piece 4 of 4 of certified cut `584ac8c5435e`, L2 t0 30p, defs none):
+  - `dichotomy_51_a6`: for every `y ∉ A`, the linear invariant `F + 8 * G` on `insert y A` (`|X| = 7`) forces every `(5, 1)`-set into `{(0, 0), (-16, 2)}` with count `0` or `3`.
+  - `dichotomy_42_a6`: for every `x₀ ∈ A` and distinct `y₁, y₂ ∉ A`, `F + 8 * G` on `(A.erase x₀) ∪ {y₁, y₂}` rules out `(-14, 28)` and `(-12, 12)`, forces `n₅ = c` (count of `(+16, -2)`), and forces `n₃ ∈ {0, 3}` (count of `(-8, 4)`).
+  - `uv_51_eq_zero_a6`: double-counting `n₅ = c` over `A` gives `2 * |P₊| = |S_{y₁}| + |S_{y₂}|`; if `|S_y| = 3` then `|P₊| = 3` and the 8-set `X₈ = insert y (insert y₂ A)` yields `F = 16 - 8 * M, G = 10 + 4 * M`, contradicting `F * G = 256`.
+  - `uv_42_eq_zero_a6` and `uv_42_of_card_eq_zero_a6`: with all `(5, 1)`-sets zero, `|P₊| = 0`, so `X₈` yields `(64 - 8 * M)(4 + 4 * M) = 256`, forcing `M ∈ {0, 7}`; double-counting `n₃ ∈ {0, 3}` over `A` forces `3 ∣ 2 * M`, ruling out `M = 7`.
+  - `uv_33_u_le_zero_a6` and `uv_33_eq_zero_a6`: on any 7-set `X = insert x T` with `T` a `(3, 3)`-set and `x ∈ A \ T`, all three `(4, 2)`-subsets are zero and the four `(3, 3)`-subsets satisfy `F * G = 128`, forcing `n₄ = n₅ = 0` (`u T ≤ 0`); applying `valid_symm` forces `v T ≤ 0` as well, hence `u T = 0 ∧ v T = 0`.
+  - `all_zero_of_a_eq_six` and `no_neg_u_of_a_eq_six`: combining with `valid_symm` settles `d3cc2a9dd8f7` completely at `a = 6`.
+- **Break attempt / open step, named:** the same `F + 2^(a-3) * G` local dichotomy works through `a = 8` and breaks locally at `a = 9` (per `2je`); extending to `a = 7, 8` and finding a uniform argument past `a = 8` stay open. Created with AI assistance.

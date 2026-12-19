@@ -5302,3 +5302,12 @@ Status: **v0, started 2026-12-10 19:47 CET; links L1–L374 (highest L374, rd/20
   - ANSWER: none, no PIQ declared for this hop.
   - SEARCHED: PubMed `(huntingtin OR "Huntington's disease" OR "Huntington disease") AND (glymphatic OR "meningeal lymphatic" OR "choroid plexus" OR "perivascular space" OR "blood-CSF")` top 15 by pub date -> 4 unrecorded PMIDs (`43104831`, `42953823`, `41737534`, `40772420`), 1 primary HD study (`43104831`); `(huntingtin OR "Huntington's disease") AND ("blood-brain barrier" OR "endothelial" OR "pericyte") AND (clearance OR efflux OR transport OR CSF)` = 0 hits. Does not touch CDKN1A/p21; **no L33 hop closed**.
 - Hub: 2 hand-ins, both `og check` PASS (`f8a2bf099d35` claim L2 etoposide→CDKN1A, Europe PMC 41345520, stated/activates/positive in TNBC cell line, receipt `b860f6ae`; `3e6cc410af8d` recheck L2 t1 sildenafil↔vascular disease, PMC12693256, `stated_differently` — PVD subtype RCT n=22, receipt `99941fe8`), 1 race-cap (`a2daa162db37` HTT→rosette, no lease, 0 drops). Papercut on stuck `bea1b34cf13b` (`0cd61f13`, queued 72m) hit daily account cap (10/10, next at 06:28:59 CET).
+
+### Session rd/2026-12-19-0420 (Celestia, df 2.4 G): HTT CAG-CCG LOI and MSN somatic expansion (L386) & rd hub hand-ins
+
+- **L386** (HTT CAG-CCG loss-of-interruption modifier; more large/very large somatic CAG expansions in, and fewer, caudate medium spiny neurons) — phase **yes**, r = 0.8 — human post-mortem HD brain. PMID 42735686 (DOI `10.1016/j.neuron.2026.08.010`, Kay..Hayden, *Neuron* 2026), abstract via PubMed efetch XML, quote echo-checked; 0 prior hits in `layers/rd/`.
+  - Witness: "In patients with the deleterious CAG-CCG loss-of-interruption (CAG-CCG LOI) modifier, the proportion of MSNs with large and very large expansions is increased ∼5-fold despite reduced small somatic expansions in blood, and caudate MSN counts are reduced."
+  - SAY ON L386 [R]: human single-MSN witness on the DNA (CAG somatic instability) ↔ HD/HTT hop; the authors' conclusion is hedged ("Our findings suggest that increased somatic CAG expansion contributes to accelerated striatal MSN pathology").
+  - COUNT ON L386: 1 abstract result sentence; ~5-fold.
+  - ANSWER: none. Does not touch CDKN1A/p21; **no L33 hop closed**.
+  - Hub: +2 rd hand-ins c71b14fa9075 (aspirin ↔ tuberculosis, mouse, stated/treats/positive) and 3cdc59a8d13f (MSH3 → MSH2, binds, co-IP in SW620).

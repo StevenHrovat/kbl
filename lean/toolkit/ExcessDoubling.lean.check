@@ -1,0 +1,7 @@
+CHECK: PASS
+file: ExcessDoubling.lean
+sha256: e48d9956a094adacd3b6c5848b171439228cd54f2abbe2f1cf31a223152d76d7
+bytes-sha256: 95c5af78dd89fd30084558cf712e21e1a9390b8f10a23af942bee9de11b76e95
+checked: 2026-12-19 14:08 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 18 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

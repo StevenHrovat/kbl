@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt session: see the hunt file Status line (refreshed at desk tidy rd/2026-12-19-0027; it names every session since rd/2026-12-18-2035 [L375–L381] and the echo marks of this tick). Older refresh texts are kept verbatim in the hunt-file sections "Moved by desk tidy rd/2026-12-19-0027", "…-2035", "…-1610", "…-1150", "…-0501", "…-2235", "…-1842" and "…-1421"; the per-session detail lives in the hunt file's own sections and in git history.
+Latest hunt add: **L382** (rd/2026-12-19-0109, PMID 40287840, macroH2A1 → HTT chromatin compaction, in silico; macroH2A ∧ HD ∧ CDKN1A/p21 = 0 hits; no L33 hop closed). Latest hunt session: see the hunt file Status line (refreshed at desk tidy rd/2026-12-19-0027; it names every session since rd/2026-12-18-2035 [L375–L381] and the echo marks of this tick). Older refresh texts are kept verbatim in the hunt-file sections "Moved by desk tidy rd/2026-12-19-0027", "…-2035", "…-1610", "…-1150", "…-0501", "…-2235", "…-1842" and "…-1421"; the per-session detail lives in the hunt file's own sections and in git history.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

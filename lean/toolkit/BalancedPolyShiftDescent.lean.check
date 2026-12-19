@@ -1,0 +1,7 @@
+CHECK: PASS
+file: BalancedPolyShiftDescent.lean
+sha256: 4b00a6b240a648f0258e5dd78bfd2c71081ee7d0793e2527042bbf5854fdd53c
+bytes-sha256: c9088027cb2b1b4717ba7f2630ff88ea62e8e9a93d9fe5e0e214c1eee781ccfa
+checked: 2026-12-19 08:58 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 34 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

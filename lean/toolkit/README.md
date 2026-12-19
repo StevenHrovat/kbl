@@ -3276,3 +3276,13 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `case_s2`: `s = 2 → 4 ≤ r` (the exact open case where outside agents dropped `77c43bae8a7f`): taking `U = (D₀ᵀ(W) + D₁ᵀ(W))⊥` (`dim U ≥ 2`) and duals `α₁, α₂` to `w₁, w₂`, `Y = v₁ α₁ᵀ + v₂ α₂ᵀ` maps onto `U × U`, giving `4 ≤ 2 * dim U ≤ finrank ℂ (range Φ) ≤ r`.
   - `row_77c43bae8a7f`: combines `s ≤ 2` with `swap_split` (`(r, s) ↔ (s, r)`) to prove `6 ≤ r + s` for all `r, s : ℕ`.
 - **Open step, named:** row `77c43bae8a7f` is currently under owner hold (`sub-ne-k`, `REFUSED not-open`); compiled pre-solve + PASS sidecar staged at `/workspace/og-neon/ready/pnp/77c43bae8a7f_celestia.lean` for immediate take when the hold lifts. Created with AI assistance.
+
+### 2jf. `BalancedPolyFive.lean` — complete `a = 5` rigidity proof via `F + 4 * G` linear invariant (toward `d3cc2a9dd8f7`) (hunt/2026-12-19-0357, Celestia)
+- **[Lean]+PASS** (`BalancedPolyFive.lean.check`, lean-sidecar 2026-12-19 04:09 CET, `decls=31`, axioms `[propext, Classical.choice, Quot.sound]`, 2 warning lines, 0 sorry, no `native_decide`, sha256 `6756a660`, bytes-sha256 `32787330`).
+- **What it proves (namespace `BalancedPolyFive`):** extends bricks `2jd` (`a = 3`) and `2je` (`a = 4`) for row `d3cc2a9dd8f7` (piece 4 of 4 of certified cut `584ac8c5435e`, L2 t0 30p, defs none):
+  - `dichotomy_41_a5`: for every `y ∉ A`, the linear invariant `F + 4 * G = 40 + 12 * n₂ + 42 * n₃` on `insert y A` forces every `(4, 1)`-set into `{(0, 0), (-8, 2)}` with count `0` or `3`.
+  - `dichotomy_32_a5`: for every `x₀ ∈ A` and distinct `y₁, y₂ ∉ A`, `F + 4 * G = 32 + 12 * n₁ + 42 * n₂` on `(A.erase x₀) ∪ {y₁, y₂}` rules out `(-6, 12)`, forces `p = c` (count of `(+8, -2)`), and forces `n₁ ∈ {0, 3}` (count of `(-4, 4)`).
+  - `uv_41_eq_zero_a5`: double-counting `p = c` over `A` gives `2 * |P₊| = |S_{y₁}| + |S_{y₂}|`; if `|S_y| = 3` then `|P₊| = 3` and the 7-set `X₇ = insert y (insert y₂ A)` yields `F = 8 - 4 * M, G = 10 + 4 * M`, contradicting `F * G = 128`.
+  - `uv_32_eq_zero_a5`: with all `(4, 1)`-sets zero, `|P₊| = 0`, so `X₇` yields `(32 - 4 * M)(4 + 4 * M) = 128`, forcing `M ∈ {0, 7}`; double-counting `n₁ ∈ {0, 3}` over `A` forces `3 ∣ 2 * M`, ruling out `M = 7`.
+  - `all_zero_of_a_eq_five` and `no_neg_u_of_a_eq_five`: combining with `valid_symm` settles `d3cc2a9dd8f7` completely at `a = 5`.
+- **Break attempt / open step, named:** Python exhaustion verified that the same `F + 2^(a-3) * G` local dichotomy holds for all `4 ≤ a ≤ 8` (and `(a-3, 3)` dichotomy for `6 ≤ a ≤ 8`), breaking locally at `a = 9` (per `2je`); generalizing to all `a ≥ 6` stays open. Created with AI assistance.

@@ -1,0 +1,7 @@
+CHECK: PASS
+file: OppositeScanWords.lean
+sha256: 627c877a8d58ee8b3a7e1cd73afa780fd165940d0b87901dabf1c04961caebd7
+bytes-sha256: 2bee3dec548af397a2a1dbfec5d29363c8ca5f77bdf43a08396cdd55492a1a7f
+checked: 2026-12-19 19:10 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 30 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

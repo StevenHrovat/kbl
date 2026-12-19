@@ -3228,3 +3228,13 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `neg_u_bounds`: any `a`-set `T ⊈ A` with `u T < 0` satisfies `2 ≤ (T ∩ A).card ≤ a - 1` and `0 < v T`.
   - `u_nonpos_of_inter_Ac_eq_one`: any `a`-set `R` with `(R ∩ Aᶜ).card = 1` satisfies `u R ≤ 0 ∧ 0 ≤ v R`.
 - **Open step, named:** closing `u T < 0 → False` for all `a ≥ 3` (row `d3cc2a9dd8f7`, piece 4 of 4 of certified cut `584ac8c5435e`, L2 t0 30p, defs none). Created with AI assistance.
+
+### 2jb. `BalancedExceptionMoebius.lean` — Möbius parity, outer-triple obstruction, and `3 ≤ a` for the Balanced Exception Lemma (toward `3125e3b3ec2d`) (hunt/2026-12-19-0138, Celestia)
+- **[Lean]+PASS** (`BalancedExceptionMoebius.lean.check`, lean-sidecar 2026-12-19 01:54 CET, `decls=32`, axioms `[propext, Classical.choice, Quot.sound]`, 0 warnings, 0 sorry, no `native_decide`, sha256 `f4c27222`, bytes-sha256 `e94ee391`).
+- **What it proves (namespace `BalancedExceptionMoebius`):** under `IsException a F G T` (the exact hypotheses of row `3125e3b3ec2d`, piece 1 of 2 of certified cut `2f0a337979f7`, L2 t0 r1 63p, defs none: `F X * G X = 2^|X|` on `Fin (2*a)`, `F X = 2^{d(X)}` with `d(X) ≤ |X|`, `∀ R ⊊ T, d(R) = |R|`, and `d(T) < |T|` with `|T| = a`):
+  - `d_empty`, `d_proper_eq_card`, `d_T_lt_card`, `two_le_a`: `d ∅ = 0`, `2 ≤ a`.
+  - `moebius_G_T`, `moebius_G_T_ne_zero`, `moebius_G_T_odd`: the Möbius coefficient `g_T = ∑_{S ⊆ T} (-1)^{|T \ S|} G(S) = 2^{a - d(T)} - 1` is nonzero and odd.
+  - `moebius_F_T`, `moebius_F_T_ne_zero`: `f_T = 2^{d(T)} - 2^a ≠ 0`.
+  - `triple_arith`, `outer_triples_unsat`: on any 3-element set `{x, u, v}` with `d(S) = |S|` on proper subsets of `{u, v}`, the Möbius vanishing of `F` and `G` forces `2^{d(u,v)} + 2^{2 - d(u,v)} = 3` (contradicting `d(u,v) ∈ {0, 1, 2}`).
+  - `a_ne_two`, `three_le_a`: closes the `a = 2` base case completely (`3 ≤ a`).
+- **Open step, named:** closing the `a ≥ 3` case of `3125e3b3ec2d` (constructing or ruling out the multilinear `F, G` degree-`a` polynomials with `IsException`, companion to `2ja` `BalancedPolyFactor.lean`). Created with AI assistance.

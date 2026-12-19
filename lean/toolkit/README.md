@@ -3249,3 +3249,11 @@ Created with AI assistance (hunt/2026-12-17-2253, council run-2251-1217, Celesti
   - `u_mul_v_compl_eq_zero_of_a_eq_three`: when `a = 3`, every 3-set `R` satisfies `0 ≤ u R * v Rᶜ` and hence `u R * v Rᶜ = 0`.
 - **Open step, named:** closing `u T < 0 → False` for all `a ≥ 3` (row `d3cc2a9dd8f7`, piece 4 of 4 of certified cut `584ac8c5435e`, L2 t0 30p, defs none). Created with AI assistance.
 
+### 2jd. `BalancedPolyDichotomy.lean` — `A ∪ {y}` / `Aᶜ ∪ {x}` rigidity dichotomy (all `a ≥ 3`) and complete `a = 3` proof (toward `d3cc2a9dd8f7`) (pnp/2026-12-19-0219, Celestia)
+- **[Lean]+PASS** (`BalancedPolyDichotomy.lean.check`, lean-sidecar 2026-12-19 02:51 CET, `decls=25`, axioms `[propext, Classical.choice, Quot.sound]`, 0 warnings, 0 sorry, no `native_decide`, sha256 `a3f7ea7c`, bytes-sha256 `18514fdb`).
+- **What it proves (namespace `BalancedPolyDichotomy`):** extends brick `2ja` (`BalancedPolyFactor.lean`) for row `d3cc2a9dd8f7` (piece 4 of 4 of certified cut `584ac8c5435e`, L2 t0 30p, defs none):
+  - `F_G_eq_pow_two`: every `F X` and `G X` is an exact power of 2 (`F X = 2^k`, `G X = 2^(X.card - k)`).
+  - `inter_Ac_eq_one_param`: exact exponent parameterization `u R = 2^(a-1-e) - 2^(a-1)`, `v R = 2^(e+1) - 2` (`e ≤ a - 2`) for `a`-sets meeting `Aᶜ` in 1 element.
+  - `dichotomy_insert_Ac` and `dichotomy_insert_A` (all `a ≥ 3`): on `insert y A` (`y ∉ A`), letting `R x := insert y (A.erase x)` and `S := A.filter (fun x => u (R x) ≠ 0)`, either `∀ x ∈ A, u (R x) = 0 ∧ v (R x) = 0` or `S.card = 3 ∧ ∀ x ∈ S, u (R x) = -2^(a-2) ∧ v (R x) = 2` (and symmetrically on `insert x Aᶜ`).
+  - `no_neg_u_of_a_eq_three`: complete proof of row `d3cc2a9dd8f7` in the base case `a = 3` (four-set balance forces all nine `(2,1)`-sets to `(-2,2)` and all nine `(1,2)`-sets to `(2,-2)`, contradicting `F X * G X = 32` on a 5-set `X = A ∪ {b0, b1}`, where `F X = 2, G X = 10`).
+- **Open step, named:** extending the rigidity contradiction from `a = 3` to all `a ≥ 4` to close row `d3cc2a9dd8f7`. Created with AI assistance.

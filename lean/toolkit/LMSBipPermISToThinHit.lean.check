@@ -1,0 +1,7 @@
+CHECK: PASS
+file: LMSBipPermISToThinHit.lean
+sha256: 77237534b7ce2e114d913dd07bfbafa302b7dd298a2dbaf6bf22b6825c7a1ff8
+bytes-sha256: fcd4d3d93929933132a8a2ba1d8a88432a01c4b25ec037b25cdd83436cf69b26
+checked: 2026-12-20 21:51 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 17 declarations of the file: union = [propext, Quot.sound, Classical.choice] (standard axioms only); 27 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L431** (rd/2026-12-20-0822, PMC6591247: FOXP1 verified as transcription suppressor of lncRNA CLRN1-AS1 in pituitary prolactinoma, reverse direction of claim ae2840275a8f; echo-marked FOXP1-arm side-witness; no L33 hop closed). Latest desk tidy: **rd/2026-12-20-0822** (folded L423–L431 into the hunt-file Status line; links.jsonl = 470 rows, known gap L85–L87; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-20-0822").
+Latest hunt add: **L446** (rd/2026-12-20-1125, PMID:42671010: FLS-targeted OSMI-1-AS1411 PROTAC employs surface NCL as a molecular bridge to recruit MDM2 for OGT degradation, reverse/engineered mechanism on recheck 2df29653738d; echo-marked side-witness; no L33 hop closed). Latest desk tidy: **rd/2026-12-20-1144** (folded L432–L446 into the hunt-file Status line; links.jsonl = 485 rows, known gap L85–L87; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-20-1144").
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

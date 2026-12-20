@@ -1,18 +1,19 @@
 {
- "mint": 545,
- "id": "mint-545-da4b02c88b1d",
- "previous": "mint-544-d89b638ba46c",
+ "mint": 546,
+ "id": "mint-546-df2e38d54a01",
+ "previous": "mint-545-da4b02c88b1d",
  "kinds": [
+  "GROUND",
   "SHAPE"
  ],
- "step": "SHAPE",
+ "step": "GROUND",
  "delta": {
-  "+S": 7
+  "+G": 6
  },
- "kbl_commit": "294b0ab541f1d9dcdf999bf31eae4853bab11b5c",
- "minted_at": "2026-12-20T15:45:13+0100",
- "manifest_sha256": "da4b02c88b1d75c5dec1a436f930e8c54358d0204343dca328ca41de3d049a2a",
- "manifest_atoms": 19755,
+ "kbl_commit": "0a8c7d8c1877be0e2095f3e376c24a94aecac81a",
+ "minted_at": "2026-12-20T16:00:19+0100",
+ "manifest_sha256": "df2e38d54a014a9ddba53cbd7bcb565c5207f9980f378f73b033274b0c82c1d8",
+ "manifest_atoms": 19761,
  "manifest_format": 2,
  "checks": [
   {
@@ -49,7 +50,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 0, counted 0"
+   "detail": "state block says 1, counted 1"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -67,7 +68,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "0 sessions since last tidy (session 2026-12-20-1448, 2026-12-20-1448); trigger fires at >= 5"
+   "detail": "1 sessions since last tidy (session 2026-12-20-1448, 2026-12-20-1448); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -578,6 +579,7 @@
   "G:1067a3862c30",
   "G:10a4268f7888",
   "G:10c5e197b375",
+  "G:1183e82404a4",
   "G:11986bc9576d",
   "G:11ac48a620d2",
   "G:11b438633d27",
@@ -739,6 +741,7 @@
   "G:2f2d810e0f75",
   "G:2f31cf73b09f",
   "G:2f6188c73323",
+  "G:2fbcf3538a1c",
   "G:2fd805481d81",
   "G:306803150598",
   "G:30699520805f",
@@ -970,6 +973,7 @@
   "G:5c7291939166",
   "G:5c81d066cf7f",
   "G:5ca830c07b47",
+  "G:5cc621909ed2",
   "G:5cdf8bf3b9d7",
   "G:5ceab16883ac",
   "G:5d25946c3d2f",
@@ -1537,6 +1541,7 @@
   "G:b28b766ecd3a",
   "G:b28f50dd3bc1",
   "G:b2a42ec71cd0",
+  "G:b33b36fde407",
   "G:b33df3ea6914",
   "G:b3933f1e2d03",
   "G:b3b03d633592",
@@ -1790,6 +1795,7 @@
   "G:de61887c48ff",
   "G:de8d5d993679",
   "G:de9839bfd77f",
+  "G:dedae9a7271a",
   "G:df0839d2c5cd",
   "G:df28c249d8f6",
   "G:df31fcb8b181",
@@ -1963,6 +1969,7 @@
   "G:f9e4c0ec1844",
   "G:f9edd3a565ba",
   "G:fa351720839e",
+  "G:fa584d6d1c2c",
   "G:fad27480fec0",
   "G:fb7944202835",
   "G:fbbba7d796a9",

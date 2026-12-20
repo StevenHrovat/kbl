@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L446** (rd/2026-12-20-1125, PMID:42671010: FLS-targeted OSMI-1-AS1411 PROTAC employs surface NCL as a molecular bridge to recruit MDM2 for OGT degradation, reverse/engineered mechanism on recheck 2df29653738d; echo-marked side-witness; no L33 hop closed). Latest desk tidy: **rd/2026-12-20-1144** (folded L432–L446 into the hunt-file Status line; links.jsonl = 485 rows, known gap L85–L87; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-20-1144").
+Latest hunt add: **L461** (rd/2026-12-20-1429, PMC11604411: Eleutheroside B alleviates oxidative stress and neuroinflammation by inhibiting JAK2/STAT3 in rat HACE, reversed by JAK2 agonist coumermycin A1, recheck 1c343a6bcacd; echo-marked side-witness; no L33 hop closed). Latest desk tidy: **rd/2026-12-20-1448** (folded L447–L461 into the hunt-file Status line; links.jsonl = 500 rows, known gap L85–L87; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-20-1448").
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

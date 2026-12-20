@@ -1,22 +1,18 @@
 {
- "mint": 534,
- "id": "mint-534-33750197528a",
- "previous": "mint-533-bd97a0eef20a",
+ "mint": 535,
+ "id": "mint-535-35df2d517048",
+ "previous": "mint-534-33750197528a",
  "kinds": [
-  "GROUND",
-  "SHAPE",
-  "WITNESS"
+  "SHAPE"
  ],
- "step": "GROUND",
+ "step": "SHAPE",
  "delta": {
-  "+L": 4,
-  "+G": 9,
-  "+S": 3
+  "+S": 6
  },
- "kbl_commit": "3f3a642eb5e6a47a4800d4454caf705340761914",
- "minted_at": "2026-12-20T10:52:03+0100",
- "manifest_sha256": "33750197528af90bf3a1ec66f0f3061ea9292cb9a69cf4c2b60ec3b79447725d",
- "manifest_atoms": 19706,
+ "kbl_commit": "32265671a6e71bc5d01f311937d4264130c2c1c9",
+ "minted_at": "2026-12-20T11:14:34+0100",
+ "manifest_sha256": "35df2d517048a1b5ec2383ed089703a26fb9e5ac5ee3209bb3fc4d24795f4531",
+ "manifest_atoms": 19712,
  "manifest_format": 2,
  "checks": [
   {
@@ -41,7 +37,7 @@
    "check": "desk-state-count",
    "desk": "pnp",
    "pass": true,
-   "detail": "state block says 0, counted 0"
+   "detail": "state block says 1, counted 1"
   },
   {
    "check": "desk-state-count",
@@ -59,7 +55,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "pnp",
    "pass": true,
-   "detail": "0 sessions since last tidy (session 2026-12-20-1049, 2026-12-20-1049); trigger fires at >= 5"
+   "detail": "1 sessions since last tidy (session 2026-12-20-1049, 2026-12-20-1049); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -6702,6 +6698,7 @@
   "S:0cf388702e95",
   "S:0cf5876f6276",
   "S:0cffb2ce3de3",
+  "S:0d027cd9f77e",
   "S:0d03a86e5145",
   "S:0d0d20977a86",
   "S:0d0db93da8e7",
@@ -11200,6 +11197,7 @@
   "S:62156a7c7226",
   "S:6215e8e354d3",
   "S:6228529422c4",
+  "S:6231fea2e1dd",
   "S:62335057b902",
   "S:623646871e5d",
   "S:6239eef88bc6",
@@ -11472,6 +11470,7 @@
   "S:66f0bef6a3f0",
   "S:66f308834b79",
   "S:66f65ac6a45e",
+  "S:66f7f18c0560",
   "S:66fde599e3bb",
   "S:66ff55ec9366",
   "S:6700baf5c846",
@@ -13802,6 +13801,7 @@
   "S:931721a693fa",
   "S:932314f18203",
   "S:932724d5c843",
+  "S:9335f9a1e8c6",
   "S:9338058ca5b8",
   "S:93427ed0e990",
   "S:934767d9ef7b",
@@ -16025,6 +16025,7 @@
   "S:bd6a5bc8eb2f",
   "S:bd6aec992bce",
   "S:bd6b0686d1cc",
+  "S:bd6e86237174",
   "S:bd7a1b0ac1f5",
   "S:bd7f787fd6bc",
   "S:bd81acf961e0",
@@ -16266,6 +16267,7 @@
   "S:c1abe76b8a90",
   "S:c1b447b96bbd",
   "S:c1b486007531",
+  "S:c1bbedfbecac",
   "S:c1c5c2f2c808",
   "S:c1c99d1ed20c",
   "S:c1cd7e688427",

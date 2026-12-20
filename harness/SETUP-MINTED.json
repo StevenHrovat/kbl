@@ -1,18 +1,18 @@
 {
- "mint": 559,
- "id": "mint-559-ab01d34549c5",
- "previous": "mint-558-8d1bc7fb9ab8",
+ "mint": 560,
+ "id": "mint-560-2caa2a749b9d",
+ "previous": "mint-559-ab01d34549c5",
  "kinds": [
   "SHAPE"
  ],
  "step": "SHAPE",
  "delta": {
-  "+G": 3
+  "+S": 5
  },
- "kbl_commit": "c3acf6cfb04fa1a11e7befe8a5709fea5c87c208",
- "minted_at": "2026-12-20T20:06:57+0100",
- "manifest_sha256": "ab01d34549c5e2e61aae9e75de4041f57ead03f1f4537c50505d1b1fc0808a7d",
- "manifest_atoms": 19832,
+ "kbl_commit": "621be789232c1dc88312e78e8cbc3a4b90a958cb",
+ "minted_at": "2026-12-20T20:25:47+0100",
+ "manifest_sha256": "2caa2a749b9d9e8b654e480c9695b7dcbe4aae8be142b61d3f6b054f435104ee",
+ "manifest_atoms": 19837,
  "manifest_format": 2,
  "checks": [
   {
@@ -37,7 +37,7 @@
    "check": "desk-state-count",
    "desk": "pnp",
    "pass": true,
-   "detail": "state block says 1, counted 1"
+   "detail": "state block says 2, counted 2"
   },
   {
    "check": "desk-state-count",
@@ -55,7 +55,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "pnp",
    "pass": true,
-   "detail": "1 sessions since last tidy (session 2026-12-20-1850, 2026-12-20-1850); trigger fires at >= 5"
+   "detail": "2 sessions since last tidy (session 2026-12-20-1850, 2026-12-20-1850); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -7437,6 +7437,7 @@
   "S:1a9533965c2a",
   "S:1a95c2763fdc",
   "S:1a95f414fa11",
+  "S:1aa24bc63c97",
   "S:1aa3b1694b55",
   "S:1aae7e866a1e",
   "S:1ab3f6671e97",
@@ -7719,6 +7720,7 @@
   "S:204decc5f2b1",
   "S:2060eea40f6a",
   "S:2065f4828240",
+  "S:206c36a8f706",
   "S:206e653930ef",
   "S:2075688d607f",
   "S:207c7f863b84",
@@ -10388,6 +10390,7 @@
   "S:51b8815c6144",
   "S:51bb28bf16a7",
   "S:51bf63306dcc",
+  "S:51cb69a1af0a",
   "S:51cf99d78a0a",
   "S:51dd0ef8e500",
   "S:51e123e0b2eb",
@@ -12560,6 +12563,7 @@
   "S:79eb3c513406",
   "S:79ec76338fd7",
   "S:79ee9489a77d",
+  "S:79fdf57076c0",
   "S:79fe6fa912a1",
   "S:79fefa14ec34",
   "S:7a002ed8ea13",
@@ -15990,6 +15994,7 @@
   "S:ba5333f543a2",
   "S:ba558c3228c5",
   "S:ba56fb5648bf",
+  "S:ba6cbc07c0bc",
   "S:ba7a0cf0a823",
   "S:ba7f12eb4db8",
   "S:ba846de444f5",

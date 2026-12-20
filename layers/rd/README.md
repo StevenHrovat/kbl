@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L461** (rd/2026-12-20-1429, PMC11604411: Eleutheroside B alleviates oxidative stress and neuroinflammation by inhibiting JAK2/STAT3 in rat HACE, reversed by JAK2 agonist coumermycin A1, recheck 1c343a6bcacd; echo-marked side-witness; no L33 hop closed). Latest desk tidy: **rd/2026-12-20-1448** (folded L447–L461 into the hunt-file Status line; links.jsonl = 500 rows, known gap L85–L87; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-20-1448").
+Latest hunt add: **L482** (rd/2026-12-20-1811, PMID:42869902 / PMC13661524: in vivo two-photon microscopy in R6/2 mHTT mice with human HD brain confirmation shows vessel-type-specific BCSFB paracellular leakage and BBB vesicular transcytosis dysfunction spatially coupled to astrogliosis, partly reversed by S1pr1 agonist; E1 blood-side witness; echo-marked independent of L33/L480/L481; no L33 hop closed). Latest desk tidy: **rd/2026-12-20-1832** (folded L462–L482 into the hunt-file Status line; links.jsonl = 521 rows, known gap L85–L87; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-20-1832").
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

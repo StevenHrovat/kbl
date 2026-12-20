@@ -1,18 +1,20 @@
 {
- "mint": 553,
- "id": "mint-553-863199d42f87",
- "previous": "mint-552-a55517424439",
+ "mint": 554,
+ "id": "mint-554-22464850f072",
+ "previous": "mint-553-863199d42f87",
  "kinds": [
+  "GROUND",
   "SHAPE"
  ],
- "step": "SHAPE",
+ "step": "GROUND",
  "delta": {
-  "+S": 5
+  "+G": 4,
+  "+S": 1
  },
- "kbl_commit": "447ff56ba0e3faee3a9f432cf2fa3b5141d28451",
- "minted_at": "2026-12-20T17:36:09+0100",
- "manifest_sha256": "863199d42f873a8a735e04485091ac2ea28ecc11672f33c322070c62b9e3abac",
- "manifest_atoms": 19738,
+ "kbl_commit": "6363bc972f4ef080ad49bbbae5f218569a74d509",
+ "minted_at": "2026-12-20T17:48:59+0100",
+ "manifest_sha256": "22464850f072c1020a9b5eac4b9145d626f1401719925286f6b52a0d3b361f5b",
+ "manifest_atoms": 19743,
  "manifest_format": 2,
  "checks": [
   {
@@ -49,7 +51,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 3, counted 3"
+   "detail": "state block says 4, counted 4"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -67,7 +69,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "3 sessions since last tidy (session 2026-12-20-1448, 2026-12-20-1448); trigger fires at >= 5"
+   "detail": "4 sessions since last tidy (session 2026-12-20-1448, 2026-12-20-1448); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -1252,6 +1254,7 @@
   "G:81f48c71b651",
   "G:820e2c7c51d1",
   "G:821476541caf",
+  "G:821a6425b3f7",
   "G:8231dbbd28e1",
   "G:824fd5e7b852",
   "G:829cd4976562",
@@ -1327,6 +1330,7 @@
   "G:8efc39b697d9",
   "G:8efd98d5ae2b",
   "G:8f27092087c5",
+  "G:8f618a23a67e",
   "G:8f7714e521d0",
   "G:8fd3d5831360",
   "G:8fee79ec3865",
@@ -1492,6 +1496,7 @@
   "G:a9fb8c4d9dce",
   "G:a9fda6cb5f32",
   "G:aa64fce8bb1a",
+  "G:aa67ba2fefab",
   "G:ab226d806eb2",
   "G:ab5ae74693fd",
   "G:ab68c8bd898a",
@@ -1712,6 +1717,7 @@
   "G:cc9cc2d76a20",
   "G:ccc476d13f79",
   "G:cd801acaf3b3",
+  "G:cd9507ade589",
   "G:cdbe2bb7a00c",
   "G:cdd55e40a982",
   "G:cdd7d027f824",
@@ -12228,6 +12234,7 @@
   "S:744b88623dd6",
   "S:744e72a36e53",
   "S:74626643aa1e",
+  "S:74627c8c3b0c",
   "S:746315437618",
   "S:746887295a0c",
   "S:746e2f937721",

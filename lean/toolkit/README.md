@@ -2044,3 +2044,10 @@ What is here (scripts, not Lean; council opengoat/sessions/hunt/2026-12-15-1132/
   - `marginal_diff_collapse`: collapses any marginal-consistency equality between two `List.finRange q` sums into the homogeneous `ℤ`-linear orbit equation `∑ j, ((cnt₁ j : ℤ) - (cnt₂ j : ℤ)) * (x j : ℤ) = 0`.
   - `farkas_nat_infeasible`: exact integer Farkas infeasibility — if `∑ i, yN i < 0` and `∀ j, 0 ≤ ∑ i, yN i * (M i j : ℤ) + ∑ k, yM k * A k j`, then no `D > 0` and `x : Fin n → ℕ` satisfy `∑ j, M i j * x j = D` and `∑ j, A k j * (x j : ℤ) = 0`.
 - **Exact source & row map [P]:** self-contained reusable toolkit brick for the `pnp` Sherali-Adams `q`-coloring infeasibility family (e.g. open 60p `t0` rows `d782f84eb631` [Spider(6,2) 5-COL SA-8: 15 graph classes, 2571 orbit vars, 7598 eqs] and `6af159934bc0` [TF12 5-COL SA-7: 223 graph classes]). Uses only Mathlib; no hub imports, no statement changed. Created with AI assistance.
+
+
+### 2le. `AG25KeyOrder.lean` — Binary key of AG25 cut pieces is an injective colex order (hunt/2026-12-20-1538, Celestia)
+- **Check:** `[Lean]+PASS` (`lean/toolkit/AG25KeyOrder.lean.check`: harness/lean-sidecar, 13 declarations, standard axioms `[propext, Classical.choice, Quot.sound]`, sha256 `becc76aca94a3346704cc12c9765372e03e3bdcf4d8c65de25dc7d34ba21daaf`).
+- **What it proves:** for `key s = ∑ i ∈ s, (2:ℕ)^i.val` on `Finset (Fin n)`: `key_injective`, `key_eq_iff`, `key_lt_pow` (< 2^n), `key_mono`, `key_strictMono`, `key_lt_of_top` (top differing element decides), plus `geom`, `sum_lt_of_lt`, `key_low`, `key_split`.
+- **Exact source & row map [P]:** the symmetry-breaking clause `key a ≤ key (u.map e.toEmbedding)` of the AG25-COVER-AREA54 depth-8 pieces (e.g. `147682003ec1`, `563c74b30503`, `4a7a9f672089`, `51ca18e6a81f`). Mathlib only; no statement changed. Created with AI assistance.
+

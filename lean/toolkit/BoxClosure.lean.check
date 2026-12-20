@@ -1,0 +1,7 @@
+CHECK: PASS
+file: BoxClosure.lean
+sha256: db4b7ea86147a3a10c698adc3b30ffdba8a7e324d58b9597ede7b445292d7d69
+bytes-sha256: 28dad42f1c1fa3459b4e14eb3ee9b9504488234de96069981dd8805d0a3219e6
+checked: 2026-12-20 10:41 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 15 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 2 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

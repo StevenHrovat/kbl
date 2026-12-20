@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L412** (rd/2026-12-19-2024, PMC9643848: MLH1/PMS2 functional heterodimers; with L411 PMC13238251 MSH3–MSH2 interaction unaffected by AA CRC MSH3 variants; both echo-marked MMR-arm side-witnesses; no L33 hop closed). Latest desk tidy: **rd/2026-12-19-2024** (folded L402–L412 into the hunt-file Status line; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-19-2024").
+Latest hunt add: **L422** (rd/2026-12-20-0223, EPMC:41501877: Burosumab monoclonal antibody targeting FGF23 in infant XLH case series; with L421 EPMC:42829432 dual CDK2/9 blockade fadraciclib in glioblastoma organoids; both echo-marked side-witnesses; no L33 hop closed). Latest desk tidy: **rd/2026-12-20-0223** (folded L413–L422 into the hunt-file Status line; links.jsonl = 461 rows, known gap L85–L87; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-20-0223").
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -1,0 +1,7 @@
+CHECK: PASS
+file: NestFork.lean
+sha256: 94d520fb6da2db994d6a0ec40c4e2a4f6d1f5abf5b159e8e4f21a2dba59d8ffd
+bytes-sha256: 5bd7b12acd0933ecd8856f569ef773e62f65e8b7393bf197ef8c9a24521392d6
+checked: 2026-12-20 04:25 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 13 declarations of the file: union = [propext] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

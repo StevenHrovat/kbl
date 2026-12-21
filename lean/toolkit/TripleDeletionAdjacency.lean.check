@@ -1,0 +1,7 @@
+CHECK: PASS
+file: TripleDeletionAdjacency.lean
+sha256: 69179659cf6468f1cbc1194f06a1a1d505af6674e30a5dee23ae4eaf31d9f987
+bytes-sha256: 1daa5e01e7d17b6a63a9de7d2c44140133a5e7a90c290d6b8c150532d3233c10
+checked: 2026-12-21 02:11 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 8 declarations of the file: union = [propext, Quot.sound, Classical.choice] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

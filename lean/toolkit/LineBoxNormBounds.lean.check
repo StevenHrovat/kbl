@@ -1,0 +1,7 @@
+CHECK: PASS
+file: LineBoxNormBounds.lean
+sha256: 7e2b872ce810dd72cfc61263acee54826809d7a425c3252d03e8488cbdf49a5d
+bytes-sha256: 329112e55429ed216d79cbc28c899208a2c6e64299370a4c5210df5720310917
+checked: 2026-12-21 02:45 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 7 declarations of the file: union = [propext, Quot.sound, Classical.choice] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

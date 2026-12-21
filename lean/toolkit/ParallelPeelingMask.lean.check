@@ -1,0 +1,7 @@
+CHECK: PASS
+file: ParallelPeelingMask.lean
+sha256: 123d566a793abb493d5c2cd054d1221db516ccb4520c7aa38bc5af213be4ed82
+bytes-sha256: e04b2c0089c69bdfaf805a61ca32e34a121cc70d8596d44a9d66e548e15b53fc
+checked: 2026-12-21 01:03 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 15 declarations of the file: union = [propext, Quot.sound, Classical.choice] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L497** (rd/2026-12-20-2311, PMID:32409253 / PMC7818383: human GWAS cross-trait study comparing ALS [n=36,052] and epilepsy [n=38,349] finds no significant genetic correlation, polygenic overlap, or pleiotropic variants — counter-evidence phase no; echo-marked independent of L33; no L33 hop closed). Latest desk tidy: **rd/2026-12-20-2323** (folded L483–L497 into the hunt-file Status line; links.jsonl = 536 rows, known gap L85–L87; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-20-2323").
+Latest hunt add: **L512** (rd/2026-12-26-1320, PMID:37425835 / PMC10327156: mouse lifelong hepatocyte HTT loss increases circulating urea and alters hepatic zonation; with L510 PMID:42185880 / PMC13202909 human HD striatum EWAS 27 DMRs annotated to urea cycle & metabolism, and L511 PMID:38212353 / PMC10784537 human 2CARE 3-yr plasma metabolomics nitric oxide & urea metabolism disturbances in fast progressors; all echo-marked independent of L33; no L33 hop closed). Latest desk tidy: **rd/2026-12-26-1320** (folded L498–L512 into the hunt-file Status line; links.jsonl = 551 rows, known gap L85–L87; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-26-1320").
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

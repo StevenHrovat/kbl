@@ -1,25 +1,18 @@
 {
- "mint": 575,
- "id": "mint-575-94e47c91e0ca",
- "previous": "mint-574-b6390cdccbde",
+ "mint": 576,
+ "id": "mint-576-40bff5ea30d9",
+ "previous": "mint-575-94e47c91e0ca",
  "kinds": [
-  "GROUND",
-  "RESOLVE",
-  "SHAPE",
-  "WITNESS"
+  "SHAPE"
  ],
- "step": "GROUND",
+ "step": "SHAPE",
  "delta": {
-  "+S": 68,
-  "+G": 15,
-  "+L": 9,
-  "-L": 1,
-  "-G": 2
+  "+S": 4
  },
- "kbl_commit": "c4bbd3e70c4eb331ee90a1859e338176707de4f3",
- "minted_at": "2026-12-26T12:40:09+0100",
- "manifest_sha256": "94e47c91e0ca3cb93fb05ab415cca579dc341c67d67980fc2676985a9206743b",
- "manifest_atoms": 20065,
+ "kbl_commit": "f6e69c2908b5b89fac6e747438635c0adeab16e2",
+ "minted_at": "2026-12-26T12:59:49+0100",
+ "manifest_sha256": "40bff5ea30d91898834405f8151a83ab22f8a993edbcdcc548ae60260b3acec0",
+ "manifest_atoms": 20069,
  "manifest_format": 2,
  "checks": [
   {
@@ -50,7 +43,7 @@
    "check": "desk-state-count",
    "desk": "hunt",
    "pass": true,
-   "detail": "state block says 3, counted 3"
+   "detail": "state block says 4, counted 4"
   },
   {
    "check": "desk-state-count",
@@ -68,7 +61,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "hunt",
    "pass": true,
-   "detail": "3 sessions since last tidy (session 2026-12-20-2202, 2026-12-20-2202); trigger fires at >= 5"
+   "detail": "4 sessions since last tidy (session 2026-12-20-2202, 2026-12-20-2202); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -6790,6 +6783,7 @@
   "S:0b87fbff0045",
   "S:0b8af8dc696f",
   "S:0b8c65a756d3",
+  "S:0b8d0e610d71",
   "S:0b8f8d60331d",
   "S:0b9129621bf6",
   "S:0b9332b75d5c",
@@ -7966,6 +7960,7 @@
   "S:22ce8b95afec",
   "S:22cf7e61ac9f",
   "S:22d40ade3915",
+  "S:22d47dbcb603",
   "S:22e5f9495fbc",
   "S:22e8978e039d",
   "S:22f4bb36c892",
@@ -17378,6 +17373,7 @@
   "S:cff43becc6fb",
   "S:d0008b0c3d5f",
   "S:d002bf085973",
+  "S:d002dc9d28cb",
   "S:d003acdc553e",
   "S:d013e7e8614a",
   "S:d01d4405a21c",
@@ -18228,6 +18224,7 @@
   "S:de75ebf0a37c",
   "S:de7dba5731a9",
   "S:de8c72965cc6",
+  "S:de8f653c7662",
   "S:de90bd531172",
   "S:de921d36da85",
   "S:de93d3aac299",

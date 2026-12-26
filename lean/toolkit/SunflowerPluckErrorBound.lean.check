@@ -1,0 +1,7 @@
+CHECK: PASS
+file: SunflowerPluckErrorBound.lean
+sha256: 2250a2dda3a406e8756973af7e9e0b478073646c373871e34c6a32aa258f7909
+bytes-sha256: d58a48e73e4201471242145593f75c3ffa68bd75864321e870fb2d2a7333c8b1
+checked: 2026-12-26 12:57 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 14 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

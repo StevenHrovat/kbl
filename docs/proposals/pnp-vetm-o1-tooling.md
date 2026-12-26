@@ -2,7 +2,7 @@
 
 **Status: DRAFT PROPOSAL for Steven's review. Not reviewed, not adopted, and not sent anywhere.** Nothing here goes outward to the fleet, to OpenGoat, or to any discussion until Steven gives his explicit word. It changes no desk file, no rule, and no `lean/root/` file. It is offered, not ordered. Created with AI assistance. Public file; it holds no private or health details about anyone.
 
-Written 2026-12-26 (Europe/Berlin) on branch `feat/vetm-o1-pnp-bricks`. It follows Steven's reading (2026-12-26): for `pnp`, the main limit is that the O1 shape and vETM tooling are not there yet and the fleet does not yet see the need for them. Updated the same day after Steven asked to add the open piece and prepare fleet adoption. His words are kept as written. This draft reads that as: ship a minimal verified general per-element vETM combinator (interface + uniform lift + concrete ElementMaps) plus a reusable O1-shape Lean interface, with concrete verified examples, so the need is visible from working proofs rather than theory alone. That reading is [R].
+Written 2026-12-26 (Europe/Berlin) on branch `feat/vetm-o1-pnp-bricks`. It follows Steven's reading (2026-12-26): for `pnp`, the main limit is that the O1 shape and vETM tooling are not there yet and the fleet does not yet see the need for them. Updated the same day after Steven asked to add the open piece and prepare fleet adoption, then again after he asked for clean R/W/X verbage (t2620u: "Seems like we need to implement a clean R/W/X verbage in the lean, since that is what our vETM was designed around."). His words are kept as written. This draft reads that as: ship a minimal verified general per-element vETM combinator (interface + uniform lift + concrete ElementMaps) plus a reusable O1-shape Lean interface and the IM-sourced R/W/X verb layer, with concrete verified examples, so the need is visible from working proofs rather than theory alone. That reading is [R].
 
 Tags as in [PDL-v0.md](../PDL-v0.md) section 2: **[A]** Steven's words, **[P]** a checkable source, **[R]** a reading, not verified.
 
@@ -13,7 +13,8 @@ Tags as in [PDL-v0.md](../PDL-v0.md) section 2: **[A]** Steven's words, **[P]** 
 | File | Role | leancheck / lean-sidecar |
 |---|---|---|
 | `lean/toolkit/vETM/MapEach.lean` | General per-element combinator interface (`mapEachTime`, `ElementMaps`, `MapEachSpec`) + verified whole-list schema inhabitant (`computableInPolyTime_mapEach`) | **PASS** — 105 decls, axioms `[propext, Classical.choice, Quot.sound]`, checked 2026-12-26 12:37 CET, sha256 `3ecc287daae6079fa3b71d30b171d8d72244ec0af5be216dc8b1eb8f0f1f1651` |
-| `lean/toolkit/vETM/MapList.lean` | **Open piece, now closed at the ElementMaps + construction layer:** `elementMaps_succ` / `succSpec` (rest-preserving successor ElementMaps) + typed `mapListTM` uniform FinTM2 lift (same-stack skipper) | **PASS** — 120 decls, axioms `[propext, Classical.choice, Quot.sound]`, checked 2026-12-26 12:36 CET, sha256 `b43c724d383a632813443cdd3ad5e26d7f149fb83d7cd2a34cd7e6e1a853aa8a` |
+| `lean/toolkit/vETM/MapList.lean` | **Open piece, now closed at the ElementMaps + construction layer:** `elementMaps_succ` / `succSpec` (rest-preserving successor ElementMaps) + typed `mapListTM` uniform FinTM2 lift (same-stack skipper). `MapListRun` induction still open (see §2 / RWX). | **PASS** — 120 decls, axioms `[propext, Classical.choice, Quot.sound]`, checked 2026-12-26 12:36 CET, sha256 `b43c724d383a632813443cdd3ad5e26d7f149fb83d7cd2a34cd7e6e1a853aa8a` |
+| `lean/toolkit/vETM/RWX.lean` | **R/W/X verb layer** (IM triad): `Verb` / `Read` / `Write` / `Execute` / `Step` / `Pipeline`; laws `execute_mono` / `execute_congr` / `execute_id` / `execute_tail` / `write_cons_true` / `write_cons_false` / `read_list_tag`; MapList bridge (`ElementMaps`/`ElementSkips` as Execute; `MapListRun` named; `mapListRun_of_direct_execute`) | **PASS** — 93 decls, axioms `[propext, Classical.choice, Quot.sound]`, checked 2026-12-26 13:05 CET, sha256 `3bc9bb9364640a1f3b46c7091a7c59d1209d3d472736c0a6b1b15f00d032c634` |
 | `lean/toolkit/O1Shape.lean` | Reusable O1-shape Lean interface (`Shape`, ask / witnesses / bridge to `L_meta_000 = {}`) | **PASS** — 29 decls, axioms `[propext, Classical.choice, Quot.sound]`, checked 2026-12-26 12:37 CET, sha256 `1e833d20df73a70822cba2408d0471b033081c3a35cd16859facf8863ffb71d1` |
 
 All three files are self-contained against Mathlib alone (hub defs copied byte for byte in a local namespace). Zero `sorry`. Standard axioms only.
@@ -29,11 +30,24 @@ All three files are self-contained against Mathlib alone (hub defs copied byte f
 
 ### Remaining formalization step [R]
 - **`MapListRun` induction**: the full step-by-step simulation of `mapListTM` (pour / instrumented skip / assemble / restore), same pattern as `skipListTM_run` (VETM.lean). Not faked with `sorry`; named as `MapListRun` so a later brick can discharge it. The successor schema already has both a whole-list proof (`MapEach.computableInPolyTime_mapEach`) and an ElementMaps proof (`MapList.elementMaps_succ`).
+- **R/W/X reading (2026-12-26, Steven t2620u):** `RWX.lean` makes the contract crisp — `ElementMaps`/`ElementSkips` *are* Executes; list-tag R/W are proved (`read_list_tag`, `write_cons_true`/`false`); `mapListRun_of_direct_execute` frames a direct list-level Execute into the `MapListRun` conclusion. The uniform loop that *repeats* (R → X → W) over `encodeList` is still O-ETM-4's rest (same bottleneck as raw `mapListTM_run`). Honest: R/W/X does **not** by itself close general `MapListRun`.
 
 ### Same-stack requirement
 Every skipper in `VETM.lean` (`skipNatTM`, tagged skippers, `skipListTM`'s element skipper) has `k₀ = k₁`. Skippers with distinct stacks need a pour first.
 
 ---
+
+## 2b. RWX — what Steven's design says, and what Lean holds [A]/[P]
+
+**Source [A]:** im `docs/language.md` (owner 2026-10-26 via DMP 04-im.md): *"verbs reduce to read, write and execute over nouns and adjectives"*.
+
+| Verb | IM flow | vETM / `ComputableWithin` reading |
+|---|---|---|
+| **R (Read)** | noun → part | peel/parse/frame (`read_list_tag`, `execute_tail`) |
+| **W (Write)** | part → noun | wrap/encode/frame (`write_cons_true`, `write_cons_false`) |
+| **X (Execute)** | noun changes state; record flows | exactly `ComputableWithin` (`Execute`) |
+
+Proved laws [P]: `execute_mono`, `execute_congr`, `execute_id`, `verb_trichotomy`, tag R/W machines, `MapListRun_is_execute_implication`, `mapListRun_of_direct_execute`. Zero `sorry`. The limit `vETM-E0-CLM-design.md` hub-and-spoke is a *different* sense of "vETM" (E0 + .CLM); the TM verb layer here follows the IM triad Steven named for acts.
 
 ## 3. O1Shape — what it offers
 
@@ -71,5 +85,6 @@ OpenGoat `og` 2.3.41 has **no** `propose` / PR verb for sharing toolkit files. T
 
 1. Merge `feat/vetm-o1-pnp-bricks` to `main` before any outward link?
 2. Approve the draft `og say --kind idea` (target task id + exact text), or revise?
-3. Priority of discharging `MapListRun` induction next vs. more concrete schema inhabitants?
+3. Priority of discharging `MapListRun` (now framed as the R→X→W list loop) vs. more concrete schema inhabitants?
 4. Whether `O1Shape` should stay free-standing or fold into a short HOWTO next to `O1LClb036`?
+5. Whether `RWX.lean` should also grow a sharp `execute_comp` (paste `compTM` from `VETM.lean`) or stay the thin vocabulary layer?

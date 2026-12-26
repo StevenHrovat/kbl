@@ -16,8 +16,10 @@ Closes the open piece named in `MapEach` / `docs/proposals/pnp-vetm-o1-tooling.m
    element transformer `c` and a same-stack output skipper `s` (`s.tm.k₀ = s.tm.k₁`).
 
 3. **`MapListRun`**: stated target of the run theorem for `mapListTM` (induction, same
-   pattern as `skipListTM_run`). No `sorry` shipped; discharge is the next formalization
-   step after this construction is adopted.
+   pattern as `skipListTM_run`). No `sorry` shipped. Under R/W/X (`vETM/RWX.lean`, Steven
+   t2620u) this is the uniform (R → X → W) list loop — still open at the combinator
+   layer; `RWX.mapListRun_of_direct_execute` frames a direct list Execute into the
+   conclusion when one exists (e.g. `MapEach.computableInPolyTime_mapEach`).
 
 Hub defs local. Compiles against Mathlib alone. Zero `sorry`.
 -/

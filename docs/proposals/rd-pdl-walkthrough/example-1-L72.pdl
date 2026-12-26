@@ -1,0 +1,21 @@
+-- Draft proposal example 1: L72 in PDL form. For Steven's review; not adopted. Created with AI assistance.
+-- Source record: layers/rd/hunt-hd-aspirin-chlorate.md L72; layers/rd/links.jsonl rd-hunt-L72-htt-carriers-lower-dti-alps-beijing
+-- (phase yes, r = 0.5, human). Quote copied from that record.
+-- v:show-lower is deliberately NOT declared: the closed verb set is open (PDL open item 6).
+
+EK rd OVER E0 @oewn-2025 HASH <not-computed> {
+  TERM ek:rd:htt-carriers = "pathogenic HTT carriers (PreHD and manifest HD)" DEF NOT_WRITTEN ;
+  TERM ek:rd:dti-alps     = "DTI-ALPS index (MRI surrogate of glymphatic function)" DEF NOT_WRITTEN ;
+}
+
+LINK rd:L72 : +0.5 (ek:rd:htt-carriers, v:show-lower, ek:rd:dti-alps)
+  CONTEXT { species: human, study: "cross-sectional imaging, 49 carriers vs 35 HC, Beijing" }
+  SCOPE "hunt: L33 hop 6, lymphatic through-line"
+  WITNESS [P] source_quote PMID 40202345
+    "ALPS index was decreased in mHTT carriers compared to HCs, and it was lower in mHD compared to PreHD patients."
+  ECHO independent_of rd:L74
+    "L74 (PMID 42670974, UCLA) is an independent lab; L73 (PMID 43148707) is the same Beijing group as L72, a reflection."
+  SESSION 2026-12-11-1047 ;
+
+SAY council ON rd:L72 [R]
+  "ALPS is an indirect MRI index, not a flow measurement. No urea, CO2, DNA replication or CDKN1A in this source." ;

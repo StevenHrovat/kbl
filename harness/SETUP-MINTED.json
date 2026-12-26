@@ -1,18 +1,18 @@
 {
- "mint": 610,
- "id": "mint-610-183e21720173",
- "previous": "mint-609-47f92e046250",
+ "mint": 611,
+ "id": "mint-611-61d9411c6636",
+ "previous": "mint-610-183e21720173",
  "kinds": [
-  "SHAPE"
+  "GROUND"
  ],
- "step": "SHAPE",
+ "step": "GROUND",
  "delta": {
-  "+S": 10
+  "+G": 4
  },
- "kbl_commit": "853e7a999739026f75904d94162baf2b4043b391",
- "minted_at": "2026-12-27T00:25:17+0100",
- "manifest_sha256": "183e21720173a11bdca97b6c259e92c79b92795b3a956bfc5000d6d8e46b14c9",
- "manifest_atoms": 20171,
+ "kbl_commit": "ea1173f0dfd22bf1aa258ba373b78a59e7b56b15",
+ "minted_at": "2026-12-27T00:47:31+0100",
+ "manifest_sha256": "61d9411c6636b91ccdf51ea1ada1d13fa7d7cc34ae3db1dc9a2156314dfc4e0a",
+ "manifest_atoms": 20175,
  "manifest_format": 2,
  "checks": [
   {
@@ -49,7 +49,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 1, counted 1"
+   "detail": "state block says 2, counted 2"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -67,7 +67,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "1 sessions since last tidy (session 2026-12-26-2240, 2026-12-26-2240); trigger fires at >= 5"
+   "detail": "2 sessions since last tidy (session 2026-12-26-2240, 2026-12-26-2240); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -1006,6 +1006,7 @@
   "G:590dc12d0724",
   "G:5927ff42ac3f",
   "G:592fd4b03272",
+  "G:5949f6cc2281",
   "G:5950f834e514",
   "G:596721247256",
   "G:598bbef086b8",
@@ -1058,6 +1059,7 @@
   "G:60a295d409e2",
   "G:60bae0c35060",
   "G:60bb635fcf3c",
+  "G:60f5e2cb4db5",
   "G:60ff950263dd",
   "G:613906fa9e34",
   "G:61524d7c53e6",
@@ -1362,6 +1364,7 @@
   "G:8934d0252deb",
   "G:895770e10fbd",
   "G:89596cc6722b",
+  "G:8965db50d4ae",
   "G:898c61c9b7b9",
   "G:89a9d19e1c33",
   "G:89be04b05770",
@@ -1897,6 +1900,7 @@
   "G:dadc419b095c",
   "G:dae6225e9573",
   "G:daec8371bf12",
+  "G:db2dca24a716",
   "G:db4b020965fd",
   "G:db700de10340",
   "G:db9e9dd1f0ad",

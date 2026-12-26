@@ -2,7 +2,7 @@
 
 **Status: DRAFT PROPOSAL for Steven's review. Not reviewed, not adopted, and not sent anywhere.** Nothing here goes to the fleet, to OpenGoat, or to any discussion until Steven gives his explicit word. It changes no desk file, no rule, no PDL text and no `lean/root/` file. Offered, not ordered. Created with AI assistance. Public file; it holds no private or health details about anyone. Nothing here is medical advice.
 
-Written 2026-12-26 (Europe/Berlin) on branch `docs/rd-pdl-grease-wheel`. This is a rewrite of the first draft on this branch (`e05dd5b1`), which leaned on the PDL v1 parser form (term declarations, verb declarations, Ek headers, parser runs). Steven's direction, verbatim [A], Steven Hrovat, 2026-12-26:
+Written 2026-12-26 (Europe/Berlin) on branch `docs/rd-pdl-grease-wheel`. This is a rewrite of the first draft on this branch (`e05dd5b1`), which leaned on the PDL v1 parser form (term declarations, verb declarations, Ek headers, parser runs). Updated again on 2026-12-26 after Steven said the D6 readings of PDL are pretty good, with `.` as the end of a PDL sentence and `:` opening up "consequences"/"correlated events", and asked for the PDL definitions to be written down in a KBL/PDL folder. Steven's direction, verbatim [A], Steven Hrovat, 2026-12-26:
 
 > "It seems like structure of PDL is getting overly complicated. We should focus on our 6 main actions for PDL (.,;:!?), the rest is just more or less English."
 
@@ -20,20 +20,20 @@ What the first draft treated as friction (undeclared verbs, free-text endpoints,
 
 ## 2. The six actions (. , ; : ! ?)
 
-Steven names six marks: `.` `,` `;` `:` `!` `?`. This draft does not define any of them. Here is what the records actually say, so a reader can see what is settled and what is open.
+The canonical definitions home is [`pdl/DEFINITIONS.md`](../../pdl/DEFINITIONS.md) (draft). In short, with Steven's update of 2026-12-26, which keeps the D6 readings except for `.` and `:`:
 
-| Mark | What kbl's own docs say | Nearest definition elsewhere (not a kbl definition, not adopted here) |
-|---|---|---|
-| `.` | No definition as a PDL action found in kbl. | D6: "`.` contains"; "`.` (included)"; "`.` is IM's operator of inclusion (R.10a)". |
-| `,` | No definition as a PDL action found. In the PDL 4.3 grammar the comma only separates list items. | D6 does not define `,` as an operator. Steven, 2026-12-09, relayed in limit `docs/asking-operators.md`: "The comma is a commutative operator, so both sides can be added to make a bigger statement, but the order can pivot around the comma like with + in math"; and, in the next sentence, "while \",\" let's you build up the structure in a sentence". |
-| `;` | No definition as a PDL action found. In the PDL 4.3 grammar `;` ends a statement. | D6: "`;` a decidability edge"; "with a margin a run settles; on the circle it cannot be decided". |
-| `:` | No definition as a PDL action found. In the PDL 4.3 grammar `:` separates an id from its phase or text. | D6: "`:` a commutative property". Steven, 2026-12-09, relayed in the same limit file: "In my head ":" relates full sentences, like A from there follows B". |
-| `!` | No definition as a PDL action found in kbl. | D6: "`!` states"; "`!` (settled by a certificate anyone can check)". |
-| `?` | PDL 4.1 and 4.3 define `?` as a phase: "unsigned `?` = undecided / open". That is a phase value, not stated as one of the six actions. | D6: "`?` asks"; "`?` (does it exist)"; "posed, never assumed". |
+| Mark | PDL action |
+|---|---|
+| `.` | The end of a PDL sentence, and nothing more (Steven, 2026-12-26). |
+| `,` | A commutative operator; builds up the structure inside a sentence (Steven, 2026-12-09). |
+| `;` | A decidability edge (D6). |
+| `:` | Explicitly opens up "consequences" / "correlated events" with that sentence (Steven, 2026-12-26). |
+| `!` | States (D6). |
+| `?` | Asks; undecided / open (D6; PDL 4.1). |
 
-Sources for the right-hand column: gravity `e887d8b`, `docs/paper/D6/draft/00-abstract-introduction.md` lines 126–127 and 199–200, and `15-appendix-e-explanation.md` line 53; limit `docs/asking-operators.md`. D6 itself lists six operators, but they are `.` `!` `?` `;` `:` and `""`, not `,`, and D6 marks that list **[reading]**. Whether Steven's six PDL actions carry the D6 meanings, his 2026-12-09 meanings, the PDL phase meaning of `?`, or something else is **[open]**. Nothing in this draft depends on settling it.
+Everything else is plain English. The examples below use `.` to end a sentence and `?` for what stays open; they do not need any other notation.
 
-Until that is settled, the practical rule is small: write plain English, and use the marks only as ordinary English punctuation, without giving any of them a new technical meaning. Do not build a new notation on top.
+---
 
 ## 3. What still matters (the few real invariants)
 
@@ -85,7 +85,7 @@ In one line: a throughline can suggest a join; only a quoted source can state it
 
 ## 6. Open points for Steven and the rd desk
 
-1. What do the six actions (. , ; : ! ?) mean for PDL? kbl does not define them as PDL actions; the nearest definitions are D6's and Steven's 2026-12-09 meanings recorded in limit (section 2). [open]
+1. Do the six actions as written in [`pdl/DEFINITIONS.md`](../../pdl/DEFINITIONS.md) read right? How `;` works inside a plain-English PDL sentence is not spelled out there. [open]
 2. L283 is recorded as phase no "for an mHTT CSF↔blood join", while its own note says absence of a plasma mHTT measure is not a finding that plasma mHTT is absent. Should it stay "no", or become an open question? This draft does not change the record.
 3. Whether and where any of this goes outward to the fleet is Steven's decision, each time.
 

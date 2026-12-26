@@ -1,5 +1,7 @@
 # PDL v1 library (proposal)
 
+The definitions of the six main PDL actions (`. , ; : ! ?`) are kept in [DEFINITIONS.md](DEFINITIONS.md) (draft, 2026-12-26).
+
 A clean-room Python 3 parser for [PDL v0.4.1](../docs/PDL-v0.md). Standard library only. This package is a proposal; it does not change the v0.4.1 text, the desks, or the harness. The write-up is [P-009](../docs/proposals/P-009-pdl-v1.md).
 
 ```

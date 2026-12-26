@@ -25,16 +25,14 @@ English first:
    holds with time `3 n` (`computableInPolyTime_mapEach`).
 3. **Why this is the combinator, not just another fixed map.** The machine schema (tag
    loop → per-element rewrite onto a scratch stack → pour) is the same skeleton `SuccEach`
-   and `RevEach` inhabit; `MapEachSpec` names that skeleton's contract so a later brick can
-   plug in an arbitrary element `TM2ComputableAux` (the skipList-with-output-stack lift)
-   without re-deriving cost accounting. The full aux-stack lift of an arbitrary
-   `TM2ComputableAux` (extending `skipListTM` with an output stack) is recorded as still
-   open below; this file closes the interface + a verified schema inhabitant.
+   and `RevEach` inhabit; `MapEachSpec` names that skeleton's contract. The uniform
+   FinTM2 lift and the rest-preserving `ElementMaps` witness for successor now live in
+   `vETM/MapList.lean` (`elementMaps_succ` / `succSpec` / `mapListTM`, leancheck PASS).
 
-Break attempt: (1) the concrete machine is one per-element map (successor), not yet the
-uniform FinTM2 lift of an arbitrary element aux; (2) input is not validated (run lemma
-speaks only about well-formed codes); (3) `mapEach_not_hom` shows the map is no letter
-map of the code, so HomList cannot do it.
+Break attempt: (1) this file's concrete machine is one per-element map (successor) — the
+uniform lift is in `MapList.lean`; (2) input is not validated (run lemma speaks only about
+well-formed codes); (3) `mapEach_not_hom` shows the map is no letter map of the code, so
+HomList cannot do it.
 
 `ComputableInPolyTime`, `encodeNat` and `encodeList` below are the hub's definitions
 (PEqualNP.Library, bodies byte for byte, as in vETM/SuccEach.lean), in a local namespace
@@ -112,10 +110,8 @@ theorem encodeList_cons {α : Type} (e : α → List Bool) (a : α) (as : List �
 
 theorem encodeList_nil {α : Type} (e : α → List Bool) : encodeList e [] = [false] := rfl
 
-/-- The successor map's per-element cost, as the `T` field of a future `MapEachSpec`. The
-`element` field (an aux that maps `encodeNat m ++ rest` to `encodeNat (m+1) ++ rest`) is
-exactly the open skipList-with-output lift named in the header; the list-level theorem
-`computableInPolyTime_mapEach` already discharges the whole-list obligation. -/
+/-- The successor map's per-element cost (list-tag form). The rest-preserving element
+budget and `ElementMaps` witness are in `vETM/MapList.lean` (`succCost` / `succSpec`). -/
 def succCost (p : ℕ × List Bool) : ℕ := (Nat.bits p.1).length + 2
 
 /-! ### Concrete schema inhabitant: successor on each `ℕ` element

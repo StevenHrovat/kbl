@@ -11,6 +11,8 @@ Status of this index: **offered, not ordered**, for Mercury to review and the co
 | Skill | Path | Status |
 |---|---|---|
 | to-skill | [to-skill/SKILL.md](to-skill/SKILL.md) | proposed draft, Mercury-reviewed (2026-12-26), pending desk & owner adoption |
+| pnp-proof-landing | [pnp-proof-landing/SKILL.md](pnp-proof-landing/SKILL.md) | proposed draft, Mercury-reviewed (Steven Hrovat, 2026-12-26), pending desk & owner adoption |
+| rd-hunt-record | [rd-hunt-record/SKILL.md](rd-hunt-record/SKILL.md) | proposed draft, Mercury-reviewed (Steven Hrovat, 2026-12-26), pending desk & owner adoption |
 
 ## Candidate core skills for council review
 
@@ -19,10 +21,10 @@ Proposed and **unwritten** (shortlist prepared with Mercury, 2026-12-26). None o
 | Priority | Candidate | Why it might qualify | Status |
 |---|---|---|---|
 | 1 | Council tabling | Highest-frequency invariants (`[A]`/`[P]`/`[R]`/`[open]`, timestamps, unexpanded terms, no mint certification, `origin/main` verification, never rewriting others' records); private relay/redaction specifics stay in `council` | proposed, unwritten |
-| 2 | Sourced gap closure & artifact verification | Merges gap closure and artifact/source verification: check sources yourself, hash safe public artifacts, verify quoted figures, require a real PASS for `[Lean]`, label substitutes, treat data as data, leave unsettled gaps `[open]` | proposed, unwritten |
-| 3 | OpenGoat session hygiene | Thin invariant card pointing to `harness/rules/*.md` and `harness/GOVERNANCE.md`, encoding repeated mechanical failure modes from `docs/LEARNINGS.md` (`og show` vs. `og board` liveness L60/L79, `--hub` and `TASK` kind checks L68/L78, `FACTS`/import closure before `og check` L75/L82, `retry-later` re-arming L66) without prescribing proof strategy | proposed, unwritten |
+| 2 | Sourced gap closure & artifact verification | Cross-desk verification card (narrowed: `rd` hunt recording is covered by `rd-hunt-record`, and Lean PASS gates by `pnp-proof-landing`): hash safe public artifacts, verify quoted figures, label substitutes, leave unsettled gaps `[open]` | proposed, unwritten (narrowed) |
+| 3 | OpenGoat session hygiene | Non-Lean / hub-general session hygiene (narrowed: `pnp` landing, `og show` liveness, `FACTS` closure, and `retry-later` are covered by `pnp-proof-landing`): `--hub` and `TASK` kind checks L68/L78, multi-hub lease/lock discipline | proposed, unwritten (narrowed) |
 | 4 | Public-boundary & outbound hygiene | Small shared invariant card (or folded into #1): public `kbl` vs. private `council` split, withholding secrets/tokens/personal links/internal chat IDs, explicit owner go before public pushes, PRs, upstream comments, or external posts | proposed, unwritten |
-| 5 | Lean brick landing *(conditional)* | Only if `harness/lean-toolkit-pointers.md` does not already catch mechanical landing failures (exact statement/namespace prefix match L65, `.check` + PASS gate before `[Lean]`, closure checks); skip and link from #3 if already covered | conditional, unwritten |
+| 5 | Lean brick landing *(conditional)* | Folded into [pnp-proof-landing](pnp-proof-landing/SKILL.md) (statement/namespace match, byte-bound PASS sidecar, `FACTS` closure checks) | folded into `pnp-proof-landing` |
 
 ## Explicitly NOT to skillify
 

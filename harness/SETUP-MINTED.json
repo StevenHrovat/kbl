@@ -1,20 +1,18 @@
 {
- "mint": 607,
- "id": "mint-607-b05cb27e0548",
- "previous": "mint-606-08a764278226",
+ "mint": 608,
+ "id": "mint-608-7ccda21c86f2",
+ "previous": "mint-607-b05cb27e0548",
  "kinds": [
-  "SHAPE",
-  "WITNESS"
+  "GROUND"
  ],
- "step": "SHAPE",
+ "step": "GROUND",
  "delta": {
-  "+S": 6,
-  "+L": 7
+  "+G": 4
  },
- "kbl_commit": "97fcc0daacaf8f0e41b5793c5e6ef24ca2e957ae",
- "minted_at": "2026-12-26T23:32:58+0100",
- "manifest_sha256": "b05cb27e0548c39a21461aff3d9d38e863dcb3648e185222466c5174ad1a0318",
- "manifest_atoms": 20147,
+ "kbl_commit": "16ec48d73f465696b54325fb66c6908566d139b7",
+ "minted_at": "2026-12-26T23:42:14+0100",
+ "manifest_sha256": "7ccda21c86f24947d5b2c9a9c3c24a6539d80b76f62501a38562e32ce57667c8",
+ "manifest_atoms": 20151,
  "manifest_format": 2,
  "checks": [
   {
@@ -51,7 +49,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 0, counted 0"
+   "detail": "state block says 1, counted 1"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -69,7 +67,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "0 sessions since last tidy (session 2026-12-26-2240, 2026-12-26-2240); trigger fires at >= 5"
+   "detail": "1 sessions since last tidy (session 2026-12-26-2240, 2026-12-26-2240); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -646,6 +644,7 @@
   "G:18ac3e132f9a",
   "G:18d2e54b160a",
   "G:18e5b5fbdef4",
+  "G:18e7c12613ff",
   "G:190a98b95b57",
   "G:198be74ed382",
   "G:19978901e529",
@@ -1146,6 +1145,7 @@
   "G:6b966d48f543",
   "G:6bc5f3e2d3bd",
   "G:6bd0ef02d056",
+  "G:6c21c195a428",
   "G:6c23f306c60e",
   "G:6c2cb9a6dab2",
   "G:6c5e175aa54b",
@@ -1805,6 +1805,7 @@
   "G:ca1fe97cdadf",
   "G:ca837f46f2e1",
   "G:ca898128df4c",
+  "G:cabb61cdbac6",
   "G:cb7d86174289",
   "G:cbc0bae69a76",
   "G:cbc36b7a6032",
@@ -1847,6 +1848,7 @@
   "G:d0f30abdbd99",
   "G:d14f71e2192a",
   "G:d1854dbb8a80",
+  "G:d1a966291442",
   "G:d1f451e7ef9c",
   "G:d21b1b58f53a",
   "G:d2a82dfd51de",

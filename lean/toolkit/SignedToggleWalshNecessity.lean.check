@@ -1,0 +1,7 @@
+CHECK: PASS
+file: SignedToggleWalshNecessity.lean
+sha256: b8707a742c116e7a8768fc9ec53fe5b4eaa2c3e82eb00d285014994d3a22be8d
+bytes-sha256: ec07c6e181ca81f752a00e68f0df41f427adf11db60def3ef62d7fd43a9b04d8
+checked: 2026-12-27 00:02 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 38 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

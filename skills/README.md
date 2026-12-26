@@ -11,6 +11,8 @@ Status of this index: **offered, not ordered**, for Mercury to review and the co
 | Skill | Path | Status |
 |---|---|---|
 | to-skill | [to-skill/SKILL.md](to-skill/SKILL.md) | proposed draft, Mercury-reviewed (2026-12-26), pending desk & owner adoption |
+| pnp-proof-landing | [pnp-proof-landing/SKILL.md](pnp-proof-landing/SKILL.md) | proposed draft (Steven asked for the draft, 2026-12-26, t2624u), pending Mercury review and desk & owner adoption |
+| rd-hunt-record | [rd-hunt-record/SKILL.md](rd-hunt-record/SKILL.md) | proposed draft (Steven asked for the draft, 2026-12-26, t2624u), pending Mercury review and desk & owner adoption |
 
 ## Candidate core skills for council review
 

@@ -1,0 +1,7 @@
+CHECK: PASS
+file: KhrapchenkoMaj7Weight.lean
+sha256: cc8e8455781333056b7692473e217b20a6d6ec4f3eee6a855bddabbf7e5c4c86
+bytes-sha256: c167d87043a8f4442c116f9c2d90434ca36a9c5cfdb25e26ff3a1acea540cfc3
+checked: 2026-12-26 13:11 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 13 declarations of the file: union = [propext] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

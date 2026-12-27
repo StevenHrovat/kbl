@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L575** (rd/2026-12-27-0932, 4 OpenGoat rd hand-ins [2 HD/L33-gene claims + 2 tier-1 rechecks], 3 stated added as L573–L575 + 1 tier-1 recheck not_stated [13ff4660e756, PMC10310856 SOD1->KIF5A: low KIF5A in SOD1 ALS astrocytes without stated SOD1 action]: L573 PMC10937393/PMID 38291334 [ECHO: same primary paper as L175/L236, Heintz lab, independent of L33; distinct edge] MSH3/MutSbeta inhibits FAN1 nucleolytic excision of CAG slip-outs in human HD MSNs; L574 PMC11514872 [0 prior hits, independent of L33] TGFB1 upregulates CDKN1A via p63-dependent signaling in MCF7 breast epithelial cells; L575 Europe PMC 42220439 [0 prior hits, independent of L33] narrative review classifies palbociclib as a CDK4/6 inhibitor; links.jsonl = 614 rows, known gap L85-L87; no L33 hop closed). Latest desk tidy: **rd/2026-12-27-0410** (folded L545-L560; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-27-0410").
+Latest hunt add: **L578** (desk tidy rd/2026-12-27-1110 folded L561-L578 from sessions rd/2026-12-27-0617 to -1058; latest session rd/2026-12-27-1058 added L576 MSH2 not required at FMR1 [phase no], L577 ribociclib->CDK4, L578 SOD1 marker-panel only [phase no]; no L33 hop closed). Earlier text in git history and in the hunt file's "Moved by desk tidy" sections.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

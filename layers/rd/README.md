@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L591** (CP1, MSH3 IDL-pocket blockade, slows CAG repeat expansion in HD patient iPSC-derived MSNs, PMC13273312; rd/2026-12-27-1402 hunt); also L589 MLH1-CTD binds FAN1 MIP/MIM motifs (PMC13473659) and L590 USP7 stabilizes FAN1 (PMC13086964). links.jsonl 630 rows. Previous: **L588** (MCM9 interacts with MLH1, PMC12218035; rd claim 8c019f550afe; echo of L587 source/span); also L587 MCM9 interacts with MSH2 (PMC12218035, rd claim c0d060561377). links.jsonl 627 rows. Previous: L586 (aspirin DPTs include CCND1, PMC9620658), L584 EZH2 mediates silencing of CDKN1A (PMC8961944), L585 HOXA-AS2 represses p21 (CDKN1A) transcription (PMC5294247).
+Latest hunt add: **L591** (desk tidy rd/2026-12-27-1503 folded L579-L591 from sessions rd/2026-12-27-1121 to -1402; latest session rd/2026-12-27-1402 added L589 MLH1-CTD binds FAN1 MIP/MIM [PMC13473659], L590 USP7 stabilizes FAN1 [PMC13086964], L591 CP1 MSH3 IDL-pocket blockade slows CAG expansion in HD patient iPSC-derived MSNs [PMC13273312]; links.jsonl 630 rows; no L33 hop closed). Earlier text in git history and in the hunt file's "Moved by desk tidy" sections.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -23,3 +23,8 @@ Files:
 Honest limits: the statement is from the v1 hub export and a board search on 2026-12-11 did not find it on the live v2 board. The pnp library takes known results, and this is an open one, so it may be declined again.
 
 Created with AI assistance.
+
+## Truth-subtree findings (folded at tidy pnp/2026-12-27-1728)
+- TRUTH-9d3d08ac2ab6-KT17.md [R] (pnp/2026-12-27-1619): KT17 piece 1 of 4; independent sets are exact witnesses, existence with K = 3 is free, the content is a poly-time finder.
+- TRUTH-fde9df6012e6-NatDiv.md + TruthFde9df6012e6NatDiv.lean [Lean]+PASS (pnp/2026-12-27-1719): the XN-MIS bound uses Nat division = floor(1.1996^n), so it is exponential; the looks-false give-back misreads it.
+- Toolkit bricks for Truth row 8d1ecb7ebd36: 2nq L1MedianOutCode, 2nr L1MedianGridEdge (lean/toolkit/README.md).

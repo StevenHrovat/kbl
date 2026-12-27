@@ -1,0 +1,7 @@
+CHECK: PASS
+file: Fin6K5FreeDetector.lean
+sha256: 3ee8edea88a1ed318ff78c6e0b11aaa30ff613d87918e22e56e63e93399f9499
+bytes-sha256: c4310f76dba6947cb42d7ef960a0338553f3bc0051946303b8ea5d290297fe2e
+checked: 2026-12-27 06:56 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 62 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

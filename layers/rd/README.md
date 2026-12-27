@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L586** (aspirin DPTs include CCND1, PMC9620658; rd claim 46dccf9ad37e); also L584 EZH2 mediates silencing of CDKN1A (PMC8961944) and L585 HOXA-AS2 represses p21 (CDKN1A) transcription (PMC5294247). links.jsonl 625 rows.
+Latest hunt add: **L588** (MCM9 interacts with MLH1, PMC12218035; rd claim 8c019f550afe; echo of L587 source/span); also L587 MCM9 interacts with MSH2 (PMC12218035, rd claim c0d060561377). links.jsonl 627 rows. Previous: L586 (aspirin DPTs include CCND1, PMC9620658), L584 EZH2 mediates silencing of CDKN1A (PMC8961944), L585 HOXA-AS2 represses p21 (CDKN1A) transcription (PMC5294247).
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L560** (rd/2026-12-27-0303, PMID:39818026: human ALS n=51 vs 51 HC DTI-ALPS lower p=0.002 & higher CPV fraction p<0.001, with L557 PMID:41712780 / PMC12964395 R6/2 HD + cellular subcutaneous BBB-penetrant aggregate-selective PROTAC 2' sparing wtHTT, L558 PMID:37652706 / PMC10662976 human PoHD 88 CAG first-lifetime seizure + video-EEG (≥half PoHD develop epilepsy), and L559 PMID:40578228 human LOEU n=28 vs 25 higher Qalb BBB impairment p=0.003 with AD-leaning CSF ratios; all echo-marked independent of L33; no L33 hop closed; links.jsonl = 599 rows, known gap L85–L87). Latest desk tidy: **rd/2026-12-26-2240** (folded L528–L544 into the hunt-file Status line; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-26-2240").
+Latest hunt add: **L560** (rd/2026-12-27-0303, PMID:39818026: human ALS n=51 vs 51 HC DTI-ALPS lower p=0.002 & higher CPV fraction p<0.001; desk tidy rd/2026-12-27-0410 folded L545-L560 into the hunt-file Status line; links.jsonl = 599 rows, known gap L85-L87; no L33 hop closed). Latest desk tidy: **rd/2026-12-27-0410** (folded L545-L560; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-27-0410").
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

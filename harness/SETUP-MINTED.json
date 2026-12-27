@@ -1,20 +1,18 @@
 {
- "mint": 613,
- "id": "mint-613-e63260b9a9a9",
- "previous": "mint-612-d19190f9faa5",
+ "mint": 614,
+ "id": "mint-614-c6d1e32730f3",
+ "previous": "mint-613-e63260b9a9a9",
  "kinds": [
-  "SHAPE",
-  "WITNESS"
+  "GROUND"
  ],
- "step": "SHAPE",
+ "step": "GROUND",
  "delta": {
-  "+S": 6,
-  "+L": 6
+  "+G": 4
  },
- "kbl_commit": "f955bad1a7f7bbb9167712d3e505a449215f9984",
- "minted_at": "2026-12-27T01:27:15+0100",
- "manifest_sha256": "e63260b9a9a9f58ebfbdacb84a6605010141fceb6b5b7a7471c4b3e74f723d47",
- "manifest_atoms": 20201,
+ "kbl_commit": "f8670b037bafe78f1ebe11fdc9db047cf51a2da2",
+ "minted_at": "2026-12-27T01:35:48+0100",
+ "manifest_sha256": "c6d1e32730f3a16deeb1441e50e4277abd383d92e42edaf7868f1b38cb0d3775",
+ "manifest_atoms": 20205,
  "manifest_format": 2,
  "checks": [
   {
@@ -51,7 +49,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 2, counted 2"
+   "detail": "state block says 3, counted 3"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -69,7 +67,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "2 sessions since last tidy (session 2026-12-26-2240, 2026-12-26-2240); trigger fires at >= 5"
+   "detail": "3 sessions since last tidy (session 2026-12-26-2240, 2026-12-26-2240); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -531,6 +529,7 @@
   "G:033dc6c40166",
   "G:0370f843a33b",
   "G:0382093dfb7e",
+  "G:03c3b66184de",
   "G:03e0206e7d8c",
   "G:03efb2d7df83",
   "G:04429970fa8d",
@@ -601,6 +600,7 @@
   "G:11ac48a620d2",
   "G:11b438633d27",
   "G:11baba5aafde",
+  "G:11bc48266778",
   "G:11bdaf96d585",
   "G:11c02d97c0df",
   "G:11c4b78145c3",
@@ -1037,6 +1037,7 @@
   "G:5d5d265b39fa",
   "G:5d6f26fe0b74",
   "G:5d71618821b1",
+  "G:5db110ea78c4",
   "G:5dc9da32df01",
   "G:5df7b08ab707",
   "G:5e1b0c77e6b2",
@@ -1730,6 +1731,7 @@
   "G:be2d02d360c1",
   "G:bee393075ba3",
   "G:bf12c7f8dcbe",
+  "G:bf1c1ca55d21",
   "G:bf72bc16bcd6",
   "G:bf7595d71590",
   "G:bf8002a647fe",

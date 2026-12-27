@@ -1,0 +1,7 @@
+CHECK: PASS
+file: ChordalStageIteration.lean
+sha256: d3354c2d6fd7661acd3c43460f5aa29a08f2d3e57698b01808518b0841255100
+bytes-sha256: 1b51e4f9ba099a1a66c535c20f7ee7a515cf9ca8d062e1043cb0ab581df77e19
+checked: 2026-12-27 21:15 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 402 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 44 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

@@ -27,4 +27,5 @@ Created with AI assistance.
 ## Truth-subtree findings (folded at tidy pnp/2026-12-27-1728)
 - TRUTH-9d3d08ac2ab6-KT17.md [R] (pnp/2026-12-27-1619): KT17 piece 1 of 4; independent sets are exact witnesses, existence with K = 3 is free, the content is a poly-time finder.
 - TRUTH-fde9df6012e6-NatDiv.md + TruthFde9df6012e6NatDiv.lean [Lean]+PASS (pnp/2026-12-27-1719): the XN-MIS bound uses Nat division = floor(1.1996^n), so it is exponential; the looks-false give-back misreads it.
+- TRUTH-b211059b7c83-Disproof.md + ChordalStageIteration.lean [Lean]+PASS (hunt/2026-12-27-2113): the statement of Truth row b211059b7c83 is false (not_t_b211059b7c83; Stage B puts t into the FPT parameter, diagS diagonal witness); a refutation, not a hand-in; fleet draft waits for Steven.
 - Toolkit bricks for Truth row 8d1ecb7ebd36: 2nq L1MedianOutCode, 2nr L1MedianGridEdge (lean/toolkit/README.md).

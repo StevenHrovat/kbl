@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L560** (rd/2026-12-27-0303, PMID:39818026: human ALS n=51 vs 51 HC DTI-ALPS lower p=0.002 & higher CPV fraction p<0.001; desk tidy rd/2026-12-27-0410 folded L545-L560 into the hunt-file Status line; links.jsonl = 599 rows, known gap L85-L87; no L33 hop closed). Latest desk tidy: **rd/2026-12-27-0410** (folded L545-L560; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-27-0410").
+Latest hunt add: **L564** (rd/2026-12-27-0617, PMID:42864685 / PMC13660197: human ALS spinal cord capillary BBB integrity loss & LAMA1low perivascular fibroblast remodeling, with L561 PMID:43226619 human HD Phase I IV ER2001 EV-delivered HTT-siRNA n=10 NCT06024265 [3/10 Grade 1 elevated CSF opening pressures], L562 PMID:43087054 / PMC13810681 human n=437 8-group CSF synaptic biomarkers elevated in AD vs lowest/below-control in HD especially beta-synuclein, and L563 PMID:43180131 SOD1G93A ALS & SMA mouse perineuronal AQP4 enrichment; all 0 prior hits, echo-marked independent of L33; links.jsonl = 603 rows, known gap L85-L87; no L33 hop closed). Latest desk tidy: **rd/2026-12-27-0410** (folded L545-L560; previous README paragraph moved verbatim to the end of hunt-hd-aspirin-chlorate.md under "### Moved by desk tidy rd/2026-12-27-0410").
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -1,18 +1,18 @@
 {
- "mint": 624,
- "id": "mint-624-4a7facdf0f95",
- "previous": "mint-623-be5cc10cb714",
+ "mint": 625,
+ "id": "mint-625-73d0ea379923",
+ "previous": "mint-624-4a7facdf0f95",
  "kinds": [
-  "SHAPE"
+  "GROUND"
  ],
- "step": "SHAPE",
+ "step": "GROUND",
  "delta": {
-  "+S": 10
+  "+G": 4
  },
- "kbl_commit": "97ed488a2feb845f5097afcdab8072ce9dee13d0",
- "minted_at": "2026-12-27T06:58:20+0100",
- "manifest_sha256": "4a7facdf0f95cc946dfb0edfc595b36a89c287eec124c674466cf572ea61d096",
- "manifest_atoms": 20220,
+ "kbl_commit": "7e3e77172b3bbae0aadfeafead0f3cd7904a75b4",
+ "minted_at": "2026-12-27T07:07:37+0100",
+ "manifest_sha256": "73d0ea3799235cf38e94c3e881046de203654bcd573a5bdb567ddf3b482cea5a",
+ "manifest_atoms": 20224,
  "manifest_format": 2,
  "checks": [
   {
@@ -49,7 +49,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 1, counted 1"
+   "detail": "state block says 2, counted 2"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -67,7 +67,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "1 sessions since last tidy (session 2026-12-27-0410, 2026-12-27-0410); trigger fires at >= 5"
+   "detail": "2 sessions since last tidy (session 2026-12-27-0410, 2026-12-27-0410); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -531,6 +531,7 @@
   "G:0382093dfb7e",
   "G:03c3b66184de",
   "G:03e0206e7d8c",
+  "G:03e07a95d88e",
   "G:03efb2d7df83",
   "G:04429970fa8d",
   "G:04d26d0b0166",
@@ -824,6 +825,7 @@
   "G:38d258af8f8f",
   "G:38f66cdcc289",
   "G:391923ffe8ad",
+  "G:394c6dc535ee",
   "G:395d5f8e050a",
   "G:396b7d5dcd79",
   "G:396fa3dc119d",
@@ -855,6 +857,7 @@
   "G:3e69f124e926",
   "G:3e89cc5992da",
   "G:3eac6d2dc26f",
+  "G:3ee8a6190150",
   "G:3ef550f01ae9",
   "G:3f1a0f9ef1ab",
   "G:3f330f11239e",
@@ -1654,6 +1657,7 @@
   "G:b13bfcad442b",
   "G:b14c9135f88e",
   "G:b1504b3a04f5",
+  "G:b17efc1c11ac",
   "G:b18248a0b68a",
   "G:b1a4f4fb52f5",
   "G:b1ba1a195d02",

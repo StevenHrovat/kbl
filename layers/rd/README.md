@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L578** (desk tidy rd/2026-12-27-1110 folded L561-L578 from sessions rd/2026-12-27-0617 to -1058; latest session rd/2026-12-27-1058 added L576 MSH2 not required at FMR1 [phase no], L577 ribociclib->CDK4, L578 SOD1 marker-panel only [phase no]; no L33 hop closed). Earlier text in git history and in the hunt file's "Moved by desk tidy" sections.
+Latest hunt add: **L580** (rd/2026-12-27-1121: L579 Europe PMC 40296143 MSH2 implicated in DMPK-locus methylation maintenance in DM1 [echo: same source as L576]; L580 PMC7008259 Lynch MLH1 p.S685F reduces PMS2 protein). Prior: desk tidy rd/2026-12-27-1110 folded L561-L578. Earlier text in git history and in the hunt file.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

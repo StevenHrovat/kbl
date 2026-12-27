@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L583** (HTT binds MED15, PMC12048488; rd claim 6a4675f0f88a); also L581-L582 palbociclib,ribociclib inhibit CDK6 (PMC5764399). links.jsonl 622 rows.
+Latest hunt add: **L586** (aspirin DPTs include CCND1, PMC9620658; rd claim 46dccf9ad37e); also L584 EZH2 mediates silencing of CDKN1A (PMC8961944) and L585 HOXA-AS2 represses p21 (CDKN1A) transcription (PMC5294247). links.jsonl 625 rows.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

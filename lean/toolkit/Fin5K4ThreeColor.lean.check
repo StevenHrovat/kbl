@@ -1,0 +1,7 @@
+CHECK: PASS
+file: Fin5K4ThreeColor.lean
+sha256: b25d46e6f93e9a2a9e0a7bb38fb160897449c52a6f33f632947e9afd9fa5e738
+bytes-sha256: 4d35b6171f3f1fcae77d4303efe696aa948748de76954080576af27dcb9b71ce
+checked: 2026-12-27 02:27 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 10 declarations of the file: union = [propext] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

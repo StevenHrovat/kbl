@@ -1,21 +1,18 @@
 {
- "mint": 615,
- "id": "mint-615-86ad806c07be",
- "previous": "mint-614-c6d1e32730f3",
+ "mint": 616,
+ "id": "mint-616-ac6eaabd9272",
+ "previous": "mint-615-86ad806c07be",
  "kinds": [
-  "RESOLVE",
-  "SHAPE"
+  "GROUND"
  ],
- "step": "RESOLVE",
+ "step": "GROUND",
  "delta": {
-  "+S": 8,
-  "-S": 72,
-  "-L": 26
+  "+G": 4
  },
- "kbl_commit": "abdd8389e1ce8af0ecc60e60011b8d427db6e096",
- "minted_at": "2026-12-27T02:44:54+0100",
- "manifest_sha256": "86ad806c07be9007fac97eda64f4f965ab2d9f3bf4b60cefcb27c3637120438a",
- "manifest_atoms": 20115,
+ "kbl_commit": "28ad27be843b87d877239679ed80971d13337068",
+ "minted_at": "2026-12-27T03:08:29+0100",
+ "manifest_sha256": "ac6eaabd92720062560f4f96efb46e27dd301e0d0cd0c69187260bb5dd3fd7d2",
+ "manifest_atoms": 20119,
  "manifest_format": 2,
  "checks": [
   {
@@ -52,7 +49,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 3, counted 3"
+   "detail": "state block says 4, counted 4"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -70,7 +67,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "3 sessions since last tidy (session 2026-12-26-2240, 2026-12-26-2240); trigger fires at >= 5"
+   "detail": "4 sessions since last tidy (session 2026-12-26-2240, 2026-12-26-2240); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -559,6 +556,7 @@
   "G:07ba9808c263",
   "G:07c5c6f3c249",
   "G:07ef286c1f20",
+  "G:080d11597402",
   "G:081e1539c50e",
   "G:0842850016f0",
   "G:08b5a194a8f0",
@@ -826,6 +824,7 @@
   "G:396b7d5dcd79",
   "G:396fa3dc119d",
   "G:397a842c1bbb",
+  "G:399e44a85f96",
   "G:39b2072d9982",
   "G:39f6485c855b",
   "G:3a45a1f78a10",
@@ -1019,6 +1018,7 @@
   "G:5a00fe515858",
   "G:5a55c15f6163",
   "G:5a6145ebcea0",
+  "G:5ab1c2f8d860",
   "G:5ad6d25cce42",
   "G:5aed099f5ba2",
   "G:5b0a3fdd7bbe",
@@ -1558,6 +1558,7 @@
   "G:a4b840a56ff4",
   "G:a5fdb63ab9ff",
   "G:a60a34b6cf38",
+  "G:a61258c4ed1b",
   "G:a62e6cacdf6a",
   "G:a6a685361d20",
   "G:a6e3d76b2449",

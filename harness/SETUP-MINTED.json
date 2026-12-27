@@ -1,18 +1,18 @@
 {
- "mint": 621,
- "id": "mint-621-0935b4a57955",
- "previous": "mint-620-f8d16d3aa5c5",
+ "mint": 622,
+ "id": "mint-622-b7e6be7ddc4c",
+ "previous": "mint-621-0935b4a57955",
  "kinds": [
-  "SHAPE"
+  "GROUND"
  ],
- "step": "SHAPE",
+ "step": "GROUND",
  "delta": {
-  "+S": 19
+  "+G": 4
  },
- "kbl_commit": "976ebcbfaf62ae95d5a051b42bbca7eb3a2ec850",
- "minted_at": "2026-12-27T06:04:54+0100",
- "manifest_sha256": "0935b4a579554b775d9fa0623fe0b3d0d4b20ab7fa056eca0328d903543b4c50",
- "manifest_atoms": 20196,
+ "kbl_commit": "0e4d302144e9ec1bac47913aa642e163c4201bbb",
+ "minted_at": "2026-12-27T06:24:55+0100",
+ "manifest_sha256": "b7e6be7ddc4ced70e8e6443c932013a962b6361e02496218cd85e760443ae74c",
+ "manifest_atoms": 20200,
  "manifest_format": 2,
  "checks": [
   {
@@ -49,7 +49,7 @@
    "check": "desk-state-count",
    "desk": "rd",
    "pass": true,
-   "detail": "state block says 0, counted 0"
+   "detail": "state block says 1, counted 1"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -67,7 +67,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "rd",
    "pass": true,
-   "detail": "0 sessions since last tidy (session 2026-12-27-0410, 2026-12-27-0410); trigger fires at >= 5"
+   "detail": "1 sessions since last tidy (session 2026-12-27-0410, 2026-12-27-0410); trigger fires at >= 5"
   },
   {
    "check": "desk-read-by-routine",
@@ -569,6 +569,7 @@
   "G:0a8798af3e60",
   "G:0a8e1e145126",
   "G:0ac6b9cf23b2",
+  "G:0b42d19546e1",
   "G:0b54eb0df7e0",
   "G:0b7550116cce",
   "G:0b90252654e0",
@@ -873,6 +874,7 @@
   "G:4138bfeb2bb0",
   "G:4155ea2050db",
   "G:4179f0e35a4f",
+  "G:41841f2b3f2a",
   "G:41a1aa648713",
   "G:41bd68a8cdea",
   "G:41dd0ad63440",
@@ -1085,6 +1087,7 @@
   "G:62d71a65c521",
   "G:630738d57ab7",
   "G:630ae174375f",
+  "G:6316d3cbaaf2",
   "G:6332b7b69820",
   "G:63483808f531",
   "G:6350dd358753",
@@ -1638,6 +1641,7 @@
   "G:aee6ea3508d1",
   "G:aef240459508",
   "G:af188a4211f3",
+  "G:afbbe109a07d",
   "G:afc5cd99a669",
   "G:afcbe4210c84",
   "G:b019a9a1938f",

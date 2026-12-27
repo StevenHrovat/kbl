@@ -1,18 +1,18 @@
 {
- "mint": 611,
- "id": "mint-611-61d9411c6636",
- "previous": "mint-610-183e21720173",
+ "mint": 612,
+ "id": "mint-612-d19190f9faa5",
+ "previous": "mint-611-61d9411c6636",
  "kinds": [
-  "GROUND"
+  "SHAPE"
  ],
- "step": "GROUND",
+ "step": "SHAPE",
  "delta": {
-  "+G": 4
+  "+S": 14
  },
- "kbl_commit": "ea1173f0dfd22bf1aa258ba373b78a59e7b56b15",
- "minted_at": "2026-12-27T00:47:31+0100",
- "manifest_sha256": "61d9411c6636b91ccdf51ea1ada1d13fa7d7cc34ae3db1dc9a2156314dfc4e0a",
- "manifest_atoms": 20175,
+ "kbl_commit": "508c63297ee16cb824bab1064818c3fcc1d57e95",
+ "minted_at": "2026-12-27T01:00:08+0100",
+ "manifest_sha256": "d19190f9faa5e11a099ac9f30cdbe0a0deef11a5ea66a03deb3e9da03191708c",
+ "manifest_atoms": 20189,
  "manifest_format": 2,
  "checks": [
   {
@@ -43,7 +43,7 @@
    "check": "desk-state-count",
    "desk": "hunt",
    "pass": true,
-   "detail": "state block says 1, counted 1"
+   "detail": "state block says 2, counted 2"
   },
   {
    "check": "desk-state-count",
@@ -61,7 +61,7 @@
    "check": "desk-tidy-trigger-1",
    "desk": "hunt",
    "pass": true,
-   "detail": "1 sessions since last tidy (session 2026-12-26-2255, 2026-12-26-2255); trigger fires at >= 5"
+   "detail": "2 sessions since last tidy (session 2026-12-26-2255, 2026-12-26-2255); trigger fires at >= 5"
   },
   {
    "check": "desk-tidy-trigger-1",
@@ -10725,6 +10725,7 @@
   "S:53ef75cdc600",
   "S:53f87eb24b52",
   "S:53fe05fe9835",
+  "S:54025dd8601b",
   "S:54047bfeaccb",
   "S:54057db47db3",
   "S:540a56f72a56",
@@ -11204,6 +11205,7 @@
   "S:5c23bad98c91",
   "S:5c32439dad60",
   "S:5c35e293a0f0",
+  "S:5c381c1e4692",
   "S:5c3e03f2f777",
   "S:5c43e8defae6",
   "S:5c4797d22288",
@@ -12083,6 +12085,7 @@
   "S:6c2027556e00",
   "S:6c25e6f52407",
   "S:6c29f9bdcb8b",
+  "S:6c2dab519264",
   "S:6c3132e0d6b0",
   "S:6c340318f0c7",
   "S:6c36204454d2",
@@ -12380,6 +12383,7 @@
   "S:70f2c45e04a4",
   "S:70face3ae688",
   "S:70fd503ddc28",
+  "S:71044dd22ba2",
   "S:71115cce23f2",
   "S:71153299798f",
   "S:7117eb1ed6ab",
@@ -12486,6 +12490,7 @@
   "S:72d622d4476d",
   "S:72d62a79d4d9",
   "S:72d8bfabfdca",
+  "S:72dcbbd8016c",
   "S:72eeed61ba3e",
   "S:72f36ada0b05",
   "S:72f9d45ebe84",
@@ -12852,6 +12857,7 @@
   "S:7a3e50cc8ea3",
   "S:7a43f1a0c7d1",
   "S:7a4ad7ba5ef5",
+  "S:7a4dd45e0df4",
   "S:7a4e646bee22",
   "S:7a6279a94bed",
   "S:7a6a0961d91c",
@@ -15078,6 +15084,7 @@
   "S:a4327e7a0c83",
   "S:a434c6e5ec8d",
   "S:a43848a9bb46",
+  "S:a43896b8e921",
   "S:a43b915291f7",
   "S:a43bad01f45b",
   "S:a43be61e8c43",
@@ -16005,6 +16012,7 @@
   "S:b4d121a1218b",
   "S:b4df4ee31eb5",
   "S:b4e08c22b487",
+  "S:b4e160b974e8",
   "S:b4ebd4f62842",
   "S:b4efcfb2cd14",
   "S:b4f02b1ef4da",
@@ -16073,6 +16081,7 @@
   "S:b5d026578479",
   "S:b5d5b3e498f0",
   "S:b5d86371c04e",
+  "S:b5dda22846a3",
   "S:b5df34b8cc79",
   "S:b5e39cdb1d05",
   "S:b5e9ea7fc085",
@@ -17017,6 +17026,7 @@
   "S:c7bdb2ec6669",
   "S:c7bdf1839096",
   "S:c7c09f0b0926",
+  "S:c7c3eef436f5",
   "S:c7c4ff724a45",
   "S:c7c5be724424",
   "S:c7cd0d84020e",
@@ -17456,6 +17466,7 @@
   "S:cf71203fed45",
   "S:cf77439c6410",
   "S:cf7d99c11105",
+  "S:cf7e20d6d453",
   "S:cf7e37dc9793",
   "S:cf832a27121e",
   "S:cf835fd49946",
@@ -17772,6 +17783,7 @@
   "S:d4d7912425be",
   "S:d4dfc38dee22",
   "S:d4e3845bf59d",
+  "S:d4ecd79f4e83",
   "S:d4f2717d1d73",
   "S:d4f80f4bf653",
   "S:d4f984773170",
@@ -18623,6 +18635,7 @@
   "S:e3cff4e9c182",
   "S:e3d2fab12e62",
   "S:e3dc2def63d2",
+  "S:e3dd0d5196ac",
   "S:e3e7278f57c1",
   "S:e3eb262a5214",
   "S:e3eb9ac56a67",
@@ -18898,6 +18911,7 @@
   "S:e9283a4700be",
   "S:e92ab397e2da",
   "S:e92ad0fecae9",
+  "S:e93340abbd04",
   "S:e933621cb114",
   "S:e949528a5916",
   "S:e94c341abcd9",

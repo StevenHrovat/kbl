@@ -1,0 +1,7 @@
+CHECK: PASS
+file: PermQuadricRankObs.lean
+sha256: 044c72e7014c9678cd33cee0de0287861b78ceea40593b7992e925a114f9c523
+bytes-sha256: b60d58549f8a51b67897f36db0605dbbb5468c130cb5d1a2a7dc5ca7ee128f9f
+checked: 2026-12-27 06:03 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 39 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

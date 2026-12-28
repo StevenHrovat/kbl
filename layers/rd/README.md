@@ -13,7 +13,7 @@ Grounding (D-009): this layer is grounded through the root G0 (`G0-b992de3723fa`
 * **[R]** check (og_check format/bytes; hub_verdict).
 * **[I]** interpretation (r, phase of rejected entries).
 
-Latest hunt add: **L591** (desk tidy rd/2026-12-27-1503 folded L579-L591 from sessions rd/2026-12-27-1121 to -1402; latest session rd/2026-12-27-1402 added L589 MLH1-CTD binds FAN1 MIP/MIM [PMC13473659], L590 USP7 stabilizes FAN1 [PMC13086964], L591 CP1 MSH3 IDL-pocket blockade slows CAG expansion in HD patient iPSC-derived MSNs [PMC13273312]; links.jsonl 630 rows; no L33 hop closed). Earlier text in git history and in the hunt file's "Moved by desk tidy" sections.
+Latest hunt add: **L594** (rd/2026-12-28-0525: p21 inhibitor UC2288 reduced p-p21 and COX-2 after MPP+ in rat primary cultured neurons; Research Square preprint PPR151860, DOI 10.21203/rs.3.rs-19130/v1; preprint, rat, not aspirin, not HD; independent; no L33 hop closed). Previous: **L593** (rd/2026-12-28-0447: HTT exon 1 CAG repeat supports RAN translation, PMID 43011583). Earlier: **L591** (desk tidy rd/2026-12-27-1503 folded L579-L591 from sessions rd/2026-12-27-1121 to -1402; latest session rd/2026-12-27-1402 added L589 MLH1-CTD binds FAN1 MIP/MIM [PMC13473659], L590 USP7 stabilizes FAN1 [PMC13086964], L591 CP1 MSH3 IDL-pocket blockade slows CAG expansion in HD patient iPSC-derived MSNs [PMC13273312]; links.jsonl 630 rows; no L33 hop closed). Earlier text in git history and in the hunt file's "Moved by desk tidy" sections.
 
 ## Open
 1. r formula (DESIGN-v0 O13/O16); merging two pins of one paper; source-tier field; refresh queued verdicts.

@@ -1,0 +1,7 @@
+CHECK: PASS
+file: FiniteFieldCircle.lean
+sha256: 62f76a1233dda814ca1f99833f0595a84293b459673008ae7c2e1bae8fddb11e
+bytes-sha256: 2fc5f09dfe19f71e56020d9d6c26ef6b6064f97c1bebfe9acb8de8c562f52c0b
+checked: 2026-12-28 03:12 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 2 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

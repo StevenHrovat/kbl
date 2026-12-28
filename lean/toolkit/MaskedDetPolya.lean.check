@@ -1,0 +1,7 @@
+CHECK: PASS
+file: MaskedDetPolya.lean
+sha256: 688c08b421fd7148201129d11f7a20da9c282c382c56170e546d63e2509e1564
+bytes-sha256: 992767611d5862539eb0f9cb1f25c0b31749f8c348da40c8fe3d7f1d01d0bfa1
+checked: 2026-12-28 02:16 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 3 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 0 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

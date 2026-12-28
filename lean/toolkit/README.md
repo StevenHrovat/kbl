@@ -2113,3 +2113,19 @@ What is here (scripts, not Lean; council opengoat/sessions/hunt/2026-12-15-1132/
 - **What it proves:** in `KBL.PermDetZMod5NonPure` (Mathlib only; `IsNormalizedZMod5`, `edgeW`, `edgeV`, `permProd`, `IsOrbit0023`, `PureRegime` blocks byte-identical to `2np`, checked by md5 of the definition blocks): `no_edge_2233`, `no_edge_0244_or_0334` (with `no_edge_0244`, `no_edge_0334`), hence `normalized_implies_pureRegime`; with a self-contained copy of `2ns`'s `pureRegime_false` this gives **`normalized_false : IsNormalizedZMod5 B → False`**. Helper theorems include `no_five_zero_K4`, `no_branchA`, `no_branchB0`.
 - **BREAK:** `break_K4_disjoint_2233_realized`, `break_K4_0334B_pinned_realized` (Lean witnesses that the `K_5` constraints are needed beyond one `K_4`).
 - **Open:** the row's own formal statement (every `A k i j ≠ 0`, the signed permutation sums for all σ, and some p with all four products `∏ i, A k i (p i)` equal → False) is not yet reduced to `IsNormalizedZMod5` in Lean ("scale rows to normalize first"). That reduction is the one step between this brick and a pre-solve; take only with a compiled, leancheck-clean file against the exact statement. Created with AI assistance (Neon, hunt/2026-12-27-1646; the worker hit its 1800 s timeout while re-running leancheck, and the council re-ran leancheck on the final file, PASS).
+
+### 2nu. `MaskedDetPolya.lean` — no single masked determinant computes the permanent for n ≥ 3 (row a86614c9022f) (hunt/2026-12-28-0123, folded at tidy pnp/2026-12-28-0339)
+- **Check:** [Lean]+PASS (lean/toolkit/MaskedDetPolya.lean.check: harness/lean-sidecar 2026-12-28 02:16 CET, Lean 4.36.0 + pinned Mathlib, exit 0, no sorry, axioms [propext, Classical.choice, Quot.sound], sha256 688c08b421fd7148201129d11f7a20da9c282c382c56170e546d63e2509e1564, bytes-sha256 992767611d5862539eb0f9cb1f25c0b31749f8c348da40c8fe3d7f1d01d0bfa1).
+- **Row that needs it:** a86614c9022f (prove drafted, 30p L2 t0, parent 1833d0051e42); the same proof is staged as ready/pnp/a86614c9022f_celestia.lean.
+- **What it proves:** `no_single_masked_det`: ∀ m, ¬ ∃ c A, ∀ X : Matrix (Fin (m+3)) (Fin (m+3)) ℤ, X.permanent = c * (A ⊙ X).det (Pólya-type obstruction).
+- **Open:** none for the statement; the row is drafted, so nothing to hand in until it opens.
+
+### 2nv. `ZeroOneRowsRank.lean` — a 0/1 rational matrix of rank r has at most 2^r distinct rows (row f20244f5e9f6) (pnp/2026-12-28-0310, folded at tidy pnp/2026-12-28-0339)
+- **Check:** [Lean]+PASS (lean/toolkit/ZeroOneRowsRank.lean.check: harness/lean-sidecar 2026-12-28 03:11 CET, exit 0, no sorry, standard axioms, sha256 2eeaad18e8944934acefe90cb4227b89ba63208f830e910882ce23bea65ff621, bytes-sha256 45e1206de055e660fb32ddf82ef16a7faf8d97a06ecdcbffee01aeefd7ad57e4).
+- **Row that needs it:** f20244f5e9f6 (prove drafted, 60p L2 t0, parent fdcb4a3f5895); staged as ready/pnp/f20244f5e9f6_celestia.lean (theorem renamed here, statement unchanged).
+- **What it proves:** `zero_one_rows_card_le_two_pow_rank`: rows inject into (s → Bool) for an r-column set s on which the row space projects injectively.
+
+### 2nw. `FiniteFieldCircle.lean` — x² + y² = c has q + 1 solutions over F_q when −1 is a nonsquare (row a8d0539f2c4d) (pnp/2026-12-28-0310, folded at tidy pnp/2026-12-28-0339)
+- **Check:** [Lean]+PASS (lean/toolkit/FiniteFieldCircle.lean.check: harness/lean-sidecar 2026-12-28 03:12 CET, exit 0, no sorry, standard axioms, sha256 62f76a1233dda814ca1f99833f0595a84293b459673008ae7c2e1bae8fddb11e, bytes-sha256 2fc5f09dfe19f71e56020d9d6c26ef6b6064f97c1bebfe9acb8de8c562f52c0b).
+- **Row that needs it:** a8d0539f2c4d (prove drafted, 60p L2 t0, parent a9a5d16e998e); staged as ready/pnp/a8d0539f2c4d_celestia.lean (theorem renamed here, statement unchanged).
+- **What it proves:** `circle_card_of_neg_one_nonsquare` (char ≠ 2, −1 nonsquare, c ≠ 0).

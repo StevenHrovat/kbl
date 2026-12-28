@@ -1,18 +1,18 @@
 {
- "mint": 643,
- "id": "mint-643-3a9aae158c32",
- "previous": "mint-642-884ce5413443",
+ "mint": 644,
+ "id": "mint-644-30bcb0a810e7",
+ "previous": "mint-643-3a9aae158c32",
  "kinds": [
   "SHAPE"
  ],
  "step": "SHAPE",
  "delta": {
-  "+S": 1
+  "+S": 2
  },
- "kbl_commit": "2f58af65113c7174e2879b6ade29e6c52fcb8b0c",
- "minted_at": "2026-12-28T02:22:32+0100",
- "manifest_sha256": "3a9aae158c3202428e3794c468fff53dd87431fe60ba24c1fb9a9ab52c4d9dae",
- "manifest_atoms": 20556,
+ "kbl_commit": "a4c8fe2da080cdad92e05bc5309954e70f0e20c2",
+ "minted_at": "2026-12-28T03:12:35+0100",
+ "manifest_sha256": "30bcb0a810e7d8b8571038a6ad21cf02b5321986e327c58059d1fa4bb62f0d93",
+ "manifest_atoms": 20558,
  "manifest_format": 2,
  "checks": [
   {
@@ -12424,6 +12424,7 @@
   "S:6e003af9e1f3",
   "S:6e083abf9917",
   "S:6e09dc7dc1ea",
+  "S:6e0f63fa8ec8",
   "S:6e1589fa9daa",
   "S:6e17354aec38",
   "S:6e17385fdaca",
@@ -16893,6 +16894,7 @@
   "S:bfa750be2039",
   "S:bfbc1c87a1ea",
   "S:bfc50cbcdae4",
+  "S:bfc9ea3679a1",
   "S:bfca6ad4294f",
   "S:bfdc6163c765",
   "S:bfdd5035756f",

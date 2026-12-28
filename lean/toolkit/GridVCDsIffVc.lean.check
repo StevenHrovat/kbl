@@ -1,0 +1,7 @@
+CHECK: PASS
+file: GridVCDsIffVc.lean
+sha256: 1679e11cb205f29b8c086c24269658ebbea2f891ce67a01c16e1cee28c6facae
+bytes-sha256: 41bb8097dc7000fae964b4803b630019e4a86969dc057b83176dad7c5d1a4c25
+checked: 2026-12-28 14:48 CET by harness/lean-sidecar on the box (Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release))
+evidence: real compile of a copy with the judge image's pinned Lean + Mathlib, exit 0, no error, no sorry; axiom probe over 217 declarations of the file: union = [propext, Classical.choice, Quot.sound] (standard axioms only); 18 warning line(s) not counted as failure
+note: 'sha256' is the harness/odp D-008 binding (sha256 of the whitespace-normalized bytes); 'bytes-sha256' is sha256 of the raw file bytes. harness/odp only reads this log; it never runs Lean.

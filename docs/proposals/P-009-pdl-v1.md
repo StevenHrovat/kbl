@@ -1,7 +1,7 @@
 # Proposal P-009: a PDL v1 parser, selective serializer, and HTML5+RDFa adapter
 
 Ledger id: {Q-proposals-009}
-Status: **offered, not ordered. A trusted-outsider proposal for a library. It does not change `docs/PDL-v0.md`, any desk file, `harness/dryrun.sh`, `harness/ledger-ids`, or `harness/SETUP-MINTED.json`. Nothing here was minted. Answers pending.** Created with AI assistance. Public file; no private details.
+Status: **adopted 2026-12-29 as the parser for the truth core, on Steven's word (t2683u, "Let's get the parser ready then"), recorded in [D-013](../DECISIONS.md). Until then: offered, not ordered. Formal mint of the adoption: not run, open (D-013 open step 1). The proposal text below is kept as written on 2026-12-18; where it says "No parser exists" or describes itself as a proposal, that was the state then.** Created with AI assistance. Public file; no private details.
 
 ## 0. What this is
 

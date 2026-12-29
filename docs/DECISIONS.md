@@ -464,3 +464,36 @@ Q-decisions-025 is closed and retired (removed from the D-011 open steps list, l
 ### Open steps named, not assumed
 
 1. **[open]** What "behaves like the GRH" (t1689u, RSA) means as a checkable property; and what "the ledgered tail" is. {Q-decisions-028}
+
+## D-013 — 2026-12-29: the PDL parser (`pdl/`, proposal P-009) is the adopted parser for the truth core
+
+Status: **recorded 2026-12-29 on Steven's word (chat, 2026-12-29, t2683u).** Created with AI assistance. Public file; no private details.
+
+### Steven's words
+
+**[A]** Steven, 2026-12-29 (t2683u), answering the question whether to reconcile the repo docs that still said no parser exists, so a newcomer sees one consistent story:
+> Let's get the parser ready then 😊
+
+### What was decided
+
+* **[R]** Read as: make the parser ready for newcomers, which includes reconciling the stale "no parser" claims and recording the parser as adopted. Steven's sentence does not itself use the word "adopt"; that reading is ours.
+* The PDL parser in `pdl/` (proposal [P-009](proposals/P-009-pdl-v1.md), added 2026-12-18) is the adopted parser for the truth core.
+* **[P]** Checked 2026-12-29 at kbl `55df097`: `python3 -m unittest pdl.tests.test_pdl_v1` ran 35 tests, all passing. `python3 -m pdl validate` on each of the 7 tracked `.pdl` files exits 0 with 0 errors, and `python3 -m pdl roundtrip` reports each byte-identical.
+* PDL v0.4.1 stays a draft, and nothing is scored. The round-14 limit stands: the gate certifies form and bytes, not joins or meaning.
+
+### What changed
+
+* `README.md`: the status line no longer says "nothing is parsed"; `pdl/` added to the layout table.
+* `docs/PDL-v0.md`: the status line "No parser exists." now says no parser existed when the draft was written, with a dated update; a dated note under the round-14 objections. The round-14 text itself is kept as written.
+* `pdl/README.md`: newcomer notes (what it is, tests, command line, a checked Python quickstart, open steps).
+* `docs/proposals/P-009-pdl-v1.md`: status line updated to adopted by this decision.
+
+### Ledger effect
+
+The ledger token of P-009 (Q-proposals-009) stays in P-009. It is kept because the formal mint step below is still open; removing the token would read as RESOLVE at the next mint.
+
+### Open steps named, not assumed
+
+1. **[open]** Formal mint of this adoption. No mint was run and no signature was written for it. P-009 has no signature block; the earlier proposals P-001 and P-002 carry signature lines that each desk and the council write in their own sessions. Whether a mint or signatures are needed for this adoption is not stated in the books read. {Q-decisions-029}
+2. **[open]** Strict grammar vs plain-English PDL. The parser reads the declared-statement grammar of PDL v0.4.1 section 4.3. Steven's direction of 2026-12-26 (`pdl/DEFINITIONS.md`) is six main actions (`. , ; : ! ?`) with the rest "more or less English". Checked 2026-12-29: the plain-English rd walkthrough examples are rejected by `python3 -m pdl parse` (exit 1). `!` is not a token in the parser; in the grammar `;` ends a statement, not a decidability edge. How `;` works inside a plain-English sentence is already open in `pdl/DEFINITIONS.md`. Not changed here. {Q-decisions-030}
+3. **[open]** Show that the gate catches real errors before relying on it (round 14). The 35 unit tests check form, bytes and refusals, not joins or meaning. {Q-decisions-031}

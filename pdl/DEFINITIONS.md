@@ -40,8 +40,8 @@ The rest of a PDL statement is more or less English. Do not over-define. Steven,
 | Path | What it holds |
 |---|---|
 | [`docs/PDL-v0.md`](../docs/PDL-v0.md) | PDL v0.4.1, the draft language and truth core (grammar in 4.3, signed phase in 4.1). |
-| [`docs/proposals/P-009-pdl-v1.md`](../docs/proposals/P-009-pdl-v1.md) | The parser proposal. |
-| [`pdl/README.md`](README.md) and `pdl/*.py` | The parser code (proposal). |
+| [`docs/proposals/P-009-pdl-v1.md`](../docs/proposals/P-009-pdl-v1.md) | The parser write-up (adopted by D-013, 2026-12-29). |
+| [`pdl/README.md`](README.md) and `pdl/*.py` | The parser code (adopted parser for the truth core, D-013, 2026-12-29). |
 | [`docs/HOWTO-VERBOSE-IM.md`](../docs/HOWTO-VERBOSE-IM.md) | Verbose PDL/PIQ as IM. |
 | [`docs/proposals/rd-pdl-walkthrough.md`](../docs/proposals/rd-pdl-walkthrough.md) | rd walkthrough with two worked examples. |
 | `e0/*.pdl`, `layers/*/ek.pdl`, `layers/pnp/o1-lclb036.pdl` | Existing PDL data files. |

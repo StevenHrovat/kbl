@@ -1,0 +1,97 @@
+[
+ {
+  "task": "0205100063b8",
+  "kind": "claim",
+  "ask": "Map step: does this one paper state that aspirin is linked to MYC?",
+  "subject": "RXCUI:1191",
+  "object": "HGNC:7553",
+  "relation": null,
+  "answer": {
+   "stated": "stated",
+   "relation": "associated_with",
+   "effect": "positive",
+   "organism": "in_silico",
+   "study": "in_silico",
+   "note": "MYC is listed as one of aspirin's direct protein targets (DPTs), taken from Drug Bank in a bioinformatics study of bladder cancer; no binding, inhibition or direction is measured or stated.",
+   "spans": [
+    {
+     "start": 1227,
+     "end": 1334,
+     "quote": "Then, we classified mutations in 3 aspirin DPTs (CCND1, MYC and TP53) in BC using the cBio Portal database."
+    }
+   ]
+  },
+  "ids": [
+   "PMC9620658"
+  ],
+  "srclen": 1829
+ },
+ {
+  "task": "02802385e74a",
+  "kind": "claim",
+  "ask": "Does this one paper state that MLH1 is linked to Lynch syndrome?",
+  "subject": "HGNC:7127",
+  "object": "ORPHA:443909",
+  "relation": null,
+  "answer": {
+   "stated": "not_stated"
+  },
+  "ids": [
+   "PMC12836570"
+  ],
+  "srclen": 1900
+ },
+ {
+  "task": "971c08af4c2f",
+  "kind": "claim",
+  "ask": "Map step: does this one paper state that cisplatin is linked to CDKN1A?",
+  "subject": "RXCUI:2555",
+  "object": "HGNC:1784",
+  "relation": null,
+  "answer": {
+   "stated": "stated",
+   "relation": "associated_with",
+   "effect": "unclear",
+   "organism": "cell_line",
+   "study": "review",
+   "spans": [
+    {
+     "start": 1359,
+     "end": 1619,
+     "quote": "It describes a protein-protein interaction network that indicates highly dysregulated TP53, MDM2, and CDKN1A genes as they encode the top networking proteins that may be involved in cisplatin tolerance, these all being upregulated in cisplatin-resistant cells."
+    }
+   ],
+   "note": "A review's reanalysis of GSE108214 reports CDKN1A upregulated in cisplatin-resistant vs sensitive NSCLC cells and hedges it as possibly involved in cisplatin tolerance: an association with resistance, no stated action of cisplatin on CDKN1A, direction unclear."
+  },
+  "ids": [],
+  "srclen": 1853
+ },
+ {
+  "task": "0a0ca265e4a2",
+  "kind": "claim",
+  "ask": "Map step: does this one paper state that potassium is linked to KCNQ1?",
+  "subject": "RXCUI:8588",
+  "object": "HGNC:6294",
+  "relation": null,
+  "answer": null,
+  "ids": [
+   "PMC11666830"
+  ],
+  "srclen": 1436
+ },
+ {
+  "task": "6fc02abf5879",
+  "kind": "counter",
+  "ask": "Does source sha256:23238eee1fe706787fd50724d60ffb6c38cce9d1ad8ad39ba7fb6ade48795c01 contradict or limit claim sha256:8e430a69d88af8ef21fbc3c9d192634725bf2fbb8f9adbd2755a07092640c662, or report a retraction",
+  "subject": null,
+  "object": null,
+  "relation": null,
+  "answer": {
+   "finding": "none_found"
+  },
+  "ids": [
+   "PMC13183419"
+  ],
+  "srclen": 1463
+ }
+]

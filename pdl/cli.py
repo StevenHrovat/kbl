@@ -7,6 +7,7 @@
     python3 -m pdl from-html FILE
     python3 -m pdl collapse FILE --piq PIQ:name --sign + --magnitude 0.5 ...
     python3 -m pdl plain FILE [--layer LAYER] [--validate]
+    python3 -m pdl og-validate FILE [--kind row|handin|board|mine] [--claims FILE] [--verdicts FILE]
 
 Created with AI assistance.
 """
@@ -87,6 +88,25 @@ def main(argv=None):
     p_plain.add_argument("-o", "--output", help="write translated strict PDL to a file instead of stdout")
     _add_format(p_plain, default="text")
 
+    p_og = sub.add_parser(
+        "og-validate",
+        help="non-blocking sidecar: map a saved OpenGoat dump to PDL and run the form gate",
+    )
+    p_og.add_argument("file", help="saved og dump: board JSON, show-row JSON, hand-in records JSON, or mine-all.txt")
+    p_og.add_argument("--kind", choices=("auto", "row", "handin", "board", "mine"), default="auto")
+    p_og.add_argument("--claims", help="hand-in records JSON (e.g. passed-claims.json) to join with a mine-all listing")
+    p_og.add_argument("--verdicts", help="mine-all.txt listing supplying verdicts for hand-in records")
+    p_og.add_argument("--passed-only", action="store_true", help="only hand-ins whose mine-all verdict is passed")
+    p_og.add_argument("--layer", default="rd", help="PDL layer name (default: rd)")
+    p_og.add_argument("--limit", type=int, help="map only the first N items")
+    p_og.add_argument("--piq-fixed", help="caller-supplied PIQ FIXED text (not read from og)")
+    p_og.add_argument("--piq-seems", choices=("viable", "unclear"), help="caller-supplied PIQ SEEMS")
+    p_og.add_argument("--piq-check", help="caller-supplied PIQ CHECK text (not read from og)")
+    p_og.add_argument("--repo", help="path to a KBL checkout root for Ek libraries, verbs, and ROOT-G0.json")
+    p_og.add_argument("-o", "--output", help="write the produced PDL document to this file")
+    p_og.add_argument("--show-items", action="store_true", help="text format: list every item, not only the summary")
+    _add_format(p_og, default="text")
+
     args = parser.parse_args(argv)
     try:
         if args.cmd == "parse":
@@ -103,6 +123,8 @@ def main(argv=None):
             return _cmd_collapse(args)
         if args.cmd == "plain":
             return _cmd_plain(args)
+        if args.cmd == "og-validate":
+            return _cmd_og(args)
     except (ParseError, CollapseError, Problem, PlainTranslationError) as exc:
         return _fail(args, exc)
     return 2
@@ -285,6 +307,100 @@ def _diff_hint(source, out):
         if source[i] != out[i]:
             return f"first difference at {i}: {source[max(0, i - 30):i + 30]!r} vs {out[max(0, i - 30):i + 30]!r}"
     return f"lengths {len(source)} vs {len(out)}"
+
+
+def _cmd_og(args):
+    from collections import Counter
+    from pdl import bridge
+
+    try:
+        kind, data = bridge.load_dump(args.file, args.kind)
+        verdicts = None
+        claims = None
+        if args.verdicts:
+            _, rows = bridge.load_dump(args.verdicts, "mine")
+            verdicts = bridge.index_verdicts(rows)
+        if args.claims:
+            _, cdata = bridge.load_dump(args.claims, "handin")
+            claims = bridge.index_claims(cdata)
+        if kind == "handin" and verdicts is None and args.passed_only:
+            print("--passed-only needs --verdicts mine-all.txt", file=sys.stderr)
+            return 2
+        piq = None
+        if args.piq_fixed or args.piq_seems or args.piq_check:
+            piq = {"fixed": args.piq_fixed, "seems": args.piq_seems, "check": args.piq_check}
+        items = bridge.map_dump(
+            kind, data, layer=args.layer, verdicts=verdicts, claims=claims,
+            piq=piq, only_passed=args.passed_only,
+        )
+    except (OSError, ValueError) as exc:
+        print(f"og-validate: {exc}", file=sys.stderr)
+        return 2
+    if args.limit is not None:
+        items = items[: args.limit]
+    document = bridge.build_document(items, layer=args.layer)
+    doc, unowned, parse_error = bridge.gate(document, items, repo=args.repo)
+    if args.output:
+        with open(args.output, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(document)
+    statuses = Counter(it.status for it in items)
+    flag_counts = Counter(f.code for it in items for f in it.flags)
+    findings = [f for f in (doc.findings if doc is not None else [])]
+    gate_errors = [f for f in findings if f.severity == "error"]
+    summary = {
+        "sidecar": "non-blocking; reads saved og dumps only; nothing in the fleet is changed",
+        "input": args.file,
+        "kind": kind,
+        "items": len(items),
+        "status": {k: statuses.get(k, 0) for k in ("ok", "flagged", "unmapped", "gate_failed")},
+        "flags": dict(sorted(flag_counts.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "document_parsed": parse_error is None,
+        "parse_error": parse_error,
+        "gate_errors": len(gate_errors) if doc is not None else None,
+        "gate_findings": dict(Counter(f.severity + ":" + f.code for f in findings)),
+        "unowned_gate_errors": unowned,
+    }
+    if args.format in ("json", "problem+json"):
+        body = dict(summary)
+        body["items_detail"] = [it.to_dict() for it in items]
+        if args.format == "problem+json" and (parse_error or gate_errors):
+            body = {
+                "type": "about:blank",
+                "title": "og bridge: produced PDL did not pass the form gate",
+                "status": 422,
+                "detail": parse_error or f"{len(gate_errors)} gate error(s)",
+                "report": body,
+            }
+        json.dump(envelope(body) if args.format == "json" else body, sys.stdout, indent=2, ensure_ascii=False)
+        sys.stdout.write("\n")
+        return 0
+    print(f"og-validate {args.file} (kind {kind}): {len(items)} item(s)")
+    print("  " + ", ".join(f"{k} {v}" for k, v in summary["status"].items()))
+    if parse_error:
+        print(f"  produced PDL did not parse: {parse_error}")
+    else:
+        print(f"  produced PDL: parsed, {len(gate_errors)} gate error(s)")
+        for key, n in sorted(summary["gate_findings"].items()):
+            print(f"    gate {key}: {n}")
+        for u in unowned:
+            print(f"    unowned gate error: {u}")
+    if flag_counts:
+        print("  open mapping flags:")
+        for code, n in summary["flags"].items():
+            print(f"    {code}: {n}")
+    if args.show_items:
+        for it in items:
+            print(f"- {it.source_kind} {it.item_id} ({it.kind}) verdict={it.verdict} status={it.status}")
+            for s in it.statements:
+                print(f"    {s}")
+            if it.candidate and not it.statements:
+                print(f"    candidate: {json.dumps(it.candidate, ensure_ascii=False)}")
+            for f in it.flags:
+                print(f"    flag {f.code}: {f.message}")
+            for e in it.gate_errors:
+                print(f"    gate {e}")
+    print("  non-blocking sidecar: reads saved dumps only; form gate, not meaning.")
+    return 0
 
 
 if __name__ == "__main__":

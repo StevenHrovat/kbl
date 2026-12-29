@@ -1,0 +1,8 @@
+MINE       0091793a7459 rd hand-in task 6fc02abf5879 passed 9 d passed
+MINE       8c6a5ecaa8b0 rd hand-in task 971c08af4c2f passed 14 d passed
+MINE       a12cbdea3063 rd hand-in task 0a0ca265e4a2 passed 17 d passed
+MINE       b6ef96bba82d rd proposal task 6f270dafde7c declined 17 d by the task's owner: Mouse clearance and tissue expression alone cannot establish the proposed correlation in carriers. No returned gate item requires it.
+MINE       58ff7d4149b5 rd proposal task 6f270dafde7c declined 17 d by the task's owner: Tears and spinal fluid measurements leave the nasal comparison unanswered. No returned gate item calls for a new sampling study.
+MINE       af160fccb383 rd proposal task 40eee804380c declined 17 d by the task's owner: A matched comparison would need direct measurements of urease capacity. Differences in diversity cannot supply that measurement, and this draft map has no returned candidate decision for the comparison.
+MINE       491499b8db27 rd hand-in task 02802385e74a passed 17 d passed
+MINE       6963ab1fa1c6 rd hand-in task 0205100063b8 passed 18 d passed

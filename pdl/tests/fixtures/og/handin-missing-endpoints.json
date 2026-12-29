@@ -1,0 +1,27 @@
+{
+ "task": "ffffffffffff",
+ "kind": "claim",
+ "ask": "Map step: does this one paper state that aspirin is linked to MYC?",
+ "subject": null,
+ "object": "HGNC:7553",
+ "relation": null,
+ "answer": {
+  "stated": "stated",
+  "relation": "associated_with",
+  "effect": "positive",
+  "organism": "in_silico",
+  "study": "in_silico",
+  "note": "MYC is listed as one of aspirin's direct protein targets (DPTs), taken from Drug Bank in a bioinformatics study of bladder cancer; no binding, inhibition or direction is measured or stated.",
+  "spans": [
+   {
+    "start": 1227,
+    "end": 1334,
+    "quote": "Then, we classified mutations in 3 aspirin DPTs (CCND1, MYC and TP53) in BC using the cBio Portal database."
+   }
+  ]
+ },
+ "ids": [
+  "PMC9620658"
+ ],
+ "srclen": 1829
+}

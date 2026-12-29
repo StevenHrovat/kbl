@@ -30,6 +30,7 @@ python3 -m pdl to-html layers/council/ek.pdl
 python3 -m pdl from-html page.html
 python3 -m pdl collapse --help
 python3 -m pdl plain notes.plain.pdl --layer rd --validate
+python3 -m pdl og-validate saved-og-dump.json --format json
 ```
 
 * `parse` prints a versioned JSON summary of the statements (`schema_version` `pdl/v1`).
@@ -153,3 +154,61 @@ Stress-tested 2026-12-29 ([docs/PARSER-TEST-2026-12-29.md](../docs/PARSER-TEST-2
 * **Plain-English PDL** (`Q-decisions-030`): partial front-end added (`pdl/plain.py`, 9/9 walkthrough lines translate and validate through the unchanged strict gate); six design questions remain open (see above).
 * **Formal mint of the adoption** (`Q-decisions-029`): not run; see open step 4 above.
 * **Meaning:** out of scope by design. The round-14 limit stands: the gate certifies form and bytes, not joins or meaning.
+
+## OpenGoat bridge (sidecar)
+
+**What it does.** `pdl/bridge.py` and the `og-validate` command read **saved** OpenGoat dumps, map them onto PDL v0.4.1 statements, and run the produced document through the unchanged strict parser and form gate. It is non-blocking: it reads and validates only, never calls `og`, and changes nothing in the fleet. It was built while OpenGoat was in its deep-research pause, from dumps saved under `/workspace/og-fleet-share/drafts/rd-synthesis/work/` (not committed here). Created with AI assistance.
+
+**Honest skeleton.** The dumps carry no confidence, no field that decides a sign, and only a relation *word* (not a verb synset). So the bridge **never emits a signed LINK** and never invents a sign, a magnitude or a verb synset. It emits undecided `?` statements plus open mapping flags. Upgrading a passed hand-in to a signed LINK waits on Steven's rules (below).
+
+### Run it
+
+```
+python3 -m pdl og-validate SAVED_DUMP [--kind auto|row|handin|board|mine] [--format text|json|problem+json]
+python3 -m pdl og-validate passed-claims.json --verdicts mine-all.txt --passed-only
+python3 -m pdl og-validate mine-all.txt --claims passed-claims.json --passed-only
+python3 -m pdl og-validate kids/<hunt>.json --show-items
+python3 -m pdl og-validate board-all.json -o bridge-out.pdl
+```
+
+* `--kind auto` detects a board (`verb: board` with `tasks`), a show row (`task` object), hand-in records (a list with `task` and `answer`), or a `mine-all.txt` listing (lines starting `MINE`).
+* `mine-all.txt` lists only hand-in id, task id and verdict. `--claims` joins the hand-in records (for example `passed-claims.json`) by task id; `--verdicts` supplies the verdicts to hand-in records. `--passed-only` keeps hand-ins whose verdict is `passed`.
+* `--piq-fixed`, `--piq-seems` and `--piq-check` let the caller supply the three PIQ clauses a row does not carry. They are flagged `piq-clauses-caller-supplied`.
+* The exit code is 0 once the dump is read, whatever the report says (non-blocking); 2 means the input could not be read or its kind detected.
+
+### og -> PDL mapping implemented
+
+| Saved og data (real field) | PDL emitted | Open flag |
+|---|---|---|
+| hand-in `subject`, `object` (e.g. `HGNC:7127`, `ORPHA:443909`) | Ek terms `ek:rd:hgnc-7127`, label from the ask phrase "state that A … B?", `DEF NOT_WRITTEN` | `def: open` (gate) |
+| hand-in subject + object with relation word (`answer.relation`, `relation`, or the ask phrase) | compact `? A B ;` (no verb) | `verb-synset-open` |
+| `answer.stated` + verdict from `mine-all.txt` | nothing signed; phase stays `?` | `sign-rule-open`, `magnitude-missing` |
+| `ids` paper (PMC/PMID) + `answer.spans[].quote` | `LINK rd:og-<task>-states : ? (paper, v:state, claim)` with `WITNESS [P] source_quote PMC n @start..end "quote"` (the plain-English front-end's shape; `v:state` = `oewn-01011267-v`) | `witness-shape-open` |
+| paper named but no span quote / `ids` empty | no witness written | `witness-quote-missing` / `witness-paper-missing` |
+| hand-in reading (`stated`, `relation`, `effect`, `note`, verdict) | `READING rd:og-<task>-handin BY [R] og-rd "…"` | — |
+| counter / whole-paper hand-in | only the `READING` | `kind-not-a-link` / `kind-paper-pairs` |
+| hub row (`task.kind` hunt, claim, paper, direction, goal; `task.ask.plain`) | PIQ candidate kept in the report; written only with caller-supplied FIXED/SEEMS/CHECK | `piq-fixed-missing`, `piq-seems-missing`, `piq-check-missing` |
+
+### Counts on the saved rd dumps (2026-12-29)
+
+| Input | Items | Valid `?` statement through the gate | Flagged | Unmapped | Gate errors |
+|---|---|---|---|---|---|
+| `live/passed-claims.json` joined to `mine-all.txt`, passed only | 274 | 271 (compact `? A B`; 116 of them also get the `[P]` witness LINK) | 274 | 0 | 0 |
+| `mine-all.txt` alone, passed only | 277 (274 passed hand-ins + 3 proposals) | 0 | 0 | 277 | 0 |
+| `mine-all.txt` + `--claims live/passed-claims.json`, passed only | 277 | 271 | 274 | 3 (proposals) | 0 |
+| `kids/*.json` (33 hunt + 3 direction rows) | 36 | 0 (36 PIQ candidates in the report) | 0 | 36 | 0 |
+| `show-*.json` (7 direction, 1 goal, 1 claim) | 9 | 0 (9 PIQ candidates) | 0 | 9 | 0 |
+| `board-all.json` (3012 paper + 3 claim tasks) | 3015 | 0 (3015 PIQ candidates) | 0 | 3015 | 0 |
+
+No item is "ok" (mapped with no open flag), and no signed LINK was emitted. Main flag reasons for the 274 passed hand-ins: `magnitude-missing` 271, `verb-synset-open` 271, `sign-rule-open` 268, `witness-quote-missing` 127, `witness-shape-open` 116, `witness-paper-missing` 28, `answer-missing` 3, `kind-not-a-link` 2, `kind-paper-pairs` 1. The 3 passed hand-ins without a `?` statement are the 2 counter and 1 whole-paper reads. `mine-all.txt` alone: `hand-in-body-missing` 274. Rows: every row lacks FIXED, SEEMS and CHECK; 2 hunt rows and 1 board task are flagged `row-blocked`; direction and goal rows are also flagged `row-kind-not-one-question`.
+
+### Open mapping questions for Steven
+
+1. **Verb:** which verb and synset should each og relation word get (`associated_with`, `causes`, `inhibits`, `treats`, `modulates`, `binds`, `activates`, "acts on", "is linked to")?
+2. **Sign:** what sign should a passed reading get: `stated` → `+`, and `not_stated` → `−` (scoped to that paper) or `?`? And what about `stated_differently`?
+3. **Magnitude:** what confidence should a passed hand-in carry? `layers/rd/links.jsonl` records 0.67 and 0.5, but those values are not in the og dumps.
+4. **Witness placement:** may the `[P]` quote sit on the "(paper, v:state, claim)" LINK, or should it attach to (A, verb, B)? The compact form cannot carry a witness.
+5. **PIQ clauses:** what should a hunt or claim row's PIQ use for FIXED, SEEMS and CHECK? Is the row's `accept` rule acceptable as CHECK?
+6. **Other kinds:** how should counter and whole-paper hand-ins map? They have no (A, verb, B).
+
+**Caveats.** The bridge emits undecided `?` statements only, until Steven sets the sign, magnitude and verb rules. The gate checks form and bytes, not meaning (round-14 limit). It reads saved dumps, not the live fleet. PDL v0.4.1 is a draft.

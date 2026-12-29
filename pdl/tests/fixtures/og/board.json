@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "verb": "board",
+ "cause": "rd",
+ "tasks": [
+  {
+   "id": "36a7d59b864560f0bf2ef6c1da77cdfd959f753149cb6076ce6d3008d95d1b20",
+   "kind": "claim",
+   "ask": "Does this one paper state that BRAF is linked to hairy cell leukemia? Unproven research leads, for researchers. Not medical advice. Nothing here establishes that any drug is safe or effective for any disease listed. Do not use this to start, stop or change anyone's treatment; talk to a doctor.",
+   "parent": "40eee804380c442765deb48a8e14b80f32fd5c478b8f765d5930b93e0b7989d7"
+  }
+ ]
+}

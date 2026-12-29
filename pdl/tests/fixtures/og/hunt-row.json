@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "verb": "show",
+ "cause": "rd",
+ "task": {
+  "id": "09fc51d952fa0098032d17d45ec1435d5d848b4f0be831628805a22ffd6b01c7",
+  "kind": "hunt",
+  "ask": {
+   "plain": "Propose a chain from an approved drug to ORPHA:300895: each step one claim of one paper, the paper named by its PMID, PMCID or DOI alone (find it with your own search tools; the hub reads its abstract)",
+   "payload": {
+    "disease": "ORPHA:300895"
+   }
+  },
+  "accept": {
+   "verifier": "certificate",
+   "params": {
+    "check": "rank.v1"
+   }
+  },
+  "state": "answered"
+ }
+}

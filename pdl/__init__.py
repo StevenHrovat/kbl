@@ -12,6 +12,14 @@ from pdl.html_adapter import from_html, to_html
 from pdl.commands import Document, add_record, retract, supersede
 from pdl.concurrency import document_etag, record_etag
 from pdl.problem import Problem
+from pdl.plain import (
+    PlainNote,
+    PlainResult,
+    PlainTranslationError,
+    parse_plain,
+    translate_plain,
+    validate_plain,
+)
 
 __all__ = [
     "SCHEMA_VERSION",
@@ -21,6 +29,9 @@ __all__ = [
     "Finding",
     "Node",
     "ParseError",
+    "PlainNote",
+    "PlainResult",
+    "PlainTranslationError",
     "Problem",
     "SelserError",
     "add_record",
@@ -30,6 +41,7 @@ __all__ = [
     "from_html",
     "load",
     "parse",
+    "parse_plain",
     "postprocess",
     "read_source",
     "record_etag",
@@ -41,5 +53,7 @@ __all__ = [
     "supersede",
     "to_html",
     "transform",
+    "translate_plain",
     "validate",
+    "validate_plain",
 ]

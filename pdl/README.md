@@ -2,7 +2,7 @@
 
 **What it is.** A clean-room Python 3 parser, selective serializer, form gate and HTML5+RDFa adapter for [PDL v0.4.1](../docs/PDL-v0.md), the draft language of KBL's truth core. Standard library only; no install step. It was proposed as [P-009](../docs/proposals/P-009-pdl-v1.md) (2026-12-18) and is a **form gate** for the v0.4.1 truth core covering duplicate/conflicting ids, E0/Ek term and endpoint resolution (`LAYER USES`), source/synset/hash formats and `LAYER`/`EK` hash agreement, compact statements, `ANSWER` reading checks, exact `[0, 1]` magnitude bounds, numeric parse safety, witness string sources, required `SAY`/`COUNT` tags, non-empty `CONTEXT`/`COUNT`, unique optional `LINK` clauses, ASCII spans/digits, NUL rejection, `--repo` external validation, quoted `SAY` text, and `LINK`/`PIQ` clause order ([D-013](../docs/DECISIONS.md), updated 2026-12-29). It is the **adopted truth-core form gate for PDL v0.4.1**. It passes 48/48 unit tests and rejects 130/130 negative stress cases with 0 crashes and 0 accepted, and all 7 tracked `.pdl` files validate with 0 errors and round-trip byte-identically (checked 2026-12-29). See [Gate gaps (from stress test 2026-12-29)](#gate-gaps-from-stress-test-2026-12-29). PDL v0.4.1 stays a draft, and nothing here is scored. Created with AI assistance.
 
-**Known limit (council round 14, both members):** the gate certifies form and bytes, not joins or meaning; a well-formed link can still be false. Even a complete form check says nothing about whether claims are true. Still open: meaning-checking is out of scope by design, the plain-English front-end (`Q-decisions-030`), and the formal mint (`Q-decisions-029`); CR-only comments and mixed-script identifiers generally are also still undecided (`Q-decisions-040`).
+**Known limit (council round 14, both members):** the gate certifies form and bytes, not joins or meaning; a well-formed link can still be false. Even a complete form check says nothing about whether claims are true. Still open: meaning-checking is out of scope by design, remaining plain-English front-end questions (`Q-decisions-030`, partial front-end in `pdl/plain.py`), and the formal mint (`Q-decisions-029`); CR-only comments and mixed-script identifiers generally are also still undecided (`Q-decisions-040`).
 
 The definitions of the six main PDL actions (`. , ; : ! ?`) are kept in [DEFINITIONS.md](DEFINITIONS.md) (2026-12-26).
 
@@ -11,10 +11,10 @@ The definitions of the six main PDL actions (`. , ; : ! ?`) are kept in [DEFINIT
 From the repository root:
 
 ```
-python3 -m unittest pdl.tests.test_pdl_v1
+python3 -m unittest pdl.tests.test_pdl_v1 pdl.tests.test_plain
 ```
 
-Checked 2026-12-29 on `main` (Python 3.13.5): 46 tests, all passing.
+Checked 2026-12-29 on `main` (Python 3.13.5): 80 tests (48 strict v0.4.1 + 32 plain-English front-end), all passing.
 
 ## Command line
 
@@ -29,6 +29,7 @@ python3 -m pdl roundtrip e0/pin.pdl
 python3 -m pdl to-html layers/council/ek.pdl
 python3 -m pdl from-html page.html
 python3 -m pdl collapse --help
+python3 -m pdl plain notes.plain.pdl --layer rd --validate
 ```
 
 * `parse` prints a versioned JSON summary of the statements (`schema_version` `pdl/v1`).
@@ -73,6 +74,43 @@ INFO    span-unchecked [pnp:root-bridge] @3893..4148: pnp:root-bridge span @57..
 
 `context_for(path)` loads the sibling `layers/*/ek.pdl`, `e0/verbs.pdl` and `harness/ROOT-G0.json` of the checkout. `pdl.load(path)` reads, parses and analyses a file in one call. Public names are listed in `pdl.__all__` (`pdl/__init__.py`).
 
+## Plain-English front-end (`pdl/plain.py`)
+
+A translation layer sitting **in front of** the unchanged strict parser and form gate. It translates plain-English six-action PDL (`. , ; : ! ?`, per [DEFINITIONS.md](DEFINITIONS.md) and [docs/proposals/rd-pdl-walkthrough.md](../docs/proposals/rd-pdl-walkthrough.md)) into strict PDL v0.4.1 text, which then passes through the existing strict `parse` and `validate` gate unchanged. It never weakens or bypasses the gate.
+
+### Run it
+
+```
+python3 -m pdl plain notes.plain.pdl --layer rd
+python3 -m pdl plain notes.plain.pdl --layer rd --validate
+python3 -m pdl plain notes.plain.pdl --layer rd --validate --repo /path/to/kbl --format json
+```
+
+* Without `--validate`, prints strict PDL v0.4.1 to standard output (and any `[open]` translation notes to standard error).
+* With `--validate`, runs the unchanged strict parser and form gate on the translated output and exits 1 on any error.
+
+### Six-action mapping implemented
+
+| Mark | `DEFINITIONS.md` action | Current front-end mapping | Status |
+|---|---|---|---|
+| `.` | End of a PDL sentence, and nothing more. | Ends a plain-English claim, reading, search, or open note; maps to strict `;`. | Implemented |
+| `,` | Commutative operator; builds structure inside a sentence. | Splits top-level clauses inside a claim sentence in any order (`r = <num>`, phase cue, species/study context, claim text). | Implemented for single-claim sentences; multi-claim `,` is open |
+| `;` | A decidability edge (D6). | Split as a plain-English clause separator and flagged with `[open] semicolon-open` without inventing decidability-edge semantics. | Open (not settled in `DEFINITIONS.md`) |
+| `:` | Opens up "consequences" / "correlated events" with that sentence; also structural separator in `PMID N: "..."`, `Reading [R]: ...`, `Searched: ...`. | Structural colons bind source/label to body; an action colon (`<premise>: <consequence>`, space after `:`; ratios like `CSF:plasma` are untouched) maps to `v:correlate` (OEWN 2025 `oewn-02665057-v`). | Implemented; directed consequence vs symmetric correlation is open |
+| `!` | States (D6). | Ends a stated claim (`L12! ...` or `<claim>!`), producing a signed `LINK` only with a `[P]`/`[A]` witness and explicit `r = <0..1>`. Unwitnessed `!` or missing `r =` is rejected. | Implemented; whether `!` may carry a default confidence is open |
+| `?` | Asks; undecided / open (D6; PDL 4.1). | Maps `<question>? [Open.]` (with no signed witness) to an open `PIQ` (`SEEMS unclear`, explicit open placeholders for `FIXED`/`CHECK`). | Implemented; `PIQ` vs undecided `?` `LINK` is open |
+
+Verified 2026-12-29: all **9/9** blockquoted lines in `docs/proposals/rd-pdl-walkthrough.md` (sections 4 and 5) translate individually and combined, validate with 0 errors through the unchanged strict gate, and round-trip byte-identically. The front-end is **partial**, not complete: see the open questions below and `Q-decisions-030` in [docs/DECISIONS.md](../docs/DECISIONS.md). The round-14 limit still stands: form and bytes only, not meaning or joins; PDL v0.4.1 stays a draft.
+
+### Plain-English open questions (under `Q-decisions-030`)
+
+1. **`;` decidability edge:** how `;` should work inside a plain-English PDL sentence (currently flagged `[open] semicolon-open`).
+2. **`:` directionality:** whether `:` should stay symmetric (`v:correlate`) or distinguish directed consequences.
+3. **`,` multi-claim sentences:** whether `,` can join two independent claims into multiple `LINK`s in one sentence.
+4. **`?` target form:** whether a plain-English question should map to an open `PIQ` (with placeholder `FIXED`/`CHECK`) or to an undecided `?` `LINK`.
+5. **Default `LINK` shape and `READING` author:** claims without an action colon currently emit `(source, v:state, claim)` with `DEF NOT_WRITTEN` (avoiding invented NLP splits) and default `READING` author `desk` (`--who`).
+6. **`!` without `r = ...`:** currently refused per invariant 4 (never invent `+1`); whether `!` should ever imply a default confidence.
+
 ## How it works
 
 Stages, in order: tokenizer, parser, optional syntax transforms, then the postprocessors `ek_bind`, `g0_root`, `piq_collapse` (only when a quarter-turn is requested), and `gates`.
@@ -89,7 +127,7 @@ Documents are `pdl/v1`. Audit records (`[A]`, `[P]`, `[R]`, `LINK`, `ANSWER`, `P
 
 ## Open steps (named, not decided)
 
-1. **Strict grammar vs plain-English PDL.** This parser reads the declared-statement grammar of PDL v0.4.1 section 4.3 (`LINK`, `PIQ`, `READING`, declared `VERB`s and Ek terms, each statement ended by `;`). Steven's direction of 2026-12-26 ([DEFINITIONS.md](DEFINITIONS.md)) is six main actions (`. , ; : ! ?`) with the rest "more or less English". Plain-English PDL is unsupported and remains open. In the 2026-12-29 stress test, all 9 tested walkthrough lines were rejected. Checked 2026-12-29: the plain-English examples in the rd walkthrough (section 4, "L72. Pathogenic HTT carriers ..."; section 5, "Does one source follow ...? Open.") are rejected by `python3 -m pdl parse` with exit 1 ("expected a statement"). How the parser and gate should treat plain-English PDL is open; nothing is changed here.
+1. **Strict grammar vs plain-English PDL (`Q-decisions-030`).** The strict parser (`python3 -m pdl parse`) still reads only the declared-statement grammar of PDL v0.4.1 section 4.3 and rejects plain-English input directly. A separate plain-English front-end (`pdl/plain.py`, `python3 -m pdl plain`) now sits in front of the unchanged strict parser and gate, translating all 9/9 rd walkthrough lines cleanly into strict PDL v0.4.1. It is partial: see [Plain-English open questions](#plain-english-open-questions-under-q-decisions-030) above.
 2. **The six marks inside the grammar.** In the v0.4.1 grammar, `;` ends a statement, `,` separates list items, `:` separates an id from its body, and `?` is the unsigned phase. `.` is only part of the `..` span syntax or of a word. `!` is not a token: the tokenizer rejects it ("unexpected character '!'"). So the marks do not carry the DEFINITIONS.md actions (`.` sentence end, `,` commutative operator, `;` decidability edge, `:` consequences / correlated events, `!` states). [open]
 3. **`;` as a decidability edge** inside a plain-English PDL sentence is not spelled out (DEFINITIONS.md; rd walkthrough section 6, point 1). [open]
 4. **Formal mint.** D-013, as updated 2026-12-29, records the parser as the adopted truth-core form gate for PDL v0.4.1. No mint was run for it, and no desk or council signature lines exist for P-009. Whether the adoption should also be carried by a mint is left to the council's mint process. [open]
@@ -112,6 +150,6 @@ Stress-tested 2026-12-29 ([docs/PARSER-TEST-2026-12-29.md](../docs/PARSER-TEST-2
 
 **Still open (named, not decided):**
 * **Lexical edge cases** (`Q-decisions-040`): CR-only comments, and mixed-script identifiers generally. Steven's clause-order decision of 2026-12-29 did not cover these; the spec does not define them, and they were not among the accepted battery cases.
-* **Plain-English PDL** (`Q-decisions-030`): unsupported; see open step 1 above.
+* **Plain-English PDL** (`Q-decisions-030`): partial front-end added (`pdl/plain.py`, 9/9 walkthrough lines translate and validate through the unchanged strict gate); six design questions remain open (see above).
 * **Formal mint of the adoption** (`Q-decisions-029`): not run; see open step 4 above.
 * **Meaning:** out of scope by design. The round-14 limit stands: the gate certifies form and bytes, not joins or meaning.

@@ -6,6 +6,7 @@
     python3 -m pdl to-html FILE
     python3 -m pdl from-html FILE
     python3 -m pdl collapse FILE --piq PIQ:name --sign + --magnitude 0.5 ...
+    python3 -m pdl plain FILE [--layer LAYER] [--validate]
 
 Created with AI assistance.
 """
@@ -19,6 +20,7 @@ import sys
 from pdl.html_adapter import from_html, to_html
 from pdl.ir import CollapseError, ParseError, envelope
 from pdl.parser import parse, read_source
+from pdl.plain import PlainTranslationError, translate_plain
 from pdl.passes.piq_collapse import apply_collapse
 from pdl.pipeline import analyse, context_for
 from pdl.problem import Problem, problem_from, validation_problem
@@ -74,6 +76,17 @@ def main(argv=None):
     p_col.add_argument("--if-none-match")
     _add_format(p_col, default="text")
 
+    p_plain = sub.add_parser("plain", help="translate plain-English six-action PDL to strict PDL v0.4.1")
+    p_plain.add_argument("file")
+    p_plain.add_argument("--layer", default="plain", help="target layer name for generated IDs and Ek terms (default: plain)")
+    p_plain.add_argument("--who", default="desk", help="author token for generated READING statements (default: desk)")
+    p_plain.add_argument("--validate", action="store_true", help="run the strict parser and form gate on the translated output")
+    p_plain.add_argument("--root", help="path to a G0 root record JSON (with --validate)")
+    p_plain.add_argument("--repo", help="path to a KBL checkout root for Ek libraries, verbs, and ROOT-G0.json (with --validate)")
+    p_plain.add_argument("--no-repo", action="store_true", help="do not load sibling Ek files or ROOT-G0.json (with --validate)")
+    p_plain.add_argument("-o", "--output", help="write translated strict PDL to a file instead of stdout")
+    _add_format(p_plain, default="text")
+
     args = parser.parse_args(argv)
     try:
         if args.cmd == "parse":
@@ -88,7 +101,9 @@ def main(argv=None):
             return _cmd_from_html(args)
         if args.cmd == "collapse":
             return _cmd_collapse(args)
-    except (ParseError, CollapseError, Problem) as exc:
+        if args.cmd == "plain":
+            return _cmd_plain(args)
+    except (ParseError, CollapseError, Problem, PlainTranslationError) as exc:
         return _fail(args, exc)
     return 2
 
@@ -274,3 +289,60 @@ def _diff_hint(source, out):
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def _cmd_plain(args):
+    source = read_source(args.file)
+    result = translate_plain(source, layer=args.layer, who=args.who, filename=args.file)
+    if args.output:
+        with open(args.output, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(result.pdl)
+    if not args.validate:
+        if args.format == "json":
+            json.dump(envelope({
+                "status": 200,
+                "layer": result.layer,
+                "statement_count": result.statement_count,
+                "notes": [n.to_dict() for n in result.notes],
+                "pdl": result.pdl,
+            }), sys.stdout, indent=2, ensure_ascii=False)
+            sys.stdout.write("\n")
+            return 0
+        if not args.output:
+            sys.stdout.write(result.pdl)
+        for note in result.notes:
+            print(note.format(), file=sys.stderr)
+        return 0
+
+    doc = parse(result.pdl, filename=args.file)
+    if args.no_repo:
+        from pdl.pipeline import Context
+        ctx = Context()
+    else:
+        ctx = context_for(args.file, root=args.repo)
+    if args.root:
+        from pdl.passes.g0_root import load_root
+        ctx.root = load_root(args.root)
+    analyse(doc, ctx)
+    errors = [f for f in doc.findings if f.severity == "error"]
+    if args.format in ("json", "problem+json"):
+        problem = validation_problem(doc, args.file)
+        if problem is not None and args.format == "problem+json":
+            sys.stdout.write(problem.to_json())
+            return 1
+        json.dump(envelope({
+            "status": 422 if errors else 200,
+            "title": "PDL validation failed" if errors else "OK",
+            "detail": f"{len(errors)} error(s)",
+            "instance": args.file,
+            "notes": [n.to_dict() for n in result.notes],
+            "findings": [f.to_dict() for f in doc.findings],
+        }), sys.stdout, indent=2, ensure_ascii=False)
+        sys.stdout.write("\n")
+        return 1 if errors else 0
+    for note in result.notes:
+        print(note.format())
+    for finding in doc.findings:
+        print(finding.format())
+    print(f"{len(result.notes)} translation note(s), {len(doc.findings)} finding(s), {len(errors)} error(s)")
+    return 1 if errors else 0

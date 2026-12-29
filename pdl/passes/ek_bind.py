@@ -17,18 +17,28 @@ def ek_bind(doc, ctx=None):
     index = {}
     by_label = {}
     verbs = set()
+    e0_entities = set()
+    ek_blocks = {}
     for source in [doc] + list(getattr(ctx, "libraries", None) or []):
-        _harvest(source, index, by_label, verbs)
+        _harvest(source, index, by_label, verbs, e0_entities, ek_blocks)
+    ctx_e0_ids = set(getattr(ctx, "e0_ids", None) or ())
+    visible_ek_layers = _visible_ek_layers(doc)
     doc.meta.term_index = index
     doc.meta.verbs = verbs
+    doc.meta.e0_entities = e0_entities
+    doc.meta.ctx_e0_ids = ctx_e0_ids
+    doc.meta.ek_blocks = ek_blocks
+    doc.meta.visible_ek_layers = visible_ek_layers
+    e0_known = e0_entities | ctx_e0_ids
     for node in doc.walk():
         if node.kind == "id" and node.attrs.get("form") == "ek":
-            _bind_id(doc, node, index)
+            _bind_id(doc, node, index, visible_ek_layers)
         elif node.kind == "id" and node.attrs.get("form") == "e0":
+            ident = node.attrs["text"]
             node.meta.binding = {
-                "id": node.attrs["text"],
+                "id": ident,
                 "layer": "e0",
-                "resolved": True,
+                "resolved": ident in e0_known,
                 "explicit": True,
             }
         elif node.kind == "term":
@@ -36,15 +46,40 @@ def ek_bind(doc, ctx=None):
     return doc
 
 
+def _visible_ek_layers(doc):
+    """Layers whose Ek terms are visible to statements in doc (PDL section 3.6)."""
+    layers = [n for n in doc.walk() if n.kind == "layer"]
+    if not layers:
+        return None
+    visible = set()
+    for node in layers:
+        if node.attrs.get("layer"):
+            visible.add(node.attrs["layer"])
+        if node.attrs.get("ek"):
+            visible.add(node.attrs["ek"])
+        for used in node.attrs.get("uses") or ():
+            visible.add(used)
+    return visible
+
+
 def term_status(doc, eid):
     """RESOLVED, DEF_OPEN, or UNRESOLVED for one endpoint id."""
     if not eid:
         return "unresolved"
-    if str(eid).startswith("e0:"):
-        return "resolved"
+    text = str(eid)
+    if text.startswith("e0:"):
+        e0_known = (getattr(doc.meta, "e0_entities", None) or set()) | (
+            getattr(doc.meta, "ctx_e0_ids", None) or set()
+        )
+        return "resolved" if text in e0_known else "unresolved"
+    if not text.startswith("ek:"):
+        return "unresolved"
     index = doc.meta.term_index or {}
-    rec = index.get(eid)
+    rec = index.get(text)
     if not rec or rec.get("resolved") is False:
+        return "unresolved"
+    visible = getattr(doc.meta, "visible_ek_layers", None)
+    if visible is not None and rec.get("layer") not in visible:
         return "unresolved"
     if rec.get("def_open"):
         return "def_open"
@@ -88,7 +123,7 @@ def resolve_label(doc, layer, label, ctx=None):
     return {"result": "unresolved", "label": label}
 
 
-def _harvest(doc, index, by_label, verbs):
+def _harvest(doc, index, by_label, verbs, e0_entities, ek_blocks):
     for node in doc.walk():
         if node.kind == "term":
             rec = {
@@ -105,21 +140,36 @@ def _harvest(doc, index, by_label, verbs):
                 by_label[(rec["layer"], rec["label"])] = rec
         elif node.kind == "verb":
             verbs.add(node.attrs["id"])
+        elif node.kind == "entity":
+            ident = node.attrs.get("id")
+            if ident:
+                e0_entities.add(ident)
+        elif node.kind == "ek":
+            layer = node.attrs.get("layer")
+            if layer and layer not in ek_blocks:
+                ek_blocks[layer] = {
+                    "layer": layer,
+                    "e0": node.attrs.get("e0"),
+                    "hash": node.attrs.get("hash"),
+                    "hash_open": bool(node.attrs.get("hash_open")),
+                }
 
 
-def _bind_id(doc, node, index):
+def _bind_id(doc, node, index, visible_ek_layers):
     ident = node.attrs["text"]
     rec = index.get(ident)
     if rec is None:
         node.meta.binding = {"id": ident, "resolved": False, "explicit": True}
         return
+    in_scope = visible_ek_layers is None or rec.get("layer") in visible_ek_layers
     node.meta.binding = {
         "id": ident,
         "label": rec.get("label"),
         "layer": rec.get("layer"),
         "def_open": rec.get("def_open"),
         "overrides": rec.get("overrides"),
-        "resolved": True,
+        "resolved": bool(in_scope),
+        "out_of_scope": not in_scope,
         "explicit": True,
     }
     node.meta.def_open = bool(rec.get("def_open"))
@@ -151,3 +201,4 @@ class _empty:
     libraries = ()
     e0_labels = {}
     e0_ambiguous = frozenset()
+    e0_ids = frozenset()

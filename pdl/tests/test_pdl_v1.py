@@ -894,5 +894,126 @@ LAYER tst OVER E0 @oewn-2025 EK tst @<not-computed> ;
         self.assertEqual(errors(doc), [])
 
 
+    def test_q032_duplicate_and_conflicting_ids(self):
+        # Conflicting LINK signs with same id must be rejected.
+        dup_link = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" ;\n'
+            'LINK tst:l1 : -0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 2 "q" ;\n'
+        )
+        doc = parse(dup_link)
+        analyse(doc, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("duplicate-id", codes(doc, "error"))
+
+        # LINK and READING sharing an id must be rejected.
+        shared = self.BASE + (
+            'READING tst:x BY [R] tester "r" ;\n'
+            'LINK tst:x : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" ;\n'
+        )
+        doc2 = parse(shared)
+        analyse(doc2, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("duplicate-id", codes(doc2, "error"))
+
+        # Conflicting E0 PIN must be rejected.
+        conflict_pin = self.BASE + (
+            'E0 PIN oewn-2025 SHA256 abababababababababababababababababababababababababababababababab ;\n'
+        )
+        doc3 = parse(conflict_pin)
+        analyse(doc3, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("e0-pin-conflict", codes(doc3, "error"))
+
+        # Positive case: distinct ids pass clean.
+        distinct = self.BASE + (
+            'READING tst:r1 BY [R] tester "r" ;\n'
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" ;\n'
+        )
+        doc4 = parse(distinct)
+        analyse(doc4, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(doc4), [])
+
+    def test_q035_compact_statements_checked_by_gate(self):
+        # Signed compact without witnesses, with undeclared verb and undeclared terms must fail.
+        bad = self.BASE + '+0.9 e0:nonexistent v:nonexistent ek:tst:nonexistent ;\n'
+        doc = parse(bad)
+        analyse(doc, context_for(REPO / "e0/pin.pdl"))
+        errs = codes(doc, "error")
+        self.assertIn("signed-needs-witness", errs)
+        self.assertIn("verb-undeclared", errs)
+        self.assertIn("e0-unresolved", errs)
+        self.assertIn("ek-unresolved", errs)
+
+        # Undecided compact with declared verb and declared terms has no errors.
+        good = self.BASE + '? e0:glass v:equal e0:brittleness ;\n'
+        doc_ok = parse(good)
+        analyse(doc_ok, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(doc_ok), [])
+
+    def test_q033_term_and_endpoint_resolution(self):
+        # Undeclared E0 term on signed LINK is an error.
+        bad_e0 = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:never_declared, v:equal, e0:brittleness) '
+            'WITNESS [P] source_quote PMID 1 "q" ;\n'
+        )
+        doc = parse(bad_e0)
+        analyse(doc, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("e0-unresolved", codes(doc, "error"))
+
+        # Bare endpoint and wrong-namespace endpoint on LINK are errors.
+        bad_ns = self.BASE + (
+            'LINK tst:l1 : +0.5 (glass, v:equal, v:equal) '
+            'WITNESS [P] source_quote PMID 1 "q" ;\n'
+        )
+        doc2 = parse(bad_ns)
+        analyse(doc2, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("invalid-endpoint", codes(doc2, "error"))
+
+        # Cross-layer Ek without USES is an error; with USES it passes.
+        no_uses = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, ek:pnp:sat) '
+            'WITNESS [P] source_quote PMID 1 "q" ;\n'
+        )
+        doc3 = parse(no_uses)
+        analyse(doc3, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("ek-layer-scope", codes(doc3, "error"))
+
+        with_uses = self.BASE.replace(
+            "LAYER tst OVER E0 @oewn-2025 EK tst @<not-computed> ;",
+            "LAYER tst OVER E0 @oewn-2025 EK tst @<not-computed> USES pnp ;",
+        ) + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, ek:pnp:sat) '
+            'WITNESS [P] source_quote PMID 1 "q" ;\n'
+        )
+        doc4 = parse(with_uses)
+        analyse(doc4, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(doc4), [])
+
+        # EK term belonging to a different layer than enclosing EK is an error.
+        wrong_ek = self.BASE + (
+            'EK one OVER E0 @oewn-2025 HASH <not-computed> { TERM ek:other:a = "a" DEF PMID 1 ; } ;\n'
+        )
+        doc5 = parse(wrong_ek)
+        analyse(doc5, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("ek-term-layer-mismatch", codes(doc5, "error"))
+
+    def test_q036_answer_nonexistent_reading(self):
+        bad = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" ;\n'
+            'PIQ PIQ:q : "p" FIXED "f" SEEMS viable CHECK "c" COLLAPSED TO tst:l1 ;\n'
+            'ANSWER gg:a1 OF PIQ:q FROM READING tst:missing LINK tst:l1 ;\n'
+        )
+        doc = parse(bad)
+        analyse(doc, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("answer-mismatch", codes(doc, "error"))
+
+        good = self.BASE + (
+            'READING tst:r1 BY [R] tester "r" ;\n'
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" ;\n'
+            'PIQ PIQ:q : "p" FIXED "f" SEEMS viable CHECK "c" COLLAPSED TO tst:l1 FROM READING tst:r1 ;\n'
+            'ANSWER gg:a1 OF PIQ:q FROM READING tst:r1 LINK tst:l1 ;\n'
+        )
+        doc_ok = parse(good)
+        analyse(doc_ok, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(doc_ok), [])
+
+
 if __name__ == "__main__":
     unittest.main()

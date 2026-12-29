@@ -46,6 +46,7 @@ def _exact_is_zero(val, val_text=None):
 def gates(doc, ctx=None):
     ctx = ctx or _Empty()
     verbs = doc.meta.verbs or set()
+    _check_duplicate_ids(doc)
     for node in doc.walk():
         if node.kind in _GG:
             _mark_inert(node)
@@ -60,6 +61,8 @@ def gates(doc, ctx=None):
                 _check_answer(doc, node)
         elif node.kind == "link":
             _check_link(doc, node, verbs, ctx)
+        elif node.kind == "compact":
+            _check_compact(doc, node, verbs, ctx)
         elif node.kind == "piq":
             _check_piq(doc, node)
         elif node.kind == "searched":
@@ -77,13 +80,8 @@ def gates(doc, ctx=None):
             )
         elif node.kind == "phase":
             _check_phase(doc, node)
-        elif node.kind == "ek" and node.attrs.get("hash_open"):
-            add_finding(
-                doc, "open", "ek-hash-open",
-                f"EK {node.attrs.get('layer')} HASH {node.attrs.get('hash')}: "
-                "no hash until PDL open item 13e (hash granularity) is decided",
-                node,
-            )
+        elif node.kind == "ek":
+            _check_ek(doc, node)
     _check_searched_not_falsity(doc)
     return doc
 
@@ -147,14 +145,7 @@ def _check_link(doc, node, verbs, ctx):
             node,
         )
     for endpoint in (node.attrs.get("subject"), node.attrs.get("object")):
-        status = term_status(doc, endpoint)
-        if status == "unresolved" and str(endpoint).startswith("ek:"):
-            severity = "error" if sign in ("+", "-") else "open"
-            add_finding(
-                doc, severity, "ek-unresolved",
-                f"{node.attrs.get('id')} endpoint {endpoint} is not in the layer Ek",
-                node,
-            )
+        _check_endpoint(doc, node, endpoint, sign)
     witnesses = list(node.attrs.get("witnesses") or [])
     for child in list(node.children) + list(node.insertions):
         if child.kind in _GG:
@@ -314,7 +305,15 @@ def _check_answer(doc, node):
             f"{piq.attrs.get('id')} COLLAPSED TO {piq.attrs.get('collapsed_to')}",
             node,
         )
-    if piq.attrs.get("from_reading") and piq.attrs.get("from_reading") != node.attrs.get("from_reading"):
+    from_reading = node.attrs.get("from_reading")
+    reading = doc.find_id(from_reading)
+    if reading is None or reading.kind != "reading":
+        add_finding(
+            doc, "error", "answer-mismatch",
+            f"{node.attrs.get('id')} FROM READING {from_reading} does not name a READING",
+            node,
+        )
+    if piq.attrs.get("from_reading") and piq.attrs.get("from_reading") != from_reading:
         add_finding(
             doc, "error", "answer-mismatch",
             f"{node.attrs.get('id')} FROM READING does not match its PIQ",
@@ -366,6 +365,166 @@ def _check_searched_not_falsity(doc):
                 f"{node.attrs.get('id')} is '-' and rests on SEARCHED alone; "
                 "a zero hit count is scoped absence, not falsity",
                 node,
+            )
+
+
+
+_SYMBOL_DEFINERS = frozenset({"link", "reading", "piq", "answer", "verb", "entity", "term"})
+
+
+def _check_duplicate_ids(doc):
+    seen_sym = {}
+    seen_ek = {}
+    seen_layer = {}
+    seen_e0pin = {}
+    for node in doc.walk():
+        if node.deleted:
+            continue
+        kind = node.kind
+        ident = node.attrs.get("id")
+        if not ident:
+            continue
+        if kind in _SYMBOL_DEFINERS:
+            prev = seen_sym.get(ident)
+            if prev is not None:
+                if (
+                    prev.kind == "link"
+                    and kind == "link"
+                    and prev.attrs.get("sign") in ("+", "-")
+                    and node.attrs.get("sign") in ("+", "-")
+                    and prev.attrs.get("sign") != node.attrs.get("sign")
+                ):
+                    msg = (
+                        f"duplicate id {ident} with conflicting signs "
+                        f"({prev.attrs.get('sign')} vs {node.attrs.get('sign')})"
+                    )
+                else:
+                    msg = f"duplicate id {ident} (already defined as {prev.kind.upper()})"
+                add_finding(doc, "error", "duplicate-id", msg, node)
+            else:
+                seen_sym[ident] = node
+        elif kind == "ek":
+            if ident in seen_ek:
+                add_finding(doc, "error", "duplicate-id", f"duplicate EK block for layer {ident}", node)
+            else:
+                seen_ek[ident] = node
+        elif kind == "layer":
+            if ident in seen_layer:
+                add_finding(doc, "error", "duplicate-id", f"duplicate LAYER declaration for {ident}", node)
+            else:
+                seen_layer[ident] = node
+        elif kind == "e0pin":
+            prev = seen_e0pin.get(ident)
+            if prev is not None:
+                if prev.attrs.get("sha256") != node.attrs.get("sha256"):
+                    add_finding(
+                        doc, "error", "e0-pin-conflict",
+                        f"conflicting E0 PIN {ident}: {prev.attrs.get('sha256')} vs {node.attrs.get('sha256')}",
+                        node,
+                    )
+                else:
+                    add_finding(doc, "error", "duplicate-id", f"duplicate E0 PIN {ident}", node)
+            else:
+                seen_e0pin[ident] = node
+
+
+def _check_endpoint(doc, node, endpoint, sign, *, allow_bare_undecided=False):
+    label = node.attrs.get("id") or node.kind
+    text = "" if endpoint is None else str(endpoint)
+    if not (text.startswith("e0:") or text.startswith("ek:")):
+        if allow_bare_undecided and sign == "?":
+            add_finding(
+                doc, "open", "e0-unresolved",
+                f"{label} endpoint {text!r} is an unresolved surface label",
+                node,
+            )
+        else:
+            add_finding(
+                doc, "error", "invalid-endpoint",
+                f"{label} endpoint {text!r} must be an e0: or ek: id",
+                node,
+            )
+        return
+    if text.startswith("e0:"):
+        if term_status(doc, text) == "unresolved":
+            severity = "error" if sign in ("+", "-") else "open"
+            add_finding(
+                doc, severity, "e0-unresolved",
+                f"{label} endpoint {text} is not a declared E0 ENTITY",
+                node,
+            )
+        return
+    index = doc.meta.term_index or {}
+    rec = index.get(text)
+    if rec is None or rec.get("resolved") is False:
+        severity = "error" if sign in ("+", "-") else "open"
+        add_finding(
+            doc, severity, "ek-unresolved",
+            f"{label} endpoint {text} is not in the layer Ek",
+            node,
+        )
+        return
+    visible = getattr(doc.meta, "visible_ek_layers", None)
+    if visible is not None and rec.get("layer") not in visible:
+        severity = "error" if sign in ("+", "-") else "open"
+        add_finding(
+            doc, severity, "ek-layer-scope",
+            f"{label} endpoint {text} belongs to layer {rec.get('layer')!r}, "
+            "which is not visible without USES",
+            node,
+        )
+
+
+def _check_compact(doc, node, verbs, ctx):
+    if node.replaced_by is not None and node.replaced_by.kind == "link":
+        _check_link(doc, node.replaced_by, verbs, ctx)
+        return
+    sign = node.attrs.get("sign")
+    if sign in ("+", "-"):
+        add_finding(
+            doc, "error", "signed-needs-witness",
+            "signed compact statement has no [P] or [A] witness; "
+            "expand to a LINK with witnesses before passing the gate",
+            node,
+        )
+    verb = node.attrs.get("verb")
+    if verb is not None:
+        if verb not in verbs:
+            add_finding(
+                doc, "error", "verb-undeclared",
+                f"compact statement uses {verb}, which is not a declared VERB",
+                node,
+            )
+    else:
+        add_finding(
+            doc, "open", "compact-verb",
+            "compact statement omits a verb (PDL open item 9.6)",
+            node,
+        )
+    for endpoint in (node.attrs.get("subject"), node.attrs.get("object")):
+        _check_endpoint(doc, node, endpoint, sign, allow_bare_undecided=True)
+
+
+def _check_ek(doc, node):
+    if node.attrs.get("hash_open"):
+        add_finding(
+            doc, "open", "ek-hash-open",
+            f"EK {node.attrs.get('layer')} HASH {node.attrs.get('hash')}: "
+            "no hash until PDL open item 13e (hash granularity) is decided",
+            node,
+        )
+    ek_layer = node.attrs.get("layer")
+    for child in node.children:
+        if child.kind != "term":
+            continue
+        tid = child.attrs.get("id") or ""
+        parts = tid.split(":")
+        term_layer = parts[1] if len(parts) >= 3 else None
+        if term_layer != ek_layer:
+            add_finding(
+                doc, "error", "ek-term-layer-mismatch",
+                f"TERM {tid} belongs to layer {term_layer!r}, not enclosing EK {ek_layer!r}",
+                child,
             )
 
 

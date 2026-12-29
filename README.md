@@ -17,6 +17,7 @@ KBL is built on **[docs/PDL-v0.md](docs/PDL-v0.md)** (v0.4.1, 2026-12-11), which
 |---|---|---|
 | `docs/PDL-v0.md` | the language (truth core) | draft v0.4.1 |
 | `pdl/` | the PDL parser, selective serializer, gate and HTML5+RDFa adapter (Python 3, standard library only); six-action definitions in `pdl/DEFINITIONS.md` | adopted truth-core form gate for PDL v0.4.1 (D-013, updated 2026-12-29); form and bytes only, not meaning; draft, not scored |
+| `ocb/` | the OCB (Ordinality Corrected Bibliography) intake: idempotent-upsert SQLite seeder, OCB-QL queries (plain SQL) and tests; the "knowing" layer under KBL ([D-014](docs/DECISIONS.md)). Reads saved dumps from outside the repository; the generated `ocb/ocb.db` is gitignored | draft, graduated from the PoC 2026-12-29; not scored |
 | `docs/DESK-TEMPLATE.md` | the generic desk operating structure (the council's working discipline, copyable into any new desk layer) | draft |
 | `docs/HOWTO-VERBOSE-IM.md` | verbose PDL/PIQ as IM: spell GG parts and relations (Steven t1607); before/after on L104 | draft |
 | `docs/BLANK-METHOD.md` | the single how-to for the BLANK approach (Steven's constructive reductio): his #26 quotes, four moves, short worked example, the og command to copy | draft |

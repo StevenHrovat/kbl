@@ -559,3 +559,52 @@ The remaining gate work is also listed under [Gate gaps (from stress test 2026-1
 * **[P]** Tests: 80 existing (48 strict + 32 plain) plus 14 new bridge tests = 94/94. All 7 tracked `.pdl` files validate with 0 errors and round-trip byte-identically. The 130-case negative battery still rejects 130/130 with 0 crashes. Strict parser, gate and `docs/PDL-v0.md` section 4 are unchanged.
 * **[R]** Open for Steven: (1) verb and synset per og relation word; (2) sign for a passed reading (`stated` → `+`; `not_stated` → `−` scoped to the paper, or `?`; `stated_differently`); (3) magnitude for a passed hand-in; (4) whether the `[P]` quote may sit on the `(paper, v:state, claim)` LINK or must attach to (A, verb, B); (5) FIXED, SEEMS and CHECK for a row's PIQ, and whether the row's `accept` rule can be its CHECK; (6) mapping of counter and whole-paper hand-ins. The signed-LINK upgrade waits on these.
 * Caveats: form gate, not meaning (round 14); PDL v0.4.1 is a draft; saved dumps, not the live fleet.
+
+
+## D-014 — 2026-12-29: the OCB intake (`ocb/`) graduated into kbl, with the two-tier gate on raw reader agreement
+
+Status: **recorded 2026-12-29 on Steven's word (chat, 2026-12-29, t2696u and t2697u).** Created with AI assistance. Public file; no private details, and no OpenGoat fleet data.
+
+### Steven's words
+
+**[A]** Steven, 2026-12-29 (t2695u), on the first hurdle:
+> I feel like we should have a two tier system for that. As the first hurdle raw reader agreement percentage, if that hurdle isn't passed, the paper most likely is more involved then a simple statement of facts. That paper would, imo, then better fit into an "investigate" phase, where the agreement is reset and new readers try to get to the bottom of the unclear agreement, potentially finding new links, or maybe an incomplete chain in the paper, that was the cause for the disagreement.
+
+**[A]** Steven, 2026-12-29 (t2696u), on investigate scoping:
+> I think a two part strategy is useful here. The first part, "What should the investigation target?" feels like something the inhouse agents should decide, then post a new investigation task for that paper/claim. Often times the papers contain more then one claim, so taking a holistic view should be more native to actually finding out what should be investigated.
+> Once the scoping is done, new PIQ(s) are generated which can then be handed out as new tasks.
+
+**[A]** Steven, 2026-12-29 (t2697u), on the gate and on the other recommendations:
+> For 4: My intent was >5/6 to pass, since otherwise -1/3 as error can land exactly on 0.5
+>
+> The others I fully agree with :)
+> I expect we'll have to invest more time into it once it's actually running something. But until then, your recommendations are solid and can be commited :)
+
+### What was decided
+
+* **Magnitude = RAW reader agreement** = agree / readers. The hub's weighted score stays the hub's business; the hub `verdict` is kept unchanged.
+* **Strict gate: `6*agree > 5*total`**, agreement strictly greater than 5/6. Rationale (t2697u): at exactly 5/6, a maximal reader error of −1/3 lands exactly on the 0.5 axis (5/6 − 2/6 = 1/2), which is ambiguous; strict > 5/6 keeps that worst case off the axis. 0.8334 is kept only as a human-readable display floor, never as the gate.
+* **Two tiers:** `settled` when the hurdle is cleared; `investigate` when counts are known and it is not cleared; `unknown` (needs data) when counts are NULL.
+* **Investigate scoping:** the in-house agents decide the investigation target by a holistic view of the whole paper and post a new investigation task; scoping generates one or more new PIQs handed out as new tasks. An investigate item's resolution is new PIQ task(s), not an automatic re-vote.
+* **PIQ close rule:** a new PIQ runs through the same gate. Resolved by a NEW link or a fixed broken chain → close with `!` carrying a GG self-contained proof. Fresh readers simply converge and it clears → close as a settled `.`. `!` + GG only when a new connection is introduced.
+* **Fresh reader:** any reader not in the original round; the reset round assigns new readers; the original round is kept as history and does not vote again.
+* **Ranking:** by `current_agreement`; reset rows (NULL current agreement) sit in a "pending re-read" band; first-round agreement is history only.
+* **Reader-count unit:** one final verdict per distinct reader; rows whose data cannot separate readers are flagged.
+* **Ordinals per Ek:** rd declares reader-agreement magnitude as its only ordinal for now; difficulty, cost and reuse stay candidates, added lazily per real use-case.
+* **Rows with no stated value:** the 6 rows are kept, flagged "no stated value", counted in coverage and left out of sign math.
+* **Verbs:** query by relation word now; `verb_synset` becomes an optional index only after the verb senses are signed off; ask words are their own relation class, not verbs.
+* **Path rules:** default 2 hops; stated links only; synthesis candidates from settled links only (investigate links are provisional); directional from the verb by default, symmetric reading as a view; deduplicate by triple.
+* **Intake:** the PoC graduates into kbl as the real OCB intake, with an idempotent upsert seeder that does not rebuild the store and preserves investigation results and `current_agreement` across reseeds.
+
+### What was built
+
+* **[P]** `ocb/`: `seed.py` (idempotent upsert; `--dumps`, `--db`, `--timelines`, `--layer`), `queries.sql`, `run_queries.py`, CLI `python3 -m ocb seed|queries`, `README.md`, `OCB-QUERY-LANGUAGE.md`, and `tests/test_ocb.py`. Tables: `ocb` (with `status`, `current_agreement`, `no_stated_value`, `reader_unit`, `reader_flag`, relation classes), `ek_ordinals`, `investigations`, `investigation_piqs` (a `!` close must name a GG proof), `reader_rounds`, `ocb_meta`.
+* **[P]** Data handling: the repository is public, so the seeder reads saved dumps from an external folder (default `/workspace/og-fleet-share/drafts/rd-synthesis/work/`) and writes `ocb/ocb.db`, which is gitignored. No dump and no populated database is committed; tests use tiny synthetic records. No live `og` call.
+* **[P]** Local run on the saved rd dumps, 2026-12-29: 274 rows; status settled 1 (`c72600884d2f`, 4/4), investigate 2 (`b02a0bd764f6`, 9/11; `c0d060561377`, 4/6), unknown 271. In the three saved timelines every verdict matches exactly one submission by timestamp and all readers are distinct, so one-final-verdict-per-distinct-reader leaves those counts unchanged. Synthesis candidates from settled links only: 0, because the one settled row is not_stated.
+* `pdl/` gate code and the six-action definitions are unchanged.
+
+### Open steps named, not assumed
+
+1. **[open]** Pull the other 271 reader timelines with live `og show`: blocked by the OpenGoat pause and pending Steven's go. Until then those rows stay `unknown`. {Q-decisions-042}
+2. **[open]** Verb-sense sign-off before `verb_synset` becomes an optional index. {Q-decisions-043}
+3. **[open]** Refinements expected once the intake is actually running something (Steven, t2697u). {Q-decisions-044}

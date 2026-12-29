@@ -92,11 +92,11 @@ In the store, the first round stays in `magnitude`, `readers_agree` and `readers
 
 | Task | Link | First-round raw agreement | status | current_agreement |
 |---|---|---|---|---|
-| c72600884d2f | MLH1, CHEK2 (not_stated, −) | 4/4 = 1.0 | `settled` | 1.0 |
-| b02a0bd764f6 | ribociclib --inhibits--> CDK6 | 9/11 ≈ 0.8182 | `investigate` | NULL (reset) |
-| c0d060561377 | MCM9 --binds--> MSH2 | 4/6 ≈ 0.6667 | `investigate` | NULL (reset) |
+| task-abc-1 | MLH1, CHEK2 (not_stated, −) | 4/4 = 1.0 | `settled` | 1.0 |
+| task-abc-2 | ribociclib --inhibits--> CDK6 | 9/11 ≈ 0.8182 | `investigate` | NULL (reset) |
+| task-abc-3 | MCM9 --binds--> MSH2 | 4/6 ≈ 0.6667 | `investigate` | NULL (reset) |
 
-The agreement leaves the row's sign unchanged. The one settled item, c72600884d2f, is not_stated (−): the readers agree with that reading of the paper, scoped to the paper as before.
+The agreement leaves the row's sign unchanged. The one settled item, task-abc-1, is not_stated (−): the readers agree with that reading of the paper, scoped to the paper as before.
 
 **Investigate scoping [A].** Steven, t2696u: the question "What should the investigation target?" is for the in-house agents to decide; they then post a new investigation task for that paper or claim. Papers often contain more than one claim, so a holistic view is more native to finding out what should be investigated. Once scoping is done, new PIQ(s) are generated and handed out as new tasks. So the gate only flags; an investigate item's resolution is new PIQ task(s), not an automatic re-vote. The tables `investigations` and `investigation_piqs` record this boundary and do not prescribe the agents' method.
 
@@ -104,9 +104,9 @@ The agreement leaves the row's sign unchanged. The one settled item, c72600884d2
 
 **PIQ close rule [A].** A new PIQ runs as a normal task through the same gate. If it resolves by finding a NEW link or fixing a broken chain, it closes with `!` (the new-PIQ-resolving connection) carrying a GG self-contained proof. If fresh readers simply converge and it clears, it closes as a settled `.`. `!` + GG is required only when a new connection is introduced, not for every resolution (t2696u).
 
-**Tie to synthesis [R].** The correlation self-JOIN (section 4) finds two-hop chains A → B → C; fresh readers may use such candidates as starting points. c0d060561377 is the first hop of three stated chains, all MCM9 → MSH2 → Lynch syndrome; these are provisional because that link is under investigate (Q6f).
+**Tie to synthesis [R].** The correlation self-JOIN (section 4) finds two-hop chains A → B → C; fresh readers may use such candidates as starting points. task-abc-3 is the first hop of three stated chains, all MCM9 → MSH2 → Lynch syndrome; these are provisional because that link is under investigate (Q6f).
 
-**Data availability [P].** Only **3 of 274** items have reader counts available locally. Of the other 271, 270 have no saved timeline; one (8c019f550afe) has a saved timeline with 10 submissions but no verdict events. The counts are snapshots of those saved timelines (2026-12-27 to 2026-12-28 CET) and may have changed on the hub since.
+**Data availability [P].** Only **3 of 274** items have reader counts available locally. Of the other 271, 270 have no saved timeline; one (task-abc-4) has a saved timeline with 10 submissions but no verdict events. The counts are snapshots of those saved timelines (2026-12-27 to 2026-12-28 CET) and may have changed on the hub since.
 
 **Hub verdict vs OCB gate [P/R].** The hub marks all 274 items `passed`, yet two of the three items with local counts are not strictly above raw 5/6. The saved task settings (`task.accept.params`) carry a prior of a = 8, b = 2 and a floor of 8000 bp (0.80), which points to the hub using a weighted, Beta-prior agreement score rather than the raw share. The saved files do not record the hub's computed score itself, so its exact calculation was not verified. OCB deliberately uses **raw** agreement as its first hurdle; the hub's weighted score stays the hub's own business, and the hub `verdict` column is kept unchanged. In the two investigate items, the non-agreeing reader verdicts (2 each) are recorded by the hub with reason `outlier`; the raw count still includes them in the total.
 
@@ -146,7 +146,7 @@ All counts below are from `python3 -m ocb queries` on the local store seeded fro
 
     SELECT * FROM ocb WHERE a_id = 'HGNC:12363' OR b_id = 'HGNC:12363';
 
-→ **3**: two stated "causes" links TSC2 → tuberous sclerosis (tasks 06d75b41e158, 84720b4ff816) and one not_stated link potassium → TSC2 (task b0b96623acb5). Same as the prototype.
+→ **3**: two stated "causes" links TSC2 → tuberous sclerosis (task-abc-5, task-abc-6) and one not_stated link potassium → TSC2 (task-abc-7). Same as the prototype.
 
 **4. Retrieval: not_stated links with no quote (IM-only candidates).**
 
@@ -161,7 +161,7 @@ All counts below are from `python3 -m ocb queries` on the local store seeded fro
     SELECT id, task_id, a_label, relation, b_label, sign, readers_agree, readers_total, magnitude, clears_barrier, status, current_agreement
       FROM ocb WHERE magnitude IS NOT NULL ORDER BY magnitude DESC, id;
 
-→ **3** rows with three distinct first-round values: 1.0, ≈ 0.8182 and ≈ 0.6667. The other **271** rows are NULL [P]. Only c72600884d2f has a non-NULL current agreement (1.0).
+→ **3** rows with three distinct first-round values: 1.0, ≈ 0.8182 and ≈ 0.6667. The other **271** rows are NULL [P]. Only task-abc-1 has a non-NULL current agreement (1.0).
 
 **Earlier revision [P].** When every passed row was stored at a flat 0.8334, magnitude could not rank within "passed". With magnitude derived from reader agreement, the three known rows differ. Too few counts are available to see how far the values spread over the whole set.
 
@@ -171,7 +171,7 @@ All counts below are from `python3 -m ocb queries` on the local store seeded fro
     SELECT id, task_id, paper_id, a_label, relation, b_label, magnitude, current_agreement
       FROM ocb WHERE status = 'investigate' ORDER BY magnitude DESC, id;
 
-→ **settled 1, investigate 2, unknown 271**. The two investigate rows are b02a0bd764f6 and c0d060561377; both have `current_agreement` NULL (section 1.2). Q5c in `queries.sql` lists all three statuses, including any with zero rows.
+→ **settled 1, investigate 2, unknown 271**. The two investigate rows are task-abc-2 and task-abc-3; both have `current_agreement` NULL (section 1.2). Q5c in `queries.sql` lists all three statuses, including any with zero rows.
 
 ---
 

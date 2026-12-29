@@ -93,7 +93,7 @@ Default 2 hops; follow stated links only; directional from the verb (stored subj
 
 ## Checked on the saved rd dumps (2026-12-29, local only)
 
-274 hand-ins read, 274 rows. Status: **settled 1** (`c72600884d2f`, 4/4), **investigate 2** (`b02a0bd764f6`, 9/11; `c0d060561377`, 4/6), **unknown 271**. Reader unit: distinct-reader on 3 rows, none flagged unseparated. No stated value: 6 rows. Sign over all rows: + 111, − 146, ? 17; sign math without the 6 no-stated-value rows: + 111, − 146, ? 11. Stated two-hop chains: 105, 58 distinct triples. Synthesis candidates from settled links only: **0**, because the one settled row (`c72600884d2f`) is not_stated; over all stated links regardless of status the earlier PoC view gives 57 distinct triples. These counts describe the local store; the data is not in this repository.
+274 hand-ins read, 274 rows. Status: **settled 1** (`task-abc-1`, 4/4), **investigate 2** (`task-abc-2`, 9/11; `task-abc-3`, 4/6), **unknown 271**. Reader unit: distinct-reader on 3 rows, none flagged unseparated. No stated value: 6 rows. Sign over all rows: + 111, − 146, ? 17; sign math without the 6 no-stated-value rows: + 111, − 146, ? 11. Stated two-hop chains: 105, 58 distinct triples. Synthesis candidates from settled links only: **0**, because the one settled row (`task-abc-1`) is not_stated; over all stated links regardless of status the earlier PoC view gives 57 distinct triples. These counts describe the local store; the data is not in this repository.
 
 ## Open items (named, not assumed)
 

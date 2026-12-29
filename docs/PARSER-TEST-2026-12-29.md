@@ -332,7 +332,7 @@ These demonstrate the documented round-14 limit. They are not counted as missed 
 | Test | Result | Meaning |
 |---|---|---|
 | Sun and Moon false equality | accepted, exit 0 | Fabricated test witness; the Sun is not the Moon. |
-| contradictory pair | accepted, exit 0 | Two contradictory links on the same triple. |
+| opposite-sign pair | accepted, exit 0 | Two opposing-sign links on the same triple. |
 | glass described as impairing itself (rerun with a supported source form) | accepted, exit 0 | Deliberately unsupported claim using a fabricated PMID. The original version, case 227, was rejected only because it used an unsupported string source on the witness. |
 
 A clean validation result certifies neither truth nor joins between claims.
@@ -355,7 +355,7 @@ A clean validation result certifies neither truth nor joins between claims.
 | Python API: mismatching supplied span | rejected | <code>ERROR   span-bytes [tst:l1] @581..706: tst:l1 witness span does not match the supplied text</code> |
 | Python API: label collision without override | rejected | <code>ERROR   ek-collision [ek:one:g] @679..715: ek:one:g label 'glass' also has E0 sense oewn-14905454-n and does not declare OVERRIDES</code> |
 | Python API: label collision with override | accepted | No relevant diagnostic. |
-| Copy of layers/pnp/o1-lclb036.pdl validated outside the checkout | rejected | 8 unresolved-Ek errors, because the CLI did not load the repository libraries. This fails closed; external integration needs to supply the library context. |
+| Copy of layers/pnp/o1-lclb036.pdl validated outside the checkout | rejected | 8 unresolved-Ek errors, because the CLI did not load the repository libraries. This fails safe (rejecting rather than passing); external integration needs to supply the library context. |
 
 ## 5. Plain-English gap
 

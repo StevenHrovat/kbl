@@ -1,8 +1,8 @@
 # PDL parser (`pdl/`)
 
-**What it is.** A clean-room Python 3 parser, selective serializer, form gate and HTML5+RDFa adapter for [PDL v0.4.1](../docs/PDL-v0.md), the draft language of KBL's truth core. Standard library only; no install step. It was proposed as [P-009](../docs/proposals/P-009-pdl-v1.md) (2026-12-18) and is adopted as the KBL reader / lossless serializer and as a non-blocking sidecar validator for the v0.4.1 files ([D-013](../docs/DECISIONS.md), corrected 2026-12-29). It passes its 35/35 unit tests, and all 7 tracked `.pdl` files validate with 0 errors and round-trip byte-identically (checked 2026-12-29). It is **not yet a complete truth-core form gate** and must not be relied on to catch form errors until the open gate gaps are closed. See [Gate gaps (from stress test 2026-12-29)](#gate-gaps-from-stress-test-2026-12-29). PDL v0.4.1 stays a draft, and nothing here is scored. Created with AI assistance.
+**What it is.** A clean-room Python 3 parser, selective serializer, form gate and HTML5+RDFa adapter for [PDL v0.4.1](../docs/PDL-v0.md), the draft language of KBL's truth core. Standard library only; no install step. It was proposed as [P-009](../docs/proposals/P-009-pdl-v1.md) (2026-12-18) and is a **form gate** for the v0.4.1 truth core covering duplicate/conflicting ids, E0/Ek term and endpoint resolution (`LAYER USES`), source/synset/hash formats and `LAYER`/`EK` hash agreement, compact statements, `ANSWER` reading checks, exact `[0, 1]` magnitude bounds, numeric parse safety, witness string sources, required `SAY`/`COUNT` tags, non-empty `CONTEXT`/`COUNT`, unique optional `LINK` clauses, ASCII spans/digits, NUL rejection, and `--repo` external validation ([D-013](../docs/DECISIONS.md), updated 2026-12-29), with two named spec-decision items still open (`Q-decisions-039`, `Q-decisions-040`). It passes 46/46 unit tests, catches 127/130 negative stress cases with 0 crashes (the 3 accepted are clause-ordering cases left open for spec decision), and all 7 tracked `.pdl` files validate with 0 errors and round-trip byte-identically (checked 2026-12-29). See [Gate gaps (from stress test 2026-12-29)](#gate-gaps-from-stress-test-2026-12-29). PDL v0.4.1 stays a draft, and nothing here is scored. Created with AI assistance.
 
-**Known limit (council round 14, both members):** the gate certifies form and bytes, not joins or meaning; a well-formed link can still be false. Even a complete form check would say nothing about whether claims are true, and the current form check is incomplete: a clean `validate` does not show that the file is free of form errors.
+**Known limit (council round 14, both members):** the gate certifies form and bytes, not joins or meaning; a well-formed link can still be false. Even a complete form check says nothing about whether claims are true; see the remaining open spec items below (`Q-decisions-039`, `Q-decisions-040`).
 
 The definitions of the six main PDL actions (`. , ; : ! ?`) are kept in [DEFINITIONS.md](DEFINITIONS.md) (2026-12-26).
 
@@ -14,7 +14,7 @@ From the repository root:
 python3 -m unittest pdl.tests.test_pdl_v1
 ```
 
-Checked 2026-12-29 on `main` (Python 3.13.5): 35 tests, all passing.
+Checked 2026-12-29 on `main` (Python 3.13.5): 46 tests, all passing.
 
 ## Command line
 
@@ -24,6 +24,7 @@ From the repository root:
 python3 -m pdl parse layers/rd/ek.pdl
 python3 -m pdl validate layers/pnp/o1-lclb036.pdl
 python3 -m pdl validate layers/pnp/o1-lclb036.pdl --format problem+json
+python3 -m pdl validate /path/outside/checkout.pdl --repo /path/to/kbl
 python3 -m pdl roundtrip e0/pin.pdl
 python3 -m pdl to-html layers/council/ek.pdl
 python3 -m pdl from-html page.html
@@ -95,19 +96,18 @@ Documents are `pdl/v1`. Audit records (`[A]`, `[P]`, `[R]`, `LINK`, `ANSWER`, `P
 
 ## Gate gaps (from stress test 2026-12-29)
 
-Tested on kbl `72d7e23`; full evidence in [docs/PARSER-TEST-2026-12-29.md](../docs/PARSER-TEST-2026-12-29.md). Of 130 malformed inputs, 91 were rejected cleanly with a diagnostic, 1 only by an unhandled exception, and 38 were accepted. Some clean rejections were incidental. All items below remain open; they are the work remaining to make this a complete form gate. The same items are recorded in D-013 with ledger ids. The parser code was not changed by this documentation correction.
+Stress-tested 2026-12-29 ([docs/PARSER-TEST-2026-12-29.md](../docs/PARSER-TEST-2026-12-29.md)); hardened 2026-12-29 (`d852d64`, `a769034`, `2fcc482`). Negative battery: **127/130 caught cleanly, 0 crashes, 3 accepted** (up from 91/130 caught, 1 crash, 38 accepted). Robustness crashes: **0** (down from 2).
 
-1. **Duplicate and conflicting ids.** Seven of eight duplicate cases passed silently, including two LINKs with the same id and opposite signs; the eighth failed for an unrelated reason. In a further test, a PIQ collapsed to a duplicated id and released a dependent link as positive. Remaining: reject or flag duplicate definitions. (D-013: Q-decisions-032)
-2. **Undeclared terms and endpoints.** Every `e0:` id is assumed resolved, so undeclared E0 terms passed, as did bare endpoints and endpoints in the wrong namespace. Another layer's Ek term could be used without `USES`. Full LINKs with undeclared Ek endpoints were flagged, but compact statements with undeclared Ek terms were not. Remaining: reject or openly flag unresolved E0 terms, malformed endpoints and cross-layer terms. (D-013: Q-decisions-033)
-3. **Sources, synsets, pins and hashes.** Malformed PMID/PMC, COMMIT/HAND_IN, synsets and E0 pins passed; two conflicting E0 pins passed; a LAYER could name an EK hash different from its EK block's hash; arbitrary non-hex EK hashes were treated like the documented `<not-computed>` placeholder. Remaining: check these forms and check that LAYER and EK pins agree. (D-013: Q-decisions-034)
-4. **Compact statements bypass the gate.** In an additional test outside the 130 inputs, a signed compact statement with no witness, an undeclared verb and an undeclared Ek term passed with no diagnostic, also when expanded through the Python pipeline. Remaining: apply the LINK gate to compact statements, including expanded ones. (D-013: Q-decisions-035)
-5. **ANSWER references.** When the PIQ itself had no FROM READING, an ANSWER naming a nonexistent reading passed. Remaining: check that the named reading exists. (D-013: Q-decisions-036)
-6. **Unhandled exceptions.** Non-numeric `EXTRA_R`, an invalid fractional ECHO value and extremely large numbers raised unhandled exceptions instead of clean parse errors. Remaining: convert these into parse errors with diagnostics. (D-013: Q-decisions-037)
-7. **Inexact magnitude bounds.** The magnitude `+1.000000000000000000001` was accepted because it rounds to 1.0 as a float. Remaining: compare magnitudes exactly against [0, 1]. (D-013: Q-decisions-038)
-8. **Grammar coverage.** The parser rejects quoted string sources on LINK witnesses, which section 4.3 of docs/PDL-v0.md allows, and unquoted SAY text, for which the spec leaves `free_text` undefined. Remaining: support string sources on witnesses or amend the grammar, and settle the SAY form. (D-013: Q-decisions-039)
-9. **Other deviations and underspecified forms.** Reordered LINK and PIQ clauses, repeated SCOPE, empty CONTEXT and COUNT lists, and SAY or COUNT without the required tag were accepted, as were reversed spans, a span written with an underscore, NUL characters in strings, Arabic-Indic digits in a magnitude, mixed-script identifiers and a CR-only comment case. Remaining: decide which are allowed and make the grammar and parser agree. (D-013: Q-decisions-040)
-10. **Files outside the checkout.** The CLI cannot point a file outside the checkout at the repository libraries; such a file fails with unresolved terms. Remaining for native fleet integration: provide a way to supply that library context. (D-013: Q-decisions-041)
+**Resolved (2026-12-29):**
+* **Duplicate and conflicting ids** (`Q-decisions-032`, retired): duplicate statement/symbol, `EK`, `LAYER`, and `E0 PIN` ids within a document are rejected.
+* **Term and endpoint resolution** (`Q-decisions-033`, retired): undeclared `e0:` terms, bare/wrong-namespace endpoints, cross-layer `ek:` terms without `USES`, and `EK`/`TERM` layer mismatches are rejected.
+* **Sources, synsets, pins and hashes** (`Q-decisions-034`, retired): `synset`, `PMID`/`PMC`/`COMMIT`/`HAND_IN` formats, `EK`/`E0 PIN` hashes, and `LAYER`/`EK` hash agreement are checked per section 4.3/3.6 (unspecified lengths are not invented).
+* **Compact statements** (`Q-decisions-035`, retired): signed/undecided compact statements and expanded compact links run through the LINK form gate.
+* **`ANSWER` reading check** (`Q-decisions-036`, retired): `ANSWER FROM READING` must name an existing `READING`.
+* **Unhandled numeric exceptions** (`Q-decisions-037`, retired): nonnumeric `EXTRA_R`, invalid dotted numbers, and >4000-digit numeric literals produce located `ParseError`s.
+* **Exact magnitude bounds** (`Q-decisions-038`, retired): signed magnitudes and `EXTRA_R 0` are compared exactly against `[0, 1]` / `0`.
+* **Files outside the checkout** (`Q-decisions-041`, retired): `python3 -m pdl validate FILE --repo PATH` loads KBL libraries from the given checkout root.
 
-Not adopted as the complete truth-core form gate until these are closed. Even after closing them, the round-14 limit remains: the gate certifies form and bytes, not joins or meaning.
-
-Created with AI assistance.
+**Still open (need spec decisions, not guessed):**
+* **Unquoted `SAY` `free_text`** (`Q-decisions-039`): quoted string sources on `WITNESS` are now supported; `SAY` still requires a quoted string because section 4.3 leaves `free_text` undefined.
+* **Clause ordering & lexical edge cases** (`Q-decisions-040`): required `[tag]` on `SAY`/`COUNT`, non-empty `CONTEXT`/`COUNT`, unique optional `LINK` clauses, ASCII non-reversed spans, ASCII numeric tokens, and raw NUL rejection are now enforced. Still open: whether reordered `LINK`/`PIQ` clauses (the 3 remaining accepted cases in the 130-case battery), CR-only comments, and mixed-script identifiers generally should be allowed or rejected.

@@ -25,7 +25,7 @@ KEYWORDS = frozenset({
     "independent_of", "reflection_of", "unchecked",
 })
 
-_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+_NUMBER = re.compile(r"[0-9]+(?:\.[0-9]+)?", re.ASCII)
 _SYMBOLS = set("(){}[],:;=+?-@")
 
 
@@ -59,10 +59,10 @@ def decode_string(raw):
     return "".join(out)
 
 
-def tokenize(source):
+def tokenize(source, filename=None):
     if source.startswith("\ufeff"):
         # A BOM would change every later offset. Refuse it rather than hide it.
-        raise ParseError("PDL source must not start with a BOM", source, 0)
+        raise ParseError("PDL source must not start with a BOM", source, 0, filename)
     tokens = []
     i = 0
     n = len(source)
@@ -78,7 +78,11 @@ def tokenize(source):
         if ch == '"':
             j = i + 1
             while j < n:
+                if source[j] == "\x00":
+                    raise ParseError("NUL byte is not allowed in a string", source, j, filename)
                 if source[j] == "\\":
+                    if j + 1 < n and source[j + 1] == "\x00":
+                        raise ParseError("NUL byte is not allowed in a string", source, j + 1, filename)
                     j += 2
                     continue
                 if source[j] == '"':
@@ -86,7 +90,7 @@ def tokenize(source):
                     break
                 j += 1
             else:
-                raise ParseError("unterminated string", source, i)
+                raise ParseError("unterminated string", source, i, filename)
             raw = source[i:j]
             tokens.append(Token("string", raw, i, j, decode_string(raw)))
             i = j
@@ -94,7 +98,7 @@ def tokenize(source):
         if ch == "<":
             j = source.find(">", i + 1)
             if j < 0 or any(c.isspace() for c in source[i + 1:j]):
-                raise ParseError("unterminated placeholder (expected <token>)", source, i)
+                raise ParseError("unterminated placeholder (expected <token>)", source, i, filename)
             j += 1
             text = source[i:j]
             tokens.append(Token("placeholder", text, i, j, text))
@@ -119,7 +123,7 @@ def tokenize(source):
                 continue
             break
         if j == i:
-            raise ParseError(f"unexpected character {ch!r}", source, i)
+            raise ParseError(f"unexpected character {ch!r}", source, i, filename)
         text = source[i:j]
         if _NUMBER.fullmatch(text):
             kind = "number"

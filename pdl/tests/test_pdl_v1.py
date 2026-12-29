@@ -790,5 +790,109 @@ class ApiDesignTests(unittest.TestCase):
         self.assertEqual(report["status"], 200)
 
 
+
+class GateHardeningTests(unittest.TestCase):
+    BASE = PIN + """
+ENTITY e0:glass = SENSE oewn-14881303-n AS "glass" ;
+ENTITY e0:brittleness = SENSE oewn-04926965-n AS "brittleness" ;
+VERB v:equal = SENSE oewn-02670846-v ARGS (a, b) ;
+EK tst OVER E0 @oewn-2025 HASH <not-computed> {
+  TERM ek:tst:alpha = "alpha" DEF PMID 1 ;
+  TERM ek:tst:beta  = "beta"  DEF NOT_WRITTEN ;
+}
+LAYER tst OVER E0 @oewn-2025 EK tst @<not-computed> ;
+"""
+
+    def test_q037_no_unhandled_numeric_exceptions(self):
+        # Nonnumeric EXTRA_R, invalid dotted EXTRA_R, and 5000-digit int must raise ParseError, not ValueError.
+        bad_echo = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" ;\n'
+            'LINK tst:l2 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" '
+            'ECHO reflection_of tst:l1 EXTRA_R abc ;\n'
+        )
+        with self.assertRaises(ParseError):
+            parse(bad_echo)
+
+        bad_dotted = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" ;\n'
+            'LINK tst:l2 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" '
+            'ECHO reflection_of tst:l1 EXTRA_R 0.0.0 ;\n'
+        )
+        with self.assertRaises(ParseError):
+            parse(bad_dotted)
+
+        huge_phase = self.BASE + (
+            'LINK tst:l1 : +' + ('9' * 5000) + ' (e0:glass, v:equal, e0:brittleness) '
+            'WITNESS [P] source_quote PMID 1 "q" ;\n'
+        )
+        with self.assertRaises(ParseError):
+            parse(huge_phase)
+
+        # Positive case: valid EXTRA_R 0 parses and validates clean.
+        good = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" ;\n'
+            'LINK tst:l2 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" '
+            'ECHO reflection_of tst:l1 EXTRA_R 0 ;\n'
+        )
+        doc = parse(good)
+        analyse(doc, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(doc), [])
+
+    def test_q038_exact_magnitude_bounds(self):
+        # 1.000000000000000000001 rounds to 1.0 in float but exceeds [0, 1].
+        over = self.BASE + (
+            'LINK tst:l1 : +1.000000000000000000001 (e0:glass, v:equal, e0:brittleness) '
+            'WITNESS [P] source_quote PMID 1 "q" ;\n'
+        )
+        doc = parse(over)
+        analyse(doc, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("magnitude-bounds", codes(doc, "error"))
+
+        # Exact 1.000000000000000000000 is within [0, 1].
+        exact_one = self.BASE + (
+            'LINK tst:l1 : +1.000000000000000000000 (e0:glass, v:equal, e0:brittleness) '
+            'WITNESS [P] source_quote PMID 1 "q" ;\n'
+        )
+        doc_ok = parse(exact_one)
+        analyse(doc_ok, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(doc_ok), [])
+
+        # Arabic-Indic digits are not valid ASCII numbers.
+        arabic = self.BASE + (
+            'LINK tst:l1 : +\u0661.\u0660\u0660 (e0:glass, v:equal, e0:brittleness) '
+            'WITNESS [P] source_quote PMID 1 "q" ;\n'
+        )
+        with self.assertRaises(ParseError):
+            parse(arabic)
+
+    def test_spans_and_nul_strings(self):
+        # Reversed span and underscore span are rejected; equal-bound span passes.
+        rev = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) '
+            'WITNESS [P] source_quote PMID 1 @9..2 "q" ;\n'
+        )
+        with self.assertRaises(ParseError):
+            parse(rev)
+
+        under = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) '
+            'WITNESS [P] source_quote PMID 1 @1_0..20 "q" ;\n'
+        )
+        with self.assertRaises(ParseError):
+            parse(under)
+
+        nul = self.BASE + 'READING tst:r1 BY [R] tester "a\x00b" ;\n'
+        with self.assertRaises(ParseError):
+            parse(nul)
+
+        eq_span = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) '
+            'WITNESS [P] source_quote PMID 1 @5..5 "q" ;\n'
+        )
+        doc = parse(eq_span)
+        analyse(doc, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(doc), [])
+
+
 if __name__ == "__main__":
     unittest.main()

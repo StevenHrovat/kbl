@@ -9,10 +9,14 @@ envelope out of `statement` (section 13). Created with AI assistance.
 
 from __future__ import annotations
 
+import re
+
 from pdl.ir import Node, ParseError, stamp_document
 from pdl.tokenize import tokenize
 
 _NAME_KINDS = ("word", "keyword", "number", "placeholder")
+_ASCII_INT = re.compile(r"^[0-9]+$")
+_MAX_NUM_LEN = 4000
 _PATH_STOP = frozenset({
     "FROM", "COLLAPSED", "CHECK", "BY", "AT", "EMBEDDING", "SESSION",
     "BEARS_ON", "GIVEN", "WITNESS", "ECHO", "SCOPE", "CONTEXT", "SOURCE",
@@ -35,7 +39,7 @@ def parse(source, filename=None, tokens=None):
     if isinstance(source, (bytes, bytearray)):
         source = bytes(source).decode("utf-8")
     if tokens is None:
-        tokens = tokenize(source)
+        tokens = tokenize(source, filename=filename)
     return Parser(source, tokens, filename).parse_document()
 
 
@@ -87,6 +91,23 @@ class Parser:
     def error(self, message, token=None):
         token = token or self.peek()
         raise ParseError(message, self.source, token.start, self.filename)
+
+    def _to_number(self, token):
+        text = token.text
+        if len(text) > _MAX_NUM_LEN:
+            self.error("numeric literal is too large", token)
+        try:
+            return float(text) if "." in text else int(text)
+        except (ValueError, OverflowError):
+            self.error(f"invalid number {text!r}", token)
+
+    def _to_ascii_int(self, token, what):
+        text = token.text
+        if not _ASCII_INT.fullmatch(text):
+            self.error(f"{what} must be an ASCII integer", token)
+        if len(text) > _MAX_NUM_LEN:
+            self.error(f"{what} is too large", token)
+        return int(text)
 
     def parse_document(self):
         doc = Node("document", span=(0, len(self.source)))
@@ -158,9 +179,9 @@ class Parser:
             if num.kind != "number":
                 self.error("expected a magnitude in [0, 1]", num)
             self.advance()
-            mag = float(num.text) if "." in num.text else int(num.text)
+            mag = self._to_number(num)
             node = Node("phase", span=(sig.start, num.end))
-            node.attrs = {"sign": sig.text, "magnitude": mag}
+            node.attrs = {"sign": sig.text, "magnitude": mag, "magnitude_text": num.text}
             return node
         self.error("expected a signed phase (+m, -m, or ?)")
 
@@ -203,11 +224,11 @@ class Parser:
         start = self.expect_name()
         self.expect("..")
         end = self.expect_name()
-        try:
-            pair = (int(start.text), int(end.text))
-        except ValueError:
-            self.error("span bounds must be integers", start)
-        return pair, end.end
+        lo = self._to_ascii_int(start, "span bounds")
+        hi = self._to_ascii_int(end, "span bounds")
+        if lo > hi:
+            self.error("span start must not exceed span end", start)
+        return (lo, hi), end.end
 
     def parse_source(self, allow_string=False):
         if self.at("NOT_WRITTEN"):
@@ -250,7 +271,7 @@ class Parser:
             value = token.value
         elif token.kind == "number":
             self.advance()
-            value = float(token.text) if "." in token.text else int(token.text)
+            value = self._to_number(token)
         elif token.kind in ("word", "keyword", "placeholder"):
             self.advance()
             value = token.text
@@ -628,8 +649,11 @@ class Parser:
         elif self.accept("reflection_of"):
             ref = self.parse_id()
             self.expect("EXTRA_R")
-            num = self.expect_name()
-            extra = float(num.text) if "." in num.text else int(num.text)
+            num = self.peek()
+            if num.kind != "number":
+                self.error("EXTRA_R must be a number", num)
+            self.advance()
+            extra = self._to_number(num)
             end = num.end
             if self.peek().kind == "string":
                 note_node = self.take_string()
@@ -637,7 +661,7 @@ class Parser:
                 end = note_node.span[1]
             attrs = {
                 "form": "reflection_of", "ref": ref.attrs["text"],
-                "extra_r": extra, "note": note,
+                "extra_r": extra, "extra_r_text": num.text, "note": note,
             }
         elif self.accept("unchecked"):
             end = kw.end
@@ -740,6 +764,7 @@ class Parser:
             "id": ident.attrs["text"],
             "sign": phase.attrs["sign"],
             "magnitude": phase.attrs["magnitude"],
+            "magnitude_text": phase.attrs.get("magnitude_text"),
             "subject": subject.attrs["text"],
             "verb": verb.attrs["text"],
             "object": obj.attrs["text"],
@@ -875,10 +900,7 @@ class Parser:
         query = self.take_string()
         self.expect("HITS")
         hits = self.expect_name()
-        try:
-            hit_n = int(hits.text)
-        except ValueError:
-            self.error("HITS must be an integer", hits)
+        hit_n = self._to_ascii_int(hits, "HITS")
         session = None
         if self.accept("SESSION"):
             session = self.expect_name().text
@@ -967,6 +989,7 @@ class Parser:
         node.attrs = {
             "sign": phase.attrs["sign"],
             "magnitude": phase.attrs["magnitude"],
+            "magnitude_text": phase.attrs.get("magnitude_text"),
             "subject": subject,
             "verb": verb,
             "object": obj,

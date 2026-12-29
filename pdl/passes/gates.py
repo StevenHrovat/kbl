@@ -8,10 +8,39 @@ by checks 1–6. Created with AI assistance.
 
 from __future__ import annotations
 
+import re
+
 from pdl.ir import add_finding
 from pdl.passes.ek_bind import embedding_for, term_status
 
 _GG = frozenset({"say", "count", "answer", "gg", "transition"})
+_DECIMAL_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)?$")
+
+
+def _exact_unit_status(mag, mag_text=None):
+    """Exact comparison of a nonnegative decimal against [0, 1].
+
+    Returns 'zero', 'ok' (in (0, 1]), or 'out' (< 0, > 1, or non-decimal).
+    """
+    text = mag_text if mag_text is not None else (None if mag is None else str(mag))
+    if text is None or not _DECIMAL_RE.fullmatch(text):
+        return "out"
+    int_part, _, frac_part = text.partition(".")
+    int_stripped = int_part.lstrip("0")
+    frac_nonzero = any(c != "0" for c in frac_part)
+    if not int_stripped:
+        return "ok" if frac_nonzero else "zero"
+    if int_stripped == "1" and not frac_nonzero:
+        return "ok"
+    return "out"
+
+
+def _exact_is_zero(val, val_text=None):
+    text = val_text if val_text is not None else (None if val is None else str(val))
+    if text is None or not _DECIMAL_RE.fullmatch(text):
+        return False
+    int_part, _, frac_part = text.partition(".")
+    return all(c == "0" for c in int_part) and all(c == "0" for c in frac_part)
 
 
 def gates(doc, ctx=None):
@@ -69,19 +98,21 @@ def _mark_inert(node):
 def _check_phase(doc, node):
     sign = node.attrs.get("sign")
     mag = node.attrs.get("magnitude")
+    mag_text = node.attrs.get("magnitude_text")
     if sign == "?":
         return
-    if mag is None:
+    if mag is None and mag_text is None:
         add_finding(doc, "error", "magnitude-bounds", "a signed phase needs a magnitude", node)
         return
-    value = float(mag)
-    if value < 0 or value > 1:
+    status = _exact_unit_status(mag, mag_text)
+    shown = mag_text if mag_text is not None else mag
+    if status == "out":
         add_finding(
             doc, "error", "magnitude-bounds",
-            f"magnitude {mag} is outside [0, 1]",
+            f"magnitude {shown} is outside [0, 1]",
             node,
         )
-    elif value == 0:
+    elif status == "zero":
         add_finding(
             doc, "warning", "magnitude-zero",
             "signed magnitude 0 is open (PDL question 9.14); the data writes '?'",
@@ -92,14 +123,17 @@ def _check_phase(doc, node):
 def _check_link(doc, node, verbs, ctx):
     sign = node.attrs.get("sign")
     mag = node.attrs.get("magnitude")
+    mag_text = node.attrs.get("magnitude_text")
     if sign in ("+", "-"):
-        if mag is None or not (0 <= float(mag) <= 1):
+        status = _exact_unit_status(mag, mag_text)
+        shown = mag_text if mag_text is not None else mag
+        if status == "out":
             add_finding(
                 doc, "error", "magnitude-bounds",
-                f"{node.attrs.get('id')} magnitude {mag} is outside [0, 1]",
+                f"{node.attrs.get('id')} magnitude {shown} is outside [0, 1]",
                 node,
             )
-        elif float(mag) == 0:
+        elif status == "zero":
             add_finding(
                 doc, "warning", "magnitude-zero",
                 f"{node.attrs.get('id')} has a signed magnitude of 0",
@@ -143,7 +177,8 @@ def _check_link(doc, node, verbs, ctx):
     echo = node.attrs.get("echo")
     if echo and echo.get("form") == "reflection_of":
         extra = echo.get("extra_r")
-        if extra is None or float(extra) != 0:
+        extra_text = echo.get("extra_r_text")
+        if not _exact_is_zero(extra, extra_text):
             add_finding(
                 doc, "error", "echo-extra-r",
                 f"{node.attrs.get('id')} ECHO reflection_of requires EXTRA_R 0",

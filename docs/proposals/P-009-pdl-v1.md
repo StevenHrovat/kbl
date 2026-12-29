@@ -1,7 +1,7 @@
 # Proposal P-009: a PDL v1 parser, selective serializer, and HTML5+RDFa adapter
 
 Ledger id: {Q-proposals-009}
-Status: **adopted 2026-12-29 as the parser for the truth core, on Steven's word (t2683u, "Let's get the parser ready then"), recorded in [D-013](../DECISIONS.md). Until then: offered, not ordered. Formal mint of the adoption: not run, open (D-013 open step 1). The proposal text below is kept as written on 2026-12-18; where it says "No parser exists" or describes itself as a proposal, that was the state then.** Created with AI assistance. Public file; no private details.
+Status: **adopted as the KBL reader / lossless serializer and as a non-blocking sidecar validator for the v0.4.1 files, recorded in [D-013](../DECISIONS.md) as corrected 2026-12-29. The earlier wording of the same day, based on a reading of t2683u, called it the adopted parser for the truth core; that overstated it. It passes 35/35 unit tests and round-trips all 7 tracked `.pdl` files byte-identically. It is not yet a complete truth-core form gate and must not be relied on to catch form errors until the open gate gaps are closed. See the [stress test](../PARSER-TEST-2026-12-29.md) and the [gate gaps](../../pdl/README.md#gate-gaps-from-stress-test-2026-12-29). Plain-English PDL is unsupported and open. PDL v0.4.1 stays a draft. The round-14 limit stands: the gate certifies form and bytes, not joins or meaning. Before 2026-12-29: offered, not ordered. Formal mint of the adoption: not run, open (D-013 open step 1). The proposal text below is kept as written on 2026-12-18; where it says "No parser exists" or describes itself as a proposal, that was the state then.** Created with AI assistance. Public file; no private details.
 
 ## 0. What this is
 

@@ -1116,5 +1116,57 @@ LAYER tst OVER E0 @oewn-2025 EK tst @<not-computed> ;
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
 
+    def test_q039_say_free_text_is_a_quoted_string(self):
+        # Section 4.3 (amended 2026-12-29): SAY free text is a quoted string.
+        good_src = self.BASE + 'SAY tester ON tst:l1 [R] "a quoted opinion" ;\n'
+        good_src = self.BASE + (
+            'LINK tst:l1 : ? (e0:glass, v:equal, e0:brittleness) WITNESS [R] reading "r" ;\n'
+            'SAY tester ON tst:l1 [R] "a quoted opinion" ;\n'
+        )
+        good = parse(good_src)
+        self.assertEqual(serialize(good), good_src)
+        analyse(good, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(good), [])
+
+        with self.assertRaises(ParseError):
+            parse(self.BASE + 'SAY tester [R] an unquoted opinion ;\n')
+
+    def test_q040_link_and_piq_clauses_in_section_43_order(self):
+        # Section 4.3 (amended 2026-12-29): LINK and PIQ clauses appear in EBNF order.
+        link_ok = (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) CONTEXT { a: 1 } SCOPE "s" '
+            'WITNESS [P] source_quote PMID 1 "q" WITNESS [R] reading "r" '
+            'ECHO unchecked GIVEN PIQ:q BEARS_ON PIQ:q SESSION s1 ;\n'
+        )
+        piq_ok = (
+            'READING tst:r1 BY [R] tester "viable reading" ;\n'
+            'PIQ PIQ:q : "p" FIXED "f" SEEMS viable CHECK "c" SOURCE PMID 1 '
+            'COLLAPSED TO tst:l1 FROM READING tst:r1 ;\n'
+        )
+        good_src = self.BASE + link_ok + piq_ok
+        good = parse(good_src)
+        self.assertEqual(serialize(good), good_src)
+        analyse(good, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(good), [])
+
+        for bad in (
+            # 213: CONTEXT after WITNESS
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 123 "test quote" CONTEXT { a: 1 } ;\n',
+            # 214: SCOPE before CONTEXT
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) SCOPE "s" CONTEXT { a: 1 } WITNESS [P] source_quote PMID 123 "test quote" ;\n',
+            # WITNESS after BEARS_ON
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" BEARS_ON PIQ:q WITNESS [R] reading "r" ;\n',
+            # SESSION before BEARS_ON
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" SESSION s1 BEARS_ON PIQ:q ;\n',
+            # 216: PIQ clauses out of order
+            'PIQ PIQ:q : "p" CHECK "c" SEEMS viable FIXED "f" ;\n',
+            # FROM READING before COLLAPSED TO
+            'PIQ PIQ:q : "p" FIXED "f" SEEMS viable CHECK "c" FROM READING tst:r1 COLLAPSED TO tst:l1 ;\n',
+        ):
+            with self.assertRaises(ParseError, msg=bad) as cm:
+                parse(self.BASE + bad)
+            self.assertIn("out of section 4.3 order", str(cm.exception), bad)
+
+
 if __name__ == "__main__":
     unittest.main()

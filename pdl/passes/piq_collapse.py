@@ -120,7 +120,11 @@ def apply_collapse(
     node.attrs["collapsed_to"] = link_id
     node.meta.piq_state = "collapsed_true" if sign == "+" else "collapsed_false"
     node.meta.quarter_turn = True
-    semi = next((c for c in node.children if c.kind == "semi"), None)
+    # Section 4.3 order: COLLAPSED TO comes before FROM READING.
+    semi = next(
+        (c for c in node.children if c.kind in ("from_reading", "semi")),
+        None,
+    )
     clause = Node("collapsed_to")
     clause.attrs = {"id": link_id}
     node.insert_before(clause, semi, separator="\n  ")

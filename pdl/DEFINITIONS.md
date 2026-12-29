@@ -41,7 +41,7 @@ The rest of a PDL statement is more or less English. Do not over-define. Steven,
 |---|---|
 | [`docs/PDL-v0.md`](../docs/PDL-v0.md) | PDL v0.4.1, the draft language and truth core (grammar in 4.3, signed phase in 4.1). |
 | [`docs/proposals/P-009-pdl-v1.md`](../docs/proposals/P-009-pdl-v1.md) | The parser write-up (see [D-013](../docs/DECISIONS.md), corrected 2026-12-29). |
-| [`pdl/README.md`](README.md) and `pdl/*.py` | The parser code (adopted as the KBL reader / lossless serializer and as a non-blocking sidecar validator for the v0.4.1 files; D-013, corrected 2026-12-29). Passes 35/35 unit tests and round-trips all 7 tracked `.pdl` files byte-identically. It is not yet a complete truth-core form gate and must not be relied on to catch form errors until the open gate gaps are closed. See [gate gaps](README.md#gate-gaps-from-stress-test-2026-12-29). Plain-English PDL remains unsupported and open. |
+| [`pdl/README.md`](README.md) and `pdl/*.py` | The parser code (the adopted truth-core form gate for PDL v0.4.1; D-013, updated 2026-12-29). Passes 48/48 unit tests, rejects 130/130 of the negative stress battery, and round-trips all 7 tracked `.pdl` files byte-identically. It checks form and bytes only, not meaning or joins. See [gate gaps](README.md#gate-gaps-from-stress-test-2026-12-29). Plain-English PDL remains unsupported and open. |
 | [`docs/HOWTO-VERBOSE-IM.md`](../docs/HOWTO-VERBOSE-IM.md) | Verbose PDL/PIQ as IM. |
 | [`docs/proposals/rd-pdl-walkthrough.md`](../docs/proposals/rd-pdl-walkthrough.md) | rd walkthrough with two worked examples. |
 | `e0/*.pdl`, `layers/*/ek.pdl`, `layers/pnp/o1-lclb036.pdl` | Existing PDL data files. |

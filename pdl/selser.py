@@ -79,8 +79,12 @@ def add_witness(link, *, tag, kind, text, source=None, span_range=None):
     node.meta.provenance = {"kind": kind, "source": source, "span": span_range, "tag": tag}
     node.meta.can_witness = True
     link.attrs.setdefault("witnesses", []).append(dict(attrs))
-    semi = next((c for c in link.children if c.kind == "semi"), None)
-    link.insert_before(node, semi, separator="\n  ")
+    # Section 4.3 order: WITNESS comes before ECHO, GIVEN, BEARS_ON and SESSION.
+    anchor = next(
+        (c for c in link.children if c.kind in ("echo", "given", "bears_on", "session", "semi")),
+        None,
+    )
+    link.insert_before(node, anchor, separator="\n  ")
     return node
 
 
@@ -271,10 +275,10 @@ def _canon_piq(_node, attrs):
     lines.append("  CHECK " + quote(attrs.get("check") or ""))
     if attrs.get("source"):
         lines.append("  SOURCE " + fmt_source(attrs["source"]))
-    if attrs.get("from_reading"):
-        lines.append("  FROM READING " + attrs["from_reading"])
     if attrs.get("collapsed_to"):
         lines.append("  COLLAPSED TO " + attrs["collapsed_to"])
+    if attrs.get("from_reading"):
+        lines.append("  FROM READING " + attrs["from_reading"])
     return "\n".join(lines) + " ;"
 
 

@@ -521,8 +521,10 @@ class Parser:
         seems = None
         clauses = []
         seen = set()
+        last_rank = -1
         while not self.at(";") and self.peek().kind != "eof":
             if self.at("FIXED") and "fixed" not in seen:
+                last_rank = self._clause_order("PIQ", "FIXED", 0, last_rank)
                 kwf = self.expect("FIXED")
                 text = self.take_string()
                 fixed = text.attrs["value"]
@@ -532,6 +534,7 @@ class Parser:
                 clauses.append(clause)
                 seen.add("fixed")
             elif self.at("SEEMS") and "seems" not in seen:
+                last_rank = self._clause_order("PIQ", "SEEMS", 1, last_rank)
                 kws = self.expect("SEEMS")
                 word = self.expect_name()
                 if word.text not in ("viable", "unclear"):
@@ -542,6 +545,7 @@ class Parser:
                 clauses.append(clause)
                 seen.add("seems")
             elif self.at("CHECK") and "check" not in seen:
+                last_rank = self._clause_order("PIQ", "CHECK", 2, last_rank)
                 kwc = self.expect("CHECK")
                 text = self.take_string()
                 check = text.attrs["value"]
@@ -551,6 +555,7 @@ class Parser:
                 clauses.append(clause)
                 seen.add("check")
             elif self.at("SOURCE") and "source" not in seen:
+                last_rank = self._clause_order("PIQ", "SOURCE", 3, last_rank)
                 kws = self.expect("SOURCE")
                 source, end = self.parse_source(allow_string=True)
                 clause = Node("source", span=(kws.start, end))
@@ -558,6 +563,7 @@ class Parser:
                 clauses.append(clause)
                 seen.add("source")
             elif self.at("COLLAPSED") and "collapsed" not in seen:
+                last_rank = self._clause_order("PIQ", "COLLAPSED", 4, last_rank)
                 kwc = self.expect("COLLAPSED")
                 self.expect("TO")
                 target = self.parse_id()
@@ -568,6 +574,7 @@ class Parser:
                 clauses.append(clause)
                 seen.add("collapsed")
             elif self.at("FROM") and "from" not in seen:
+                last_rank = self._clause_order("PIQ", "FROM", 5, last_rank)
                 kwf = self.expect("FROM")
                 self.expect("READING")
                 reading = self.parse_id()
@@ -602,6 +609,18 @@ class Parser:
         }
         node.meta.piq_state = "open" if not collapsed else "collapsed"
         return self.finish(node)
+
+    def _clause_order(self, kind, keyword, rank, last_rank):
+        """Section 4.3 (amended 2026-12-29): LINK and PIQ clauses appear in EBNF order."""
+        if rank < last_rank:
+            orders = {
+                "LINK": "CONTEXT, SCOPE, WITNESS, ECHO, GIVEN, BEARS_ON, SESSION",
+                "PIQ": "FIXED, SEEMS, CHECK, SOURCE, COLLAPSED TO, FROM READING",
+            }
+            self.error(
+                f"{kind} clause {keyword} is out of section 4.3 order ({orders[kind]})"
+            )
+        return max(rank, last_rank)
 
     def parse_witness(self):
         kw = self.expect("WITNESS")
@@ -701,12 +720,15 @@ class Parser:
         echo = None
         extras = []
         seen = set()
+        last_rank = -1
         while not self.at(";") and self.peek().kind != "eof":
             if self.at("WITNESS"):
+                last_rank = self._clause_order("LINK", "WITNESS", 2, last_rank)
                 wit = self.parse_witness()
                 witnesses.append(wit)
                 extras.append(wit)
             elif self.at("CONTEXT") and "context" not in seen:
+                last_rank = self._clause_order("LINK", "CONTEXT", 0, last_rank)
                 kwc = self.expect("CONTEXT")
                 self.expect("{")
                 pairs = self.parse_kv_list("}")
@@ -719,6 +741,7 @@ class Parser:
                 extras.append(context_node)
                 seen.add("context")
             elif self.at("SCOPE") and "scope" not in seen:
+                last_rank = self._clause_order("LINK", "SCOPE", 1, last_rank)
                 kws = self.expect("SCOPE")
                 text = self.take_string()
                 scope_node = Node("scope", span=(kws.start, text.span[1]))
@@ -728,11 +751,13 @@ class Parser:
                 extras.append(scope_node)
                 seen.add("scope")
             elif self.at("ECHO") and "echo" not in seen:
+                last_rank = self._clause_order("LINK", "ECHO", 3, last_rank)
                 echo_node = self.parse_echo()
                 echo = echo_node.attrs
                 extras.append(echo_node)
                 seen.add("echo")
             elif self.at("GIVEN") and "given" not in seen:
+                last_rank = self._clause_order("LINK", "GIVEN", 4, last_rank)
                 kwg = self.expect("GIVEN")
                 ref = self.parse_id()
                 given_node = Node("given", span=(kwg.start, ref.span[1]))
@@ -742,6 +767,7 @@ class Parser:
                 extras.append(given_node)
                 seen.add("given")
             elif self.at("BEARS_ON") and "bears_on" not in seen:
+                last_rank = self._clause_order("LINK", "BEARS_ON", 5, last_rank)
                 kwb = self.expect("BEARS_ON")
                 refs = [self.parse_id()]
                 while self.accept(","):
@@ -754,6 +780,7 @@ class Parser:
                 extras.append(bears_node)
                 seen.add("bears_on")
             elif self.at("SESSION") and "session" not in seen:
+                last_rank = self._clause_order("LINK", "SESSION", 6, last_rank)
                 kws = self.expect("SESSION")
                 tok = self.expect_name()
                 session_node = Node("session", span=(kws.start, tok.end))

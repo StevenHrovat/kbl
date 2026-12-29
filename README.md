@@ -1,6 +1,6 @@
 # KBL: Knowledge Beyond LIMIT
 
-A new knowledge-retrieval **MCP / vAPI** approach, built in the open. Status: **PDL v0.4.1 is the draft truth core; nothing is parsed, built or scored yet.** (Created with AI assistance.)
+A new knowledge-retrieval **MCP / vAPI** approach, built in the open. Status: **PDL v0.4.1 is the draft truth core. The PDL parser in [`pdl/`](pdl/README.md) (proposal [P-009](docs/proposals/P-009-pdl-v1.md)) is on `main` and passes its unit tests (35/35, `python3 -m unittest pdl.tests.test_pdl_v1`, checked 2026-12-29); on Steven's word of 2026-12-29 it is the adopted parser for the truth core ([D-013](docs/DECISIONS.md)). It parses the strict v0.4.1 grammar, not the plain-English six-action PDL of 2026-12-26 (see `pdl/README.md`, open steps). Nothing is scored yet.** (Created with AI assistance.)
 
 ## Backbone: PDL (Problem Definition Language)
 KBL is built on **[docs/PDL-v0.md](docs/PDL-v0.md)** (v0.4.1, 2026-12-11), which is the draft language of KBL's truth core. In short:
@@ -16,11 +16,12 @@ KBL is built on **[docs/PDL-v0.md](docs/PDL-v0.md)** (v0.4.1, 2026-12-11), which
 | Path | What | Status |
 |---|---|---|
 | `docs/PDL-v0.md` | the language (truth core) | draft v0.4.1 |
+| `pdl/` | the PDL parser, selective serializer, gate and HTML5+RDFa adapter (Python 3, standard library only); six-action definitions in `pdl/DEFINITIONS.md` | adopted parser for the truth core (D-013); draft, not scored |
 | `docs/DESK-TEMPLATE.md` | the generic desk operating structure (the council's working discipline, copyable into any new desk layer) | draft |
 | `docs/HOWTO-VERBOSE-IM.md` | verbose PDL/PIQ as IM: spell GG parts and relations (Steven t1607); before/after on L104 | draft |
 | `docs/BLANK-METHOD.md` | the single how-to for the BLANK approach (Steven's constructive reductio): his #26 quotes, four moves, short worked example, the og command to copy | draft |
 | `docs/CHARTER.md`, `docs/DESIGN-v0.md` | goal, lineage, primitives; earlier design round | draft; DESIGN-v0 annotated where PDL supersedes it |
-| `docs/DECISIONS.md` | dated decision log named in CHARTER section 8 (D-001 Label; D-002 desks hold; D-003 desk loop wired; D-004 verbose IM + de-nanny) | running |
+| `docs/DECISIONS.md` | dated decision log named in CHARTER section 8 (D-001 Label; D-002 desks hold; D-003 desk loop wired; D-004 verbose IM + de-nanny; … D-013 PDL parser adopted) | running |
 | `e0/` | E0 pin (OEWN 2025) and the declared verb stub | stub |
 | `layers/rd/` | rare-disease layer: `DESK.md` (operating structure), `links.jsonl` (81 records), hunt file, Ek stub | data in **legacy tags** (see below) |
 | `layers/fusion/` | the O1 fusion test | legacy tags |

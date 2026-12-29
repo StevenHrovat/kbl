@@ -1015,5 +1015,106 @@ LAYER tst OVER E0 @oewn-2025 EK tst @<not-computed> ;
         self.assertEqual(errors(doc_ok), [])
 
 
+    def test_q034_source_synset_and_hash_formats(self):
+        # Bad synset on ENTITY and VERB
+        for bad_stmt in (
+            'ENTITY e0:x = SENSE not-a-synset ;\n',
+            'VERB v:x = SENSE oewn-abc-z ARGS (a, b) ;\n',
+        ):
+            doc = parse(self.BASE + bad_stmt)
+            analyse(doc, context_for(REPO / "e0/pin.pdl"))
+            self.assertIn("invalid-synset", codes(doc, "error"))
+
+        # Bad PMID, PMC, COMMIT, HAND_IN
+        for bad_src in ('PMID abc', 'PMC abc', 'COMMIT zzzzz', 'HAND_IN zzzzz'):
+            doc = parse(self.BASE + (
+                f'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) '
+                f'WITNESS [P] source_quote {bad_src} "q" ;\n'
+            ))
+            analyse(doc, context_for(REPO / "e0/pin.pdl"))
+            self.assertIn("invalid-source", codes(doc, "error"), bad_src)
+
+        # Non-hex EK hash, non-hex E0 PIN, and mismatched LAYER/EK hash
+        bad_ek = parse(self.BASE + 'EK one OVER E0 @oewn-2025 HASH nothex { TERM ek:one:a = "a" DEF PMID 1 ; } ;\n')
+        analyse(bad_ek, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("invalid-hash", codes(bad_ek, "error"))
+
+        bad_pin = parse('E0 PIN oewn-2025 SHA256 nothex ;\n')
+        analyse(bad_pin, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("invalid-hash", codes(bad_pin, "error"))
+
+        mismatch = parse(self.BASE + (
+            'LAYER tst2 OVER E0 @oewn-2025 EK tst @cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd ;\n'
+        ))
+        analyse(mismatch, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("ek-hash-mismatch", codes(mismatch, "error"))
+
+        # Positive case: valid COMMIT repo@hex, PMC, HAND_IN pass clean.
+        good = parse(self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) '
+            'WITNESS [P] source_quote COMMIT gravity@e887d8b file.md "q" '
+            'WITNESS [P] source_quote PMC 456 "q2" '
+            'WITNESS [P] check HAND_IN abc123 "q3" ;\n'
+        ))
+        analyse(good, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(good), [])
+
+    def test_q039_witness_string_sources(self):
+        # Quoted string source with and without span passes and round-trips.
+        src = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) '
+            'WITNESS [P] source_quote "named source" "quote" '
+            'WITNESS [A] author_words "chat t2685u" @0..5 "quote" ;\n'
+        )
+        doc = parse(src)
+        self.assertEqual(serialize(doc), src)
+        analyse(doc, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(doc), [])
+
+        # Empty string source on [A] witness fails a-witness-source cleanly.
+        empty_src = self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) '
+            'WITNESS [A] author_words "" "quote" ;\n'
+        )
+        doc2 = parse(empty_src)
+        analyse(doc2, context_for(REPO / "e0/pin.pdl"))
+        self.assertIn("a-witness-source", codes(doc2, "error"))
+
+    def test_q040_outer_ring_tags_nonempty_and_unique_clauses(self):
+        for bad in (
+            'SAY tester "opinion" ;\n',
+            'COUNT ON tst:l1 holders: 1 ;\n',
+            'COUNT ON tst:l1 [R] ;\n',
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) WITNESS [P] source_quote PMID 1 "q" CONTEXT { } ;\n',
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) SCOPE "a" SCOPE "b" WITNESS [P] source_quote PMID 1 "q" ;\n',
+        ):
+            with self.assertRaises(ParseError, msg=bad):
+                parse(self.BASE + bad)
+
+        good = parse(self.BASE + (
+            'LINK tst:l1 : +0.5 (e0:glass, v:equal, e0:brittleness) CONTEXT { a: 1 } SCOPE "s" '
+            'WITNESS [P] source_quote PMID 1 "q" ;\n'
+            'SAY tester [R] "opinion" ;\n'
+            'COUNT ON tst:l1 [R] holders: 1 ;\n'
+        ))
+        analyse(good, context_for(REPO / "e0/pin.pdl"))
+        self.assertEqual(errors(good), [])
+
+    def test_q041_cli_validate_outside_checkout_with_repo_flag(self):
+        import tempfile
+        src = (REPO / "layers" / "pnp" / "o1-lclb036.pdl").read_text(encoding="utf-8")
+        with tempfile.NamedTemporaryFile("w", suffix=".pdl", delete=False, encoding="utf-8") as tmp:
+            tmp.write(src)
+            tmp_path = tmp.name
+        try:
+            proc = subprocess.run(
+                [sys.executable, "-m", "pdl", "validate", tmp_path, "--repo", str(REPO)],
+                cwd=REPO, capture_output=True, text=True,
+            )
+        finally:
+            Path(tmp_path).unlink(missing_ok=True)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

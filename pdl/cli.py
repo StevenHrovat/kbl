@@ -37,6 +37,7 @@ def main(argv=None):
     p_val.add_argument("file")
     _add_format(p_val, default="text")
     p_val.add_argument("--root", help="path to a G0 root record JSON")
+    p_val.add_argument("--repo", help="path to a KBL checkout root for Ek libraries, verbs, and ROOT-G0.json")
     p_val.add_argument("--no-repo", action="store_true", help="do not load sibling Ek files or ROOT-G0.json")
 
     p_rt = sub.add_parser("roundtrip", help="exit 1 unless serialize(parse(file)) is byte-identical")
@@ -132,7 +133,7 @@ def _cmd_validate(args):
         from pdl.pipeline import Context
         ctx = Context()
     else:
-        ctx = context_for(args.file)
+        ctx = context_for(args.file, root=args.repo)
     if args.root:
         from pdl.passes.g0_root import load_root
         ctx.root = load_root(args.root)

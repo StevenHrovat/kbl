@@ -15,6 +15,11 @@ from pdl.passes.ek_bind import embedding_for, term_status
 
 _GG = frozenset({"say", "count", "answer", "gg", "transition"})
 _DECIMAL_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)?$")
+_SYNSET_RE = re.compile(r"^oewn-[0-9]+-[nvasr]$")
+_ASCII_INT_RE = re.compile(r"^[0-9]+$")
+_HEX_RE = re.compile(r"^[0-9a-fA-F]+$")
+_SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+_COMMIT_REPO_HEX_RE = re.compile(r"^[^@\s]+@[0-9a-fA-F]+$")
 
 
 def _exact_unit_status(mag, mag_text=None):
@@ -82,6 +87,14 @@ def gates(doc, ctx=None):
             _check_phase(doc, node)
         elif node.kind == "ek":
             _check_ek(doc, node)
+        elif node.kind == "entity":
+            _check_synset(doc, node, node.attrs.get("synset"), "ENTITY")
+        elif node.kind == "verb":
+            _check_synset(doc, node, node.attrs.get("synset"), "VERB")
+        elif node.kind == "e0pin":
+            _check_e0pin(doc, node)
+        elif node.kind == "layer":
+            _check_layer(doc, node)
     _check_searched_not_falsity(doc)
     return doc
 
@@ -183,7 +196,10 @@ def _check_witness(doc, link, witness, ctx):
     kind = witness.get("kind")
     source = witness.get("source")
     text = witness.get("text")
-    if tag == "P" and not source:
+    has_source = bool(source) and not (source.get("form") == "string" and not source.get("text"))
+    if source:
+        _check_source(doc, link, source)
+    if tag == "P" and not has_source:
         add_finding(
             doc,
             "error" if kind == "source_quote" else "warning",
@@ -191,7 +207,7 @@ def _check_witness(doc, link, witness, ctx):
             f"{link.attrs.get('id')} [P] {kind or 'witness'} has no source",
             link,
         )
-    if tag == "A" and (not source or not text):
+    if tag == "A" and (not has_source or not text):
         add_finding(
             doc, "error", "a-witness-source",
             f"{link.attrs.get('id')} [A] witness needs a source and verbatim text",
@@ -266,6 +282,8 @@ def _collapsed_positive(doc, piq):
 
 
 def _check_piq(doc, node):
+    if node.attrs.get("source"):
+        _check_source(doc, node, node.attrs.get("source"))
     target = node.attrs.get("collapsed_to")
     if not target:
         if node.meta.piq_state is None:
@@ -505,11 +523,92 @@ def _check_compact(doc, node, verbs, ctx):
         _check_endpoint(doc, node, endpoint, sign, allow_bare_undecided=True)
 
 
+def _is_placeholder(text):
+    return isinstance(text, str) and len(text) >= 2 and text.startswith("<") and text.endswith(">")
+
+
+def _check_synset(doc, node, synset, what):
+    if not synset or not _SYNSET_RE.fullmatch(str(synset)):
+        add_finding(
+            doc, "error", "invalid-synset",
+            f"{what} {node.attrs.get('id')} synset {synset!r} does not match oewn-<digits>-(n|v|a|s|r)",
+            node,
+        )
+
+
+def _check_source(doc, node, source):
+    if not isinstance(source, dict):
+        return
+    form = source.get("form")
+    if form == "pmid":
+        val = str(source.get("pmid") or "")
+        if not _ASCII_INT_RE.fullmatch(val):
+            add_finding(doc, "error", "invalid-source", f"PMID {val!r} must be an integer", node)
+    elif form == "pmc":
+        val = str(source.get("pmc") or "")
+        if not _ASCII_INT_RE.fullmatch(val):
+            add_finding(doc, "error", "invalid-source", f"PMC {val!r} must be an integer", node)
+    elif form == "commit":
+        val = str(source.get("commit") or "")
+        if not (_HEX_RE.fullmatch(val) or _COMMIT_REPO_HEX_RE.fullmatch(val)):
+            add_finding(doc, "error", "invalid-source", f"COMMIT {val!r} must be hex (or repo@hex)", node)
+    elif form == "hand_in":
+        val = str(source.get("hand_in") or "")
+        if not _HEX_RE.fullmatch(val):
+            add_finding(doc, "error", "invalid-source", f"HAND_IN {val!r} must be hex", node)
+
+
+def _check_e0pin(doc, node):
+    digest = str(node.attrs.get("sha256") or "")
+    if not _SHA256_RE.fullmatch(digest):
+        add_finding(
+            doc, "error", "invalid-hash",
+            f"E0 PIN {node.attrs.get('token')} SHA256 {digest!r} must be 64 hex characters",
+            node,
+        )
+
+
+def _check_layer(doc, node):
+    ek_name = node.attrs.get("ek")
+    ek_hash = node.attrs.get("ek_hash")
+    if not ek_name or ek_hash is None:
+        return
+    if not _is_placeholder(ek_hash) and not _HEX_RE.fullmatch(str(ek_hash)):
+        add_finding(
+            doc, "error", "invalid-hash",
+            f"LAYER {node.attrs.get('layer')} EK {ek_name} @{ek_hash!r} must be hex or a <placeholder>",
+            node,
+        )
+    ek_blocks = getattr(doc.meta, "ek_blocks", None) or {}
+    ek_rec = ek_blocks.get(ek_name)
+    if ek_rec is not None and ek_rec.get("hash") != ek_hash:
+        add_finding(
+            doc, "error", "ek-hash-mismatch",
+            f"LAYER {node.attrs.get('layer')} pins EK {ek_name} @{ek_hash} "
+            f"but EK {ek_name} declares HASH {ek_rec.get('hash')}",
+            node,
+        )
+
+
 def _check_ek(doc, node):
-    if node.attrs.get("hash_open"):
+    digest = str(node.attrs.get("hash") or "")
+    if _is_placeholder(digest):
         add_finding(
             doc, "open", "ek-hash-open",
-            f"EK {node.attrs.get('layer')} HASH {node.attrs.get('hash')}: "
+            f"EK {node.attrs.get('layer')} HASH {digest}: "
+            "no hash until PDL open item 13e (hash granularity) is decided",
+            node,
+        )
+    elif not _HEX_RE.fullmatch(digest):
+        add_finding(
+            doc, "error", "invalid-hash",
+            f"EK {node.attrs.get('layer')} HASH {digest!r} must be hex or a <placeholder>",
+            node,
+        )
+    elif node.attrs.get("hash_open"):
+        add_finding(
+            doc, "open", "ek-hash-open",
+            f"EK {node.attrs.get('layer')} HASH {digest}: "
             "no hash until PDL open item 13e (hash granularity) is decided",
             node,
         )
@@ -526,6 +625,10 @@ def _check_ek(doc, node):
                 f"TERM {tid} belongs to layer {term_layer!r}, not enclosing EK {ek_layer!r}",
                 child,
             )
+        if child.attrs.get("overrides"):
+            _check_synset(doc, child, child.attrs.get("overrides"), "TERM OVERRIDES")
+        if child.attrs.get("definition"):
+            _check_source(doc, child, child.attrs.get("definition"))
 
 
 class _Empty:

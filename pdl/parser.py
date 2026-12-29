@@ -611,6 +611,10 @@ class Parser:
         span_range = None
         if self.at("PMID", "PMC", "COMMIT", "HAND_IN"):
             source, _end = self.parse_source()
+        elif self.peek().kind == "string":
+            nxt = self.tokens[self.i + 1] if self.i + 1 < len(self.tokens) else None
+            if nxt is not None and (nxt.text == "@" or nxt.kind == "string"):
+                source, _end = self.parse_source(allow_string=True)
         if self.at("@"):
             span_range, _end = self.parse_span_range()
         text = self.take_string()
@@ -696,21 +700,25 @@ class Parser:
         session = None
         echo = None
         extras = []
+        seen = set()
         while not self.at(";") and self.peek().kind != "eof":
             if self.at("WITNESS"):
                 wit = self.parse_witness()
                 witnesses.append(wit)
                 extras.append(wit)
-            elif self.at("CONTEXT"):
+            elif self.at("CONTEXT") and "context" not in seen:
                 kwc = self.expect("CONTEXT")
                 self.expect("{")
                 pairs = self.parse_kv_list("}")
+                if not pairs:
+                    self.error("CONTEXT requires at least one key: value pair", kwc)
                 brace = self.expect("}")
                 context_node = Node("context", span=(kwc.start, brace.end))
                 context_node.attrs = {"pairs": pairs, "map": dict(pairs)}
                 context = context_node.attrs
                 extras.append(context_node)
-            elif self.at("SCOPE"):
+                seen.add("context")
+            elif self.at("SCOPE") and "scope" not in seen:
                 kws = self.expect("SCOPE")
                 text = self.take_string()
                 scope_node = Node("scope", span=(kws.start, text.span[1]))
@@ -718,11 +726,13 @@ class Parser:
                 scope_node.attrs = {"text": text.attrs["value"]}
                 scope = text.attrs["value"]
                 extras.append(scope_node)
-            elif self.at("ECHO"):
+                seen.add("scope")
+            elif self.at("ECHO") and "echo" not in seen:
                 echo_node = self.parse_echo()
                 echo = echo_node.attrs
                 extras.append(echo_node)
-            elif self.at("GIVEN"):
+                seen.add("echo")
+            elif self.at("GIVEN") and "given" not in seen:
                 kwg = self.expect("GIVEN")
                 ref = self.parse_id()
                 given_node = Node("given", span=(kwg.start, ref.span[1]))
@@ -730,7 +740,8 @@ class Parser:
                 given_node.attrs = {"id": ref.attrs["text"]}
                 given = ref.attrs["text"]
                 extras.append(given_node)
-            elif self.at("BEARS_ON"):
+                seen.add("given")
+            elif self.at("BEARS_ON") and "bears_on" not in seen:
                 kwb = self.expect("BEARS_ON")
                 refs = [self.parse_id()]
                 while self.accept(","):
@@ -741,13 +752,15 @@ class Parser:
                 bears_node.attrs = {"refs": [r.attrs["text"] for r in refs]}
                 bears = bears_node.attrs["refs"]
                 extras.append(bears_node)
-            elif self.at("SESSION"):
+                seen.add("bears_on")
+            elif self.at("SESSION") and "session" not in seen:
                 kws = self.expect("SESSION")
                 tok = self.expect_name()
                 session_node = Node("session", span=(kws.start, tok.end))
                 session_node.attrs = {"text": tok.text}
                 session = tok.text
                 extras.append(session_node)
+                seen.add("session")
             else:
                 self.error("expected a LINK clause or ';'")
         semi = self.parse_semi()
@@ -789,9 +802,7 @@ class Parser:
             ons.append(self.parse_id())
             while self.accept(","):
                 ons.append(self.parse_id())
-        tag = None
-        if self.at("["):
-            tag = self.parse_tag()
+        tag = self.parse_tag()
         text = self.take_string()
         semi = self.parse_semi()
         node = Node("say", span=(kw.start, semi.span[1]))
@@ -815,10 +826,10 @@ class Parser:
         kw = self.expect("COUNT")
         self.expect("ON")
         ref = self.parse_id()
-        tag = None
-        if self.at("["):
-            tag = self.parse_tag()
+        tag = self.parse_tag()
         pairs = self.parse_kv_list(";")
+        if not pairs:
+            self.error("COUNT requires at least one key: value pair", kw)
         semi = self.parse_semi()
         node = Node("count", span=(kw.start, semi.span[1]))
         node.adopt(ref)
